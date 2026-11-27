@@ -488,7 +488,11 @@ def check(rotation: dict) -> list[dict]:
     """For each step: does the skill exist, and what provides its trigger."""
     operators = load_operators()
     index = build_index(operators)
-    mine = set(owned(strict=False))
+    try:
+        mine: set[str] | None = set(owned(strict=False))
+    except FileNotFoundError:
+        # The public repository ships no roster: skip the «not in the roster» note.
+        mine = None
     findings: list[dict] = []
 
     implications = load_implications()
@@ -524,7 +528,7 @@ def check(rotation: dict) -> list[dict]:
         skill = find_skill(operator, step["skill_type"])
         result = {"step": step, "skill": skill, "issues": [], "satisfied_by": []}
 
-        if step["actor"] not in mine:
+        if mine is not None and step["actor"] not in mine:
             result["issues"].append("operator not in the roster")
         if skill is None:
             result["issues"].append(

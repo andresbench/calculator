@@ -5,6 +5,7 @@ same file the same way, so a modifier added to one is pinned here too.
 """
 
 import unittest
+from unittest import mock
 
 from tools.ef.rotation import PERFECT_UNUSED, check, parse, parse_line
 
@@ -40,7 +41,9 @@ class PerfectMark(unittest.TestCase):
     """`check` warns on `!` where the engine reports `perfectUnused`: the two agree."""
 
     def issues(self, text: str) -> list[list[str]]:
-        return [result["issues"] for result in check(parse(text))]
+        # Tests do not read the roster (CLAUDE.md): the public repository has none.
+        with mock.patch("tools.ef.rotation.owned", side_effect=FileNotFoundError):
+            return [result["issues"] for result in check(parse(text))]
 
     def unused(self, text: str) -> list[bool]:
         return [PERFECT_UNUSED in issues for issues in self.issues(text)]
