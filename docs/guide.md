@@ -274,11 +274,14 @@ Ember: CS          [comments go in square brackets]
 Endministrator: BS
 Chen Qianyu: WAIT 2.5s
 Pogranichnik: CS~
+Rossi: CS1 > CS2!
 Chen Qianyu: DODGE
 ```
 
 `A > B` on one line means the same operator presses A, then B. `~` after
-an action marks it optional and `?` marks it uncertain. `WAIT 2.5s` is a
+an action marks it optional and `?` marks it uncertain. `!` marks a press
+made with perfect timing: Rossi's `CS2!` adds his extra Vulnerability
+stack, and without `!` the press counts as not perfect. `WAIT 2.5s` is a
 pause and `DODGE` a perfect dodge. `BS2` and
 `CS1` are stages of a multi-press skill. Operator names can be short or in
 Russian, for example `Chen` or `Чэнь`. An empty team slot is written `-`.

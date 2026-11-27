@@ -348,7 +348,7 @@ class Character:
 
     def potential(self, rank: int) -> list[Fact] | None:
         # The link comes from CharacterPotentialTable: both Endministrator
-        # genders share the potentials of chr_9000_endmin, and they cannot be
+        # variants share the potentials of chr_9000_endmin, and they cannot be
         # joined by name.
         bundle = (_table("CharacterPotentialTable").get(self.char_id) or {}).get("potentialUnlockBundle") or []
         effect = next((b["potentialEffectId"] for b in bundle if b.get("level") == rank), None)

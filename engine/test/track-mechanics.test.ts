@@ -236,9 +236,9 @@ describeWithBundle('track mechanics from the skill text', (data: Bundle) => {
     const result = run('Endministrator (female): CS > Chen Qianyu: BS');
     const seal = result.frames[0]!.target.debuffs.find((debuff) => debuff.term === 'Originium Crystal');
     // The crystals last as long as the seal: «Seal Duration (s)», 5 s at level 12,
-    // of timer — her own combo's slowdown stretches it (#70).
+    // of timer — their own combo's slowdown stretches it (#70).
     expect(seal?.expiresAt).toBeCloseTo(timerEnd(result.frames[0]!.dilations ?? [], 0, 5), 6);
-    // Her combo applies the crystals, not Vulnerable: «applying … shatters» is a condition.
+    // Their combo applies the crystals, not Vulnerable: «applying … shatters» is a condition.
     expect(result.frames[0]!.target.vulnerable).toBe(0);
 
     const broke = result.frames[1]!.status.find((event) => event.term === 'Originium Crystal');
@@ -255,7 +255,48 @@ describeWithBundle('track mechanics from the skill text', (data: Bundle) => {
     expect(event).toMatchObject({ kind: 'debuffConsumed', consumer: 'Endministrator (female)' });
   });
 
-  it("the Endministrator's P1 returns 50 SP when her battle skill takes the crystals", () => {
+  it("Estella's combo opens again on the next Solidification, not only on the first", () => {
+    // «When an enemy suffers Solidification»: Estella's Cryo, Alesh's battle
+    // skill turns it into Solidification; the second one comes after her
+    // combo's cooldown.
+    const script = [
+      'team: Estella, Alesh',
+      'Estella: BS',
+      'Alesh: BS',
+      'Estella: CS',
+      'Estella: WAIT 20s',
+      'Estella: BS',
+      'Alesh: BS',
+      'Estella: CS',
+    ].join('\n');
+    const sim = run(script, { unlimitedSp: true });
+    const combos = sim.frames.filter((frame) => frame.step.actor === 'Estella' && frame.step.kind === 'CS');
+    expect(combos).toHaveLength(2);
+    for (const frame of combos) expect(frame.problems, `${frame.world}`).toEqual([]);
+  });
+
+  it("Alesh's combo opens again on the next consumption of crystals, not only on the first", () => {
+    // «When the Arts Reaction or Originium Crystals of a nearby target is
+    // consumed»: each consumption is an event, as consumed stacks are.
+    const script = [
+      'team: Chen Qianyu, Alesh, Endministrator',
+      'Chen Qianyu: BS > CS',
+      'Endministrator: CS',
+      'Chen Qianyu: BS',
+      'Alesh: CS',
+      'Endministrator: WAIT 12s',
+      'Chen Qianyu: BS > CS',
+      'Endministrator: CS',
+      'Chen Qianyu: BS',
+      'Alesh: CS',
+    ].join('\n');
+    const sim = run(script, { unlimitedSp: true });
+    const alesh = sim.frames.filter((frame) => frame.step.actor === 'Alesh');
+    expect(alesh).toHaveLength(2);
+    for (const frame of alesh) expect(frame.problems, `${frame.world}`).toEqual([]);
+  });
+
+  it("the Endministrator's P1 returns 50 SP when their battle skill takes the crystals", () => {
     const spOnConsume = [{ term: 'Originium Crystal', skillType: 'Battle Skill' as const, sp: 50 }];
     const modifiers = { 'Endministrator (female)': { spOnConsume } };
     const own = run('Endministrator (female): CS > BS', { modifiers });

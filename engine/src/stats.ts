@@ -69,6 +69,20 @@ export interface DmgBonusBuckets {
   all: number;
   /** One skill's rows only: Estella's P3 «Onomatopoeia … DMG Dealt +40%». By skill or move name. */
   bySkill: Record<string, number>;
+  /**
+   * Behind two filters at once, every one of which must match: «Battle
+   * skills and ultimates gain Physical DMG Dealt» (Rapid Ascent) is an
+   * element and a skill type; «against Staggered enemies, battle skills …»
+   * is a skill type and the stagger.
+   */
+  combined: CombinedBonus[];
+}
+
+export interface CombinedBonus {
+  element?: string;
+  skillType?: SkillType;
+  staggered?: boolean;
+  value: number;
 }
 
 /** Crit damage on top of `critDmg`, for one skill or one skill type. */
@@ -145,7 +159,7 @@ export interface BuildInput {
 }
 
 function emptyBuckets(): DmgBonusBuckets {
-  return { byElement: {}, arts: 0, bySkillType: {}, allSkill: 0, vsStaggered: 0, all: 0, bySkill: {} };
+  return { byElement: {}, arts: 0, bySkillType: {}, allSkill: 0, vsStaggered: 0, all: 0, bySkill: {}, combined: [] };
 }
 
 function addBuckets(target: DmgBonusBuckets, source: Partial<DmgBonusBuckets>): void {
@@ -163,6 +177,7 @@ function addBuckets(target: DmgBonusBuckets, source: Partial<DmgBonusBuckets>): 
   target.allSkill += source.allSkill ?? 0;
   target.vsStaggered += source.vsStaggered ?? 0;
   target.all += source.all ?? 0;
+  for (const row of source.combined ?? []) target.combined.push({ ...row });
 }
 
 /**
@@ -487,5 +502,11 @@ export function dmgBonusFor(
   if (ARTS_ELEMENTS.has(context.element)) total += buckets.arts;
   if (context.skillType) total += buckets.bySkillType[context.skillType] ?? 0;
   if (context.staggered) total += buckets.vsStaggered;
+  for (const row of buckets.combined ?? []) {
+    if (row.element != null && row.element !== context.element && !(row.element === 'Arts' && ARTS_ELEMENTS.has(context.element))) continue;
+    if (row.skillType != null && row.skillType !== context.skillType) continue;
+    if (row.staggered && !context.staggered) continue;
+    total += row.value;
+  }
   return total;
 }

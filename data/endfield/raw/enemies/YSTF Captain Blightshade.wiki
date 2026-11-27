@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = YSTF Glaiver Blightshade
-|upgrade = |sortId = 8
+|upgrade = 
+|sortId = 8
 }}
 '''YSTF Captain Blightshade''' is an [[Elite enemy]] in ''[[Arknights: Endfield]]''.
 

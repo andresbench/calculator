@@ -45,11 +45,11 @@ describeWithBundle('press schedule', (data: Bundle) => {
     const [bs, ba, cs, fs] = sim.frames;
     const lifeng = basic('Lifeng').skillWindows!.BS!;
     const endmin = basic(sim.frames[1]!.step.actor!);
-    // Her chain does not wait for his battle skill (#71).
+    // Their chain does not wait for his battle skill (#71).
     expect(ba!.world - bs!.world).toBeCloseTo(0, 6);
     // Chen's combo waits for the hit that opens it.
     expect(cs!.world - bs!.world).toBeCloseTo(lifeng.lands!, 6);
-    // The Final Strike follows her own chain, which crawls through Chen's slowdown.
+    // The Final Strike follows their own chain, which crawls through Chen's slowdown.
     const slowdown = basic('Chen Qianyu').skillWindows!.CS!.dilation! * (1 - data.timings!.comboTimeScale!);
     expect(fs!.world - ba!.world).toBeCloseTo(endmin.sequenceSeconds! - endmin.finalStrikeSeconds! + slowdown, 6);
     expect(fs!.chained).toBe(true);
@@ -83,7 +83,7 @@ describeWithBundle('press schedule', (data: Bundle) => {
       (key) => emptyBuild(key),
       null,
     );
-    // Her fourth hit comes 2.27 s into the chain, after Chen's combo at 2.0 s.
+    // Their fourth hit comes 2.27 s into the chain, after Chen's combo at 2.0 s.
     const chain = damage.steps[1]!.parts.map((part) => part.label);
     expect(chain.some((label) => /^BATK SEQ 4 Multiplier × 1 \(2\.0 s\)$/.test(label))).toBe(true);
     expect(chain.some((label) => /^BATK SEQ 1 Multiplier$/.test(label))).toBe(true);

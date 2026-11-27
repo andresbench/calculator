@@ -5,7 +5,7 @@
 |cnname = 涉渊防护服
 |tcname = 涉淵防護服
 |jpname = 渡淵防護服
-|krname = 절망 방호복
+|krname = 심연을 건너는 자 방호복
 |spname = Overol del Trotagrietas
 |runame = Комбинезон «Путник разлома»
 |rarity = 5

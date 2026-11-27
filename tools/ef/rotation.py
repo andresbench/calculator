@@ -29,6 +29,7 @@ Modifiers:
 
     ~       optional step
     ?       questionable step, check by hand
+    !       pressed with perfect timing (Rossi's CS2); without it, not
     [text]  a note on the step
 
 Names are resolved through ``roster/aliases.yaml``, so short and localised
@@ -59,6 +60,7 @@ from tools.ef.synergy import (
     build_index,
     load_aliases as load_term_aliases,
     load_operators,
+    perfect_timing,
     term_pattern,
 )
 
@@ -79,7 +81,8 @@ ACTIONS = {
     "WAIT": None,
 }
 
-ACTION_RE = re.compile(r"^(BA|FS|FIN|DIVE|BS|CS|ULT|DODGE)(\d+)?([~?]*)$", re.I)
+# Modifiers: `~` optional, `?` questionable, `!` a perfectly timed press.
+ACTION_RE = re.compile(r"^(BA|FS|FIN|DIVE|BS|CS|ULT|DODGE)(\d+)?([~?!]*)$", re.I)
 # "WAIT 2.5s": glued into one token before the chunk is split on spaces.
 WAIT_RE = re.compile(r"^WAIT(\d+(?:\.\d+)?)s?([~?]*)$", re.I)
 
@@ -102,7 +105,7 @@ def load_aliases() -> dict[str, str]:
             target = canonical if canonical in operators else None
             if target is None:
                 # A name from the alias file may differ from the data key
-                # (e.g. Endministrator is stored with the gender).
+                # (e.g. Endministrator is stored with the variant).
                 for key in operators:
                     if normalise(operators[key]["name"]) == normalise(canonical):
                         target = key
@@ -185,6 +188,7 @@ def parse_line(line: str, aliases: dict[str, str], step_no: int) -> list[dict]:
                     "sequence": int(index) if index else None,
                     "optional": "~" in (flags or ""),
                     "uncertain": "?" in (flags or ""),
+                    "perfect": "!" in (flags or ""),
                     "note": note,
                 }
             )
@@ -466,6 +470,20 @@ def requirement_groups(
     return groups
 
 
+# What the engine says for the same press (`perfectUnused`, `engine/src/messages.ts`).
+PERFECT_UNUSED = "«!» marks a perfectly timed press, and this one has nothing that depends on timing"
+
+
+def has_perfect_timing(operator: dict, skill: dict, sequence: int | None) -> bool:
+    """Whether a press of the skill has something that depends on timing.
+
+    The skill carries a perfect-timing effect, and the press is its sequence or
+    the whole cast: `perfectEntryFor` in `engine/src/triggers.ts`, the same rule.
+    """
+    entry = perfect_timing(operator).get(skill["name"])
+    return entry is not None and (entry["sequence"] is None or sequence is None or sequence == entry["sequence"])
+
+
 def check(rotation: dict) -> list[dict]:
     """For each step: does the skill exist, and what provides its trigger."""
     operators = load_operators()
@@ -499,8 +517,9 @@ def check(rotation: dict) -> list[dict]:
             provided = {}
         operator = operators[step["actor"]]
         if step["skill_type"] is None:
-            # A dodge or a pause: nothing to check, it only takes time.
-            findings.append({"step": step, "skill": None, "issues": [], "satisfied_by": []})
+            # A dodge or a pause: nothing to check, it only takes time — and nothing is timed in it.
+            issues = [PERFECT_UNUSED] if step.get("perfect") else []
+            findings.append({"step": step, "skill": None, "issues": issues, "satisfied_by": []})
             continue
         skill = find_skill(operator, step["skill_type"])
         result = {"step": step, "skill": skill, "issues": [], "satisfied_by": []}
@@ -513,6 +532,9 @@ def check(rotation: dict) -> list[dict]:
             )
             findings.append(result)
             continue
+
+        if step.get("perfect") and not has_perfect_timing(operator, skill, step["sequence"]):
+            result["issues"].append(PERFECT_UNUSED)
 
         total = sequence_count(skill)
         if step["sequence"] and total and step["sequence"] > total:
@@ -588,7 +610,7 @@ def cmd_check(args) -> int:
         name = operators[step["actor"]]["name"]
         label = step["action"] + (str(step["sequence"]) if step["sequence"] else "")
         title = skill["name"] if skill else "?"
-        flags = " ~optional" if step["optional"] else ""
+        flags = (" ~optional" if step["optional"] else "") + (" !perfect" if step.get("perfect") else "")
         print(f"  {step['n']:2}. {name:14} {label:5} {title}{flags}")
         if result.get("trigger"):
             print(f"      trigger: {result['trigger'][:110]}")

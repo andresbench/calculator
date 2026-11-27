@@ -30,6 +30,8 @@ export type Message =
   /** Its trigger came `seconds` before the cooldown ended: nothing lit it (#72). */
   | { code: 'comboTriggerOnCooldown'; seconds: number }
   | { code: 'finisherNoMeter' }
+  /** `!` on a press that has no perfect-timing effect: nothing reads it. */
+  | { code: 'perfectUnused' }
   | { code: 'finisherNotStaggered'; stagger: number; meter: number }
   // --- verdicts: what the engine concluded about the step ---
   | { code: 'secondPhase'; to: string }
@@ -102,6 +104,7 @@ export type Message =
   | { code: 'spRecovered'; sp: number }
   | { code: 'spRecoveredFor'; operator: string; skill: string; sp: number }
   | { code: 'spReturned'; sp: number; term: string }
+  | { code: 'effectEnergy'; operator: string; source: string; energy: number }
   | { code: 'stagesAreHits'; written: number }
   | { code: 'movesByStacks'; moves: number; stacks: number; enhanced: boolean }
   | { code: 'linkSpent'; count: number; bonus: number }
@@ -111,6 +114,14 @@ export type Message =
   | { code: 'cutsceneRegen'; seconds: number }
   | { code: 'markStacks'; mark: string; stacks: number }
   | { code: 'vulnerableAdded'; count: number; stacks: number }
+  /** Crush or Breach on a clean target: one Vulnerable stack instead of itself (#81). */
+  | { code: 'vulnerableInstead'; term: string }
+  /** A perfectly timed press (`!`): its extra Vulnerable stacks. */
+  | { code: 'perfectTiming'; count: number; stacks: number }
+  /** The same press written without `!`: not perfect, no extra stack. */
+  | { code: 'notPerfect'; count: number }
+  /** The sequence consumed no Arts Infliction, so its statuses do not land (#83). */
+  | { code: 'nothingInflicted'; terms: string[] }
   | { code: 'markDetonated'; mark: string; stacks: number; boost: number }
   | { code: 'pause'; seconds: number }
   // --- reading a .rot file and checking a draft ---
@@ -202,7 +213,7 @@ export const EN_MESSAGES: Catalog = {
   noSkill: (m, c) => `${c.name(m.operator)} has no ${m.skill}`,
   deferredExpired: (m, c) =>
     `${c.name(m.operator)}'s ${m.skill} (step ${m.step}) expired: no Final Strike within its duration`,
-  ultimateNotCharged: (m) => `ultimate not charged: needs ${m.needs}, has ${m.has.toFixed(1)}`,
+  ultimateNotCharged: (m) => `ultimate not charged: needs ${m.needs}, has ${(Math.floor(m.has * 10) / 10).toFixed(1)}`,
   triggerMissing: (m) =>
     `trigger needs ${m.terms.map((item) => `"${item.term}"${item.min ? ` ×${item.min}` : ''}`).join(' or ')}` +
     `${m.consumed ? ' consumed' : ''}, but the target does not have it at this point`,
@@ -219,6 +230,7 @@ export const EN_MESSAGES: Catalog = {
   comboTriggerOnCooldown: (m) =>
     `its trigger came ${m.seconds.toFixed(1)} s before the cooldown ended — while the button is grey, nothing lights it`,
   finisherNoMeter: () => 'a finisher needs a staggered target, and no stagger meter is set — pick an enemy',
+  perfectUnused: () => '«!» marks a perfectly timed press, and this one has nothing that depends on timing',
   finisherNotStaggered: (m) => `a finisher needs a staggered target: ${m.stagger.toFixed(0)} of ${m.meter}`,
 
   secondPhase: (m) => `${m.to}: second phase, no energy cost`,
@@ -262,7 +274,7 @@ export const EN_MESSAGES: Catalog = {
   enhancedBasicCast: (m) => `${m.move}: the ultimate's chain, Basic Attack DMG`,
   duringUltimateCast: (m) => `the battle skill inside ${m.ultimate}: its «During Ultimate» strikes`,
   ownStacksShort: (m) => `${m.have} of ${m.need} ${m.term}: no extra attack`,
-  ownStacksSpent: (m) => `spends ${m.spent} ${m.term}: extra attack${m.energy > 0 ? `, +${m.energy} ultimate energy` : ''}`,
+  ownStacksSpent: (m) => `spends ${m.spent} ${m.term}: extra attack${m.energy > 0 ? `, +${+m.energy.toFixed(1)} ultimate energy` : ''}`,
   ownStacksGained: (m, ctx) => `${ctx.name(m.operator)}: ${m.term} ${m.count}`,
   ownStacksAbsorbed: (m, ctx) => `${ctx.name(m.operator)} absorbs ${m.absorbed} ${m.term} (${m.talent})`,
   goneBeforeStrike: (m) => `${m.term} ends at ${m.until.toFixed(1)} s, before the closing strike: not consumed`,
@@ -300,6 +312,7 @@ export const EN_MESSAGES: Catalog = {
   spRecovered: (m) => `+${m.sp} SP recovered`,
   spRecoveredFor: (m, c) => `+${m.sp} SP recovered by ${c.name(m.operator)}'s ${m.skill}: its hit ate the stacks here`,
   spReturned: (m) => `+${m.sp} SP returned for consuming ${m.term}`,
+  effectEnergy: (m, c) => `${c.name(m.operator)}: +${+m.energy.toFixed(1)} ultimate energy from ${m.source}`,
   stagesAreHits: (m) => `one press: stage ${m.written} is a hit of the same cast, played as the whole skill`,
   movesByStacks: (m) =>
     `${m.moves} ${m.moves === 1 ? 'sequence' : 'sequences'} for ${m.stacks} consumed ${m.stacks === 1 ? 'stack' : 'stacks'}${m.enhanced ? ', the last one enhanced' : ''}`,
@@ -312,6 +325,10 @@ export const EN_MESSAGES: Catalog = {
   cutsceneRegen: (m) => `ultimate cutscene: SP regen stands still for ${m.seconds.toFixed(2)} s`,
   markStacks: (m) => `${m.mark}: ${m.stacks} on the target`,
   vulnerableAdded: (m) => `+${m.count} Vulnerable, ${m.stacks} on the target`,
+  vulnerableInstead: (m) => `${m.term} on a clean target: one Vulnerable stack instead`,
+  perfectTiming: (m) => `perfect timing: +${m.count} Vulnerable, ${m.stacks} on the target`,
+  notPerfect: (m) => `not marked as perfectly timed («!»): no extra ${m.count} Vulnerable`,
+  nothingInflicted: (m) => `no Arts Infliction to consume, so no ${m.terms.join(', ')}`,
   markDetonated: (m) => `${m.mark} detonated: ${m.stacks} stacks, the status ×${m.boost}`,
   pause: (m) => `pause, ${m.seconds} s`,
 

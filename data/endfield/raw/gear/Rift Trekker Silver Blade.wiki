@@ -5,7 +5,7 @@
 |cnname = 涉渊白刃
 |tcname = 涉淵白刃
 |jpname = 渡淵白刃
-|krname = 절망 검날
+|krname = 심연을 건너는 자 검날
 |spname = Hoja de plata del Trotagrietas
 |runame = Серебряный клинок «Путник разлома»
 |rarity = 5

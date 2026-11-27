@@ -13,7 +13,7 @@
  * * The Endministrator's SEQ 1: 2569 before, 3482 under his Electrification
  *   — ×(6236 / 5765) for ATK and ×(1 + 0.16 × debuffIntensity(78 + 45)) for
  *   DMG Taken on a Physical hit.
- * * Her battle skill on the marked target: Crush and the explosion 87,292.
+ * * Their battle skill on the marked target: Crush and the explosion 87,292.
  */
 
 import { expect, it } from 'vitest';
@@ -44,7 +44,7 @@ describeWithBundle('Argent Flow: Bolt Rush and Sunderization (measurements, #59)
     expect(bolt.target.marks).toEqual([expect.objectContaining({ term: 'Sunderization', stacks: 2 })]);
   });
 
-  it('her Crush on the marked target is SL 2, boosted ×1.2, and sets off 2 × 330 %', () => {
+  it('their Crush on the marked target is SL 2, boosted ×1.2, and sets off 2 × 330 %', () => {
     const cast = frames[4]!;
     const crush = cast.status.find((event) => event.term === 'Crush');
     expect(crush).toMatchObject({ consumed: 2, boost: 1.2 });

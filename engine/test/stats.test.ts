@@ -231,6 +231,25 @@ describe('DMG Bonus group', () => {
     expect(dmgBonusFor(sheet, { element: 'Heat' })).toBeCloseTo(0.2, 10);
   });
 
+  it('a bonus behind two filters needs both: Rapid Ascent', () => {
+    // «Battle skills and ultimates gain Physical DMG Dealt +42 %. Against
+    // Staggered enemies, battle skills and ultimates also gain DMG Dealt +98 %.»
+    const sheet = buildStats({
+      operator: CHEN,
+      level: 90,
+      extra: [
+        { dmgBonus: { combined: [{ element: 'Physical', skillType: 'Battle Skill', value: 0.42 }] }, source: 'test' },
+        { dmgBonus: { combined: [{ skillType: 'Battle Skill', staggered: true, value: 0.98 }] }, source: 'test' },
+      ],
+    });
+    expect(dmgBonusFor(sheet, { element: 'Physical', skillType: 'Battle Skill' })).toBeCloseTo(0.42, 10);
+    expect(dmgBonusFor(sheet, { element: 'Physical', skillType: 'Battle Skill', staggered: true })).toBeCloseTo(1.4, 10);
+    // Another element, another skill type, or a status with no skill type (Crush, #27): nothing.
+    expect(dmgBonusFor(sheet, { element: 'Heat', skillType: 'Battle Skill' })).toBe(0);
+    expect(dmgBonusFor(sheet, { element: 'Physical', skillType: 'Combo Skill', staggered: true })).toBe(0);
+    expect(dmgBonusFor(sheet, { element: 'Physical', staggered: true })).toBe(0);
+  });
+
   it('the bonus against Staggered applies only during a stun', () => {
     const sheet = buildStats({
       operator: CHEN,

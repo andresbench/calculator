@@ -7,7 +7,7 @@
 |source = Operator
 }}
 
-{{Icon|Lift icon|'''Lift'''}} is a type of debuff, crowd control, and damage instance applied to enemies in ''[[Arknights: Endfield]]''.
+{{Icon|Lift icon|'''Lift'''}} is a type of debuff, [[crowd control]], and damage instance applied to enemies in ''[[Arknights: Endfield]]''.
 
 When an operator applies Lift to an enemy that is not currently {{G|Vulnerable}}, a stack of Vulnerability is applied instead. Otherwise, it deals {{Color|120% ATK|1d}} {{Color|Physical DMG|2}} of the triggering operator, applies {{Color|10|8}} Stagger, and applies a stack of Vulnerability.
 
@@ -29,6 +29,17 @@ Lift can be <u>forcibly applied</u> by some operators without requiring the enem
 {{Operator table
 |header = Source
 |content =
+{{Operator table row
+|name = Argent Flow
+|content = 
+{{Operator table row/Combat skill
+|icon = Skill-Argentflow
+|name = Darkness Cowed
+|type = Skill
+|content = 
+<b>SKILL DESCRIPTION:</b> Argent Flow sweeps his lance and deals {{Color|Physical DMG|1}} to nearby enemies and applies {{G|Lift|Lift}} to target(s) in front of him.<br />After Argent Flow casts his combo skill, his battle skill is temporarily changed to {{Color|Bolt Rush|7}}.<br />{{Color|Bolt Rush|7}}: Argent Flow mounts his galloper Nuli to leap into mid-air, powers up quickly, and then charges at the target to forcibly apply {{G|Electrification|Electrification}} and deal {{Color|Electric DMG|6}} to enemies within a large area in front of him. When this {{G|Electrification|Electrification}} is applied on a target with {{G|Electric Infliction|Electric Infliction}}, it {{G|Debuff Consumption|consumes}} all {{G|Electric Infliction|Electric Infliction}} stacks from the target and grants {{G|Electrification|Electrification}} {{G|Status Level|Status Level +1}} per 1 stack consumed. After {{G|Debuff Consumption|consuming}} the target's {{G|Electric Infliction|Electric Infliction}}, Argent Flow also applies 1 stack of {{G|Vulnerable|Vulnerability}}.
+}}
+}}
 {{Operator table row
 |name = Chen Qianyu
 |content = 
@@ -124,6 +135,7 @@ Lift can be <u>forcibly applied</u> by some operators without requiring the enem
 }}
 }}
 }}
+
 == Interactions ==
 {{Operator table
 |header = Interaction

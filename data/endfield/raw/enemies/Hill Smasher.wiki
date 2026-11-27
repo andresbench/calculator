@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 3
+|upgrade = 
+|sortId = 3
 }}
 '''Hill Smasher''' is an [[Elite enemy]] in ''[[Arknights: Endfield]]''.
 

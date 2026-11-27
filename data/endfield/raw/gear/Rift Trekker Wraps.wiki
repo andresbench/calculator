@@ -5,7 +5,7 @@
 |cnname = 涉渊裹手
 |tcname = 涉淵裹手
 |jpname = 渡淵ハンドガード
-|krname = 절망 보호대
+|krname = 심연을 건너는 자 보호대
 |spname = Vendas del Trotagrietas
 |runame = Обмотки «Путник разлома»
 |rarity = 5

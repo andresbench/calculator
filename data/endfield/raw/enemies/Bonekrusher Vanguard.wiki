@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 15
+|upgrade = 
+|sortId = 15
 }}
 '''Bonekrusher Vanguard''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
 

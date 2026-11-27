@@ -107,7 +107,7 @@ Antal: ULT~
 # The ultimate itself (Electric/Heat Amp) is useless here — it is pressed for
 # Stanza of Memorials: the other three are of another element and get ATK
 # +11.2 % for 20 s. Put it right before the Endministrator's burst, so the
-# window covers her ultimate and battle skill.
+# window covers their ultimate and battle skill.
 
 Endministrator: CS
 Endministrator: ULT~ [hits the crystals: extra hit 600 %, P3 +15 energy; the Grand Vision buff goes here]

@@ -1,0 +1,24 @@
+{{Facility infobox
+|name = Rocking Nuli
+|filename = item_port_horse_1
+|images = Rocking_Nuli icon.png:Icon;
+Rocking_Nuli.png:Full;
+|cnname = 摇摇怒骊
+|tcname = 搖搖怒驪
+|jpname = ゆらゆら怒驪
+|krname = 흔들 스프링 - 노여
+|spname = Nuli balancín
+|runame = Нули-качалка
+|type = Ornamental
+|rarity = 5}}
+'''Rocking Nuli''' is an [[Ornamental|Ornamental]] [[facility]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List.|A fun toy that looks like Nuli. Rock on my little galloper... Who's missing their childhood already?}}
+==Usage==
+An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List.
+==Acquisition==
+At [[Talosite Exchange]], 4 pieces, each for {{Currency|Talosite|1}}
+
+==Navigation==
+{{Facilities nav}}
+[[Category:Ornamental Facilities]]

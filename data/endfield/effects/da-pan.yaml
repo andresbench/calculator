@@ -1,0 +1,58 @@
+# Da Pan. Physical Striker: four Vulnerable stacks open his combo, whose
+# Crush spends them; his talent turns each consumed stack into Physical DMG.
+operator: Da Pan
+
+talents:
+  - name: Forged
+    stacking: cumulative
+    confidence: confirmed
+    evidence: "attribute talents add up (measurements, #22)"
+    levels:
+      - {condition: Elite 1, seen: "Operator Strength +10.", apply: [{stat: attr, attribute: STR, value: 10}]}
+      - {condition: Elite 2, seen: "Operator Strength +15.", apply: [{stat: attr, attribute: STR, value: 15}]}
+      - {condition: Elite 3, seen: "Operator Strength +15.", apply: [{stat: attr, attribute: STR, value: 15}]}
+      - {condition: Elite 4, seen: "Operator Strength +20.", apply: [{stat: attr, attribute: STR, value: 20}]}
+
+  - name: Reduce and Thicken
+    stacking: replaces
+    confidence: inferred
+    evidence: "by the text: a stack per consumed Vulnerable, up to 4; whether each stack keeps its own 10 s is not said"
+    levels:
+      - condition: Elite 1
+        seen: "After consuming 1 Vulnerability stack, Da Pan gains Physical DMG Dealt +4% for 10s. This effect can reach 4 stacks."
+        apply:
+          - {stat: dmg_bonus, element: Physical, value: 4, stacks: {max: 4, from: consumed, accumulate: true}, duration: 10, trigger: "consumes:Vulnerable", target: self}
+      - condition: Elite 2
+        seen: "After consuming 1 Vulnerability stack, Da Pan gains Physical DMG Dealt +6% for 10s. This effect can reach 4 stacks."
+        apply:
+          - {stat: dmg_bonus, element: Physical, value: 6, stacks: {max: 4, from: consumed, accumulate: true}, duration: 10, trigger: "consumes:Vulnerable", target: self}
+
+  - name: Salty or Mild
+    levels:
+      - condition: Elite 2
+        seen: "Ultimate CHOP 'N DUNK! improved: For every enemy hit by the final sequence of the ultimate, gains 1 stack of Prep Ingredients for 20s (max stacks: 1). When Prep Ingredients is active, hitting an enemy with combo skills immediately shortens cooldown by 40% and consumes 1 stack of Prep Ingredients."
+        unmodeled: "Prep Ingredients: a combo hit cuts the combo's cooldown by 40 % — a cooldown cut from a buff is not expressed"
+      - condition: Elite 3
+        seen: "Ultimate CHOP 'N DUNK! improved: For every enemy hit by the final sequence of the ultimate, gains 1 stack of Prep Ingredients for 20s (max stacks: 2). When Prep Ingredients is active, hitting an enemy with combo skills immediately shortens cooldown by 40% and consumes 1 stack of Prep Ingredients."
+        unmodeled: "Prep Ingredients: a combo hit cuts the combo's cooldown by 40 % — a cooldown cut from a buff is not expressed"
+
+potentials:
+  - rank: 1
+    seen: "Ultimate CHOP 'N DUNK! improved: If the ultimate defeats at least one enemy, Da Pan deals +30% Physical DMG for 15s. This effect cannot stack."
+    unmodeled: "+30 % Physical DMG for 15 s if the ultimate defeats an enemy — the dummy does not die"
+  - rank: 2
+    seen: "Talent Salty or Mild improved: Prep Ingredients buff duration +10s, max stacks +1."
+    unmodeled: "Prep Ingredients longer and one more — the talent itself is not modelled"
+  - rank: 3
+    confidence: inferred
+    seen: "Strength +15, Physical DMG Dealt +8%."
+    apply:
+      - {stat: attr, attribute: STR, value: 15}
+      - {stat: dmg_bonus, element: Physical, value: 8}
+  - rank: 4
+    confidence: inferred
+    seen: "Ultimate CHOP 'N DUNK! improved: Ultimate Energy cost -15%."
+    apply: [{stat: ult_cost_pct, value: -15}]
+  - rank: 5
+    seen: "Battle skill FLIP DA WOK! improved: If the skill hits only one enemy, apply 1 more stack of Vulnerability on the target. This effect can only trigger once every 45s."
+    unmodeled: "one more Vulnerable from the battle skill on a single target, once per 45 s — a skill's applications are not edited by effects"

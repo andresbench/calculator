@@ -203,4 +203,14 @@ describe('buffs on the track', () => {
     const basic = run('Giver: BA\nOther: BS');
     expect(trackBuffs(basic.frames, holders).frames[1]).toEqual([]);
   });
+
+  it('a "when entering battle" buff is up from the first step and runs out by its own timer', () => {
+    // Farsight's Dream Striving: the entire team, 20 s from the fight's start.
+    const dream = effect('dream', { stat: 'dmg_bonus', value: 0.08, trigger: 'battle_start', target: 'team', duration: 20 });
+    const sim = run('Giver: BS > WAIT 30s > BS');
+    const buffs = trackBuffs(sim.frames, [{ key: 'Giver', active: [dream] }, { key: 'Other', active: [] }]);
+    expect(buffs.frames[0]!.map((buff) => buff.receiver).sort()).toEqual(['Giver', 'Other']);
+    expect(buffs.frames.at(-1)).toEqual([]);
+    expect(buffs.notes).toEqual([]);
+  });
 });

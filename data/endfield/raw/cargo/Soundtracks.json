@@ -30,10 +30,25 @@
   "ReleaseDate__precision": "1"
  },
  {
-  "_pageName": "Contingency Contract Re-Ignition Experimental Operation OST",
-  "Title": "Contingency Contract Re-Ignition Experimental Operation OST",
+  "_pageName": "Contingency Contract: Indigo Experimental Operation OST",
+  "Title": "Contingency Contract: Indigo Experimental Operation OST",
   "Category": "Contingency Contract",
-  "Image": "Contingency_Contract_Re-Ignition_Experimental_Operation_OST.png",
+  "Image": "Contingency_Contract:_Indigo_Experimental_Operation_OST.png",
+  "Length": "12:26",
+  "Characters": "",
+  "ReleaseDate": "2026-11-08",
+  "ReleaseVersion": "Sanctuary of Ink",
+  "Spotify": "https://open.spotify.com/album/19zitgRjeXeB8rP7Y3GMop",
+  "YoutubeMusic": "",
+  "AppleMusic": "",
+  "Remarks": "Released as part of [[Contingency Contract: Indigo Experimental Operation]].",
+  "ReleaseDate__precision": "1"
+ },
+ {
+  "_pageName": "Contingency Contract: Re-Ignition Experimental Operation OST",
+  "Title": "Contingency Contract: Re-Ignition Experimental Operation OST",
+  "Category": "Contingency Contract",
+  "Image": "Contingency_Contract:_Re-Ignition_Experimental_Operation_OST.png",
   "Length": "13:56",
   "Characters": "",
   "ReleaseDate": "2026-06-20",
@@ -57,6 +72,21 @@
   "YoutubeMusic": "",
   "AppleMusic": "",
   "Remarks": "Original soundtrack released for the version [[Dreamscape of Wind and Snow]].",
+  "ReleaseDate__precision": "1"
+ },
+ {
+  "_pageName": "Dust Upon the Sword",
+  "Title": "Dust Upon the Sword",
+  "Category": "Operator OST",
+  "Image": "Dust_Upon_the_Sword.png",
+  "Length": "15:06",
+  "Characters": "Argent Flow",
+  "ReleaseDate": "2026-11-07",
+  "ReleaseVersion": "Sanctuary of Ink",
+  "Spotify": "https://open.spotify.com/album/6qU98UlYnQY5cUKeMRaSJn",
+  "YoutubeMusic": "",
+  "AppleMusic": "",
+  "Remarks": "",
   "ReleaseDate__precision": "1"
  },
  {

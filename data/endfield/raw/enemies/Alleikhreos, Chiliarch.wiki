@@ -8,13 +8,13 @@
 |krname = 알레이크레오스, 천부장
 |spname = Alleikhreos, Quiliarca
 |runame = Хилиарх Аллейхреос
-|viname = Alleikhreos, Thiên Phu Trưởng
 |type = Foundite
 |class = Boss
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 1
+|upgrade = 
+|sortId = 1
 }}
 '''Alleikhreos, Chiliarch''' is a [[Boss enemy]] in ''[[Arknights: Endfield]]''.
 

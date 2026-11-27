@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = Sting
-|upgrade = |sortId = 6
+|upgrade = 
+|sortId = 6
 }}
 '''Sting α''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
 

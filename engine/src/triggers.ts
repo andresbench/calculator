@@ -271,6 +271,13 @@ export interface Synergy {
   /** Vulnerable stacks a skill or move adds directly, after consuming `after` (Bolt Rush). */
   vulnerableStacks?: Record<string, Record<string, { count: number; after: string }>>;
   /**
+   * Vulnerable stacks only a perfectly timed press adds, by operator and
+   * skill, and the sequence it must be (`null` — the whole cast): Rossi's
+   * «If COMBO SEQUENCE 2 is cast with perfect timing, it applies 1 more
+   * stack of Vulnerability». The rotation marks the press (`CS2!`).
+   */
+  perfect?: Record<string, Record<string, { count: number; sequence: number | null }>>;
+  /**
    * skill → term → times one cast applies it, when more than once: Lifeng's
    * ultimate, «applies Knock Down … applies another Knock Down».
    */
@@ -381,6 +388,23 @@ export interface TriggerCheck {
   outOfStance?: string;
 }
 
+/**
+ * The perfect-timing entry (`Synergy.perfect`) a press of this skill can use:
+ * the skill has one, and the press is its sequence or the whole cast.
+ * `null` — nothing in the press depends on timing. The engine and the
+ * track's `!` checkbox read the same rule.
+ */
+export function perfectEntryFor(
+  synergy: Synergy,
+  operatorKey: string,
+  skillName: string,
+  sequence: number | null,
+): { count: number; sequence: number | null } | null {
+  const entry = synergy.perfect?.[operatorKey]?.[skillName];
+  if (!entry) return null;
+  return entry.sequence == null || sequence == null || sequence === entry.sequence ? entry : null;
+}
+
 /** Nothing missing, nothing forbidden in the way, the stance is up. */
 export function isOpen(check: TriggerCheck): boolean {
   return check.missing.length === 0 && check.present.length === 0 && !check.outOfStance;
@@ -434,6 +458,14 @@ export function checkTrigger(
       const at = live.consumedAt.get(term);
       if (at !== undefined && at > live.lastCast) return at;
     }
+    // «When the Arts Reaction or Originium Crystals … is consumed» (Alesh):
+    // a consumed debuff is an event like consumed stacks — the latest one,
+    // after this combo's last cast, not the first ever. A term that is never
+    // consumed (Pogranichnik's «Crush or Breach consumes …») is not affected.
+    if (live && trigger.consumed && !isStackTerm(term) && live.consumedAt.has(term)) {
+      const at = live.consumedAt.get(term)!;
+      return at > live.lastCast ? at : null;
+    }
     // A timed debuff that is gone: with an action trigger the condition is
     // read at the action — Lifeng's Final Strike on an expired Physical
     // Susceptibility opens nothing. Without one the application itself is
@@ -442,6 +474,13 @@ export function checkTrigger(
     if (!trigger.consumed && live?.active?.(term) === false) {
       const at = live.latest.get(term);
       return !trigger.on && at !== undefined && at > live.lastCast ? at : null;
+    }
+    // A term applied again after this combo's last cast: that application is
+    // the moment, not the first one ever — Estella's «when an enemy suffers
+    // Solidification» opens on the second Solidification of a cycle.
+    if (live && provided.has(term)) {
+      const at = live.latest.get(term);
+      if (at !== undefined && at > live.lastCast) return at;
     }
     return provided.has(term) ? provided.get(term)! : null;
   };

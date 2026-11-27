@@ -58,8 +58,11 @@ talents:
 
 potentials:
   - rank: 1
+    confidence: inferred
     seen: "Combo skill Flashfreezer υ37 improved: Effect radius +20%; releases energy 2 more times; and gains an additional 15 Ultimate Energy after dealing DMG."
-    unmodeled: "two more energy releases — a potential does not change a row's hit count yet; +15 Ultimate Energy"
+    apply:
+      - {stat: ult_energy, value: 15, trigger: "cast:Combo Skill", target: self}
+    unmodeled: "two more energy releases — a potential does not change a row's hit count yet"
   - rank: 2
     confidence: confirmed
     seen: "Intellect +20, Critical Rate +7%."

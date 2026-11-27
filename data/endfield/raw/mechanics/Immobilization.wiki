@@ -1,12 +1,14 @@
 {{Status infobox
 |Immobilization
-|A target affected by immobilization cannot perform any actions for the duration of this effect.
-|type = Crowd Control
+|A target affected by Immobilization cannot perform any actions for the duration of this effect.
+|type = Debuff, Crowd Control
 |source = Operator
 }}
-'''Immobilization''' is a crowd control status effect in ''[[Arknights: Endfield]]''.
+'''Immobilization''' is a type of debuff and [[crowd control]] in ''[[Arknights: Endfield]]''.
 
 When an enemy is affected is '''Immobilized''', they cannot perform any actions for the duration of this effect. Multiple sources of Immobilization <u>do not stack</u> additively and the target remains immobilized until the latest active immobilize effect expires.
+
+While {{G|Originium Crystal|Originium Crystals}} states that it temporarily immobilizes an enemy, it is not considered Immobilization for the purposes of Test Criteria in [[Contingency Contract]].
 
 {{Clr}}
 == Sources ==

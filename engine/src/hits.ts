@@ -23,7 +23,7 @@
  *
  * A conditional row counts only when the step met the condition its `when`
  * names: Lifeng's additional hit when the ultimate spent Link, the
- * Endministrator's bonus hit when her ultimate shattered the crystals,
+ * Endministrator's bonus hit when their ultimate shattered the crystals,
  * Pogranichnik's enhanced third slash on four stacks. Without a `when` the
  * track cannot know the condition, and the row is left out. A `delayed` row
  * is never the cast's own hit: the track places it where it lands.

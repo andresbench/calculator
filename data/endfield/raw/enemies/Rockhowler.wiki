@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 17
+|upgrade = 
+|sortId = 17
 }}
 '''Rockhowler''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
 

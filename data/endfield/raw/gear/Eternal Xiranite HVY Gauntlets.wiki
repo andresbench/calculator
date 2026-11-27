@@ -1,0 +1,40 @@
+{{Gear infobox
+|name = Eternal Xiranite HVY Gauntlets
+|image = Eternal_Xiranite_HVY_Gauntlets.png
+|filename = item_equip_t4_suit_usp02_hand_06
+|cnname = 长息重手甲
+|tcname = 長息重手甲
+|jpname = 流転ヘビーガントレット
+|krname = 식양의 숨결 중형 금속 장갑
+|spname = Guanteletes PES de Xiranita eterna
+|runame = Тяжелые рукавицы «Вечный ксиранит»
+|rarity = 5
+|artifice = yes
+|type = Gloves
+|level = 70
+|region = Wuling
+|source = Exploring and Gathering
+}}
+'''Eternal Xiranite HVY Gauntlets''' is a {{gear|5|Gloves}}gear item.
+
+{{Item description|Designed by Hongshan Swordmancers and assembled by the AIC. This equipment can improve the wearer's combat capabilities.|Legacy of a "mad" Tianshi.
+"I've been your mad lad for years, old friend. I've fulfilled your dying wish. This world will know of the Eternal Xiranite Armor series, and they shall remember your name."}}
+
+==Stats==
+{{Gear data
+|defense = +42
+|pstat = Will
+|pvalue = +65, +71, +78, +84
+|sstat = Strength
+|svalue = +43, +47, +51, +55
+|tstat = Ultimate Gain Efficiency
+|tvalue = +20.5%, +22.6%, +24.6%, +26.7%
+|setname = Eternal Xiranite
+|seteffect = 3-piece set effect: Wearer's HP {{Color|+1000|1d}}.
+After the wearer applies {{G|Amp|Amp}}, {{G|Protect|Protection}}, {{G|Susceptible|Susceptibility}}, or {{G|Weaken|Weakness}}, other teammates gain DMG Dealt {{Color|+16%|1d}} for 15s. This effect cannot stack.
+|recipe = {{I|Wuling Stock Bill|360}} {{I|Pyrrolite Component|50}}
+}}
+
+==Set Items==
+{{Gear Set|Eternal Xiranite}}
+{{Gears|state=collapsed}}

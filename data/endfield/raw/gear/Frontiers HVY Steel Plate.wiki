@@ -1,0 +1,39 @@
+{{Gear infobox
+|name = Frontiers HVY Steel Plate
+|image = Frontiers_HVY_Steel_Plate.png
+|filename = item_equip_t4_suit_atb01_body_06
+|cnname = 拓荒增重钢甲
+|tcname = 拓荒增重鋼甲
+|jpname = パイオニア重量鋼製防具
+|krname = 개척자 가중 강철 방어구
+|spname = Placa de acero PES Fronteras
+|runame = Тяжелая стальная пластина «Колонист»
+|rarity = 5
+|artifice = yes
+|type = Armor
+|level = 70
+|region = Wuling
+|source = Exploring and Gathering
+}}
+'''Frontiers HVY Steel Plate''' is a {{gear|5|Armor}}gear item.
+
+{{Item description|Designed by Northmarch Support Hub and assembled by the AIC. This equipment improves the wearer's combat capabilities.|A suit of super-heavy frame Frontiersmate armor — and the flagship ace product of Northmarch Support Hub. The wearer is guaranteed to solo an encounter against four to five Aggeloid entities.}}
+
+==Stats==
+{{Gear data
+|defense = +56
+|pstat = Agility
+|pvalue = +87, +95, +104, +113
+|sstat = Strength
+|svalue = +58, +63, +69, +75
+|tstat = Ultimate Gain Efficiency
+|tvalue = +12.3%, +13.6%, +14.8%, +16.0%
+|setname = Frontiers
+|seteffect = 3-piece set effect: Wearer's Combo Skill Cooldown Reduction {{Color|+15%|1d}}.
+After the wearer's skill recovers SP, the team gains DMG {{Color|+16%|1d}} for 15s. This effect cannot stack.
+|recipe = {{I|Wuling Stock Bill|360}} {{I|Pyrrolite Component|50}}
+}}
+
+==Set Items==
+{{Gear Set|Frontiers}}
+{{Gears|state=collapsed}}

@@ -31,7 +31,7 @@ When an operator in the team casts a Combat Skill that grants '''Link''', they g
 | {{Color|50%|1d}}
 |}
 
-The resulting Link Multiplier stacks <u>multiplicatively</u> with other damage multipliers to get the final value. For more information on calculating damage, see [[Damage calculation]].
+The resulting Link Multiplier stacks <u>multiplicatively</u> with other damage multipliers to get the final value. For more information on calculating damage, see [[Damage calculation]]. Only four Link Buffs can be active at the same time, obtaining another Link Buff replaces the oldest Link Buff, and not the Link Buff with the shortest remaining duration.
 {{Clr}}
 == Sources ==
 {{Patch-dependent}}

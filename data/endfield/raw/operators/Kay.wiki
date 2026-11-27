@@ -1,0 +1,267 @@
+{{Operator infobox
+|name = Kay
+|rarity = 6
+|class = Vanguard
+|weapon = Polearm
+|element = Nature
+|faction = Rhodes Island
+|tags = SP Recovery, Nature Infliction
+|main = Strength
+|sub = Agility
+|starting = 
+|headhunting = chartered
+|quote = Hiya! I'm Cerube, but my friends call me Kay. My big, huge, enormous dream is to explore every corner of Talos-II a bazillion times! You can come along too, as long as you bring your own snacks.
+|image = 
+Kay Splash Art.png
+|filename = chr_0040_sweetpie
+|cnname = 小刻
+|tcname = 小刻
+|jpname = ケーちゃん
+|krname = 케르
+|spname = Kay
+|runame = Кей
+|fullname = 
+|realname = Cerube
+|fileno = 
+|theme = 
+|illustrator = 
+|jpcv = Asami Seto
+|cncv = Zi Mao
+|encv = Christina Assaf-Costello
+|krcv = Mi So
+|gender = Female
+|authentication = Rhodes Island
+|birthdate = Feb. 25
+|race = Perro
+|infection = Oripathy negative, based on medical examination reports.
+|strength = Excellent
+|tactical = Normal
+|skill = Standard
+|originium = Excellent
+|exp1 = Cooking
+|exp1d = Cooking: All Can be Waffled 
+Traveling takes no skill except knowing how to waffle everything you can get.
+|exp2 = Outdoors Survival
+|exp2d = Outdoors Survival: Art of Traveling if Lost 
+The detours might be wild, but still, she brought you to your intended destination on time, right?
+|hb1 = Nature
+|hb1d = Nature: Wildlands Scavenging 
+Taste every wind, draw every cloud.
+|hb2 = Lifestyle
+|hb2d = Lifestyle: Me Tummy Empty 
+The undefeated champ of multiple Bigeater contests still seeks to compete. Who's hungry enough to challenge her?
+|prefer = Wuling Sightseeker's Choice
+|matskill = Sweet Deal, Raid Comet
+|matstats = Chimeric Justice
+}}
+'''Kay''' is an upcoming [[Rhodes Island]] operator and a [[reconvener]] of [[arknightsgg:Ceobe|Ceobe]]. She is the only known [[Cerberus]], an Elder subgroup of [[Perro]] race. Kay is a Nature element vanguard who can frequently recover Skill Points (SP). She can throw her Weapon to apply Nature Burst, recover SP, then salvage her Weapon by touching it or using her battle skill.
+
+==Profile==
+"All the way from there to here... Whoa, I've come so far and taken down so many bad guys!"
+
+Young in age and hearty in appetite, Kay left Rhodes Island to embark on her journey, determined to explore every inch of Talos-II, driven by one
+simple wish: to find Endfield and the Endministrator. Before she knew it, her footprints could be found in every corner of this planet, and she had made friends along every memorable stretch of her journey.
+
+Even now, skilled as she is with her backpack stuffed full, Kay remains curious about the world around her, and the stories of Endfield and the
+Endministrator have inspired a new dream in her. As for how to make that dream come true, Kay has had an idea for some time—
+
+"Chill this, sizzle that. All you need is a little boom, bam, pow! Annnd done! I've always kept things super easy peasy."
+
+==Stats==
+{{Operator data
+|main = Strength
+|sub = Agility
+|HP = 500, 1566, 2689, 3811, 4934, 5495
+|ATK = 30, 91, 156, 221, 285, 318
+|STR = 22.268, 54.215, 87.845, 121.474, 155.103, 171.918
+|AGL = 14.969, 37.711, 61.65, 85.59, 109.529, 121.499
+|INT = 9.278, 26.475, 44.577, 62.679, 80.782, 89.833
+|WIL = 11.34, 29.432, 48.477, 67.522, 86.567, 96.089
+|CR = 0.05
+|AS = 100
+|AR = 6 Meters
+|e1 = Protodisk x8, Pink Bolete x3, T-Creds x1600
+|e2 = Protodisk x25, Red Bolete x5, T-Creds x6500
+|e3 = Protoset x24, Ruby Bolete x5, T-Creds x18000
+|e4 = Protoset x36, Metadiastima Photoemission Tube x20, Bloodcap x8, T-Creds x100000
+|pot1 = When entering battle, Kay gains 1 stack of {{Color|Hot Edgy Naives|7}}.
+Talent {{Color|Bottomless Arsenal|7}} improved: Each {{Color|Weapon|7}} salvage gives the entire team an additional {{G|DMG Type|Arts DMG Dealt}} {{Color|+2%|1d}}, with additional {{Color|Nature DMG Dealt|5}} getting another {{Color|+2%|1d}}, for an additional duration of {{Color|+10|1d}}s.
+|pot1t = Wildness Ignited
+|pot2 = Strength {{Color|+20|1d}}, {{Color|Nature DMG Dealt|5}} {{Color|+10%|1d}}.
+|pot2t = Expert Roamer
+|pot3 = Battle skill {{Color|"Really Heavy Bash"|7}} enhanced: Bonus DMG Multiplier per {{Color|Hot Edgy Naives|7}} stack is increased to {{Color|1.2|1d}} times the original. Ultimate {{Color|"Really Sweet Combi-Bonker!"|7}} improved: DMG Multiplier is increased to {{Color|1.2|1d}} times the original.
+|pot3t = Picnic Prep
+|pot4 = Ultimate {{Color|"Really Sweet Combi-Bonker!"|7}} improved: Ultimate Energy cost {{Color|-15%|1d}}.
+|pot4t = "Bonkie I Made"
+|pot5 = Combo skill {{Color|"Really Kwik Smash"|7}} improved: Length of cooldown {{Color|-1|1d}}s. DMG Multiplier is increased to {{Color|1.2|1d}} times the original. SP Recovery is increased to {{Color|1.3|1d}} times the original.
+|pot5t = "Kwikker Smash"
+}}
+
+==Combat Skills==
+{{Combat skill
+|name= Wild Wacky-Whack
+|icon= Attack-Polearm
+|type= {{SB|1}}
+|info= 
+|desc= <b>BASIC ATTACK:</b> <br />An attack with up to 5 sequences that deals {{Color|Physical DMG|1}}. As the controlled operator, {{G|Final Strike|Final Strike}} also deals {{Color|17|2}} Stagger. <br /><b>DIVE ATTACK:</b> <br />Basic attack performed in mid-air becomes a dive attack that deals {{Color|Physical DMG|1}} to nearby enemies. <br /><b>FINISHER:</b> <br />Basic attack performed near a Staggered enemy becomes a finisher attack that deals massive {{Color|Physical DMG|1}} and recovers some SP.
+|stat1= BATK SEQ 1 Multiplier, 21%, 23%, 26%, 28%, 30%, 32%, 34%, 36%, 38%, 41%, 44%, 48%
+|stat2= BATK SEQ 2 Multiplier, 24%, 26%, 28%, 30%, 32%, 34%, 36%, 40%, 42%, 44%, 48%, 52%
+|stat3= BATK SEQ 3 Multiplier, 28%, 28%, 32%, 36%, 36%, 40%, 44%, 44%, 48%, 52%, 56%, 60%
+|stat4= BATK SEQ 4 Multiplier, 42%, 42%, 48%, 54%, 54%, 60%, 66%, 66%, 72%, 78%, 84%, 90%
+|stat5= BATK SEQ 5 Multiplier, 59%, 65%, 70%, 76%, 82%, 88%, 94%, 100%, 106%, 113%, 122%, 132%
+|stat6= Finisher ATK Multiplier, 400%, 440%, 480%, 520%, 560%, 600%, 640%, 680%, 720%, 770%, 830%, 900%
+|stat7= Dive ATK Multiplier, 80%, 88%, 96%, 104%, 112%, 120%, 128%, 136%, 144%, 154%, 166%, 180%
+}}
+{{Combat skill
+|name= "Really Heavy Bash"
+|icon= Skill-Kay
+|type= {{SB|2}}
+|info= 
+|desc= <b>SKILL DESCRIPTION:</b> Kay leaps into mid-air for a short power-up, salvages all her {{Color|Weapons|7}}, then unleashes a powerful ground bash with her heavy hammer. The bash deals {{Color|Nature DMG|5}} (based on her {{Color|Hot Edgy Naives|7}} stacks), applies {{G|Nature Infliction|Nature Infliction}} on enemies within the area of effect, and consumes all {{Color|Hot Edgy Naives|7}} stacks. If Kay consumes 3 {{Color|Hot Edgy Naives|7}} stacks, she also forcibly applies {{G|Combustion|Combustion}} on enemies.<br />{{Color|If ＞ 3 Hot Edgy Naives stacks are consumed, the effects will be the same as those for 3 stacks.|9}}
+|stat1= SP Cost, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100
+|stat2= DMG Multiplier, 133%, 147%, 160%, 173%, 187%, 200%, 213%, 227%, 240%, 257%, 277%, 300%
+|stat3= Stagger, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
+|stat4= Bonus DMG Multiplier per Hot Edgy Naives, 44%, 49%, 53%, 58%, 62%, 67%, 71%, 76%, 80%, 86%, 92%, 100%
+|stat5= Combustion Duration (s), 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+}}
+{{Combat skill
+|name= "Really Kwik Smash"
+|icon= Combo-Kay
+|type= {{SB|3}}
+|info= 
+|desc= <b>COMBO TRIGGER:</b> While Kay has ≥ 1 {{Color|Weapon|7}} and either {{G|Nature Infliction|Nature Infliction}} is applied OR {{G|Arts Burst|Arts Burst}} DMG is dealt to the enemy.<br /><b>SKILL DESCRIPTION:</b> Kay throws a {{Color|Weapon|7}} at the target to deal {{Color|Nature DMG|5}}. Hitting the enemy recovers some SP and also forcibly applies a {{G|Nature Burst|Nature Burst}}. The {{Color|Weapon|7}} will then drop at a random location in the battlefield. Kay {{Color|salvages|7}} the said {{Color|Weapon|7}} when the controlled operator touches it.
+|stat1= Cooldown, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6
+|stat2= DMG Multiplier, 31%, 34%, 37%, 40%, 44%, 47%, 50%, 53%, 56%, 60%, 65%, 70%
+|stat3= Stagger, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+|stat4= Ultimate Energy Gain, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+|stat5= SP Recovery, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 12
+}}
+{{Combat skill
+|name= "Really Sweet Combi-Bonker!"
+|icon= Ult-Kay
+|type= {{SB|4}}
+|info= 
+|desc= <b>SKILL DESCRIPTION:</b> Kay kitbashes a combi-bonker that she swings multiple times before throwing it to cause an explosion that deals {{Color|Nature DMG|5}} and applies {{G|Nature Infliction|Nature Infliction}} on enemies within the area of effect, recovers some SP, and leaves behind multiple {{Color|Picnic Snacks|7}}. When the controlled operator touches a {{Color|Picnic Snack|7}} and picks it up, Kay grants HP treatment to the said operator and recovers some SP. The attribute of Agility increases the amount of HP treatment.
+|stat1= Ultimate Energy Cost, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150
+|stat2= SEQ 1 DMG Multiplier, 71%, 78%, 85%, 92%, 100%, 107%, 114%, 121%, 128%, 137%, 148%, 160%
+|stat3= SEQ 2 DMG Multiplier, 89%, 98%, 107%, 116%, 124%, 133%, 142%, 151%, 160%, 171%, 184%, 200%
+|stat4= SEQ 3 DMG Multiplier, 107%, 117%, 128%, 139%, 149%, 160%, 171%, 181%, 192%, 205%, 221%, 240%
+|stat5= Stagger, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20
+|stat6= SP Recovery, 24, 24, 24, 24, 24, 24, 24, 24, 27, 27, 27, 30
+|stat7= Base Treatment, 180, 216, 252, 288, 306, 324, 342, 360, 378, 387, 396, 405
+|stat8= Treatment Increase per Agility, 0.42, 0.5, 0.59, 0.67, 0.71, 0.76, 0.8, 0.84, 0.88, 0.9, 0.92, 0.95
+|stat9= SP Recovery per Picnic Snack, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
+}}
+{{Skill upgrade head}}
+{{Skill upgrade cell|level=2|m1=Protoprism,6|m2=Kalkodendra,1|m3=T-Creds,1000}}
+{{Skill upgrade cell|level=3|m1=Protoprism,12|m2=Kalkodendra,2|m3=T-Creds,2700}}
+{{Skill upgrade cell|level=4|m1=Protoprism,16|m2=Chrysodendra,1|m3=T-Creds,3200}}
+{{Skill upgrade cell|level=5|m1=Protoprism,21|m2=Chrysodendra,1|m3=T-Creds,4200}}
+{{Skill upgrade cell|level=6|m1=Protoprism,27|m2=Chrysodendra,2|m3=T-Creds,5400}}
+{{Skill upgrade cell|level=7|m1=Protohedron,6|m2=Vitrodendra,1|m3=T-Creds,8200}}
+{{Skill upgrade cell|level=8|m1=Protohedron,8|m2=Vitrodendra,1|m3=T-Creds,10500}}
+{{Skill upgrade cell|level=9|m1=Protohedron,15|m2=Vitrodendra,2|m3=T-Creds,18000}}
+{{Skill upgrade cell|level=10|skill1=Wild Wacky-Whack|skill2="Really Heavy Bash"|skill3="Really Kwik Smash"|skill4="Really Sweet Combi-Bonker!"|m11=Mark of Perseverance,1|m12=Protohedron,15|m13=Warp Plasma-Coated Slide,6|m14=Blighted Jadeleaf,3|m15=T-Creds,24000|m21=Mark of Perseverance,1|m22=Protohedron,15|m23=Triphasic Nanoflake,6|m24=Blighted Jadeleaf,3|m25=T-Creds,24000|m31=Mark of Perseverance,1|m32=Protohedron,15|m33=Warp Plasma-Coated Slide,6|m34=Blighted Jadeleaf,3|m35=T-Creds,24000|m41=Mark of Perseverance,1|m42=Protohedron,15|m43=Triphasic Nanoflake,6|m44=Blighted Jadeleaf,3|m45=T-Creds,24000}}
+{{Skill upgrade cell|level=11|skill1=Wild Wacky-Whack|skill2="Really Heavy Bash"|skill3="Really Kwik Smash"|skill4="Really Sweet Combi-Bonker!"|m11=Mark of Perseverance,2|m12=Protohedron,24|m13=Warp Plasma-Coated Slide,16|m14=Blighted Jadeleaf,6|m15=T-Creds,30000|m21=Mark of Perseverance,2|m22=Protohedron,24|m23=Triphasic Nanoflake,16|m24=Blighted Jadeleaf,6|m25=T-Creds,30000|m31=Mark of Perseverance,2|m32=Protohedron,24|m33=Warp Plasma-Coated Slide,16|m34=Blighted Jadeleaf,6|m35=T-Creds,30000|m41=Mark of Perseverance,2|m42=Protohedron,24|m43=Triphasic Nanoflake,16|m44=Blighted Jadeleaf,6|m45=T-Creds,30000}}
+{{Skill upgrade cell|level=12|skill1=Wild Wacky-Whack|skill2="Really Heavy Bash"|skill3="Really Kwik Smash"|skill4="Really Sweet Combi-Bonker!"|m11=Mark of Perseverance,3|m12=Protohedron,50|m13=Warp Plasma-Coated Slide,36|m14=Blighted Jadeleaf,12|m15=T-Creds,65000|m21=Mark of Perseverance,3|m22=Protohedron,50|m23=Triphasic Nanoflake,36|m24=Blighted Jadeleaf,12|m25=T-Creds,65000|m31=Mark of Perseverance,3|m32=Protohedron,50|m33=Warp Plasma-Coated Slide,36|m34=Blighted Jadeleaf,12|m35=T-Creds,65000|m41=Mark of Perseverance,3|m42=Protohedron,50|m43=Triphasic Nanoflake,36|m44=Blighted Jadeleaf,12|m45=T-Creds,65000}}
+{{Skill upgrade end}}
+
+==Talents==
+{{Operator talent
+|name = Forged
+|icon = Strength
+|info = 
+|cond1 = Elite 1
+|desc1 = Operator Strength +10.
+|cond2 = Elite 2
+|desc2 = Operator Strength +15.
+|cond3 = Elite 3
+|desc3 = Operator Strength +15.
+|cond4 = Elite 4
+|desc4 = Operator Strength +20.
+}}
+{{Operator talent
+|name = Bottomless Arsenal
+|icon = Kay Talent 1 icon
+|info = 
+|cond1 = Elite 0
+|desc1 = Kay starts with 3 {{Color|Weapons|7}}. When the battle ends, Kay salvages all thrown {{Color|Weapons|7}}.
+Salvaging a {{Color|Weapon|7}} grants Kay 1 stack of {{Color|Hot Edgy Naives|7}}.
+|cond2 = Elite 1
+|desc2 = Kay starts with 3 {{Color|Weapons|7}}. When the battle ends, Kay salvages all thrown {{Color|Weapons|7}}.
+Salvaging a {{Color|Weapon|7}} grants Kay 1 stack of {{Color|Hot Edgy Naives|7}} and grants the entire team {{G|DMG Type|Arts DMG Dealt}} {{Color|+1%|1d}}, with {{Color|Nature DMG Dealt|5}} getting another {{Color|+1%|1d}}. Duration: {{Color|15|1d}}s. Max stacks for this effect: 3.
+|cond3 = Elite 3
+|desc3 = Kay starts with 3 {{Color|Weapons|7}}. When the battle ends, Kay salvages all thrown {{Color|Weapons|7}}.
+Salvaging a {{Color|Weapon|7}} grants Kay 1 stack of {{Color|Hot Edgy Naives|7}} and grants the entire team {{G|DMG Type|Arts DMG Dealt}} {{Color|+1.5%|1d}}, with {{Color|Nature DMG Dealt|5}} getting another {{Color|+1.5%|1d}}. Duration: {{Color|15|1d}}s. Max stacks for this effect: 3.
+}}
+{{Operator talent
+|name = Have a Waffle!
+|icon = Kay Talent 2 icon
+|info = 
+|cond1 = Elite 2
+|desc1 = When an enemy is {{Color|Staggered|2}} or triggers a {{G|Stagger Node|Stagger Node}}, it drops 1 {{Color|Picnic Waffle|7}}. Effect only triggers once every 30s.
+{{Color|Picnic Waffle has the same effects as Picnic Snack.|9}}
+|cond2 = Elite 3
+|desc2 = When an enemy is {{Color|Staggered|2}} or triggers a {{G|Stagger Node|Stagger Node}}, it drops 1 {{Color|Picnic Waffle|7}}. Effect only triggers once every 20s.
+{{Color|Picnic Waffle has the same effects as Picnic Snack.|9}}
+|cond3 = 
+|desc3 = 
+}}
+{{Operator talent
+|name = Outfitting
+|icon = Gear icon
+|info = 
+|cond1 = Elite 1
+|desc1 = Activate this to let the operator equip blue quality gear
+|cond2 = Elite 2
+|desc2 = Activate this to let the operator equip purple quality gear
+|cond3 = Elite 3
+|desc3 = Activate this to let the operator equip gold quality gear
+}}
+{{Operator talent cost
+|type = Talent
+|attr = Strength
+|acost = Protoprism x5, T-Creds x1000; Protoprism x10, T-Creds x1800; Protohedron x10, T-Creds x6000; Protohedron x20, T-Creds x12000;
+|tcost1 = Protoprism x12, T-Creds x2400; -; Protohedron x18, T-Creds x16000; -;
+|tcost2 = -; Protoprism x48, T-Creds x10800; Protohedron x18, T-Creds x16000; -;
+|gcost = T-Creds x1600; T-Creds x6500; T-Creds x18000; -;
+}}
+
+==Base Skills==
+{{Operator base skill
+|name = Truly Wild Smithing
+|icon = MFG-manufacture_efficiency
+|facility = Manufacturing Cabin
+|postfix1 = β
+|cond1 = Elite 1
+|desc1 = Assign to Manufacturing Cabin to grant weapon EXP material production efficiency +20%
+|postfix2 = γ
+|cond2 = Elite 3
+|desc2 = Assign to Manufacturing Cabin to grant weapon EXP material production efficiency +30%
+}}
+{{Operator base skill
+|name = Honey Waffle Break
+|icon = MFG-manufacture_power_consume
+|facility = Manufacturing Cabin
+|postfix1 = β
+|cond1 = Elite 2
+|desc1 = Assign to Manufacturing Cabin to slow Mood Drop of all operators in it by 14%
+|postfix2 = γ
+|cond2 = Elite 4
+|desc2 = Assign to Manufacturing Cabin to slow Mood Drop of all operators in it by 18%
+}}
+{{Operator talent cost
+|type = Base Skill
+|bs1icon = MFG-manufacture_efficiency
+|bscost1 = Protoprism x6, T-Creds x1600; -; Protohedron x12, T-Creds x8000; -;
+|bs2icon = MFG-manufacture_power_consume
+|bscost2 = -; Protoprism x12, T-Creds x3000; -; Protohedron x20, T-Creds x20000;
+}}
+
+==Changelog==
+{{Changelog|
+* '''[[Meeting You in the World o'Shrooms]]''' introduced.
+}}
+
+==Navigation==
+{{Operators_nav}}

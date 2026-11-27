@@ -239,3 +239,52 @@ weapons:
     seen: "ATK +{0}."
     apply:
       - {stat: atk_flat, value: "{0}"}
+
+  - name: Eminent Repute
+    confidence: inferred
+    seen: "ATK +{0}%. After the wielder consumes Vulnerability stack(s), the wielder gains ATK +[{1}% + {2}%×Stacks Consumed] while other operators in the team gain half of this buff for 20.00s. Effects of the same name cannot stack."
+    apply:
+      - {stat: atk_pct, value: "{0}"}
+      - {stat: atk_pct, value: "{1}", duration: 20, trigger: "consumes:Vulnerable", target: self, teamShare: 0.5, name: Brutality}
+      - {stat: atk_pct, value: "{2}", stacks: {max: 4, from: consumed}, duration: 20, trigger: "consumes:Vulnerable", target: self, teamShare: 0.5, name: Brutality}
+    note: "a flat part and a part per Vulnerability stack consumed (two rows of one effect, as Amaranthine Tassel); the track gives it to the statuses of the cast that consumed (that Crush included), as Grizzled Edge's own Crush gets its buff (measurements #30, #61) — for this sword unmeasured (#76)"
+
+  - name: Farsight
+    confidence: inferred
+    seen: "When entering battle, the entire team gains the Dream Striving buff that grants DMG Dealt +{0}%, Arts Intensity +{1}, and DEF +{2}% for 20.00s. When Dream Striving ends, the wielder restores the entire team for 122.00 HP. Effects of the same name cannot stack."
+    apply:
+      - {stat: dmg_bonus, value: "{0}", duration: 20, trigger: battle_start, target: team, name: Dream Striving}
+      - {stat: arts_intensity, value: "{1}", duration: 20, trigger: battle_start, target: team, name: Dream Striving}
+    unmodeled: "DEF +{2} % and the heal when Dream Striving ends — neither affects damage"
+
+  - name: White Night Nova
+    confidence: inferred
+    seen: "Arts DMG Dealt +{0}%. After the wielder applies Combustion or Electrification, the wielder gains Arts DMG Dealt +{1}% and Arts Intensity +{2} for 15.00s. Effects of the same name cannot stack."
+    apply:
+      - {stat: dmg_bonus, element: Arts, value: "{0}"}
+      - {stat: dmg_bonus, element: Arts, value: "{1}", duration: 15, trigger: "applies:Combustion|applies:Electrification", target: self}
+      - {stat: arts_intensity, value: "{2}", duration: 15, trigger: "applies:Combustion|applies:Electrification", target: self}
+
+  - name: Rapid Ascent
+    confidence: inferred
+    evidence: "Crush is status damage, not battle skill damage (measurements #27), so these bonuses do not reach it"
+    seen: "Battle skills and ultimates gain Physical DMG Dealt +{0}%. Against Staggered enemies, battle skills and ultimates also gain DMG Dealt +{1}%."
+    apply:
+      - {stat: dmg_bonus, element: Physical, skillType: Battle Skill, value: "{0}"}
+      - {stat: dmg_bonus, element: Physical, skillType: Ultimate, value: "{0}"}
+      - {stat: dmg_bonus, skillType: Battle Skill, staggered: true, value: "{1}"}
+      - {stat: dmg_bonus, skillType: Ultimate, staggered: true, value: "{1}"}
+
+  - name: Twelve Questions
+    confidence: inferred
+    seen: "Secondary Attribute +{0}%. After the wielder consumes an Arts Reaction, ATK +{1}% for 20.00s. Max stacks for effects of the same name: 2.00. Duration of each stack is counted separately."
+    apply:
+      - {stat: attr_pct, attribute: SUB, value: "{0}"}
+      - {stat: atk_pct, value: "{1}", stacks: {max: 2}, duration: 20, trigger: "consumes:Arts Reaction", target: self}
+
+  - name: Prominent Edge
+    confidence: inferred
+    seen: "When the wielder's battle skill hits the enemy, the wielder gains ATK +{0}% for 20.00s. Effects of the same name cannot stack."
+    apply:
+      - {stat: atk_pct, value: "{0}", duration: 20, trigger: "skill_hit:Battle Skill", target: self}
+    note: "«when the battle skill hits»: an on-hit buff, as Chen's talent — neither the hit nor that cast's statuses get it (measurements #60); up from the next step"

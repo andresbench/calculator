@@ -25,7 +25,7 @@ export const RU_MESSAGES: Catalog = {
   noSkill: (m, c) => `у ${c.name(m.operator)} нет навыка ${m.skill}`,
   deferredExpired: (m, c) =>
     `${m.skill} (${c.name(m.operator)}, шаг ${m.step}) пропал: за время действия не было последнего удара`,
-  ultimateNotCharged: (m) => `супернавык не заряжен: нужно ${m.needs}, есть ${m.has.toFixed(1)}`,
+  ultimateNotCharged: (m) => `супернавык не заряжен: нужно ${m.needs}, есть ${(Math.floor(m.has * 10) / 10).toFixed(1)}`,
   triggerMissing: (m) =>
     `триггеру нужно ${m.terms.map((item) => `«${item.term}»${item.min ? ` ×${item.min}` : ''}`).join(' или ')}` +
     `${m.consumed ? ' (поглощение)' : ''}, а на цели в этот момент этого нет`,
@@ -41,6 +41,7 @@ export const RU_MESSAGES: Catalog = {
     `сработал одновременно с комбонавыком ${c.name(m.other)} (шаг ${m.otherStep}), но у ${c.name(m.operator)} ` +
     'приоритет выше, и игра нажмёт его первым — поменяйте шаги местами или приоритет',
   finisherNoMeter: () => 'добиванию нужна ошеломлённая цель, а шкала ошеломления не задана — выберите врага',
+  perfectUnused: () => '«!» — нажатие в точное время, а у этого нажатия от времени ничего не зависит',
   finisherNotStaggered: (m) => `добиванию нужна ошеломлённая цель: ${m.stagger.toFixed(0)} из ${m.meter}`,
 
   secondPhase: (m) => `${m.to}: вторая фаза, энергия не тратится`,
@@ -92,7 +93,7 @@ export const RU_MESSAGES: Catalog = {
   enhancedBasicCast: (m) => `${m.move}: цепочка ульты, урон базовой атаки`,
   duringUltimateCast: (m) => `боевой внутри ${m.ultimate}: удары «During Ultimate»`,
   ownStacksShort: (m) => `${m.term}: ${m.have} из ${m.need} — доп. удара нет`,
-  ownStacksSpent: (m) => `тратит ${m.term} (${m.spent}): доп. удар${m.energy > 0 ? `, +${m.energy} энергии ульты` : ''}`,
+  ownStacksSpent: (m) => `тратит ${m.term} (${m.spent}): доп. удар${m.energy > 0 ? `, +${+m.energy.toFixed(1)} энергии ульты` : ''}`,
   ownStacksGained: (m, ctx) => `${ctx.name(m.operator)}: ${m.term} ${m.count}`,
   ownStacksAbsorbed: (m, ctx) => `${ctx.name(m.operator)} поглощает ${m.term} (${m.absorbed}) — ${m.talent}`,
   chargesGained: (m) => `${m.term}: ${m.points}${m.until == null ? '' : ` до ${m.until.toFixed(1)} с`}`,
@@ -120,6 +121,7 @@ export const RU_MESSAGES: Catalog = {
   spRecovered: (m) => `+${m.sp} SP восстановлено`,
   spRecoveredFor: (m, c) => `+${m.sp} SP восстановил ${m.skill} (${c.name(m.operator)}): его удар съел стаки здесь`,
   spReturned: (m) => `+${m.sp} SP возвращено за поглощение: ${m.term}`,
+  effectEnergy: (m, c) => `${c.name(m.operator)}: +${+m.energy.toFixed(1)} энергии ульты от ${m.source}`,
   stagesAreHits: (m) => `одно нажатие: стадия ${m.written} — удар того же каста, сыграна как весь навык`,
   movesByStacks: (m) =>
     `${m.moves} ${plural(m.moves, 'взмах', 'взмаха', 'взмахов')} за ${m.stacks} ${plural(m.stacks, 'поглощённый стак', 'поглощённых стака', 'поглощённых стаков')}${m.enhanced ? ', последний усиленный' : ''}`,
@@ -132,6 +134,10 @@ export const RU_MESSAGES: Catalog = {
   cutsceneRegen: (m) => `катсцена ульты: реген SP стоит ${m.seconds.toFixed(2)} с`,
   markStacks: (m) => `${m.mark}: ${m.stacks} на цели`,
   vulnerableAdded: (m) => `+${m.count} Vulnerable, на цели ${m.stacks}`,
+  vulnerableInstead: (m) => `${m.term} по чистой цели: вместо него один стак Vulnerable`,
+  perfectTiming: (m) => `точное время: +${m.count} Vulnerable, на цели ${m.stacks}`,
+  notPerfect: (m) => `не отмечено как точное время («!»): без лишнего Vulnerable ×${m.count}`,
+  nothingInflicted: (m) => `Arts Infliction нечего поглощать, поэтому нет: ${m.terms.join(', ')}`,
   markDetonated: (m) => `${m.mark} взорван: ${m.stacks} стаков, статус ×${m.boost}`,
   pause: (m) => `пауза, ${m.seconds} с`,
 

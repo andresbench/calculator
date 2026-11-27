@@ -120,6 +120,16 @@
   "Power": ""
  },
  {
+  "_pageName": "Bipolar Forge of Luminance",
+  "Facility": "Bipolar Forge of Luminance",
+  "Id": "item_port_magic_spawner_2",
+  "Icon": "Bipolar_Forge_of_Luminance.png",
+  "Image": "Bipolar Forge of Luminance.png",
+  "Type": "Facilities",
+  "Rarity": "4",
+  "Power": ""
+ },
+ {
   "_pageName": "Buckflower Plot",
   "Facility": "Buckflower Plot",
   "Id": "item_port_soil_moss_1",
@@ -408,6 +418,26 @@
   "Type": "Production II",
   "Rarity": "4",
   "Power": "50"
+ },
+ {
+  "_pageName": "Forge of Equilibrium",
+  "Facility": "Forge of Equilibrium",
+  "Id": "item_port_magic_balancer_1",
+  "Icon": "Forge_of_Equilibrium.png",
+  "Image": "Forge of Equilibrium.png",
+  "Type": "Facilities",
+  "Rarity": "4",
+  "Power": ""
+ },
+ {
+  "_pageName": "Forge of Luminance",
+  "Facility": "Forge of Luminance",
+  "Id": "item_port_magic_spawner_1",
+  "Icon": "Forge_of_Luminance.png",
+  "Image": "Forge of Luminance.png",
+  "Type": "Facilities",
+  "Rarity": "4",
+  "Power": ""
  },
  {
   "_pageName": "Forge of the Sky",
@@ -820,6 +850,16 @@
   "Power": "50"
  },
  {
+  "_pageName": "Rebuilding Supply Port",
+  "Facility": "Rebuilding Supply Port",
+  "Id": "item_port_wonder_supply_port_1",
+  "Icon": "Rebuilding_Supply_Port.png",
+  "Image": "Rebuilding Supply Port.png",
+  "Type": "Facilities",
+  "Rarity": "4",
+  "Power": ""
+ },
+ {
   "_pageName": "Redistribution Made Manifest",
   "Facility": "Redistribution Made Manifest",
   "Id": "item_port_stock_board_1",
@@ -887,6 +927,16 @@
   "Image": "Relishroom Plot (A).png",
   "Type": "Facilities",
   "Rarity": "3",
+  "Power": ""
+ },
+ {
+  "_pageName": "Rocking Nuli",
+  "Facility": "Rocking Nuli",
+  "Id": "item_port_horse_1",
+  "Icon": "Rocking_Nuli icon.png",
+  "Image": "Rocking Nuli.png",
+  "Type": "Ornamental",
+  "Rarity": "5",
   "Power": ""
  },
  {

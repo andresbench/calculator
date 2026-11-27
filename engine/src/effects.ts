@@ -63,6 +63,7 @@ export type EffectStat =
   | 'ult_gain_eff'
   | 'sp_return'
   | 'sp_return_mult'
+  | 'ult_energy'
   | 'sp_cost'
   | 'cooldown_flat'
   | 'cooldown_pct'
@@ -118,6 +119,20 @@ export interface EffectApply {
    * Prince). The build editor assumes it is.
    */
   controlled?: boolean;
+  /**
+   * «If the target already has Physical Susceptibility, is Staggered, or has
+   * attached Originium Crystals, increase the aforementioned buff to 1.5
+   * times» (Grizzled Edge). Decided when the row fires, by the target as the
+   * step met it; the instance keeps the factor until it runs out. Only the
+   * track knows the target, so the build editor shows the plain value.
+   */
+  boost?: { factor: number; targetHas: string[] };
+  /**
+   * `ult_energy`: «does not benefit from other bonuses» — the client's
+   * `ignoreUspGainScalar`. Ultimate Gain Efficiency does not scale this gain
+   * (the Endministrator's P3).
+   */
+  ignoreUge?: boolean;
   duration?: number;
   /** Seconds before the row may fire again (`extra_hit`: «Effect trigger cooldown»). */
   cooldown?: number;
@@ -434,6 +449,20 @@ export function isSheetStat(stat: EffectStat): boolean {
 function bucketsFor(apply: EffectApply, value: number): Partial<DmgBonusBuckets> {
   // One skill's rows: «Onomatopoeia … DMG Dealt +40%».
   if (apply.skill) return { bySkill: { [apply.skill]: value } };
+  // Two filters at once: «battle skills … gain Physical DMG Dealt».
+  const filters = [apply.element, apply.skillType, apply.staggered || null].filter((filter) => filter != null).length;
+  if (filters > 1) {
+    return {
+      combined: [
+        {
+          ...(apply.element ? { element: apply.element } : {}),
+          ...(apply.skillType ? { skillType: apply.skillType } : {}),
+          ...(apply.staggered ? { staggered: true } : {}),
+          value,
+        },
+      ],
+    };
+  }
   // "Arts DMG Dealt" — every element except Physical: its own bucket on the sheet.
   if (apply.element === 'Arts') return { arts: value };
   if (apply.element) return { byElement: { [apply.element]: value } };

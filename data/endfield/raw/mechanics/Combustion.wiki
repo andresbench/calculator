@@ -64,6 +64,17 @@ Some [[Enemies]] or stage mechanics are capable of applying Heat Infliction or C
 | header = Source
 | content =
 {{Operator table row
+| name = Kay
+| content = 
+{{Operator table row/Combat skill
+| icon = Skill-Kay
+| name = "Really Heavy Bash"
+| type = Skill
+| content = 
+<b>SKILL DESCRIPTION:</b> Kay leaps into mid-air for a short power-up, salvages all her {{Color|Weapons|7}}, then unleashes a powerful ground bash with her heavy hammer. The bash deals {{Color|Nature DMG|5}} (based on her {{Color|Hot Edgy Naives|7}} stacks), applies {{G|Nature Infliction|Nature Infliction}} on enemies within the area of effect, and consumes all {{Color|Hot Edgy Naives|7}} stacks. If Kay consumes 3 {{Color|Hot Edgy Naives|7}} stacks, she also forcibly applies {{G|Combustion|Combustion}} on enemies.<br />{{Color|If ＞ 3 Hot Edgy Naives stacks are consumed, the effects will be the same as those for 3 stacks.|9}}
+}}
+}}
+{{Operator table row
 | name = Laevatain
 | content = 
 {{Operator table row/Combat skill
@@ -86,6 +97,7 @@ Some [[Enemies]] or stage mechanics are capable of applying Heat Infliction or C
 }}
 }}
 }}
+
 ==Interactions==
 {{Operator table
 | header = Interaction

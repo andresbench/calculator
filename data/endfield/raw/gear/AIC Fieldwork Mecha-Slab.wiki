@@ -1,0 +1,39 @@
+{{Gear infobox
+|name = AIC Fieldwork Mecha-Slab
+|image = AIC_Fieldwork_Mecha-Slab.png
+|filename = item_equip_t4_parts_wuling00_edc_07
+|cnname = 集成实训重械钢板
+|tcname = 集成實訓重械鋼板
+|jpname = 集成訓練重装鋼板
+|krname = 통합 실전 훈련 중장비 강철판
+|spname = Losa mecánica para Trabajo de campo del CAI
+|runame = Мехпластина «Полевые работы АПК»
+|rarity = 5
+|artifice = yes
+|type = Kit
+|level = 60
+|region = Wuling
+|source = Exploring and Gathering
+}}
+'''AIC Fieldwork Mecha-Slab''' is a {{gear|5|Kit}}gear item.
+
+{{Item description|Independently designed by Endfield Industries and assembled by the AIC. This equipment improves the wearer's combat capabilities.|A set of combat equipment designed by Endfield Industries for operator training. This series is well-received by the market due to its great value for money. 
+"See? A buggerloid rammed straight into me and I flew a dozen yards. But it only left this tiny scratch on the slab."}}
+
+==Stats==
+{{Gear data
+|defense = +18
+|pstat = Main Attribute
+|pvalue = +27, +29, +32, +35
+|sstat = Secondary Attribute
+|svalue = +18, +19, +21, +23
+|tstat = Critical Rate
+|tvalue = +8.8%, +9.7%, +10.6%, +11.5%
+|setname = AIC Fieldwork
+|seteffect = 3-piece set effect: Wearer gains DMG Dealt {{Color|+20%|1d}} for all types of DMG, {{Color|10%|1d}} DMG Reduction against all types of DMG, and Ultimate Gain Efficiency {{Color|+10%|1d}}.
+|recipe = {{I|Wuling Stock Bill|3000}} {{I|Xiranite Component|20}}
+}}
+
+==Set Items==
+{{Gear Set|AIC Fieldwork}}
+{{Gears|state=collapsed}}

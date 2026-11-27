@@ -92,13 +92,12 @@ sets:
 
   - name: Grizzled Edge
     confidence: confirmed
-    evidence: "measurements #24: ATK 5765 / 4848 with and without the set; ×1.5 on a target with crystals — #12"
+    evidence: "measurements #24: ATK 5765 / 4848 with and without the set; ×1.5 on a target with crystals — #12 (screen 150.4 % = 74.8 + 57.6 + 6 × 2 × 1.5)"
     seen: "3-piece set effect: Wearer's ATK +8%.\nWhen the wearer applies Crush or Breach, the wearer gains Physical DMG Dealt +[6% × Max number of Vulnerability stacks consumed from one enemy] for 20s. If the target already has Physical Susceptibility, is Staggered, or has attached Originium Crystals, increase the aforementioned buff to 1.5 times. This buff cannot stack."
     apply:
       - {stat: atk_pct, value: 8}
-      - {stat: dmg_bonus, element: Physical, value: 6, stacks: {max: 4, from: consumed}, duration: 20, trigger: "applies:Crush|applies:Breach", target: self}
-    note: "stacks are consumed Vulnerability stacks, hence the cap of 4"
-    unmodeled: "×1.5 to the Physical bonus if the target has Physical Susceptibility, crystals or is Staggered (Staggered — by the text, unmeasured)"
+      - {stat: dmg_bonus, element: Physical, value: 6, stacks: {max: 4, from: consumed}, duration: 20, trigger: "applies:Crush|applies:Breach", target: self, boost: {factor: 1.5, targetHas: [Physical Susceptibility, Staggered, Originium Crystals]}}
+    note: "stacks are consumed Vulnerability stacks, hence the cap of 4; ×1.5 by crystals is measured (#12), by Physical Susceptibility too (#24: 92.8 % on the screen, 2026-11-26), by Staggered too (#24: 180.4 % = 74.8 + 57.6 + 6 × 4 × 1.5 + 12, 2026-11-27)"
 
   - name: Hot Work
     confidence: inferred

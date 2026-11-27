@@ -1,0 +1,39 @@
+{{Gear infobox
+|name = Rift Trekker HVY Gauntlets
+|image = Rift_Trekker_HVY_Gauntlets.png
+|filename = item_equip_t4_parts_wuling02_hand_06
+|cnname = 涉渊重手甲
+|tcname = 涉淵重手甲
+|jpname = 渡淵ヘビーガントレット
+|krname = 심연을 건너는 자 중형 금속 장갑
+|spname = Guanteletes PES de Trotagrietas
+|runame = Тяжелые рукавицы «Путник разлома»
+|rarity = 5
+|artifice = yes
+|type = Gloves
+|level = 70
+|region = Wuling
+|source = Talosite Exchange
+}}
+'''Rift Trekker HVY Gauntlets''' is a {{gear|5|Gloves}}gear item.
+
+{{Item description|Designed by Hongshan Swordmancers and assembled by the AIC. This equipment can improve the wearer's combat capabilities.|The Bureau of Swordmancers designed this special set of equipment for combatants who frequently carry out missions in high threat areas. 
+"I watch the smoking flames, to witness the collapse from fame."}}
+
+==Stats==
+{{Gear data
+|defense = +42
+|pstat = Agility
+|pvalue = +86, +94, +103, +111
+|sstat = Heat & Nature DMG
+|svalue = +20.0%, +22.0%, +24.0%, +26.0%
+|tstat = 
+|tvalue = 
+|setname = 
+|seteffect = 
+|recipe = {{I|Wuling Stock Bill|360}} {{I|Pyrrolite Component|50}}
+}}
+
+
+
+{{Gears|state=collapsed}}

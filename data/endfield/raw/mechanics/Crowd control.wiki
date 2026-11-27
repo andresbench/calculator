@@ -1,0 +1,15 @@
+{{Hatnote|For the types of crowd control, see [[#Types of Crowd Control|Types of Crowd Control]]. For the sources of each crowd control, please see the dedicated crowd control page.}}
+
+'''Crowd control''' is a category of debuffs applied to enemies in ''[[Arknights: Endfield]]'' that temporary hinder the movement or actions of an enemy. Some enemies are immune to certain types of crowd control.
+
+In [[Contingency Contract]], some Test Criteria can make all enemies immune to certain types of crowd control or gain temporary effects for the enemy when an operator applies certain types of crowd control.
+
+== Types of Crowd Control ==
+* '''[[Immobilization]]''': A unit that is ''immobilized'' is unable to move and take action for a specified duration.
+* {{Icon|Knock Down icon|'''[[Knock Down]]'''}}: A unit that is ''knocked down'' or ''forcibly knocked down'' is unable to move and take action for {{Color|1|1d}} second. Stronger enemies cannot be knocked down.
+* {{Icon|Lift icon|'''[[Lift]]'''}}: A unit that is ''lifted'' or ''forcibly lifted'' is unable to move and take action for {{Color|1|1d}} second (unless otherwise specified). Stronger enemies cannot be lifted.
+* '''{{G|Originium Crystal|Originium Crystals}}''': A unit that is inflicted with Originium Crystals is unable to move and take action for {{Color|4 — 5|1d}} seconds based on the {{Icon|Endministrator icon|[[Endministrator]]'s}} {{Icon|Combo-Endmin|{{Color|Sealing Sequence|7}}}} rank. While the tooltip mentions that it ''immobilizes'' the enemy, it is considered an independent type of crowd control for the purposes of certain Test Criteria in Contingency Contract.
+* {{Icon|Solidification icon|'''[[Solidification]]'''}}: A unit that is ''solidified'' is unable to move and take action for {{Color|5.75 — 8.75|1d}} seconds based on the {{G|Status Level}} or number of non-Cryo Infliction stacks {{G|Debuff Consumption|consumed}}. A unit that is ''forcibly solidified'' is unable to move and take action for {{Color|5.75|1d}} seconds (unless otherwise specified).
+
+{{Combat mechanics}}
+[[Category: Combat Mechanics]]

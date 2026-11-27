@@ -5,7 +5,7 @@
 |cnname = 涉渊护甲板
 |tcname = 涉淵護甲板
 |jpname = 渡淵装甲板
-|krname = 절망 방탄 방어구
+|krname = 심연을 건너는 자 방탄 방어구
 |spname = Losa de armadura de Trotagrietas
 |runame = Бронепластина «Путник разлома»
 |rarity = 5

@@ -1,5 +1,21 @@
 [
  {
+  "_pageName": "\"E\" Products (Blueprint)",
+  "Item": "\"E\" Products (Blueprint)",
+  "Id": "sysbp_wuling_magic_spawner_1_heng_01",
+  "Image": "",
+  "Rarity": "2",
+  "Type": "System Blueprints"
+ },
+ {
+  "_pageName": "\"Eukaryotic Prince\"",
+  "Item": "\"Eukaryotic Prince\"",
+  "Id": "item_port_mushman_1",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Ornamental"
+ },
+ {
   "_pageName": "\"Fellow Travelers\" (Portrait)",
   "Item": "\"Fellow Travelers\" (Portrait)",
   "Id": "item_user_avatar_activity_5",
@@ -14,6 +30,14 @@
   "Image": "\"Festive_Companions\".png",
   "Rarity": "6",
   "Type": "Profile"
+ },
+ {
+  "_pageName": "\"Forge of Sweetness\"",
+  "Item": "\"Forge of Sweetness\"",
+  "Id": "item_port_dg017oven_1",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Ornamental"
  },
  {
   "_pageName": "\"Get Lucky Now\" (Portrait)",
@@ -512,6 +536,30 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "AIC Fieldwork Mecha-Armor (Formula)",
+  "Item": "AIC Fieldwork Mecha-Armor (Formula)",
+  "Id": "item_formu_t4_parts_wuling00_body_07",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "AIC Fieldwork Mecha-Gloves (Formula)",
+  "Item": "AIC Fieldwork Mecha-Gloves (Formula)",
+  "Id": "item_formu_t4_parts_wuling00_hand_07",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "AIC Fieldwork Mecha-Slab (Formula)",
+  "Item": "AIC Fieldwork Mecha-Slab (Formula)",
+  "Id": "item_formu_t4_parts_wuling00_edc_07",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
   "_pageName": "AIC Fieldwork Medic Armor (Formula)",
   "Item": "AIC Fieldwork Medic Armor (Formula)",
   "Id": "item_formu_t4_parts_wuling00_body_05",
@@ -984,6 +1032,14 @@
   "Type": "Quest Items"
  },
  {
+  "_pageName": "Angry Mushroom",
+  "Item": "Angry Mushroom",
+  "Id": "item_device_buff_mushroom_2",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "Personal Device"
+ },
+ {
   "_pageName": "Ankhorilling Kitchenware (pkg)",
   "Item": "Ankhorilling Kitchenware (pkg)",
   "Id": "item_domainshop_cargo_tundra_1",
@@ -1280,6 +1336,14 @@
   "Type": "Reward Containers"
  },
  {
+  "_pageName": "Arms OC: Casual Roamer",
+  "Item": "Arms OC: Casual Roamer",
+  "Id": "item_case_wpn_selfselect_gahca_1_7_1",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Reward Containers"
+ },
+ {
   "_pageName": "Arms OC: Cosmic Voice",
   "Item": "Arms OC: Cosmic Voice",
   "Id": "item_case_wpn_selfselect_gahca_c_2",
@@ -1328,6 +1392,14 @@
   "Type": "Reward Containers"
  },
  {
+  "_pageName": "Arms OC: Floaty Traveler",
+  "Item": "Arms OC: Floaty Traveler",
+  "Id": "item_case_wpn_selfselect_gahca_aglina",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Reward Containers"
+ },
+ {
   "_pageName": "Arms OC: Graffiti",
   "Item": "Arms OC: Graffiti",
   "Id": "item_case_wpn_selfselect_gahca_1_0_2",
@@ -1356,6 +1428,14 @@
   "Item": "Arms OC: Rising Mount",
   "Id": "item_case_wpn_selfselect_gahca_c_4",
   "Image": "Arms OC Rising Mount.png",
+  "Rarity": "6",
+  "Type": "Reward Containers"
+ },
+ {
+  "_pageName": "Arms OC: Scarlet Claws",
+  "Item": "Arms OC: Scarlet Claws",
+  "Id": "item_case_wpn_selfselect_gahca_wulfa",
+  "Image": "",
   "Rarity": "6",
   "Type": "Reward Containers"
  },
@@ -1475,6 +1555,14 @@
   "_pageName": "Arsenal Defense Crate α: Star River",
   "Item": "Arsenal Defense Crate α: Star River",
   "Id": "item_char_equip_supply_minghe",
+  "Image": "Arsenal_Defense_Crate_α_Star_River.png",
+  "Rarity": "5",
+  "Type": "Reward Containers"
+ },
+ {
+  "_pageName": "Arsenal Defense Crate α: Wild Roamer",
+  "Item": "Arsenal Defense Crate α: Wild Roamer",
+  "Id": "item_char_equip_supply_sweetpie",
   "Image": "",
   "Rarity": "5",
   "Type": "Reward Containers"
@@ -2032,6 +2120,14 @@
   "Type": "[[Essence Kits]]"
  },
  {
+  "_pageName": "Bipolar Forge of Luminance Template",
+  "Item": "Bipolar Forge of Luminance Template",
+  "Id": "item_bp_magic_spawner_2",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "Formulas"
+ },
+ {
   "_pageName": "Bitter Flour",
   "Item": "Bitter Flour",
   "Id": "item_drop_lbshield_1",
@@ -2440,6 +2536,14 @@
   "Type": "Mission Items"
  },
  {
+  "_pageName": "Brooding Mushroom",
+  "Item": "Brooding Mushroom",
+  "Id": "item_device_buff_mushroom_1",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "Personal Device"
+ },
+ {
   "_pageName": "Buck Capsule (A)",
   "Item": "Buck Capsule (A)",
   "Id": "item_bottled_rec_hp_3",
@@ -2555,7 +2659,7 @@
   "_pageName": "Bumper-Double",
   "Item": "Bumper-Double",
   "Id": "item_muck_inn_3",
-  "Image": "",
+  "Image": "Bumper-Double.png",
   "Rarity": "4",
   "Type": "AIC Products"
  },
@@ -3192,6 +3296,14 @@
   "Type": "Usables"
  },
  {
+  "_pageName": "City of Shrooms and Honey (Theme)",
+  "Item": "City of Shrooms and Honey (Theme)",
+  "Id": "business_card_topic_bp_1_7",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Profile Theme"
+ },
+ {
   "_pageName": "Classified: Aburrey",
   "Item": "Classified: Aburrey",
   "Id": "item_weekraid_collection_2_1",
@@ -3312,6 +3424,14 @@
   "Type": "Inn Dishes"
  },
  {
+  "_pageName": "Clean Lucidolite Gas",
+  "Item": "Clean Lucidolite Gas",
+  "Id": "item_gas_copper_bright_clear",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
   "_pageName": "Clean Water",
   "Item": "Clean Water",
   "Id": "item_liquid_water",
@@ -3326,6 +3446,14 @@
   "Image": "",
   "Rarity": "4",
   "Type": "Formulas"
+ },
+ {
+  "_pageName": "Colors After a Bite (Frame)",
+  "Item": "Colors After a Bite (Frame)",
+  "Id": "item_user_avatar_frame_bp_1_7",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Portrait Frame"
  },
  {
   "_pageName": "Combat Facilities Capacity",
@@ -3648,6 +3776,14 @@
   "Type": "Seeds"
  },
  {
+  "_pageName": "Crown-Snatcher's Bright Star (Frame)",
+  "Item": "Crown-Snatcher's Bright Star (Frame)",
+  "Id": "item_user_avatar_frame_activity_takestwo_2",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Portrait Frame"
+ },
+ {
   "_pageName": "Crunchcane",
   "Item": "Crunchcane",
   "Id": "item_corp_sugarcane_1",
@@ -3808,6 +3944,38 @@
   "Type": "AIC Products"
  },
  {
+  "_pageName": "CuPKG Heavy IC",
+  "Item": "CuPKG Heavy IC",
+  "Id": "item_copper_xiranite_hui",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "CuPKG Heavy IC (Blueprint)",
+  "Item": "CuPKG Heavy IC (Blueprint)",
+  "Id": "sysbp_wuling_copper_xiranite_hui_01",
+  "Image": "",
+  "Rarity": "2",
+  "Type": "System Blueprints"
+ },
+ {
+  "_pageName": "CuPKG Luminarite Component",
+  "Item": "CuPKG Luminarite Component",
+  "Id": "item_copper_xiranite_ming",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "CuPKG Luminarite Component (Blueprint)",
+  "Item": "CuPKG Luminarite Component (Blueprint)",
+  "Id": "sysbp_wuling_copper_xiranite_ming_01",
+  "Image": "",
+  "Rarity": "2",
+  "Type": "System Blueprints"
+ },
+ {
   "_pageName": "Cuprium",
   "Item": "Cuprium",
   "Id": "item_copper_nugget",
@@ -3922,7 +4090,7 @@
  {
   "_pageName": "Cuprium Canister",
   "Item": "Cuprium Canister",
-  "Id": "item_copper_jar",
+  "Id": "item_gasjar_copper_gas_copper_bright_clear",
   "Image": "Cuprium_Canister.png",
   "Rarity": "3",
   "Type": "AIC Products"
@@ -4496,12 +4664,28 @@
   "Type": "Sanity"
  },
  {
+  "_pageName": "Drifting Raft (Vinyl)",
+  "Item": "Drifting Raft (Vinyl)",
+  "Id": "",
+  "Image": "Vinyl (Default).png",
+  "Rarity": "5",
+  "Type": "Vinyl"
+ },
+ {
   "_pageName": "Drowned in Depth (Vinyl)",
   "Item": "Drowned in Depth (Vinyl)",
   "Id": "",
   "Image": "Vinyl (Default).png",
   "Rarity": "5",
   "Type": "Vinyl"
+ },
+ {
+  "_pageName": "E-Array Template",
+  "Item": "E-Array Template",
+  "Id": "item_bp_magic_spawner_heng",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "Formulas"
  },
  {
   "_pageName": "Easy Stash Template",
@@ -4528,6 +4712,14 @@
   "Type": "Gatherables"
  },
  {
+  "_pageName": "Echoing Loop (Theme)",
+  "Item": "Echoing Loop (Theme)",
+  "Id": "business_card_topic_channel_1_7",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Profile Theme"
+ },
+ {
   "_pageName": "Echoing Remedy",
   "Item": "Echoing Remedy",
   "Id": "item_ethillu_1_wgslime_1_wgthorns_1_1",
@@ -4550,6 +4742,22 @@
   "Image": "Edified_Jade_Orb.png",
   "Rarity": "4",
   "Type": "Gatherables"
+ },
+ {
+  "_pageName": "Efficient Heavy Xiranite (Blueprint)",
+  "Item": "Efficient Heavy Xiranite (Blueprint)",
+  "Id": "sysbp_wuling_xiranite_enr_easy_02",
+  "Image": "",
+  "Rarity": "2",
+  "Type": "System Blueprints"
+ },
+ {
+  "_pageName": "Efficient Lucidolite (Blueprint)",
+  "Item": "Efficient Lucidolite (Blueprint)",
+  "Id": "sysbp_wuling_copper_bright_cube_02",
+  "Image": "",
+  "Rarity": "2",
+  "Type": "System Blueprints"
  },
  {
   "_pageName": "Efficient Xiranite (Blueprint)",
@@ -4808,6 +5016,38 @@
   "Type": "Etchspace"
  },
  {
+  "_pageName": "Equiragen",
+  "Item": "Equiragen",
+  "Id": "item_gas_xiranite_enr_heng",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "Equiranite",
+  "Item": "Equiranite",
+  "Id": "item_xiranite_enr_heng",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "Equprium",
+  "Item": "Equprium",
+  "Id": "item_copper_enr_heng",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "Equprium Gas",
+  "Item": "Equprium Gas",
+  "Id": "item_gas_copper_enr_heng",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
   "_pageName": "Erikssohn Employee Roster HT",
   "Item": "Erikssohn Employee Roster HT",
   "Id": "item_sm1l1m5_Eriksson_workphone",
@@ -4963,6 +5203,14 @@
   "_pageName": "Eternal Xiranite Heavy Slab (Formula)",
   "Item": "Eternal Xiranite Heavy Slab (Formula)",
   "Id": "item_formu_t4_suit_usp02_edc_06",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Eternal Xiranite HVY Gauntlets (Formula)",
+  "Item": "Eternal Xiranite HVY Gauntlets (Formula)",
+  "Id": "item_formu_t4_suit_usp02_hand_06",
   "Image": "",
   "Rarity": "5",
   "Type": "Formulas"
@@ -5451,6 +5699,14 @@
   "_pageName": "Filter: Film Stock",
   "Item": "Filter: Film Stock",
   "Id": "item_shot_filter_sp_4",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Photo"
+ },
+ {
+  "_pageName": "Filter: Golden Sunset",
+  "Item": "Filter: Golden Sunset",
+  "Id": "item_shot_filter_sp_8",
   "Image": "",
   "Rarity": "5",
   "Type": "Photo"
@@ -5992,6 +6248,38 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "Forge Expansion V",
+  "Item": "Forge Expansion V",
+  "Id": "item_factech_wuling_oven_amount_5",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Forge of Equilibrium Template",
+  "Item": "Forge of Equilibrium Template",
+  "Id": "item_bp_magic_balancer_1",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Forge of Equilibrium: Heavy Xiranite (Blueprint)",
+  "Item": "Forge of Equilibrium: Heavy Xiranite (Blueprint)",
+  "Id": "sysbp_wuling_xiranite_enr_easy_01",
+  "Image": "",
+  "Rarity": "2",
+  "Type": "System Blueprints"
+ },
+ {
+  "_pageName": "Forge of Luminance Template",
+  "Item": "Forge of Luminance Template",
+  "Id": "item_bp_magic_spawner_1",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "Formulas"
+ },
+ {
   "_pageName": "Forge of the Sky Research Log",
   "Item": "Forge of the Sky Research Log",
   "Id": "item_wuling_oven_amount_4_unlock",
@@ -6420,6 +6708,14 @@
   "Item": "Formula: Fortifying Infusion",
   "Id": "item_formula_corp3_grass1_1",
   "Image": "Formula Fortifying Infusion.png",
+  "Rarity": "4",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Formula: Fungal King's Blood",
+  "Item": "Formula: Fungal King's Blood",
+  "Id": "item_formula_wgthorns_1_mushbug_spmushroom1_1",
+  "Image": "",
   "Rarity": "4",
   "Type": "Formulas"
  },
@@ -6880,6 +7176,14 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "Formula: Usurper's Waffle",
+  "Item": "Formula: Usurper's Waffle",
+  "Id": "item_formula_jzmonk_1_mushbug_spmushroom1_1",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "Formulas"
+ },
+ {
   "_pageName": "Formula: Valley Graybread",
   "Item": "Formula: Valley Graybread",
   "Id": "item_formula_anglem_corp1_1",
@@ -7088,6 +7392,22 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "Frontiers Composite RHA (Formula)",
+  "Item": "Frontiers Composite RHA (Formula)",
+  "Id": "item_formu_t4_suit_atb01_edc_07",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Frontiers Compressed Slab (Formula)",
+  "Item": "Frontiers Compressed Slab (Formula)",
+  "Id": "item_formu_t4_suit_atb01_edc_08",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
   "_pageName": "Frontiers Extra O2 Tube (Formula)",
   "Item": "Frontiers Extra O2 Tube (Formula)",
   "Id": "item_formu_t4_suit_atb01_edc_04",
@@ -7116,6 +7436,38 @@
   "Item": "Frontiers Fiber Gloves T1 (Formula)",
   "Id": "item_formu_t4_suit_atb01_hand_03",
   "Image": "Frontiers_Fiber_Gloves_T1.png",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Frontiers HVY Gauntlets (Formula)",
+  "Item": "Frontiers HVY Gauntlets (Formula)",
+  "Id": "item_formu_t4_suit_atb01_hand_04",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Frontiers HVY Steel Plate (Formula)",
+  "Item": "Frontiers HVY Steel Plate (Formula)",
+  "Id": "item_formu_t4_suit_atb01_body_06",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Frontiers LITE Armor (Formula)",
+  "Item": "Frontiers LITE Armor (Formula)",
+  "Id": "item_formu_t4_suit_atb01_body_07",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Frontiers LITE Gloves (Formula)",
+  "Item": "Frontiers LITE Gloves (Formula)",
+  "Id": "item_formu_t4_suit_atb01_hand_05",
+  "Image": "",
   "Rarity": "5",
   "Type": "Formulas"
  },
@@ -7182,6 +7534,30 @@
   "Image": "",
   "Rarity": "5",
   "Type": "Operator Snapshots"
+ },
+ {
+  "_pageName": "Fungal King's Blood",
+  "Item": "Fungal King's Blood",
+  "Id": "item_wgthorns_1_mushbug_spmushroom1_1",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "Usables"
+ },
+ {
+  "_pageName": "Fungal King's Dust",
+  "Item": "Fungal King's Dust",
+  "Id": "item_drop_mushbug_1",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "Gatherables"
+ },
+ {
+  "_pageName": "Furious Mushroom",
+  "Item": "Furious Mushroom",
+  "Id": "item_device_buff_mushroom_3",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Personal Device"
  },
  {
   "_pageName": "Garden Fried Rice",
@@ -7776,6 +8152,14 @@
   "Type": "AIC Products"
  },
  {
+  "_pageName": "HC Wuling Battery",
+  "Item": "HC Wuling Battery",
+  "Id": "item_proc_battery_6",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
   "_pageName": "HE Grenade Tower Template",
   "Item": "HE Grenade Tower Template",
   "Id": "item_bp_battle_cannon_2",
@@ -7786,7 +8170,7 @@
  {
   "_pageName": "Headhunting Dossier",
   "Item": "Headhunting Dossier",
-  "Id": "item_gacha_introletter_1_6_2",
+  "Id": "item_gacha_introletter_1_7_1",
   "Image": "Headhunting_Dossier.png",
   "Rarity": "6",
   "Type": "Headhunting"
@@ -8144,6 +8528,14 @@
   "Type": "Quest Items"
  },
  {
+  "_pageName": "Homely Shrooms (Portrait)",
+  "Item": "Homely Shrooms (Portrait)",
+  "Id": "item_user_avatar_bp_1_7",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Portrait"
+ },
+ {
   "_pageName": "Hot & Sour Soup",
   "Item": "Hot & Sour Soup",
   "Id": "item_inn_dish_34",
@@ -8318,6 +8710,14 @@
   "Image": "",
   "Rarity": "5",
   "Type": "Operator Snapshots"
+ },
+ {
+  "_pageName": "Idling With an Old Friend (Camera Pose)",
+  "Item": "Idling With an Old Friend (Camera Pose)",
+  "Id": "",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Photo"
  },
  {
   "_pageName": "Igneosite",
@@ -8664,6 +9064,30 @@
   "Type": "Seeds"
  },
  {
+  "_pageName": "Kay (Employment Contract)",
+  "Item": "Kay (Employment Contract)",
+  "Id": "chr_0040_sweetpie",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Employment Contracts"
+ },
+ {
+  "_pageName": "Kay (Portrait)",
+  "Item": "Kay (Portrait)",
+  "Id": "item_user_avatar_chr_0040_sweetpie",
+  "Image": "Kay.png",
+  "Rarity": "5",
+  "Type": "Portrait"
+ },
+ {
+  "_pageName": "Kay's Token",
+  "Item": "Kay's Token",
+  "Id": "item_charpotentialup_chr_0040_sweetpie",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Potential Tokens"
+ },
+ {
   "_pageName": "Keen Foresight (Frame)",
   "Item": "Keen Foresight (Frame)",
   "Id": "item_user_avatar_frame_activity_2",
@@ -8742,6 +9166,30 @@
   "Image": "",
   "Rarity": "3",
   "Type": "Formulas"
+ },
+ {
+  "_pageName": "L-Array Template",
+  "Item": "L-Array Template",
+  "Id": "item_bp_magic_spawner_ming",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "L-Cuprium",
+  "Item": "L-Cuprium",
+  "Id": "item_copper_ming",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "L-Cuprium Part",
+  "Item": "L-Cuprium Part",
+  "Id": "item_copper_ming_cmpt",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
  },
  {
   "_pageName": "Laevatain (Employment Contract)",
@@ -8976,6 +9424,14 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "Loquacious Shroom",
+  "Item": "Loquacious Shroom",
+  "Id": "item_plant_grass_spmushroom_1",
+  "Image": "",
+  "Rarity": "1",
+  "Type": "Naturals"
+ },
+ {
   "_pageName": "Lowering the Gard Today",
   "Item": "Lowering the Gard Today",
   "Id": "item_pic_3_chr_0006_wolfgd",
@@ -8992,12 +9448,60 @@
   "Type": "Sanity"
  },
  {
+  "_pageName": "Lucidolite",
+  "Item": "Lucidolite",
+  "Id": "item_copper_bright",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "Lucidolite Energy Brick",
+  "Item": "Lucidolite Energy Brick",
+  "Id": "item_copper_bright_cube",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "Lucidolite Energy Brick (Blueprint)",
+  "Item": "Lucidolite Energy Brick (Blueprint)",
+  "Id": "sysbp_wuling_copper_bright_cube_01",
+  "Image": "",
+  "Rarity": "2",
+  "Type": "System Blueprints"
+ },
+ {
+  "_pageName": "Lucidolite Part",
+  "Item": "Lucidolite Part",
+  "Id": "item_copper_bright_cmpt",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "Luminarite",
+  "Item": "Luminarite",
+  "Id": "item_xiranite_ming",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "AIC Products"
+ },
+ {
   "_pageName": "Lungclaw Ultra-E",
   "Item": "Lungclaw Ultra-E",
   "Id": "item_char_ap_supply_mifu",
   "Image": "",
   "Rarity": "5",
   "Type": "Sanity"
+ },
+ {
+  "_pageName": "Luxurious Mushroom Mascot",
+  "Item": "Luxurious Mushroom Mascot",
+  "Id": "item_spaceship_exhibits_mushroom",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Miscellaneous"
  },
  {
   "_pageName": "LYNX Aegis Injector (Formula)",
@@ -9928,6 +10432,14 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "Mound of Waffles",
+  "Item": "Mound of Waffles",
+  "Id": "item_char_ap_supply_sweetpie",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Sanity"
+ },
+ {
   "_pageName": "Mr. Rammu",
   "Item": "Mr. Rammu",
   "Id": "item_spaceship_exhibits_tundra_1",
@@ -10190,6 +10702,14 @@
   "Image": "Omnidirectional Sonic Tower Template.png",
   "Rarity": "3",
   "Type": "Formulas"
+ },
+ {
+  "_pageName": "Onboarding Snapshot",
+  "Item": "Onboarding Snapshot",
+  "Id": "item_pic_3_chr_0040_sweetpie",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Operator Snapshots"
  },
  {
   "_pageName": "One with Her Fists 10×Permit",
@@ -11496,10 +12016,362 @@
   "Type": "Profile"
  },
  {
+  "_pageName": "Rebuilding Supply Port Template",
+  "Item": "Rebuilding Supply Port Template",
+  "Id": "item_bp_wonder_supply_port_1",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Recipe: \"Snowshroom & Lotus\" Soup",
+  "Item": "Recipe: \"Snowshroom & Lotus\" Soup",
+  "Id": "item_inn_recipe_32",
+  "Image": "Recipe \"Snowshroom_&_Lotus\"_Soup.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: \"Spoon Swimmer\"",
+  "Item": "Recipe: \"Spoon Swimmer\"",
+  "Id": "item_inn_recipe_44",
+  "Image": "Recipe \"Spoon_Swimmer\".png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Beanpaste Tangyuan",
+  "Item": "Recipe: Beanpaste Tangyuan",
+  "Id": "item_inn_recipe_19",
+  "Image": "Recipe Beanpaste_Tangyuan.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Berry Fruity Toss",
+  "Item": "Recipe: Berry Fruity Toss",
+  "Id": "item_inn_recipe_27",
+  "Image": "Recipe Berry_Fruity_Toss.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Berry-Sweet Sip",
+  "Item": "Recipe: Berry-Sweet Sip",
+  "Id": "item_inn_recipe_38",
+  "Image": "Recipe Berry-Sweet_Sip.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Boundary Lung Roll",
+  "Item": "Recipe: Boundary Lung Roll",
+  "Id": "item_inn_recipe_26",
+  "Image": "Recipe Boundary_Lung_Roll.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Chaoshou & Numbing Sauce",
+  "Item": "Recipe: Chaoshou & Numbing Sauce",
+  "Id": "item_inn_recipe_23",
+  "Image": "Recipe Chaoshou_&_Numbing_Sauce.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Clay Jar Meat",
+  "Item": "Recipe: Clay Jar Meat",
+  "Id": "item_inn_recipe_29",
+  "Image": "Recipe Clay_Jar_Meat.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Cream of Shroom",
+  "Item": "Recipe: Cream of Shroom",
+  "Id": "item_inn_recipe_36",
+  "Image": "Recipe Cream_of_Shroom.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Eight Treasure Rice",
+  "Item": "Recipe: Eight Treasure Rice",
+  "Id": "item_inn_recipe_24",
+  "Image": "Recipe Eight_Treasure_Rice.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Fin & Pickled Greens",
+  "Item": "Recipe: Fin & Pickled Greens",
+  "Id": "item_inn_recipe_16",
+  "Image": "Recipe Fin_&_Pickled_Greens.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Fin Dumpling",
+  "Item": "Recipe: Fin Dumpling",
+  "Id": "item_inn_recipe_14",
+  "Image": "Recipe Fin_Dumpling.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Fin-Mato Soup",
+  "Item": "Recipe: Fin-Mato Soup",
+  "Id": "item_inn_recipe_33",
+  "Image": "Recipe Fin-Mato_Soup.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Fin-Savory Shreds",
+  "Item": "Recipe: Fin-Savory Shreds",
+  "Id": "item_inn_recipe_18",
+  "Image": "Recipe Fin-Savory_Shreds.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Goldfloss Chiffon",
+  "Item": "Recipe: Goldfloss Chiffon",
+  "Id": "item_inn_recipe_40",
+  "Image": "Recipe Goldfloss_Chiffon.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Hand-Kneaded Noodle",
+  "Item": "Recipe: Hand-Kneaded Noodle",
+  "Id": "item_inn_recipe_2",
+  "Image": "Recipe Hand-Kneaded_Noodle.png",
+  "Rarity": "2",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Hot & Sour Soup",
+  "Item": "Recipe: Hot & Sour Soup",
+  "Id": "item_inn_recipe_34",
+  "Image": "Recipe Hot_&_Sour_Soup.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Immortal Galore of Fortune",
+  "Item": "Recipe: Immortal Galore of Fortune",
+  "Id": "item_inn_recipe_30",
+  "Image": "Recipe Immortal_Galore_of_Fortune.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Mala Xiang Guo",
+  "Item": "Recipe: Mala Xiang Guo",
+  "Id": "item_inn_recipe_28",
+  "Image": "Recipe Mala_Xiang_Guo.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Mato & Egg",
+  "Item": "Recipe: Mato & Egg",
+  "Id": "item_inn_recipe_3",
+  "Image": "Recipe Mato_&_Egg.png",
+  "Rarity": "2",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Meat Baozi",
+  "Item": "Recipe: Meat Baozi",
+  "Id": "item_inn_recipe_1",
+  "Image": "Recipe Meat_Baozi.png",
+  "Rarity": "2",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Meaty Pilaf",
+  "Item": "Recipe: Meaty Pilaf",
+  "Id": "item_inn_recipe_13",
+  "Image": "Recipe Meaty_Pilaf.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Melon & Meatball Soup",
+  "Item": "Recipe: Melon & Meatball Soup",
+  "Id": "item_inn_recipe_35",
+  "Image": "Recipe Melon_&_Meatball_Soup.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Melon in Sauce",
+  "Item": "Recipe: Melon in Sauce",
+  "Id": "item_inn_recipe_9",
+  "Image": "Recipe Melon_in_Sauce.png",
+  "Rarity": "3",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Pea-Topped Noodles",
+  "Item": "Recipe: Pea-Topped Noodles",
+  "Id": "item_inn_recipe_12",
+  "Image": "Recipe Pea-Topped_Noodles.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Pearly Fruit Punch",
+  "Item": "Recipe: Pearly Fruit Punch",
+  "Id": "item_inn_recipe_42",
+  "Image": "Recipe Pearly_Fruit_Punch.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Redbloom Cheesecake",
+  "Item": "Recipe: Redbloom Cheesecake",
+  "Id": "item_inn_recipe_43",
+  "Image": "Recipe Redbloom_Cheesecake.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Roasted Kebab",
+  "Item": "Recipe: Roasted Kebab",
+  "Id": "item_inn_recipe_17",
+  "Image": "Recipe Roasted_Kebab.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Roll of Fin-Supreme",
+  "Item": "Recipe: Roll of Fin-Supreme",
+  "Id": "item_inn_recipe_25",
+  "Image": "Recipe Roll_of_Fin-Supreme.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Salted Cheese Crackers",
+  "Item": "Recipe: Salted Cheese Crackers",
+  "Id": "item_inn_recipe_21",
+  "Image": "Recipe Salted_Cheese_Crackers.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Shredded Tuber & Pepper",
+  "Item": "Recipe: Shredded Tuber & Pepper",
+  "Id": "item_inn_recipe_4",
+  "Image": "Recipe Shredded_Tuber_&_Pepper.png",
+  "Rarity": "2",
+  "Type": "Inn Recipe"
+ },
+ {
   "_pageName": "Recipe: Shroom Dumpling",
   "Item": "Recipe: Shroom Dumpling",
   "Id": "item_inn_recipe_6",
-  "Image": "",
+  "Image": "Recipe Shroom_Dumpling.png",
+  "Rarity": "3",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Skilleted Fin",
+  "Item": "Recipe: Skilleted Fin",
+  "Id": "item_inn_recipe_8",
+  "Image": "Recipe Skilleted_Fin.png",
+  "Rarity": "3",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Snow-Veiled Mooncake",
+  "Item": "Recipe: Snow-Veiled Mooncake",
+  "Id": "item_inn_recipe_41",
+  "Image": "Recipe Snow-Veiled_Mooncake.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Sourberry Pudding",
+  "Item": "Recipe: Sourberry Pudding",
+  "Id": "item_inn_recipe_20",
+  "Image": "Recipe Sourberry_Pudding.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Steamed Flan",
+  "Item": "Recipe: Steamed Flan",
+  "Id": "item_inn_recipe_11",
+  "Image": "Recipe Steamed_Flan.png",
+  "Rarity": "3",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Sticky Rice Cake",
+  "Item": "Recipe: Sticky Rice Cake",
+  "Id": "item_inn_recipe_10",
+  "Image": "Recipe Sticky_Rice_Cake.png",
+  "Rarity": "3",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Sweet & Sour Fingot",
+  "Item": "Recipe: Sweet & Sour Fingot",
+  "Id": "item_inn_recipe_31",
+  "Image": "Recipe Sweet_&_Sour_Fingot.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Sweetbeans on Snow",
+  "Item": "Recipe: Sweetbeans on Snow",
+  "Id": "item_inn_recipe_22",
+  "Image": "Recipe Sweetbeans_on_Snow.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Tofu Bouquet Soup",
+  "Item": "Recipe: Tofu Bouquet Soup",
+  "Id": "item_inn_recipe_39",
+  "Image": "Recipe Tofu_Bouquet_Soup.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Tonic Congee & Greens",
+  "Item": "Recipe: Tonic Congee & Greens",
+  "Id": "item_inn_recipe_7",
+  "Image": "Recipe Tonic_Congee_&_Greens.png",
+  "Rarity": "3",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Tuber Fries",
+  "Item": "Recipe: Tuber Fries",
+  "Id": "item_inn_recipe_15",
+  "Image": "Recipe Tuber_Fries.png",
+  "Rarity": "4",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: White Fin Broth",
+  "Item": "Recipe: White Fin Broth",
+  "Id": "item_inn_recipe_37",
+  "Image": "Recipe White_Fin_Broth.png",
+  "Rarity": "5",
+  "Type": "Inn Recipe"
+ },
+ {
+  "_pageName": "Recipe: Yuanyuan Veggy Rice",
+  "Item": "Recipe: Yuanyuan Veggy Rice",
+  "Id": "item_inn_recipe_5",
+  "Image": "Recipe Yuanyuan_Veggy_Rice.png",
   "Rarity": "3",
   "Type": "Inn Recipe"
  },
@@ -11840,6 +12712,14 @@
   "Type": "Operator Snapshots"
  },
  {
+  "_pageName": "Retro-Metal Stage (Frame)",
+  "Item": "Retro-Metal Stage (Frame)",
+  "Id": "item_user_avatar_frame_channel_v1d7_1",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Portrait Frame"
+ },
+ {
   "_pageName": "Return to Eternity",
   "Item": "Return to Eternity",
   "Id": "item_pic_1_chr_0033_camille",
@@ -11904,6 +12784,22 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "Rift Trekker HVY Gauntlets (Formula)",
+  "Item": "Rift Trekker HVY Gauntlets (Formula)",
+  "Id": "item_formu_t4_parts_wuling02_hand_06",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Rift Trekker HVY Plate (Formula)",
+  "Item": "Rift Trekker HVY Plate (Formula)",
+  "Id": "item_formu_t4_parts_wuling02_body_05",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
   "_pageName": "Rift Trekker Light Armor (Formula)",
   "Item": "Rift Trekker Light Armor (Formula)",
   "Id": "item_formu_t4_parts_wuling02_body_02",
@@ -11912,10 +12808,34 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "Rift Trekker LITE Armor (Formula)",
+  "Item": "Rift Trekker LITE Armor (Formula)",
+  "Id": "item_formu_t4_parts_wuling02_body_06",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Rift Trekker LITE Wraps (Formula)",
+  "Item": "Rift Trekker LITE Wraps (Formula)",
+  "Id": "item_formu_t4_parts_wuling02_hand_05",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
   "_pageName": "Rift Trekker Overalls (Formula)",
   "Item": "Rift Trekker Overalls (Formula)",
   "Id": "item_formu_t4_parts_wuling02_body_04",
   "Image": "Rift_Trekker_Overalls (Formula).png",
+  "Rarity": "5",
+  "Type": "Formulas"
+ },
+ {
+  "_pageName": "Rift Trekker Rock Pick (Formula)",
+  "Item": "Rift Trekker Rock Pick (Formula)",
+  "Id": "item_formu_t4_parts_wuling02_edc_03",
+  "Image": "",
   "Rarity": "5",
   "Type": "Formulas"
  },
@@ -11976,6 +12896,14 @@
   "Type": "Operator Snapshots"
  },
  {
+  "_pageName": "Roaming Wilderpaw HH Permit",
+  "Item": "Roaming Wilderpaw HH Permit",
+  "Id": "item_ticketgacha_special_single_lt_1_7_1",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Headhunting"
+ },
+ {
   "_pageName": "Roasted Kebab",
   "Item": "Roasted Kebab",
   "Id": "item_inn_dish_17",
@@ -11990,14 +12918,6 @@
   "Image": "",
   "Rarity": "5",
   "Type": "Mission Items"
- },
- {
-  "_pageName": "Rocking Nuli",
-  "Item": "Rocking Nuli",
-  "Id": "item_port_horse_1",
-  "Image": "",
-  "Rarity": "5",
-  "Type": "Ornamental"
  },
  {
   "_pageName": "Rod Casting Day",
@@ -12038,6 +12958,14 @@
   "Image": "",
   "Rarity": "5",
   "Type": "Mission Items"
+ },
+ {
+  "_pageName": "Romantic Mushroom",
+  "Item": "Romantic Mushroom",
+  "Id": "item_collection_sweetpie_mushroom",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Quest Items"
  },
  {
   "_pageName": "Rossi (Employment Contract)",
@@ -12424,6 +13352,22 @@
   "Type": "Sanity"
  },
  {
+  "_pageName": "Secret Base",
+  "Item": "Secret Base",
+  "Id": "item_pic_5_chr_0040_sweetpie",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Operator Snapshots"
+ },
+ {
+  "_pageName": "Secret Base (Theme)",
+  "Item": "Secret Base (Theme)",
+  "Id": "business_card_topic_chr_0040_sweetpie",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Profile Theme"
+ },
+ {
   "_pageName": "Secret Hour",
   "Item": "Secret Hour",
   "Id": "item_pic_5_chr_0021_whiten",
@@ -12648,6 +13592,14 @@
   "Type": "Reward Containers"
  },
  {
+  "_pageName": "Shiny Mycelial Mass",
+  "Item": "Shiny Mycelial Mass",
+  "Id": "item_drop_mushro_1",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "Gatherables"
+ },
+ {
   "_pageName": "Shocked (Camera Pose)",
   "Item": "Shocked (Camera Pose)",
   "Id": "item_shot_anim_spi_3",
@@ -12731,7 +13683,7 @@
   "_pageName": "Silverblade Medal (Portrait)",
   "Item": "Silverblade Medal (Portrait)",
   "Id": "item_user_avatar_activity_13",
-  "Image": "",
+  "Image": "Silverblade_Medal.png",
   "Rarity": "6",
   "Type": "Portrait"
  },
@@ -13179,7 +14131,7 @@
   "_pageName": "Spicy Bait",
   "Item": "Spicy Bait",
   "Id": "item_mission_c37m1_foragel",
-  "Image": "",
+  "Image": "Spicy_Bait.png",
   "Rarity": "5",
   "Type": "Quest Items"
  },
@@ -13456,6 +14408,14 @@
   "Type": "Photo"
  },
  {
+  "_pageName": "Sticker: Clingy & Sweet",
+  "Item": "Sticker: Clingy & Sweet",
+  "Id": "item_shot_sticker_bp_8",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Photo"
+ },
+ {
   "_pageName": "Sticker: Contingency Contract",
   "Item": "Sticker: Contingency Contract",
   "Id": "",
@@ -13467,7 +14427,7 @@
   "_pageName": "Sticker: Contingency Resolved",
   "Item": "Sticker: Contingency Resolved",
   "Id": "item_shot_sticker_activity_5",
-  "Image": "",
+  "Image": "Sticker_Contingency_Resolved.png",
   "Rarity": "5",
   "Type": "Photo"
  },
@@ -13608,6 +14568,38 @@
   "Type": "Photo"
  },
  {
+  "_pageName": "Sticker: OriGO-GO Stick",
+  "Item": "Sticker: OriGO-GO Stick",
+  "Id": "item_shot_sticker_channel_v1d7_4",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Photo"
+ },
+ {
+  "_pageName": "Sticker: Pattern of the Echoes",
+  "Item": "Sticker: Pattern of the Echoes",
+  "Id": "item_shot_sticker_channel_v1d7_3",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Photo"
+ },
+ {
+  "_pageName": "Sticker: PIZZA-LA",
+  "Item": "Sticker: PIZZA-LA",
+  "Id": "item_shot_sticker_channel_v1d7_2",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Photo"
+ },
+ {
+  "_pageName": "Sticker: Pudding Hood",
+  "Item": "Sticker: Pudding Hood",
+  "Id": "item_shot_sticker_channel_v1d7_1",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Photo"
+ },
+ {
   "_pageName": "Sticker: Qiming",
   "Item": "Sticker: Qiming",
   "Id": "item_shot_sticker_activity_4",
@@ -13628,6 +14620,14 @@
   "Item": "Sticker: Safety Helmet",
   "Id": "item_shot_sticker_channel_v1d3d6_1",
   "Image": "Sticker_Safety_Helmet.png",
+  "Rarity": "5",
+  "Type": "Photo"
+ },
+ {
+  "_pageName": "Sticker: Scarred Crown of Metal",
+  "Item": "Sticker: Scarred Crown of Metal",
+  "Id": "item_shot_sticker_channel_v1d7_5",
+  "Image": "",
   "Rarity": "5",
   "Type": "Photo"
  },
@@ -13708,6 +14708,14 @@
   "Item": "Sticker: Year 1 Birthday",
   "Id": "item_shot_sticker_birthday_2026",
   "Image": "Sticker_Year_1_Birthday.png",
+  "Rarity": "5",
+  "Type": "Photo"
+ },
+ {
+  "_pageName": "Sticker: Year 2 Birthday",
+  "Item": "Sticker: Year 2 Birthday",
+  "Id": "item_shot_sticker_birthday_2027",
+  "Image": "",
   "Rarity": "5",
   "Type": "Photo"
  },
@@ -13832,6 +14840,14 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "Surprised?",
+  "Item": "Surprised?",
+  "Id": "item_pic_1_chr_0040_sweetpie",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Operator Snapshots"
+ },
+ {
   "_pageName": "Suspicious Ring",
   "Item": "Suspicious Ring",
   "Id": "item_quest_e1m4_ring",
@@ -13854,6 +14870,14 @@
   "Image": "",
   "Rarity": "5",
   "Type": "Inn Dishes"
+ },
+ {
+  "_pageName": "Sweet Prayer",
+  "Item": "Sweet Prayer",
+  "Id": "item_port_biscuitmountain_1",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Ornamental"
  },
  {
   "_pageName": "Sweetbeans on Snow",
@@ -13960,12 +14984,36 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "T-Array Template",
+  "Item": "T-Array Template",
+  "Id": "item_bp_magic_spawner_hui",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "Formulas"
+ },
+ {
   "_pageName": "T-Creds",
   "Item": "T-Creds",
   "Id": "item_gold",
   "Image": "T-Creds.png",
   "Rarity": "4",
   "Type": "Currencies"
+ },
+ {
+  "_pageName": "T-Cuprium",
+  "Item": "T-Cuprium",
+  "Id": "item_copper_hui",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "T-Cuprium Part",
+  "Item": "T-Cuprium Part",
+  "Id": "item_copper_hui_cmpt",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
  },
  {
   "_pageName": "Tachyon Screening Lattice",
@@ -14128,6 +15176,14 @@
   "Type": "Gatherables"
  },
  {
+  "_pageName": "Test Fertilizer Sample",
+  "Item": "Test Fertilizer Sample",
+  "Id": "item_mission_gm02m28_sample",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Quest Items"
+ },
+ {
   "_pageName": "The Bastion Never Breached",
   "Item": "The Bastion Never Breached",
   "Id": "item_pic_5_chr_0009_azrila",
@@ -14230,6 +15286,14 @@
   "Image": "",
   "Rarity": "5",
   "Type": "Operator Snapshots"
+ },
+ {
+  "_pageName": "The Unicity",
+  "Item": "The Unicity",
+  "Id": "item_gift_jinlong_15",
+  "Image": "",
+  "Rarity": "5",
+  "Type": "Gifts"
  },
  {
   "_pageName": "Theme: Default",
@@ -14488,6 +15552,22 @@
   "Type": "Formulas"
  },
  {
+  "_pageName": "Turbid Lucidolite Gas",
+  "Item": "Turbid Lucidolite Gas",
+  "Id": "item_gas_copper_bright_turbid",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "AIC Products"
+ },
+ {
+  "_pageName": "Turbidarite",
+  "Item": "Turbidarite",
+  "Id": "item_xiranite_hui",
+  "Image": "",
+  "Rarity": "3",
+  "Type": "AIC Products"
+ },
+ {
   "_pageName": "Tweaking (Camera Pose)",
   "Item": "Tweaking (Camera Pose)",
   "Id": "item_shot_anim_com_5",
@@ -14718,6 +15798,14 @@
   "Image": "",
   "Rarity": "5",
   "Type": "Operator Snapshots"
+ },
+ {
+  "_pageName": "Usurper's Waffle",
+  "Item": "Usurper's Waffle",
+  "Id": "item_jzmonk_1_mushbug_spmushroom1_1",
+  "Image": "",
+  "Rarity": "4",
+  "Type": "Usables"
  },
  {
   "_pageName": "Utjug Signal Emitter",
@@ -14960,6 +16048,14 @@
   "Type": "Reward Containers"
  },
  {
+  "_pageName": "Weapon Supply: Shroom World",
+  "Item": "Weapon Supply: Shroom World",
+  "Id": "item_case_wpn_selfselect_bp_8",
+  "Image": "",
+  "Rarity": "6",
+  "Type": "Reward Containers"
+ },
+ {
   "_pageName": "Weapon Supply: Viridian Mont",
   "Item": "Weapon Supply: Viridian Mont",
   "Id": "item_case_wpn_selfselect_bp_4",
@@ -14982,6 +16078,14 @@
   "Image": "",
   "Rarity": "5",
   "Type": "Operator Snapshots"
+ },
+ {
+  "_pageName": "Where We Go, When We Return (Vinyl)",
+  "Item": "Where We Go, When We Return (Vinyl)",
+  "Id": "",
+  "Image": "Vinyl (Default).png",
+  "Rarity": "5",
+  "Type": "Vinyl"
  },
  {
   "_pageName": "White Fin Broth",
@@ -15092,6 +16196,14 @@
   "Item": "Woven Aggelos",
   "Id": "item_gift_jinlong_3",
   "Image": "Woven_Aggelos.png",
+  "Rarity": "5",
+  "Type": "Gifts"
+ },
+ {
+  "_pageName": "WOW-FFLE: Fusion Event",
+  "Item": "WOW-FFLE: Fusion Event",
+  "Id": "item_gift_jinlong_14",
+  "Image": "",
   "Rarity": "5",
   "Type": "Gifts"
  },
@@ -15596,6 +16708,14 @@
   "Item": "Year 1 Birthday Cake",
   "Id": "item_birthday_ap_supply_2026",
   "Image": "Year_1_Birthday_Cake.png",
+  "Rarity": "5",
+  "Type": "Sanity"
+ },
+ {
+  "_pageName": "Year 2 Birthday Cake",
+  "Item": "Year 2 Birthday Cake",
+  "Id": "item_birthday_ap_supply_2027",
+  "Image": "",
   "Rarity": "5",
   "Type": "Sanity"
  },

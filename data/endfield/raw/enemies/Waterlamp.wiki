@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 9
+|upgrade = 
+|sortId = 9
 }}
 '''Waterlamp''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
 

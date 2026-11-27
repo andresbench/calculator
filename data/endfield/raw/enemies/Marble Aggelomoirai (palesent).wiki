@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 25
+|upgrade = 
+|sortId = 25
 }}
 '''Marble Aggelomoirai (palesent)''' is a [[Boss enemy]] in ''[[Arknights: Endfield]]''. Alternate form(s): [[Marble Aggelomoirai (palecore)]]
 

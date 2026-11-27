@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 1
+|upgrade = 
+|sortId = 1
 }}
 '''Tuskbeast Blightshade''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
 

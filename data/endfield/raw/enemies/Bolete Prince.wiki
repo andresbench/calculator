@@ -1,0 +1,56 @@
+{{Enemy infobox
+|name = Bolete Prince
+|image = Bolete_Prince_sprite.png
+|filename = eny_0159_mushman
+|cnname = 储菌
+|tcname = 儲菌
+|jpname = キノコウ太子
+|krname = 버섯 왕자
+|spname = Príncipe Bolete
+|runame = Принц-гриб
+|type = Wildlife
+|class = Elite
+|attack = 
+|damage = 
+|base = 
+|upgrade = 
+}}
+'''Bolete Prince''' is an [[Elite enemy]] in ''[[Arknights: Endfield]]''.
+
+{{Enemy description|A strange mushroom. It has a mild personality and can be quite dependable. It is the future and hope of the mushroom family.}}
+
+==Stats==
+{{Enemy data
+|HP = 1038, 7452, 47151, 185628, 446517, 687873
+|ATK = 33, 155, 482, 1198, 1802, 2065
+|DEF = 100, 100, 100, 100, 100, 100
+|SHP = 280
+|SR = 8
+|SD = 1.5
+|SPG = 50
+|AR = 7
+|Weight = 1.5
+|wphysical = 1
+|wfire = 1.2
+|welectric = 1
+|wice = 1
+|wnature = 0.65
+|waether = 1
+|abilities = *When the Bolete Prince tunnels underground, its top is exposed as a weakpoint.
+|location = *[[Old Dam]]
+*[[Energy Alluvium: Old Dam]]
+|drops = {{I|Fungal King's Dust}}
+|addendum = }}
+
+==Overview==
+
+
+==See Also==
+
+
+==Changelog==
+
+
+==Navigation==
+{{Enemies}}
+[[Category:Elite enemies]]

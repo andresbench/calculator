@@ -5,7 +5,7 @@
 |cnname = 涉渊护手
 |tcname = 涉淵護手
 |jpname = 渡淵プロテクター
-|krname = 절망 보호 장갑
+|krname = 심연을 건너는 자 보호 장갑
 |spname = Guantes de Trotagrietas
 |runame = Перчатки «Путник разлома»
 |rarity = 5

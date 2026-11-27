@@ -20,6 +20,7 @@ Arcane Splash Art.png
 |krname = 결
 |spname = Arcane
 |runame = Премудрость
+|fullname = 
 |realname = Li Zhiyan
 |fileno = 
 |theme = Guided by Echoes

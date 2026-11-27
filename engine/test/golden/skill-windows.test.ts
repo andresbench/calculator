@@ -4,9 +4,9 @@
  *
  * Source — `docs/measurements.md`:
  *
- * * #35 — Endministrator, 60 fps video. After her combo another operator's
- *   battle skill starts 25 ± 1 client frames in — her combo's slowdown,
- *   0.867 s at ×0.05 (#64); after her ultimate at 46 (the cutscene ends at
+ * * #35 — Endministrator, 60 fps video. After their combo another operator's
+ *   battle skill starts 25 ± 1 client frames in — their combo's slowdown,
+ *   0.867 s at ×0.05 (#64); after their ultimate at 46 (the cutscene ends at
  *   44, so 45). During
  *   the cutscene the stage clock and combo cooldowns run, natural SP regen
  *   stands still (run L5: a battle skill pressed after it waited for a full
@@ -47,7 +47,7 @@ describeWithBundle('skill windows, cutscene and dodge (measurements, #35, #40)',
     }
   });
 
-  it('her ultimate holds the track until the cutscene ends', () => {
+  it('their ultimate holds the track until the cutscene ends', () => {
     const sim = run('Endministrator: ULT', { ultimatesCharged: true });
     expect(Math.abs(sim.frames[0]!.duration - 46 * FRAME)).toBeLessThanOrEqual(FRAME);
   });

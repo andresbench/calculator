@@ -1,8 +1,14 @@
 local p = {}
+
+local getArgs = require('Module:Arguments').getArgs
+local yesno = require('Module:Yesno')
+local cargo = mw.ext.cargo
+
 local data = {
 	misc = mw.loadData('Module:Glossary/misc'),
 	narrative = mw.loadData('Module:Glossary/narrative'),
 }
+
 local colorMap = {
 	[0] = "#fff200", --endfield yellow
 	[1] = "#DFBB92", --bronze/physical
@@ -16,8 +22,23 @@ local colorMap = {
 	[9] = "#33C2FF", --keyword / arts blue
 	[10] = "#FFAE6B", --stagger orange
 }
-local getArgs = require('Module:Arguments').getArgs
-local yesno = require('Module:Yesno')
+
+local function sanitizeDescription(str)
+	cleaned = str:gsub(' data%-desc=".-"', '')
+	cleaned = cleaned:gsub(' data%-name=".-"', '')
+	cleaned = cleaned:gsub(' data%-color=".-"', '')
+	cleaned = cleaned:gsub(' data%-title=".-"', '')
+	
+	return cleaned
+end
+
+local function fullSanitizeDescription(str)
+	-- match an outer <span class="glossary">..</span> including an inner span element, capturing only the content
+	cleaned = str:gsub('<span class="glossary"[^>]*>(.-<span[^>]*>.-</span>.-)</span>', '%1')
+	-- match <span class="glossary">..</span> without an inner span, capturing only the content
+	cleaned = cleaned:gsub('<span class="glossary"[^>]*>(.-)</span>', '%1')
+	return cleaned
+end
 
 function p.main(frame)
 	local args = getArgs(frame, {
@@ -48,6 +69,31 @@ function p._main(args)
 		for _, m in pairs(data) do
 			obj = m[token]
 			if obj then break end
+		end
+		
+		if not obj then
+			local tables = "Abilities"
+			local fields = "AbilityName,AbilityType,Description,Description2,Description3,_pageName"
+			local cargoArgs = {
+				where = 'Abilities.AbilityName = "' .. token .. '"',
+			}
+			local result = cargo.query( tables, fields, cargoArgs)
+			if result[1] then
+				obj = {}
+				obj.name = result[1].AbilityName
+				obj.title = result[1].AbilityName .. ' (' .. result[1].AbilityType .. ')'
+				obj.link = result[1]._pageName
+				obj.color = "9"
+				
+				local desc = { sanitizeDescription(result[1].Description) }
+				if result[1].Description2 then
+					table.insert(desc, sanitizeDescription(result[1].Description2))
+				end
+				if result[1].Description3 then
+					table.insert(desc, sanitizeDescription(result[1].Description3))
+				end
+				obj.desc = table.concat(desc, "<hr>")
+			end
 		end
 	
 		if not obj then

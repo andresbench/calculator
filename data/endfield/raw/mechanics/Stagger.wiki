@@ -7,7 +7,7 @@ Most [[Enemy|Enemies]] have a Stagger meter, which can be filled by various acti
 *Battle Skills, Combo Skills or Ultimates,
 *[[Physical Status]]
 
-When the Stagger meter is full, Enemies will enter the '''Staggered''' state; When Staggered, Enemies are immobile for a while and take 30% increased damage. Additionally, the first Basic Attack from the currently controlled Operator becomes a Finisher, dealing increased damage and restoring SP. While staggered, Enemies can't receive more stagger. After a certain amount of time passed the Enemy will recover from its staggered state.
+When the Stagger meter is full, Enemies will enter the '''Staggered''' state; When Staggered, Enemies are immobile for a while and take 30% increased damage. Additionally, the first Basic Attack from the currently controlled Operator that aren't under any active enhancement effects (such as {{Icon|Laevatain icon|{{C|Laevatain}}}}'s {{Icon|Ult-Laevatain|{{Color|Twilight|7}}}}) becomes a Finisher, dealing increased damage and restoring SP. While staggered, Enemies can't receive more stagger. After a certain amount of time passed the Enemy will recover from its staggered state.
 
 Some Enemies, usually powerfull ones such categorized as [[Enemy/Alpha|Alpha]] or [[Enemy/Boss|Boss]], also have Stagger Nodes on their Stagger meter. When enough Stagger is build up to reach a Stagger Node, the Enemy will be interrupted and stumbles for a short time.
 

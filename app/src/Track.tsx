@@ -26,6 +26,7 @@ import {
   draftToText,
   dummyTarget,
   parseRot,
+  perfectEntryFor,
   ENEMY_CLASSES,
   moveStep,
   normaliseStages,
@@ -33,6 +34,7 @@ import {
   removeStep,
   setComboPriority,
   setTeam,
+  skillTypeOf,
   spAt,
   TEAM_SIZE,
   priorityOrder,
@@ -141,6 +143,13 @@ function Palette({
   );
 }
 
+/** The press has something that depends on timing (`synergy.perfect`): the box for `!` is for these. */
+function hasPerfectTiming(bundle: Bundle, step: Draft['steps'][number]): boolean {
+  const type = skillTypeOf(step.kind);
+  const skill = type ? bundle.operators[step.actor]?.skills.find((item) => item.type === type) : undefined;
+  return skill != null && bundle.synergy != null && perfectEntryFor(bundle.synergy, step.actor, skill.name, step.sequence) != null;
+}
+
 /**
  * The step list: the thing actually being edited.
  *
@@ -217,6 +226,7 @@ function StepList({
                 {step.sequence ?? ''}
                 {step.optional && '~'}
                 {step.uncertain && '?'}
+                {step.perfect && '!'}
               </span>
               {step.note && <span className="step__note">{step.note}</span>}
               {(damage?.steps[index]?.total ?? 0) > 0 && (
@@ -261,6 +271,18 @@ function StepList({
                   />
                   {t.uncertain}
                 </label>
+                {/* Only a press with something timed reads it: Rossi's second combo sequence. A press already marked
+                    keeps the box, so a wrong mark can be taken off. */}
+                {(step.perfect || hasPerfectTiming(bundle, step)) && (
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={step.perfect ?? false}
+                      onChange={(event) => onChange(patchStep(draft, step.id, { perfect: event.target.checked }))}
+                    />
+                    {t.perfect}
+                  </label>
+                )}
                 <input
                   type="text"
                   className="step__noteinput"

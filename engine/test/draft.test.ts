@@ -30,6 +30,7 @@ import {
   emptyDraft,
   moveStep,
   normalise,
+  normaliseDraft,
   parseRot,
   patchStep,
   removeStep,
@@ -102,6 +103,18 @@ describeWithBundle('round trip over the real rotations', () => {
     const first = draftFromRotation(rotation, rotation.variants[0]!, 'x');
     expect(first.steps.length).toBeLessThan(rotation.steps.length);
     expect(first.variant).toBe(rotation.variants[0]);
+  });
+
+  it('a perfectly timed press survives the draft and the export', () => {
+    const rotation = parseRot('team: Rossi\nRossi: CS1 > CS2!', buildAliases(bundle!));
+    const draft = draftFromRotation(rotation, null, 'x');
+    expect(draft.steps.map((step) => step.perfect ?? false)).toEqual([false, true]);
+    expect(draftSteps(draft).map((step) => step.perfect ?? false)).toEqual([false, true]);
+    const text = draftToText(bundle!, draft);
+    expect(text).toContain('CS2!');
+    expect(checkRoundTrip(bundle!, draft, text).problems).toEqual([]);
+    // A draft kept in localStorage keeps the mark.
+    expect(normaliseDraft(JSON.parse(JSON.stringify(draft)))?.steps[1]?.perfect).toBe(true);
   });
 
   it('cycles and notes survive the export', () => {
@@ -221,10 +234,10 @@ describeWithBundle('draft edits', () => {
 
 describeWithBundle('name resolution is unambiguous', () => {
   it('the same name on two keys resolves the same way on every path', () => {
-    // The wiki has two Endministrators, male and female, with one name.
+    // The wiki has two Endministrator variants, male and female, with one name.
     // While the name overwrote itself and an alias took the first match, a
-    // rotation run through formatRot and parsed back changed the operator's
-    // gender. The round trip over `endmin-core` caught it.
+    // rotation run through formatRot and parsed back switched the operator's
+    // variant. The round trip over `endmin-core` caught it.
     const aliases = buildAliases(bundle!);
     const twins = Object.values(bundle!.operators).filter((operator) =>
       operator.key.startsWith('Endministrator'),

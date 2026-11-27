@@ -16,6 +16,8 @@ Dashes can be used to dodge enemy attacks. Dodging does not interrupt the basic 
 
 Dashes consume '''Stamina'''. The player will recover Stamina over time up to a cap. Players start with 3 sections of Stamina, submitting {{I|Aurylene of Valley IV|gridview=false}} at TP Points can raise the cap via {{I|Stamina Delimiter|gridview=false}}.
 
+In [[Contingency Contract]], there is a Test Criteria that restricts or hinder dashing/dodging. To interrupt attacking when dodging is disabled, a jump must be performed.
+
 ===Lock On===
 Targets can be locked-on, which keeps the target in view and will make Skills used focus the target.
 

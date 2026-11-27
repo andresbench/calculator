@@ -7,12 +7,12 @@ Skill Points, or SP for short, are used to cast Battle Skills and are shared by 
 ===In Combat===
 During combat, SP regenerates naturally at a rate of 8 SP per second. Additional SP can be gained through various actions:
 * Hitting an enemy with a {{G|Final Strike}} restores SP based on the controlled [[Operator]], ranging from 15 SP as Fluorite and up to 30 SP as Last Rite.
-* A Perfect Dodge recovers approximately 7.5 SP, but pauses the natural regenaration for half a second.
+* A Perfect Dodge recovers approximately 7.5 SP, but pauses the natural regenaration for half a second (4 SP loss).
 * Performing a Finisher recovers SP based on the enemy.
 * Fully destroying [[Shield Stack]]s of an enemy restores a small amount of SP.
 * Some Skills, notably those of [[Vanguard]]s, can also recover SP.
 * Many other Skills and effects can also {{G|SP Return|return}} SP.
-Returned SP is treated differently from naturally regenerated or recovered SP: it does '''not''' trigger SP Recovery-triggered effects and spending returned SP does not grant [[Ultimate Energy]].
+** Returned SP is treated differently from naturally regenerated or recovered SP: it does '''not''' trigger SP Recovery-triggered effects and spending returned SP does not grant [[Ultimate Energy]].
 [[File:Screenshot Skill Points Recovery.png|thumb|The HUD at the moment SP is recovered by a Final Strike. The recovered SP is shown as a white flash, while the second bar briefly flashes yellow to indicate that it has been completely filled.]]
 
 ===Outside of Combat===

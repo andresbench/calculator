@@ -19,16 +19,16 @@ talents:
   - name: Inflamed for the Assault
     stacking: replaces
     confidence: inferred
-    evidence: "Protection is its own group in the damage-taken formula and does not affect outgoing damage"
+    evidence: "Protection is its own group in the damage-taken formula and does not affect outgoing damage; it counts as applying Protection for Eternal Xiranite, from both casts (measurements #78, Teo 2026-11-26); `duration: 1` stands for «while casting», unmeasured"
     levels:
       - condition: Elite 1
         seen: "When casting the battle skill Forward March and the combo skill Frontline Support, Ember gains 30% Protection and is less likely to be interrupted."
         apply:
-          - {stat: protect, value: 30, trigger: "cast:Battle Skill", target: self}
+          - {stat: protect, value: 30, trigger: "cast:Battle Skill|cast:Combo Skill", target: self, duration: 1}
       - condition: Elite 2
         seen: "When casting the battle skill Forward March and the combo skill Frontline Support, Ember gains 50% Protection and is less likely to be interrupted."
         apply:
-          - {stat: protect, value: 50, trigger: "cast:Battle Skill", target: self}
+          - {stat: protect, value: 50, trigger: "cast:Battle Skill|cast:Combo Skill", target: self, duration: 1}
 
   - name: Pay the Ferric Price
     stacking: replaces

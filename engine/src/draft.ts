@@ -32,6 +32,8 @@ export interface DraftStep {
   seconds?: number | null;
   optional: boolean;
   uncertain: boolean;
+  /** Pressed with perfect timing (`!`). Older drafts lack the field. */
+  perfect?: boolean;
   note: string | null;
   cycle: number;
 }
@@ -129,6 +131,7 @@ export function draftFromRotation(
       ...(step.seconds != null ? { seconds: step.seconds } : {}),
       optional: step.optional,
       uncertain: step.uncertain,
+      ...(step.perfect ? { perfect: true } : {}),
       note: step.note,
       cycle: step.cycle,
     })),
@@ -154,6 +157,7 @@ export function draftSteps(draft: Draft): RotStep[] {
     ...(step.seconds != null ? { seconds: step.seconds } : {}),
     optional: step.optional,
     uncertain: step.uncertain,
+    ...(step.perfect ? { perfect: true } : {}),
     note: step.note,
     variant: draft.variant,
     cycle: step.cycle,
@@ -204,13 +208,14 @@ export function checkRoundTrip(
       before.actor !== after.actor ||
       before.kind !== after.kind ||
       before.sequence !== after.sequence ||
-      (before.seconds ?? null) !== (after.seconds ?? null)
+      (before.seconds ?? null) !== (after.seconds ?? null) ||
+      Boolean(before.perfect) !== Boolean(after.perfect)
     ) {
       problems.push({
         code: 'draftStepChanged',
         step: index + 1,
-        was: `${before.actor}: ${before.kind}${before.sequence ?? ''}`,
-        now: `${after.actor ?? after.actorRaw}: ${after.kind}${after.sequence ?? ''}`,
+        was: `${before.actor}: ${before.kind}${before.sequence ?? ''}${before.perfect ? '!' : ''}`,
+        now: `${after.actor ?? after.actorRaw}: ${after.kind}${after.sequence ?? ''}${after.perfect ? '!' : ''}`,
       });
     }
   }

@@ -1,0 +1,39 @@
+{{Gear infobox
+|name = Rift Trekker LITE Wraps
+|image = Rift_Trekker_LITE_Wraps.png
+|filename = item_equip_t4_parts_wuling02_hand_05
+|cnname = 涉渊轻裹手
+|tcname = 涉淵輕裹手
+|jpname = 渡淵ライトハンドガード
+|krname = 심연을 건너는 자 경량 보호대
+|spname = Vendas LIGERAS de Trotagrietas
+|runame = Облегченные обмотки «Путник разлома»
+|rarity = 5
+|artifice = yes
+|type = Gloves
+|level = 70
+|region = Wuling
+|source = Talosite Exchange
+}}
+'''Rift Trekker LITE Wraps''' is a {{gear|5|Gloves}}gear item.
+
+{{Item description|Designed by Hongshan Swordmancers and assembled by the AIC. This equipment can improve the wearer's combat capabilities.|The Bureau of Swordmancers designed this special set of equipment for combatants who frequently carry out missions in high threat areas. 
+"I cleanse my heart's desires, to intimidate the heavenly fire."}}
+
+==Stats==
+{{Gear data
+|defense = +42
+|pstat = Intellect
+|pvalue = +86, +94, +103, +111
+|sstat = Combo Skill DMG Bonus
+|svalue = +36.0%, +39.6%, +43.2%, +46.8%
+|tstat = 
+|tvalue = 
+|setname = 
+|seteffect = 
+|recipe = {{I|Wuling Stock Bill|360}} {{I|Pyrrolite Component|50}}
+}}
+
+
+
+{{Gears|state=collapsed}}

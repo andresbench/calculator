@@ -1,19 +1,20 @@
 local p = {}
 
 local OTHER_LANGUAGES = {
-	{ prefix = 'cn', code = "zh-Hans", label = 'Simplified Chinese'},
-	{ prefix = 'tc', code = "zh-Hant", label = 'Traditional Chinese'},
-	{ prefix = 'jp', code = "ja", label = 'Japanese'},
-	{ prefix = 'kr', code = "ko", label = 'Korean'},
-	{ prefix = 'sp', code = "es", label = 'Spanish'},
-	{ prefix = 'ru', code = "ru", label = 'Russian'},
-	{ prefix = 'de', code = "de", label = 'German'},
-	{ prefix = 'fr', code = "fr", label = 'French'},
-	{ prefix = 'id', code = "id", label = 'Indonesian'},
-	{ prefix = 'it', code = "it", label = 'Italian'},
-	{ prefix = 'pt', code = "pt", label = 'Portuguese'},
-	{ prefix = 'th', code = "th", label = 'Thai'},
-	{ prefix = 'vi', code = "vi", label = 'Vietnamese'},
+	{ prefix = 'cn', code = "zh-Hans", label = 'Simplified Chinese'}, -- CN 简体中文
+	{ prefix = 'tc', code = "zh-Hant", label = 'Traditional Chinese'}, -- TC 繁體中文
+	{ prefix = 'de', code = "de", label = 'German'}, -- DE Deutsch
+	-- { prefix = 'en', code = "en", label = 'English'}, -- EN English
+	{ prefix = 'sp', code = "es", label = 'Spanish'}, -- MX Español
+	{ prefix = 'fr', code = "fr", label = 'French'}, -- FR Français
+	{ prefix = 'id', code = "id", label = 'Indonesian'}, -- ID Bahasa Indonesia
+	{ prefix = 'it', code = "it", label = 'Italian'}, -- IT Italiano
+	{ prefix = 'jp', code = "ja", label = 'Japanese'}, -- JP 日本語
+	{ prefix = 'kr', code = "ko", label = 'Korean'}, -- KR 한국어
+	{ prefix = 'pt', code = "pt", label = 'Portuguese'}, -- BR Português (Brasil)
+	{ prefix = 'ru', code = "ru", label = 'Russian'}, -- RU Русский
+	{ prefix = 'th', code = "th", label = 'Thai'}, -- TH ภาษาไทย
+	{ prefix = 'vi', code = "vi", label = 'Vietnamese'}, -- VN Tiếng Việt
 }
 
 function p.onCastArgsStart(args, sep, kind)

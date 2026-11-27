@@ -5,7 +5,7 @@
 |cnname = 涉渊手甲
 |tcname = 涉淵手甲
 |jpname = 渡淵ガントレット
-|krname = 절망 금속 장갑
+|krname = 심연을 건너는 자 금속 장갑
 |spname = Guanteletes del Trotagrietas
 |runame = Рукавицы «Путник разлома»
 |rarity = 5

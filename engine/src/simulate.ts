@@ -16,7 +16,10 @@
  * * a battle skill cast gives the whole team 6.5 energy per 100 SP spent
  *   (not returned);
  * * a combo gives its caster the sum of its energy rows (`gainComboEnergy`),
- *   10 if the skill has none.
+ *   10 if the skill has none;
+ * * «Ultimate Gain Efficiency can increase the amount of Ultimate Energy
+ *   gained»: every gain is ×(1 + the receiver's UGE bonus), from the build's
+ *   stat sheet (`SimModifiers.ultGain`, `gainEnergy`).
  */
 
 import type { Bundle, Operator, Skill, SkillEnhancedBasic, SkillGrant, SkillType } from './bundle.js';
@@ -35,6 +38,7 @@ import {
   checkTrigger,
   isOpen,
   EMPTY_SYNERGY,
+  perfectEntryFor,
   provide,
   type ChargeEntry,
   type OwnStackEntry,
@@ -49,6 +53,7 @@ import {
   type TriggerCheck,
 } from './triggers.js';
 import {
+  ARTS_REACTIONS,
   classify,
   durationForTerm,
   INFLICTION_ELEMENTS,
@@ -196,6 +201,12 @@ export interface SpTable {
       finisher?: { seconds: number; hits: number[]; fitted?: boolean };
       /** Hits of each skill, seconds from the press, hit stop included (`frames.py`). */
       skillHits?: Partial<Record<'BS' | 'CS' | 'ULT', SkillHit[]>>;
+      /**
+       * A combo pressed in sequences, each its own client skill (Rossi): one
+       * record per sequence, hits from its own press; `perfect` — the
+       * branch a perfectly timed press plays (`frames.py`, `combo_sequences`).
+       */
+      comboSequences?: Array<{ hits: SkillHit[]; perfect?: SkillHit[] }>;
     }
   >;
   /** Perfect Dodge (wiki, `Skill Points`): SP it recovers, and seconds natural regen pauses. */
@@ -210,6 +221,12 @@ export interface SkillHit {
   status?: boolean;
   /** After the skill's first window: possibly another variant of the move (`frames.py`). */
   late?: boolean;
+  /**
+   * Its status lands only on a target whose Arts Infliction the cast
+   * consumed: the client lifts only targets with Rossi's
+   * `..._combo_hasinflict` (measurements, #83).
+   */
+  ifInflicted?: boolean;
 }
 
 /** A combo's or an ultimate's window from the client (`basic_attacks.json`). */
@@ -284,7 +301,7 @@ export interface TeamMember {
   key: string;
   /**
    * Team position from 1. Missing — the position in the map. Set when the
-   * squad has an empty slot: `team: Lifeng, -, -, Endministrator` puts her
+   * squad has an empty slot: `team: Lifeng, -, -, Endministrator` puts them
    * in 04, not 02.
    */
   slot?: number;
@@ -409,6 +426,13 @@ export interface Frame {
    * its stagger as a whole, and its hits go by `staggeredAtStart`.
    */
   brokenByFirstHit?: boolean;
+  /**
+   * The target as the cast met it: after the waits and after hits in flight
+   * landed, before the cast took or put anything (`c.before`). «If the target
+   * already has …» conditions read it (Grizzled Edge's ×1.5). Absent on a
+   * step that met no target.
+   */
+  met?: TargetState;
   /** What happened to stacks at this step: applied, consumed, Status Level. */
   status: StatusEvent[];
   /** What went wrong: short of SP, a combo not opened and so on. Text: `formatMessage`. */
@@ -709,7 +733,7 @@ export interface SimulateOptions {
   comboPriority?: string[];
   /**
    * Seconds added to reactions an operator applies, by reaction: Arcane's
-   * Weapon Honing makes his Corrosion last longer. Comes from the effects
+   * Weapon Honing makes her Corrosion last longer. Comes from the effects
    * layer (`EffectModifiers.reactionSeconds`), not from text.
    */
   reactionBonus?: Record<string, Record<string, number>>;
@@ -834,18 +858,54 @@ export interface SimModifiers {
   ultCostPct?: number;
   /**
    * SP returned when the operator's own skill consumes a term: the
-   * Endministrator's P1 returns 50 SP when her battle skill consumes the
+   * Endministrator's P1 returns 50 SP when their battle skill consumes the
    * crystals. Returned, not recovered: no energy, no "on recovery" effects.
    */
   spOnConsume?: Array<{ term: string; skillType?: SkillType; sp: number }>;
   /** SP a cast of this type returns: Rossi's P1, Yvonne's P4 (`cast:Battle Skill`). */
   spOnCast?: Array<{ skillType: SkillType; sp: number }>;
+  /**
+   * Ultimate Energy an effect grants (`ult_energy` rows, `energyRulesFor`):
+   * the Endministrator's P3 when their ultimate consumes the crystals, Alesh's
+   * talent when anyone applies Solidification or crystals, Estella's P5 for
+   * her Solidification, Yvonne's P1 for her combo.
+   */
+  energyOn?: EnergyRule[];
   /** Reactions the member's skills apply, edited (`EffectModifiers.reactionEdits`): Laevatain's P3. */
   reactionEdits?: EffectModifiers['reactionEdits'];
   /** Edits of the operator's own Susceptibility and Amp: Lifeng's P1 condition, Mi Fu's +4 s. */
   grants?: GrantModifier[];
   /** What the build adds to the Stagger the operator deals (`staggerModifiersFor`). */
   stagger?: StaggerModifiers;
+  /**
+   * Ultimate Gain Efficiency bonus from the build's stat sheet, a fraction:
+   * `Frontiers LITE Gloves` is 0.267. Every energy gain is ×(1 + this)
+   * (wiki, `Ultimate Energy`). Without a build: 0.
+   */
+  ultGain?: number;
+}
+
+/**
+ * One `ult_energy` row as the simulation reads it; `term` is canonical
+ * (`canonicalTerm`: «Originium Crystals» → «Originium Crystal»). `on`:
+ * * `consumes` — this operator's cast of `skillType` consumed `term`;
+ * * `applies` — this operator applied `term` (with `skillType`, by a cast of that type);
+ * * `team_applies` — anyone in the squad applied `term`;
+ * * `cast` — this operator cast `skillType`.
+ * Rules sharing a `group` share one `cooldown`: Alesh's base and bonus are
+ * one effect, «once every 3s».
+ */
+export interface EnergyRule {
+  on: 'consumes' | 'applies' | 'team_applies' | 'cast';
+  term?: string;
+  skillType?: SkillType;
+  energy: number;
+  ignoreUge?: boolean;
+  cooldown?: number;
+  group: string;
+  /** The `ult_energy` row the rule came from: a row pays at most once a step, however many of its alternatives held. */
+  row: string;
+  source: string;
 }
 
 /**
@@ -1029,6 +1089,7 @@ export function simulate(
     expireDebuffs(s, c);
     const spRecovered = recoverSp(s, c);
     returnSpOnConsume(s, c);
+    gainEffectEnergy(s, c);
 
     const frame: Frame = {
       step: c.step,
@@ -1041,6 +1102,7 @@ export function simulate(
       target: cloneTarget(s.target),
       staggeredAtStart,
       ...(c.brokenByFirstHit ? { brokenByFirstHit: true } : {}),
+      ...(c.before ? { met: c.before } : {}),
       status: c.status,
       problems: c.problems,
       verdicts: c.verdicts,
@@ -1149,6 +1211,8 @@ interface SimState {
   readonly energy: Record<string, number>;
   /** "operator:skill type" → world time the skill is available again. */
   readonly readyAt: Map<string, number>;
+  /** When each `EnergyRule` group may fire again. */
+  readonly energyReadyAt: Map<string, number>;
   readonly target: TargetState;
   /** Link buffs on the team: each with its own duration, all spent by the next BS or ULT. */
   links: Debuff[];
@@ -1279,6 +1343,7 @@ function newState(team: Map<string, TeamMember>, timings: Timings, opts: Simulat
     spTimeline: [{ t: 0, sp: SP_CAP }],
     energy,
     readyAt: new Map(),
+    energyReadyAt: new Map(),
     target: {
       vulnerable: 0,
       inflictions: { Heat: 0, Cryo: 0, Electric: 0, Nature: 0 },
@@ -1638,6 +1703,8 @@ function newStep(s: SimState, given: RotStep, member: TeamMember): StepContext {
     }
   }
   if (!skill && !filler) problems.push({ code: 'noSkill', operator: member.key, skill: skillType });
+  // `!` marks a perfectly timed press; a press with nothing timed is a slip in the file.
+  if (step.perfect && !perfectEntry(s, member.key, skill, step)) problems.push({ code: 'perfectUnused' });
 
   // «The next basic attack becomes a Final Strike»: one hit, whatever was written.
   let struck = false;
@@ -1649,7 +1716,7 @@ function newStep(s: SimState, given: RotStep, member: TeamMember): StepContext {
   }
 
   // Inside the window of an ultimate that enhances the basic attack, `BA` and
-  // `FS` are its chain. A finisher and a dive attack stay her own.
+  // `FS` are its chain. A finisher and a dive attack stay the operator's own.
   const window = s.enhancedBasic.get(member.key);
   if (window && s.world >= window.until) s.enhancedBasic.delete(member.key);
   const enhancedBasic =
@@ -1720,7 +1787,7 @@ function chainedStrike(s: SimState, step: RotStep): boolean {
 }
 
 function noteControlled(s: SimState, step: RotStep): void {
-  // A dodge by the same operator keeps her chain: the client's dodge window
+  // A dodge by the same operator keeps their chain: the client's dodge window
   // leads into the NEXT hit (`attack1`…`attack5`), and a dash on the Final
   // Strike's wind-up keeps it (measurements, #42). Running — a pause — resets it.
   if (step.kind === 'DODGE' && s.lastControlled?.actor === step.actor) return;
@@ -2073,7 +2140,27 @@ function payBattleSkill(s: SimState, c: StepContext): void {
   s.sp = s.unlimitedSp ? SP_CAP : Math.min(SP_CAP, s.sp + returned + onCast);
   markSp(s);
   const gained = (spent / 100) * ENERGY_PER_100_SP;
-  for (const key of Object.keys(s.energy)) s.energy[key] = Math.min(energyCap(s, key), s.energy[key]! + gained);
+  for (const key of Object.keys(s.energy)) gainEnergy(s, key, gained);
+}
+
+/**
+ * Ultimate Energy to one operator, ×(1 + their Ultimate Gain Efficiency
+ * bonus), up to what the bar holds. Every modelled gain goes through here.
+ * Returns the scaled gain before the cap: what the step gives, for its
+ * verdict.
+ *
+ * The client marks each energy action `ignoreUspGainScalar`: the skills'
+ * own (Laevatain's `extra_usp`) and Alesh's and Estella's are scaled, while
+ * the Endministrator's P3 («does not benefit from other bonuses»,
+ * `endmin_usp`) is not — `ignoreUge` (`gainEffectEnergy`). The 6.5 per
+ * 100 SP is not an action and has no flag; it is scaled too (measurements,
+ * #75: Pogranichnik's ring per battle skill ×1.257 in LITE Gloves).
+ */
+function gainEnergy(s: SimState, key: string, amount: number, ignoreUge = false): number {
+  if (amount <= 0) return 0;
+  const gain = amount * (ignoreUge ? 1 : 1 + (s.modifiers[key]?.ultGain ?? 0));
+  s.energy[key] = Math.min(energyCap(s, key), (s.energy[key] ?? 0) + gain);
+  return gain;
 }
 
 /**
@@ -2330,8 +2417,9 @@ function spendOwnStacks(s: SimState, c: StepContext): void {
   c.status.push({ term: entry.name, kind: 'buffSpent', consumed: have, by: member.key });
   // The swapped-in cast has no `extra_usp` in the client: no energy inside the ultimate.
   const energy = entry.spentBy.energy && !c.duringUltimate ? (statAt(skill, entry.spentBy.energy, level) ?? 0) : 0;
-  if (energy > 0) s.energy[member.key] = Math.min(energyCap(s, member.key), (s.energy[member.key] ?? 0) + energy);
-  c.verdicts.set(`${step.index}:ownStacks`, { code: 'ownStacksSpent', term: entry.name, spent: have, energy });
+  // What the step gives: the row ×(1 + UGE), before the bar's cap.
+  const gained = gainEnergy(s, member.key, energy);
+  c.verdicts.set(`${step.index}:ownStacks`, { code: 'ownStacksSpent', term: entry.name, spent: have, energy: gained });
 }
 
 /**
@@ -2485,7 +2573,8 @@ function payUltimate(s: SimState, c: StepContext): void {
   if (!skill || step.kind !== 'ULT' || c.secondPhase) return;
   const cost = ultimateCost(member, s.modifiers[member.key]);
   const have = s.energy[member.key] ?? 0;
-  const ready = have >= cost;
+  // Gains ×(1 + UGE) are fractions: a bar filled exactly may sum a hair short.
+  const ready = have >= cost - 1e-9;
   c.verdicts.set(`${step.index}:energy`, { code: ready ? 'energyCharged' : 'energyNotCharged' });
   if (!ready) c.problems.push({ code: 'ultimateNotCharged', needs: cost, has: have });
   s.energy[member.key] = 0;
@@ -2530,6 +2619,8 @@ function filler(s: SimState, step: RotStep, member: TeamMember): { c: StepContex
   } else if (step.kind === 'WAIT') {
     c.verdicts.set(`${step.index}:wait`, { code: 'pause', seconds: duration });
   }
+  // Hits in flight that landed by now (`expire`) pay effect energy here too.
+  gainEffectEnergy(s, c);
   const frame: Frame = {
     step: c.step,
     world: s.world,
@@ -2647,7 +2738,16 @@ function liveFor(s: SimState, key: string): LiveTarget {
 function castCombo(s: SimState, c: StepContext): void {
   const { skill, step, member } = c;
   if (!skill || step.kind !== 'CS') return;
-  if (step.sequence != null && step.sequence > 1) return;
+  if (step.sequence != null && step.sequence > 1) {
+    // A later sequence of the same cast: no cooldown, no trigger, but its
+    // own hit — what it opens lights up there (Rossi's Lift, client frames).
+    const hits = sequenceHits(s, c) ?? [];
+    const hit = hits.find((item) => item.status) ?? hits[0];
+    if (hit) {
+      s.comboHits.set(step.index, { at: warp(s.dilations, s.world, hit.at, member.key), actor: member.key, from: s.world, after: hit.at });
+    }
+    return;
+  }
 
   const readyKey = `${member.key}:Combo Skill`;
   const availableAt = s.readyAt.get(readyKey) ?? 0;
@@ -2733,7 +2833,7 @@ function castCombo(s: SimState, c: StepContext): void {
     // combo, opened by Rossi's combo consuming stacks, looks simultaneous
     // with it. An unknown moment is NaN, and order is not checked at all.
     const momentOf = (term: string): number | undefined =>
-      trigger.consumed && isStackTerm(term) ? s.consumedAt.get(term) : s.latest.get(term);
+      trigger.consumed && (isStackTerm(term) || s.consumedAt.has(term)) ? s.consumedAt.get(term) : s.latest.get(term);
     // An action trigger's event counts too: without it Ardelia's «Final
     // Strike on a clean enemy» has no groups and no moment at all.
     const strike = trigger.on ? [check.satisfiedBy[0]?.step ?? NaN] : [];
@@ -2777,7 +2877,10 @@ function castCombo(s: SimState, c: StepContext): void {
   }
   s.lastCast.set(member.key, step.index);
   s.strikes.set(`CS:${member.key}`, step.index);
-  const first = (windowsHits(s, member)?.CS ?? []).find((hit) => !hit.late);
+  // A combo pressed in sequences has no `CS` record: its first sequence's hits are the cast's first.
+  const sequences = (s.spTable.basicAttack?.[member.key] ?? s.spTable.basicAttack?.[member.operator.name])?.comboSequences;
+  const own = windowsHits(s, member)?.CS ?? sequences?.[0]?.hits ?? [];
+  const first = own.find((hit) => !hit.late);
   if (first) {
     s.comboHits.set(step.index, {
       at: warp(s.dilations, s.world, first.at, member.key),
@@ -2848,7 +2951,7 @@ function gainComboEnergy(s: SimState, c: StepContext): void {
       }
     }
   }
-  s.energy[member.key] = Math.min(energyCap(s, member.key), (s.energy[member.key] ?? 0) + gain);
+  gainEnergy(s, member.key, gain);
 }
 
 /**
@@ -2891,7 +2994,7 @@ function triggerMoment(s: SimState, trigger: ComboTrigger, check: TriggerCheck):
   const moments = check.satisfiedBy.map((hit) => {
     const strike = s.strikeHits.get(hit.step) ?? s.comboHits.get(hit.step);
     if (strike) return strike.at;
-    if (trigger.consumed && isStackTerm(hit.term)) return s.pressedAt.get(s.consumedAt.get(hit.term) ?? -1);
+    if (trigger.consumed && (isStackTerm(hit.term) || s.consumedAt.has(hit.term))) return s.pressedAt.get(s.consumedAt.get(hit.term) ?? -1);
     // The term's latest application, if that is the step that closed the
     // group; otherwise the step itself (a consumption, Arclight's «again
     // when it is consumed»).
@@ -3297,6 +3400,14 @@ function consumeOwn(s: SimState, c: StepContext): void {
 function applyOwn(s: SimState, c: StepContext): void {
   const { skill, member, step } = c;
   if (!skill) return;
+  const timed = perfectEntry(s, member.key, skill, step);
+  if (timed && !step.perfect) {
+    // Only the perfectly timed press adds the stack; the term stays out of
+    // what the cast applies, so no trigger reads it either.
+    c.exclude.add('Vulnerable');
+    c.verdicts.set(`${step.index}:perfect`, { code: 'notPerfect', count: timed.count });
+  }
+  if (!sequenceDelivers(s, c)) return;
   // A transformed move applies what its own paragraph says (`Bolt Rush: …`),
   // read under the move's name; Hunter Pursuit's says nothing.
   if (c.transformed) {
@@ -3479,7 +3590,81 @@ function deliver(s: SimState, c: StepContext, by: TeamMember, bySkill: Skill, sk
   deliverTerms(s, c, by, bySkill, skip);
   leaveMarks(s, c, by);
   addVulnerable(s, c, by, bySkill);
+  addPerfect(s, c, by, bySkill);
   if (repeat) deliverRepeats(s, c, by, bySkill, skip);
+}
+
+/**
+ * The perfect-timing entry a press can use (`synergy.perfect`): the skill
+ * has one, and the step is its sequence or the whole cast. `null` — the
+ * press has nothing that depends on timing.
+ */
+function perfectEntry(
+  s: SimState,
+  owner: string,
+  skill: Skill | undefined,
+  step: RotStep,
+): { count: number; sequence: number | null } | null {
+  if (!skill) return null;
+  return perfectEntryFor(s.synergy, owner, skill.name, step.sequence);
+}
+
+/**
+ * «If COMBO SEQUENCE 2 is cast with perfect timing, it applies 1 more stack
+ * of Vulnerability»: only on a press the rotation marks `!` — +1 after
+ * Rossi's second sequence, +2 with the perfect press (measurements, #85).
+ */
+function addPerfect(s: SimState, c: StepContext, by: TeamMember, bySkill: Skill): void {
+  if (!c.step.perfect || by.key !== c.member.key || bySkill.name !== c.skill?.name) return;
+  const entry = perfectEntry(s, by.key, bySkill, c.step);
+  if (!entry) return;
+  s.target.vulnerable = Math.min(MAX_STACKS, s.target.vulnerable + entry.count);
+  c.verdicts.set(`${c.step.index}:perfect`, { code: 'perfectTiming', count: entry.count, stacks: s.target.vulnerable });
+}
+
+/**
+ * The client hits of the sequence a combo step presses (`comboSequences`,
+ * Rossi): the perfectly timed branch on a `!` press. A whole `CS` reads the
+ * last sequence that puts a status on, as its statuses come with that one.
+ * `null` — not a combo pressed in sequences.
+ */
+function sequenceHits(s: SimState, c: StepContext): SkillHit[] | null {
+  if (c.step.kind !== 'CS' || c.transformed) return null;
+  const sequences = (s.spTable.basicAttack?.[c.member.key] ?? s.spTable.basicAttack?.[c.member.operator.name])?.comboSequences;
+  if (!sequences || sequences.length === 0) return null;
+  const branch = (entry: { hits: SkillHit[]; perfect?: SkillHit[] }): SkillHit[] =>
+    c.step.perfect && entry.perfect ? entry.perfect : entry.hits;
+  if (c.step.sequence != null) {
+    const entry = sequences[c.step.sequence - 1];
+    return entry ? branch(entry) : null;
+  }
+  const last = [...sequences].reverse().find((entry) => branch(entry).some((hit) => hit.status));
+  return last ? branch(last) : [];
+}
+
+/**
+ * Whether this press of a combo pressed in sequences applies anything. Only
+ * the sequence whose client hit puts a status on does: Rossi's first only
+ * hits, his second lifts — Vulnerability +0, then +1 (measurements, #85).
+ * And a Lift under the client's `..._hasinflict` check lands only if the
+ * sequence consumed Arts Infliction: after Bolt Rush ate the Electric, his
+ * combo lays no Vulnerability (#83). The client deals the sequence's damage
+ * outside that check, so the hit itself stays.
+ */
+function sequenceDelivers(s: SimState, c: StepContext): boolean {
+  const hits = sequenceHits(s, c);
+  if (hits == null) return true;
+  const status = hits.find((hit) => hit.status);
+  if (!status) return false;
+  if (status.ifInflicted && s.consumedAt.get('Arts Infliction') !== c.step.index) {
+    const terms = Object.entries(s.synergy.applies[c.member.key] ?? {})
+      .filter(([term, skills]) => skills.includes(c.skill!.name) && !c.exclude.has(term))
+      .map(([term]) => term)
+      .sort();
+    c.verdicts.set(`${c.step.index}:nothingInflicted`, { code: 'nothingInflicted', terms });
+    return false;
+  }
+  return true;
 }
 
 /**
@@ -3515,16 +3700,28 @@ function deliverTerms(s: SimState, c: StepContext, by: TeamMember, bySkill: Skil
   const { status, verdicts, step } = c;
   const bonusOf = (reaction: string): number => s.reactionBonus[by.key]?.[reaction] ?? 0;
   const byLevel = by.skills[SKILL_FIELD[bySkill.type]] ?? 1;
-  const terms = applySkill(s.provided, s.synergy, by.key, bySkill, step.index, skip);
+  // What the skill names; the scratch map keeps it from being laid on the
+  // target before it is known which of it really is applied.
+  const terms = applySkill(new Map(), s.synergy, by.key, bySkill, step.index, skip);
+  // Crush or Breach on a clean target lays one Vulnerable stack INSTEAD of
+  // itself (the `consumesVulnerable` branch below): the status is not
+  // applied. Nothing may read it as applied — not a trigger on «Breach»
+  // (Lifeng's Final Strike combo), not the step's label.
+  const instead = target.vulnerable === 0 ? terms.filter((term) => classify(term).kind === 'consumesVulnerable') : [];
+  for (const term of terms) if (!instead.includes(term)) provide(s.provided, s.synergy, term, step.index);
   armGrants(s, c, by.key, bySkill, byLevel, terms);
   const applied = grantsMet(s, c, by.key, bySkill, terms);
   // Crush and Breach imply Vulnerable only on a clean target; on stacks they
   // eat them, and the enemy does not «become Vulnerable» — Chen's combo does
   // not light on the Endministrator's Crush.
   const eats = target.vulnerable > 0 ? new Set(['Vulnerable']) : new Set<string>();
-  for (const term of applied) note(s, c, term, classify(term).kind === 'consumesVulnerable' ? eats : undefined);
-  c.applied.push(...applied);
-  for (const term of applied) c.appliedBy.push({ term, by: by.key });
+  for (const term of applied) {
+    if (instead.includes(term)) note(s, c, 'Vulnerable');
+    else note(s, c, term, classify(term).kind === 'consumesVulnerable' ? eats : undefined);
+  }
+  const claimed = applied.filter((term) => !instead.includes(term));
+  c.applied.push(...claimed);
+  for (const term of claimed) c.appliedBy.push({ term, by: by.key });
   const physical = applied.some((term) => PHYSICAL_STATUS.has(term));
   if (physical) shatterCrystals(s, c, by.key);
   const first = status.length;
@@ -3557,6 +3754,17 @@ function deliverTerms(s: SimState, c: StepContext, by: TeamMember, bySkill: Skil
         break;
       }
       case 'consumesVulnerable': {
+        // On a clean target it is the first Physical Status, and lays one
+        // Vulnerable stack instead of itself, as Lift and Knock Down do: the
+        // Endministrator's Crush on a fresh Rhodagn, Argent Flow's ultimate
+        // on a bare one (measurements, #81). Breach goes by the same rule of
+        // the wiki's `Physical Status`; for it this is not measured.
+        if (target.vulnerable === 0) {
+          target.vulnerable = 1;
+          status.push({ term, kind: kind.kind, consumed: 0, appliedVulnerableInstead: true });
+          verdicts.set(`${step.index}:vulnerableInstead:${term}`, { code: 'vulnerableInstead', term });
+          break;
+        }
         // Status Level is the number of stacks CONSUMED, not of those standing.
         const consumed = target.vulnerable;
         target.vulnerable = 0;
@@ -3667,7 +3875,7 @@ function deliverTerms(s: SimState, c: StepContext, by: TeamMember, bySkill: Skil
  * Originium Crystals break when a Physical Status or Vulnerable is applied to
  * the sealed target (the Endministrator's combo text; basic attacks and Final
  * Strike do not break them — measurements, #10). The shards are the
- * Endministrator's damage (#2), so the event is hers; `consumer` is who broke them.
+ * Endministrator's damage (#2), so the event is theirs; `consumer` is who broke them.
  */
 function shatterCrystals(s: SimState, c: StepContext, consumer: string): void {
   const crystals = s.target.debuffs.find((debuff) => debuff.term === CRYSTAL);
@@ -3680,7 +3888,7 @@ function shatterCrystals(s: SimState, c: StepContext, consumer: string): void {
 
 /**
  * SP a potential returns when the operator's own skill consumes a term — the
- * Endministrator's P1: 50 SP when her battle skill takes the crystals;
+ * Endministrator's P1: 50 SP when their battle skill takes the crystals;
  * Laevatain's P1: 20 SP when her battle skill spends Melting Flame.
  */
 function returnSpOnConsume(s: SimState, c: StepContext): void {
@@ -3701,6 +3909,70 @@ function returnSpOnConsume(s: SimState, c: StepContext): void {
     s.sp = Math.min(SP_CAP, s.sp + rule.sp);
     markSp(s);
     c.verdicts.set(`${c.step.index}:spReturned:${rule.term}`, { code: 'spReturned', sp: rule.sp, term: rule.term });
+  }
+}
+
+/**
+ * Ultimate Energy effects grant at this step (`SimModifiers.energyOn`), for
+ * every member: Alesh gains from a teammate's Solidification. Read after the
+ * step's applications and consumptions, as `returnSpOnConsume`. A rule group
+ * fires at most once per its cooldown.
+ */
+function gainEffectEnergy(s: SimState, c: StepContext): void {
+  const actor = c.member.key;
+  // What this step applied, and by whom: terms from skill text, plus the
+  // reactions infliction made of infliction — a natural Solidification is
+  // applied by whoever brought the second element (Estella's P5).
+  const applied = [
+    ...c.appliedBy,
+    ...c.status.flatMap((event) =>
+      event.kind === 'consumesInfliction' && event.by && ARTS_REACTIONS.has(event.term) ? [{ term: event.term, by: event.by }] : [],
+    ),
+  ];
+  for (const [key, mods] of Object.entries(s.modifiers)) {
+    if (!(key in s.energy)) continue;
+    const fired = new Set<string>();
+    const paid = new Set<string>();
+    for (const rule of mods?.energyOn ?? []) {
+      if (paid.has(rule.row)) continue;
+      const mine = actor === key;
+      // A skill type narrows the holder's own casts; «anyone applied» has none.
+      const ofType = !rule.skillType || rule.on === 'team_applies' || (mine && c.skillType === rule.skillType);
+      let hit = false;
+      switch (rule.on) {
+        case 'cast':
+          // Once a cast: its first stage, not a two-phase ultimate's second (as `gainComboEnergy`).
+          hit = mine && ofType && (c.step.sequence == null || c.step.sequence === 1) && !c.secondPhase;
+          break;
+        case 'applies':
+          hit = ofType && applied.some((item) => item.by === key && item.term === rule.term);
+          break;
+        case 'team_applies':
+          hit = applied.some((item) => item.term === rule.term);
+          break;
+        case 'consumes':
+          hit =
+            mine &&
+            ofType &&
+            c.status.some(
+              (event) =>
+                event.term === rule.term &&
+                (event.kind === 'debuffConsumed' || event.kind === 'reactionConsumed'
+                  ? event.consumer === key
+                  : event.by === key && (event.consumed ?? 0) > 0 && event.kind.startsWith('consumes')),
+            );
+          break;
+      }
+      if (!hit) continue;
+      const cooldownKey = `${key}:${rule.group}`;
+      // The group's cooldown: what fired at this step fires together.
+      if (!fired.has(cooldownKey) && (s.energyReadyAt.get(cooldownKey) ?? -Infinity) > s.world + 1e-9) continue;
+      if (rule.cooldown != null && !fired.has(cooldownKey)) s.energyReadyAt.set(cooldownKey, s.world + rule.cooldown);
+      fired.add(cooldownKey);
+      paid.add(rule.row);
+      const gained = gainEnergy(s, key, rule.energy, rule.ignoreUge);
+      c.verdicts.set(`${c.step.index}:effectEnergy:${key}:${rule.row}`, { code: 'effectEnergy', operator: key, source: rule.source, energy: gained });
+    }
   }
 }
 

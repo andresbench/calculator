@@ -1,0 +1,44 @@
+{{Weapon infobox
+|icon = Polearm
+|name = Raid Comet
+|rarity = 6
+|images = 
+Raid_Comet icon.png:Icon;
+Raid_Comet.png:Full;
+Raid_Comet max model.png:Max
+|filename = wpn_lance_0018
+|cnname = 突击流星
+|tcname = 突擊流星
+|jpname = アサルトメテオ
+|krname = 유성 돌격
+|spname = Cometa de incursión
+|runame = Штурмовая комета
+|type = Polearm
+|source = Reward: Protocol Pass}}
+'''Raid Comet''' is a 6★ [[Polearm]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|A weapon equipped by Endfield operators to significantly boost their combat capabilities.|A popular standard issue lance from RAYTHEAN Industries. The weapon also features significant weight-reduction measures, adjustable center-of-gravity, and custom tassels to achieve a perfect balance of mass and handling.}}
+
+==Stats==
+
+{{Weapon data
+|BATK = 49, 142, 240, 338, 436, 485
+|pot = Skill {{Color|Detonate: Skybreaker|0}} improved.
+|t1 = {{I|Cast Die|5}} {{I|Kalkonyx|3}} {{I|T-Creds|2200}}
+|t2 = {{I|Cast Die|18}} {{I|Auronyx|5}} {{I|T-Creds|8500}}
+|t3 = {{I|Heavy Cast Die|20}} {{I|Umbronyx|5}} {{I|T-Creds|25000}}
+|t4 = {{I|Heavy Cast Die|30}} {{I|Warp Plasma-Coated Slide|16}} {{I|Protocolith|8}} {{I|T-Creds|90000}}
+}}
+
+==Skills==
+{{Weapon skill|Polearm|Strength [L]|ULT Efficiency [L]|Detonate: Skybreaker}}
+
+==Basic Info==
+{{Quote|Perry's favorite childhood toy was a spear with a wooden shaft. <br>When young Perry took it out of a burdenbeast feed trough, the tip of D32 steel sparkled in the light. The decorative tassel at the end of the weapon tickled and made him itch. The spear was longer than Perry, and the boy gripped it tightly. He imagined himself to be a heroic Oathkeeper veteran who fought in numerous campaigns, the burdenbeast as his mount, and the bales of hay as the evil Aggeloi. Perry had fun that day, and when his mother called out his name for dinner, the boy took the spear, his "war loot", home. <br>Young Perry never expected the spear to be the cause of a major argument amongst his parents. His mother tugged at his father's ears and screeched about his irresponsibility while the man shrugged and took the "verbal bombardment" with all the calm and dignity he could master. <br>The storm passed quickly and Perry's parents quickly came to an agreement. Another glance was exchanged. The woman started blaming his father for leaving such a dangerous item around. The man apologized, took the spear, and said he would keep it safely beyond the boy's reach. <br><br>"If I didn't throw a tantrum that persuaded my dad to keep the spear and teach me how to wield the spear, I'd probably be an ordinary farmer's boy working the fields." Indeed, Perry eventually grew up and became a Weapons Department designer and tester of RAYTHEAN Industries. He would often recall this childhood incident, how his crying and begging persuaded his old man to relent and let him keep the "war loot". The old man even taught him a few basic stances and grips. His mother gave a sigh of resignation and said nothing else. The incident that day changed his entire life. <br>Perry started by chasing off brigands trying to attack a traveling caravan. He then followed a grateful merchant to the city where he became a caravan guard. His unique understanding of polearm weapons got him headhunted by RAYTHEAN as an entry level hardware QA. From there, he slowly reached his current role, where he could apply everything he learned to reconstruct the weapon that changed his life. <br>The "Comet" was his work, a mass produced standard issue polearm and a benchmark product of RAYTHEAN Industries due to its significant advantages in cost, unique construction, and outstanding durability. Perry also released a custom version named "Raid Comet", and it proved quite popular amongst elite mercenaries, high-end security details, and weapon collectors. <br>Having spent years away from home and creating a successful career, Perry felt an increasing need to thank his loving family who made this possible. Thus, he personally calibrated a "Raid Comet" to his father's specifications and bought plenty of beautiful pieces of fine art from the city for his mother. He then applied for leave, loaded up the goods into an armored vehicle gifted to him by RAYTHEAN, and drove home. <br>The reunion was joyous, a long-awaited occasion when Perry could share a meal with his parents. He loved receiving their praises as well as their looks of surprise and happiness when he revealed his presents for them. The atmosphere was festive, and Perry began to yammer about his accomplishments, the difficulties he endured, and of course, that special spear. <br>However, while Perry attributed all his accomplishments to the weapon that his father left in the food trough, the one that doubled as a shovel, he failed to notice his parents' awkward expressions... <br><br>Every party must end. After bidding farewell to his parents, Perry concluded his holiday, loaded up his vehicle with local produce, and started his way back. He had not driven far when he caught the attention of a band of Landbreaker raiders. A RAYTHEAN vehicle in mint conditions was worth a fortune anywhere, and this particular truck was loaded. Perry's lone vehicle was easy prey. <br>The raider caster unleashed a blast of arts and flipped the armored vehicle. Tuskbeasts leaped onto stricken chassis as the raiders surrounded. They would open it like a can, disembowel everything, and leave yet another unnamed corpse to bleach in the wastelands. <br>Through the reinforced one-way window panes, Perry could see the breakers trying to smash and pry open the doors. He quickly called home and asked his parents for help as he did not know how long the hardware could hold. Fortunately for him, the hardware was decent and the breakers did not know what was going on inside. They had a caster, but Perry was still in fighting shape, and he might have a chance if he fought hard enough. <br>*THONK!* *THONK!* *THONK!* <br>The trapped weapon designer heard noises, like heavy things slamming into the ground. Something or someone had suddenly attacked the breakers. Taking advantage of the brief confusion, Perry quickly opened the door and impaled the raider nearest to him. He then heard a deep thrilling swoosh near him, followed by another, every swoosh ending with a breaker's howl of pain. He thought of his father. How did the old man find help so quickly? Perry silently swore that he would treat every one of these heroic friends. <br>Dust quickly settled. The final deep swoosh ended with an extended episode of silence. Perry knew he was in the clear and stuck out his head from behind the vehicle to look at those who saved his life. <br>What he saw first was the breakers, each with a "polearm" that ran right through them and pinned them into the ground. The "spears" looked familiar... <br>Perry took a closer look at the "spears". They were copies of the one that he played with during his childhood, the one that changed his entire life. There was no mistaking that, but Perry had always thought it was a unique weapon, one of its kind. <br>"What the hell?" <br>Perry raised his head to the most likely spot where the "spears were thrown" from. He saw his father. The old man wielded a gigantic bow and waved at him to watch for safety. Behind him — <br>— the old man wore a massive quiver filled with even more "spears".}}
+
+
+==Navigation==
+{{Weapons_nav}}
+
+[[Category:Weapons]]
+[[Category:Polearms]]

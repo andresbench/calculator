@@ -6,7 +6,7 @@
 |type = Debuff, Crowd Control, Damage Instance
 |source = Operator
 }}
-{{Icon|Knock Down icon|'''Knock Down'''}} is a type of debuff, crowd control, and damage instance applied to enemies in ''[[Arknights: Endfield]]''.
+{{Icon|Knock Down icon|'''Knock Down'''}} is a type of debuff, [[crowd control]], and damage instance applied to enemies in ''[[Arknights: Endfield]]''.
 
 When an operator applies Knock Down to an enemy that is not currently {{G|Vulnerable}}, a stack of Vulnerability is applied instead. Otherwise, it deals {{Color|120% ATK|1d}} {{Color|Physical DMG|2}} of the triggering operator, applies {{Color|10|8}} Stagger, and applies a stack of Vulnerability.
 

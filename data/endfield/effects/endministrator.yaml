@@ -65,7 +65,11 @@ potentials:
     seen: "Talent Essence Disintegration improved: When the Endministrator gains the ATK buff, other allied operators gain half of this ATK buff."
     modifies: {effect: Essence Disintegration, teamShare: 0.5}
   - rank: 3
-    unmodeled: "15 ultimate energy for consuming the seal; energy gains from effects cannot be expressed in the vocabulary"
+    confidence: confirmed
+    evidence: "measurements #74: only when the ultimate breaks the seal (players); the client's action bypasses UGE (ignoreUspGainScalar, buff_common_originum_frozen)"
+    seen: "Ultimate Bombardment Sequence improved: After consuming Originium Crystals, the Endministrator gains 15 Ultimate Energy.\nThis effect does not benefit from other bonuses."
+    apply:
+      - {stat: ult_energy, value: 15, trigger: "consumes:Originium Crystals", skillType: Ultimate, ignoreUge: true, target: self}
   - rank: 4
     confidence: confirmed
     seen: "Arts Intensity +16. DMG dealt by Ultimate Bombardment Sequence is increased to 1.2 times the original."

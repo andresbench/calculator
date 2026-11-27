@@ -715,6 +715,17 @@
   "Source": "Acquisition Center: Arsenal Exchange"
  },
  {
+  "_pageName": "Raid Comet",
+  "Weapon": "Raid Comet",
+  "Id": "wpn_lance_0018",
+  "Icon": "Raid_Comet icon.png",
+  "Type": "Polearm",
+  "Rarity": "6",
+  "Manufacturer": "",
+  "Skill": "",
+  "Source": "Reward: Protocol Pass"
+ },
+ {
   "_pageName": "Rapid Ascent",
   "Weapon": "Rapid Ascent",
   "Id": "wpn_sword_0011",
@@ -787,6 +798,17 @@
   "Icon": "Sundering_Steel icon.png",
   "Type": "Sword",
   "Rarity": "5",
+  "Manufacturer": "",
+  "Skill": "",
+  "Source": "Acquisition Center: Arsenal Exchange"
+ },
+ {
+  "_pageName": "Sweet Deal",
+  "Weapon": "Sweet Deal",
+  "Id": "wpn_lance_0017",
+  "Icon": "Sweet_Deal icon.png",
+  "Type": "Polearm",
+  "Rarity": "6",
   "Manufacturer": "",
   "Skill": "",
   "Source": "Acquisition Center: Arsenal Exchange"

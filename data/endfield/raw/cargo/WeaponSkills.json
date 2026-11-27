@@ -650,6 +650,16 @@
   "SkillTag3": "Crusher"
  },
  {
+  "_pageName": "Raid Comet",
+  "Weapon": "Raid Comet",
+  "Skill1": "Strength [L]",
+  "SkillTag1": "Strength",
+  "Skill2": "ULT Efficiency [L]",
+  "SkillTag2": "ULT Efficiency",
+  "Skill3": "Detonate: Skybreaker",
+  "SkillTag3": "Detonate"
+ },
+ {
   "_pageName": "Rapid Ascent",
   "Weapon": "Rapid Ascent",
   "Skill1": "Main Attribute [L]",
@@ -718,6 +728,16 @@
   "SkillTag2": "Physical DMG",
   "Skill3": "Combative: Anthem of Cinder",
   "SkillTag3": "Combative"
+ },
+ {
+  "_pageName": "Sweet Deal",
+  "Weapon": "Sweet Deal",
+  "Skill1": "Strength [L]",
+  "SkillTag1": "Strength",
+  "Skill2": "Nature DMG [L]",
+  "SkillTag2": "Nature DMG",
+  "Skill3": "Flow: Sweetening Function",
+  "SkillTag3": "Flow"
  },
  {
   "_pageName": "Tarr 11",

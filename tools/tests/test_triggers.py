@@ -29,6 +29,7 @@ from tools.ef.synergy import (
     stack_effects,
     stances,
     own_stacks,
+    perfect_timing,
     repeats,
     split_moves,
     stocks,
@@ -196,6 +197,16 @@ class OwnState(unittest.TestCase):
             vulnerable_stacks(operators()["Argent Flow"]),
             {"Bolt Rush": {"count": 1, "after": "Electric Infliction"}},
         )
+
+    def test_a_stack_only_for_a_perfect_press(self):
+        # Rossi: «If COMBO SEQUENCE 2 is cast with perfect timing, it applies
+        # 1 more stack of Vulnerability» — the sequence is named (#85).
+        self.assertEqual(
+            perfect_timing(operators()["Rossi"]),
+            {"Moment of Blazing Shadow": {"count": 1, "sequence": 2}},
+        )
+        others = {key for key, record in operators().items() if perfect_timing(record)}
+        self.assertEqual(others, {"Rossi"})
 
     def test_a_term_applied_twice_by_one_cast(self):
         # Lifeng: «applies Knock Down … applies another Knock Down».

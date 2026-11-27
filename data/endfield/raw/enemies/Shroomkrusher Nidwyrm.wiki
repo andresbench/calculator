@@ -1,0 +1,57 @@
+{{Enemy infobox
+|name = Shroomkrusher Nidwyrm
+|image = Shroomkrusher_Nidwyrm_sprite.png
+|filename = eny_0158_mushbug
+|cnname = 碾菇虬兽
+|tcname = 碾菇虯獸
+|jpname = キノコクラッシャーの蛟獣
+|krname = 머쉬룸 크러셔 니드웜
+|spname = Nidwyrm Rompehongos
+|runame = Нидвурм Гриболомов
+|type = Wildlife
+|class = Advanced
+|attack = 
+|damage = 
+|base = 
+|upgrade = 
+}}
+'''Shroomkrusher Nidwyrm''' is an [[Advanced enemy]] in ''[[Arknights: Endfield]]''.
+
+{{Enemy description|A normal nidwyrm tends to tunnel underground to stay hidden. This spore-affected variant has erratic behavior. It also wants to spread more spores around.}}
+
+==Stats==
+{{Enemy data
+|HP = 831, 5961, 37721, 148502, 357214, 550298
+|ATK = 56, 264, 820, 2036, 3064, 3510
+|DEF = 100, 100, 100, 100, 100, 100
+|SHP = 110
+|SR = 7
+|SD = 1.25
+|SPG = 35
+|AR = 2.3
+|Weight = 1
+|wphysical = 1
+|wfire = 1.2
+|welectric = 1
+|wice = 1
+|wnature = 0.8
+|waether = 1
+|abilities = *When the Shroomkrusher Nidwyrm tunnels underground, its top is exposed as a weakpoint.
+*The Vine Cage lasts for a while. It deals DMG to operators who touch it.
+|location = *[[Old Dam]]
+*[[Energy Alluvium: Old Dam]]
+|drops = {{I|Fungal King's Dust}}
+|addendum = }}
+
+==Overview==
+
+
+==See Also==
+
+
+==Changelog==
+
+
+==Navigation==
+{{Enemies}}
+[[Category:Advanced enemies]]

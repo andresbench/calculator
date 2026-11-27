@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 10
+|upgrade = 
+|sortId = 10
 }}
 '''Hazefyre Axe Armorbeast''' is an [[Elite enemy]] in ''[[Arknights: Endfield]]''.
 

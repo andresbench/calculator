@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = YSTF Elite Blightshade|sortId = 5
+|upgrade = YSTF Elite Blightshade
+|sortId = 5
 }}
 '''YSTF Vanguard Blightshade''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
 

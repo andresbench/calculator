@@ -165,7 +165,7 @@ describeWithBundle('combo slowdown, combo window, hit stop (measurements, #64–
 
   it("a chain started right after another operator's battle skill does not wait for it (#71)", () => {
     const sim = run(`${team}Lifeng: BS\nEndministrator: BA`);
-    // On video her first hit came 0.30 s after his press: no room for 8 frames + her 0.2 s.
+    // On video their first hit came 0.30 s after his press: no room for 8 frames + their 0.2 s.
     expect(sim.frames[1]!.world - sim.frames[0]!.world).toBeLessThan(0.3 - endmin.chainHits![0]![0]! + MARKS);
   });
 

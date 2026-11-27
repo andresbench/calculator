@@ -20,15 +20,17 @@ Casters use various weapon types to deal immense Arts damage and can easily appl
 ==Striker==
 {{Quote|Strikers exploit Physical or Arts effects inflicted by other operators to deal decisive damage.|Class overview}}
 {{Character list|{{#var:Striker}}}}
+Strikers use various weapon types to deal massive damage, usually with Combo Skills and Ultimates. They also often have significantly higher than average Ultimate energy costs, supplemented by high Ultimate energy gain from their skills. They typically lack the ability to activate their damage potential on their own, requiring specialized team building to unlock their full effectiveness in battle.
 
 ==Vanguard==
 {{Quote|Great at recovering Skill Points (SP) to help their teammates' skill casting.|Class overview}}
 {{Character list|{{#var:Vanguard}}}}
+Vanguards mainly use Swords and Polearms to deal {{Color|Physical|2}} damage with Basic Attacks, but also have access to Arts damage via skills. They are able to recover large amounts of SP, helping teammates cast skills more frequently. They also typically have other supportive abilities to provide further utility to the team.
 
 ==Defender==
 {{Quote|Defenders are extremely tough. They are skilled in protecting and treating their teammates, as well as counterattacking the enemy.|Class overview}}
 {{Character list|{{#var:Defender}}}}
-Defenders use Great Swords to deal {{Color|Physical|2}} damage with Basic Attacks, but also have access to Arts damage via skills. They are also capable of treating their allies to restore HP. Defenders typically include strength as one of their preferred attributes.
+Defenders use [[Great Sword]]s to deal {{Color|Physical|2}} damage with Basic Attacks, but also have access to Arts damage via skills. They are also capable of treating their allies to restore HP. Defenders typically include strength as one of their preferred attributes.
 
 ==Supporter==
 {{Quote|Supporters are skilled at applying various control effects that weaken the enemy. They can also buff and support their teammates.|Class overview}}

@@ -5,6 +5,11 @@
   "Album": "Frontiers Album"
  },
  {
+  "_pageName": "Drifting Raft (Vinyl)",
+  "Item": "Drifting Raft (Vinyl)",
+  "Album": "Frontiers Album"
+ },
+ {
   "_pageName": "Drowned in Depth (Vinyl)",
   "Item": "Drowned in Depth (Vinyl)",
   "Album": "Frontiers Album"
@@ -42,6 +47,11 @@
  {
   "_pageName": "To Walk, To Cross (Vinyl)",
   "Item": "To Walk, To Cross (Vinyl)",
+  "Album": "Frontiers Album"
+ },
+ {
+  "_pageName": "Where We Go, When We Return (Vinyl)",
+  "Item": "Where We Go, When We Return (Vinyl)",
   "Album": "Frontiers Album"
  }
 ]

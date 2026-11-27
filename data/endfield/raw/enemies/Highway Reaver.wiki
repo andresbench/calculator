@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 6
+|upgrade = 
+|sortId = 6
 }}
 '''Highway Reaver''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
 

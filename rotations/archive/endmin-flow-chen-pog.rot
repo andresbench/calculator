@@ -1,0 +1,24 @@
+title: Argent Flow / Chen / Pogranichnik / Endmin, Crush on 4
+team: Argent Flow, Chen Qianyu, Pogranichnik, Endministrator
+priority: Endministrator
+ultimates: charged
+
+cycle 1:
+Chen Qianyu: BS
+Argent Flow: CS
+Chen Qianyu: CS
+Argent Flow: BS
+Endministrator: CS
+Endministrator: ULT
+Chen Qianyu: BS
+Endministrator: BA > FS
+Endministrator: BS
+Pogranichnik: CS
+cycle 2:
+Argent Flow: ULT
+Endministrator: BA > FS
+Endministrator: BA > FS
+Chen Qianyu: BS > Argent Flow: CS > Chen Qianyu: CS > Endministrator: CS
+Argent Flow: BS
+Endministrator: BA > FS > BS
+Pogranichnik: CS

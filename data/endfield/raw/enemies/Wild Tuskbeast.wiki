@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = }}
+|upgrade = 
+}}
 '''Wild Tuskbeast''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
 
 {{Enemy description|Wild tuskbeasts are predators of the Talosian wilderness. Given the hostile environments of Talos-II, getting to the top of the food chain is no small feat.}}

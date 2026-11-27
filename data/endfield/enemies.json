@@ -42,7 +42,7 @@
   },
   "source": {
    "page": "Acid Originium Slug",
-   "revid": 66243
+   "revid": 80522
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -92,7 +92,7 @@
   },
   "source": {
    "page": "Acid Originium Slug α",
-   "revid": 66221
+   "revid": 80548
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -142,7 +142,7 @@
   },
   "source": {
    "page": "Alleikhreos, Chiliarch",
-   "revid": 67183
+   "revid": 80569
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 11.0,
@@ -192,7 +192,7 @@
   },
   "source": {
    "page": "Armored Manglerbeast",
-   "revid": 66266
+   "revid": 80559
   },
   "stagger_hp": 280.0,
   "stagger_recovery": 8.0,
@@ -242,7 +242,7 @@
   },
   "source": {
    "page": "Axe Armorbeast",
-   "revid": 66237
+   "revid": 80520
   },
   "stagger_hp": 280.0,
   "stagger_recovery": 9.0,
@@ -292,7 +292,7 @@
   },
   "source": {
    "page": "Blazemist Originium Slug",
-   "revid": 66252
+   "revid": 80556
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -342,12 +342,62 @@
   },
   "source": {
    "page": "Blitzcrash Blightshade",
-   "revid": 66271
+   "revid": 80564
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
   "type": "Blightshades",
   "weight": 2.0
+ },
+ "Bolete Prince": {
+  "atk": [
+   33.0,
+   155.0,
+   482.0,
+   1198.0,
+   1802.0,
+   2065.0
+  ],
+  "attack_range": 7.0,
+  "class": "Elite",
+  "def": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "finisher_multiplier": 1.5,
+  "finisher_sp": 50.0,
+  "hp": [
+   1038.0,
+   7452.0,
+   47151.0,
+   185628.0,
+   446517.0,
+   687873.0
+  ],
+  "id": "eny_0159_mushman",
+  "key": "Bolete Prince",
+  "name": "Bolete Prince",
+  "page": "Bolete Prince",
+  "resistances": {
+   "Aether": 1.0,
+   "Cryo": 1.0,
+   "Electric": 1.0,
+   "Heat": 1.2,
+   "Nature": 0.65,
+   "Physical": 1.0
+  },
+  "source": {
+   "page": "Bolete Prince",
+   "revid": 80579
+  },
+  "stagger_hp": 280.0,
+  "stagger_recovery": 8.0,
+  "type": "Wildlife",
+  "weight": 1.5
  },
  "Bonekrusher Ambusher": {
   "atk": [
@@ -392,7 +442,7 @@
   },
   "source": {
    "page": "Bonekrusher Ambusher",
-   "revid": 66205
+   "revid": 80493
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -442,7 +492,7 @@
   },
   "source": {
    "page": "Bonekrusher Arsonist",
-   "revid": 66214
+   "revid": 80497
   },
   "stagger_hp": 170.0,
   "stagger_recovery": 7.0,
@@ -492,7 +542,7 @@
   },
   "source": {
    "page": "Bonekrusher Ballista",
-   "revid": 66215
+   "revid": 80498
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -542,7 +592,7 @@
   },
   "source": {
    "page": "Bonekrusher Executioner",
-   "revid": 66216
+   "revid": 80487
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -592,7 +642,7 @@
   },
   "source": {
    "page": "Bonekrusher Infiltrator",
-   "revid": 66208
+   "revid": 80499
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -642,7 +692,7 @@
   },
   "source": {
    "page": "Bonekrusher Pyromancer",
-   "revid": 66213
+   "revid": 80496
   },
   "stagger_hp": 160.0,
   "stagger_recovery": 7.0,
@@ -692,7 +742,7 @@
   },
   "source": {
    "page": "Bonekrusher Raider",
-   "revid": 66202
+   "revid": 80492
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -742,7 +792,7 @@
   },
   "source": {
    "page": "Bonekrusher Ripptusk",
-   "revid": 66207
+   "revid": 80500
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -792,7 +842,7 @@
   },
   "source": {
    "page": "Bonekrusher Siegeknuckles",
-   "revid": 66248
+   "revid": 80524
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 6.0,
@@ -842,7 +892,7 @@
   },
   "source": {
    "page": "Bonekrusher Vanguard",
-   "revid": 66241
+   "revid": 80523
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -892,7 +942,7 @@
   },
   "source": {
    "page": "Breaking Gust",
-   "revid": 66255
+   "revid": 80552
   },
   "stagger_hp": 110.0,
   "stagger_recovery": 7.0,
@@ -942,7 +992,7 @@
   },
   "source": {
    "page": "Brutal Pincerbeast",
-   "revid": 66244
+   "revid": 80547
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -992,7 +1042,7 @@
   },
   "source": {
    "page": "Cloud Obliterator",
-   "revid": 67182
+   "revid": 80545
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -1042,7 +1092,7 @@
   },
   "source": {
    "page": "Cloud Stalker",
-   "revid": 66257
+   "revid": 80505
   },
   "stagger_hp": 110.0,
   "stagger_recovery": 7.0,
@@ -1092,7 +1142,7 @@
   },
   "source": {
    "page": "Craghowler",
-   "revid": 66267
+   "revid": 80560
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -1142,7 +1192,7 @@
   },
   "source": {
    "page": "Effigy",
-   "revid": 66210
+   "revid": 80507
   },
   "stagger_hp": 340.0,
   "stagger_recovery": 9.0,
@@ -1192,7 +1242,7 @@
   },
   "source": {
    "page": "Elite Ambusher",
-   "revid": 66206
+   "revid": 80515
   },
   "stagger_hp": 110.0,
   "stagger_recovery": 6.0,
@@ -1242,7 +1292,7 @@
   },
   "source": {
    "page": "Elite Executioner",
-   "revid": 66217
+   "revid": 80517
   },
   "stagger_hp": 340.0,
   "stagger_recovery": 9.0,
@@ -1292,7 +1342,7 @@
   },
   "source": {
    "page": "Elite Raider",
-   "revid": 66209
+   "revid": 80514
   },
   "stagger_hp": 110.0,
   "stagger_recovery": 6.0,
@@ -1342,7 +1392,7 @@
   },
   "source": {
    "page": "Elite Ripptusk",
-   "revid": 66195
+   "revid": 80516
   },
   "stagger_hp": 90.0,
   "stagger_recovery": 6.0,
@@ -1392,7 +1442,7 @@
   },
   "source": {
    "page": "Ereignis",
-   "revid": 61656
+   "revid": 80529
   },
   "stagger_hp": 280.0,
   "stagger_recovery": 20.0,
@@ -1442,7 +1492,7 @@
   },
   "source": {
    "page": "Falsewings",
-   "revid": 66224
+   "revid": 80525
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -1492,7 +1542,7 @@
   },
   "source": {
    "page": "Falsewings α",
-   "revid": 66235
+   "revid": 80549
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -1542,7 +1592,7 @@
   },
   "source": {
    "page": "Firemist Originium Slug",
-   "revid": 66251
+   "revid": 80540
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -1592,7 +1642,7 @@
   },
   "source": {
    "page": "Fortune's Stash",
-   "revid": 66280
+   "revid": 80573
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -1642,7 +1692,7 @@
   },
   "source": {
    "page": "Glaring Rakerbeast",
-   "revid": 66234
+   "revid": 80550
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -1692,7 +1742,7 @@
   },
   "source": {
    "page": "Gloomwald's Rage",
-   "revid": 66277
+   "revid": 80570
   },
   "stagger_hp": 400.0,
   "stagger_recovery": 8.0,
@@ -1742,7 +1792,7 @@
   },
   "source": {
    "page": "Grove Archer",
-   "revid": 66227
+   "revid": 80533
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -1792,7 +1842,7 @@
   },
   "source": {
    "page": "Hazefyre Axe Armorbeast",
-   "revid": 66233
+   "revid": 80546
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -1842,7 +1892,7 @@
   },
   "source": {
    "page": "Hazefyre Claw",
-   "revid": 66240
+   "revid": 80509
   },
   "stagger_hp": 100.0,
   "stagger_recovery": 6.0,
@@ -1892,7 +1942,7 @@
   },
   "source": {
    "page": "Hazefyre Tuskbeast",
-   "revid": 66247
+   "revid": 80508
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -1942,7 +1992,7 @@
   },
   "source": {
    "page": "Heavy Ram",
-   "revid": 66200
+   "revid": 80489
   },
   "stagger_hp": 160.0,
   "stagger_recovery": 7.0,
@@ -1992,7 +2042,7 @@
   },
   "source": {
    "page": "Heavy Ram α",
-   "revid": 66204
+   "revid": 80518
   },
   "stagger_hp": 200.0,
   "stagger_recovery": 7.5,
@@ -2042,7 +2092,7 @@
   },
   "source": {
    "page": "Heavy Sting",
-   "revid": 66201
+   "revid": 80491
   },
   "stagger_hp": 140.0,
   "stagger_recovery": 7.0,
@@ -2092,7 +2142,7 @@
   },
   "source": {
    "page": "Heavy Sting α",
-   "revid": 66203
+   "revid": 80519
   },
   "stagger_hp": 180.0,
   "stagger_recovery": 7.5,
@@ -2142,7 +2192,7 @@
   },
   "source": {
    "page": "Hedron",
-   "revid": 66230
+   "revid": 80536
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -2192,7 +2242,7 @@
   },
   "source": {
    "page": "Hedron δ",
-   "revid": 66239
+   "revid": 80554
   },
   "stagger_hp": 90.0,
   "stagger_recovery": 6.0,
@@ -2242,7 +2292,7 @@
   },
   "source": {
    "page": "Highway Reaver",
-   "revid": 66253
+   "revid": 80544
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -2292,7 +2342,7 @@
   },
   "source": {
    "page": "Hill Smasher",
-   "revid": 66256
+   "revid": 80504
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -2342,7 +2392,7 @@
   },
   "source": {
    "page": "Imbued Quillbeast",
-   "revid": 66223
+   "revid": 80557
   },
   "stagger_hp": 200.0,
   "stagger_recovery": 7.0,
@@ -2392,7 +2442,7 @@
   },
   "source": {
    "page": "Indigenous Pincerbeast",
-   "revid": 66222
+   "revid": 80521
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -2442,7 +2492,7 @@
   },
   "source": {
    "page": "Maned Measure",
-   "revid": 66283
+   "revid": 80576
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -2492,7 +2542,7 @@
   },
   "source": {
    "page": "Marble Aggelomoirai (palecore)",
-   "revid": 66250
+   "revid": 80510
   },
   "stagger_hp": 200.0,
   "stagger_recovery": 24.0,
@@ -2542,7 +2592,7 @@
   },
   "source": {
    "page": "Marble Aggelomoirai (palesent)",
-   "revid": 66218
+   "revid": 80502
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 11.0,
@@ -2592,7 +2642,7 @@
   },
   "source": {
    "page": "Marble Appendage",
-   "revid": 66219
+   "revid": 80511
   },
   "stagger_hp": 0.0,
   "stagger_recovery": 6.0,
@@ -2642,7 +2692,7 @@
   },
   "source": {
    "page": "Mudflow",
-   "revid": 66228
+   "revid": 80535
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -2692,7 +2742,7 @@
   },
   "source": {
    "page": "Mudflow δ",
-   "revid": 66246
+   "revid": 80553
   },
   "stagger_hp": 90.0,
   "stagger_recovery": 6.0,
@@ -2742,7 +2792,7 @@
   },
   "source": {
    "page": "Nefarith, \"Bonekrusher\"",
-   "revid": 66263
+   "revid": 80527
   },
   "stagger_hp": 480.0,
   "stagger_recovery": 11.0,
@@ -2792,7 +2842,7 @@
   },
   "source": {
    "page": "Nefarith, \"Conqueror\"",
-   "revid": 66264
+   "revid": 80528
   },
   "stagger_hp": 480.0,
   "stagger_recovery": 16.0,
@@ -2842,7 +2892,7 @@
   },
   "source": {
    "page": "Nimbus Razor",
-   "revid": 66254
+   "revid": 80534
   },
   "stagger_hp": 110.0,
   "stagger_recovery": 7.0,
@@ -2892,7 +2942,7 @@
   },
   "source": {
    "page": "Prism",
-   "revid": 66242
+   "revid": 80537
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -2942,7 +2992,7 @@
   },
   "source": {
    "page": "Quillbeast",
-   "revid": 66231
+   "revid": 80541
   },
   "stagger_hp": 200.0,
   "stagger_recovery": 7.0,
@@ -2992,7 +3042,7 @@
   },
   "source": {
    "page": "Quillbeast Blightshade",
-   "revid": 66269
+   "revid": 80562
   },
   "stagger_hp": 200.0,
   "stagger_recovery": 7.0,
@@ -3042,7 +3092,7 @@
   },
   "source": {
    "page": "Rakerbeast Blightshade",
-   "revid": 66270
+   "revid": 80563
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -3092,7 +3142,7 @@
   },
   "source": {
    "page": "Ram",
-   "revid": 66198
+   "revid": 80488
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -3142,7 +3192,7 @@
   },
   "source": {
    "page": "Ram α",
-   "revid": 66199
+   "revid": 80512
   },
   "stagger_hp": 90.0,
   "stagger_recovery": 6.0,
@@ -3192,7 +3242,7 @@
   },
   "source": {
    "page": "Rhodagn the Bonekrushing Fist",
-   "revid": 66236
+   "revid": 80501
   },
   "stagger_hp": 280.0,
   "stagger_recovery": 10.0,
@@ -3242,7 +3292,7 @@
   },
   "source": {
    "page": "Road Plunderer",
-   "revid": 66212
+   "revid": 80503
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -3292,7 +3342,7 @@
   },
   "source": {
    "page": "Rockhowler",
-   "revid": 66265
+   "revid": 80558
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -3342,7 +3392,7 @@
   },
   "source": {
    "page": "Ruan Yi",
-   "revid": 66260
+   "revid": 80530
   },
   "stagger_hp": 300.0,
   "stagger_recovery": 15.0,
@@ -3392,7 +3442,7 @@
   },
   "source": {
    "page": "Scroll of Tactics",
-   "revid": 66281
+   "revid": 80574
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -3442,12 +3492,162 @@
   },
   "source": {
    "page": "Sentinel",
-   "revid": 66238
+   "revid": 80494
   },
   "stagger_hp": 200.0,
   "stagger_recovery": 9.0,
   "type": "Aggeloi",
   "weight": 2.0
+ },
+ "Shroomkrusher Nidwyrm": {
+  "atk": [
+   56.0,
+   264.0,
+   820.0,
+   2036.0,
+   3064.0,
+   3510.0
+  ],
+  "attack_range": 2.3,
+  "class": "Advanced",
+  "def": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "finisher_multiplier": 1.25,
+  "finisher_sp": 35.0,
+  "hp": [
+   831.0,
+   5961.0,
+   37721.0,
+   148502.0,
+   357214.0,
+   550298.0
+  ],
+  "id": "eny_0158_mushbug",
+  "key": "Shroomkrusher Nidwyrm",
+  "name": "Shroomkrusher Nidwyrm",
+  "page": "Shroomkrusher Nidwyrm",
+  "resistances": {
+   "Aether": 1.0,
+   "Cryo": 1.0,
+   "Electric": 1.0,
+   "Heat": 1.2,
+   "Nature": 0.8,
+   "Physical": 1.0
+  },
+  "source": {
+   "page": "Shroomkrusher Nidwyrm",
+   "revid": 80578
+  },
+  "stagger_hp": 110.0,
+  "stagger_recovery": 7.0,
+  "type": "Wildlife",
+  "weight": 1.0
+ },
+ "Shroomkrusher Sporeguard": {
+  "atk": [
+   26.0,
+   124.0,
+   386.0,
+   958.0,
+   1442.0,
+   1652.0
+  ],
+  "attack_range": 6.0,
+  "class": "Common",
+  "def": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "finisher_multiplier": 1.0,
+  "finisher_sp": 25.0,
+  "hp": [
+   166.0,
+   1192.0,
+   7544.0,
+   29700.0,
+   71443.0,
+   110060.0
+  ],
+  "id": "eny_0161_mushshd",
+  "key": "Shroomkrusher Sporeguard",
+  "name": "Shroomkrusher Sporeguard",
+  "page": "Shroomkrusher Sporeguard",
+  "resistances": {
+   "Aether": 1.0,
+   "Cryo": 1.0,
+   "Electric": 1.0,
+   "Heat": 1.2,
+   "Nature": 0.8,
+   "Physical": 1.0
+  },
+  "source": {
+   "page": "Shroomkrusher Sporeguard",
+   "revid": 80581
+  },
+  "stagger_hp": 80.0,
+  "stagger_recovery": 6.0,
+  "type": "Landbreakers",
+  "weight": 1.0
+ },
+ "Shroomkrusher Sporeknuckles": {
+  "atk": [
+   26.0,
+   124.0,
+   386.0,
+   958.0,
+   1442.0,
+   1652.0
+  ],
+  "attack_range": 6.0,
+  "class": "Elite",
+  "def": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "finisher_multiplier": 1.0,
+  "finisher_sp": 50.0,
+  "hp": [
+   1246.0,
+   8942.0,
+   56582.0,
+   222753.0,
+   535821.0,
+   825447.0
+  ],
+  "id": "eny_0160_mushro",
+  "key": "Shroomkrusher Sporeknuckles",
+  "name": "Shroomkrusher Sporeknuckles",
+  "page": "Shroomkrusher Sporeknuckles",
+  "resistances": {
+   "Aether": 1.0,
+   "Cryo": 1.0,
+   "Electric": 1.0,
+   "Heat": 1.2,
+   "Nature": 0.65,
+   "Physical": 1.0
+  },
+  "source": {
+   "page": "Shroomkrusher Sporeknuckles",
+   "revid": 80580
+  },
+  "stagger_hp": 320.0,
+  "stagger_recovery": 6.0,
+  "type": "Landbreakers",
+  "weight": 1.0
  },
  "Si/Enemy": {
   "atk": [
@@ -3492,7 +3692,7 @@
   },
   "source": {
    "page": "Si/Enemy",
-   "revid": 67085
+   "revid": 80577
   },
   "stagger_hp": 400.0,
   "stagger_recovery": 10.0,
@@ -3542,7 +3742,7 @@
   },
   "source": {
    "page": "Simmer's Purge",
-   "revid": 66282
+   "revid": 80575
   },
   "stagger_hp": 200.0,
   "stagger_recovery": 7.0,
@@ -3592,7 +3792,7 @@
   },
   "source": {
    "page": "Skydrummer",
-   "revid": 66262
+   "revid": 80531
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -3642,7 +3842,7 @@
   },
   "source": {
    "page": "Spotted Rakerbeast",
-   "revid": 66226
+   "revid": 80532
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -3692,7 +3892,7 @@
   },
   "source": {
    "page": "Sting",
-   "revid": 66196
+   "revid": 80490
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -3742,7 +3942,7 @@
   },
   "source": {
    "page": "Sting α",
-   "revid": 66197
+   "revid": 80513
   },
   "stagger_hp": 90.0,
   "stagger_recovery": 6.0,
@@ -3792,7 +3992,7 @@
   },
   "source": {
    "page": "Sweeping Wind",
-   "revid": 66259
+   "revid": 80551
   },
   "stagger_hp": 110.0,
   "stagger_recovery": 6.0,
@@ -3842,7 +4042,7 @@
   },
   "source": {
    "page": "Tidalklast",
-   "revid": 66229
+   "revid": 80538
   },
   "stagger_hp": 640.0,
   "stagger_recovery": 13.0,
@@ -3892,7 +4092,7 @@
   },
   "source": {
    "page": "Tidewalker",
-   "revid": 66225
+   "revid": 80539
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -3942,7 +4142,7 @@
   },
   "source": {
    "page": "Tidewalker δ",
-   "revid": 66249
+   "revid": 80555
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -3992,7 +4192,7 @@
   },
   "source": {
    "page": "Triaggelos",
-   "revid": 66211
+   "revid": 80495
   },
   "stagger_hp": 280.0,
   "stagger_recovery": 11.0,
@@ -4042,7 +4242,7 @@
   },
   "source": {
    "page": "Tunneling Nidwyrm",
-   "revid": 66220
+   "revid": 80486
   },
   "stagger_hp": 160.0,
   "stagger_recovery": 7.0,
@@ -4092,7 +4292,7 @@
   },
   "source": {
    "page": "Tuskbeast Blightshade",
-   "revid": 66268
+   "revid": 80561
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -4142,7 +4342,7 @@
   },
   "source": {
    "page": "Walking Chrysopolis",
-   "revid": 66245
+   "revid": 80526
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -4192,7 +4392,7 @@
   },
   "source": {
    "page": "Waterlamp",
-   "revid": 66232
+   "revid": 80542
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -4242,7 +4442,7 @@
   },
   "source": {
    "page": "Wild Tuskbeast",
-   "revid": 61631
+   "revid": 80506
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -4292,7 +4492,7 @@
   },
   "source": {
    "page": "Woodcraft Slug",
-   "revid": 66279
+   "revid": 80572
   },
   "stagger_hp": 60.0,
   "stagger_recovery": 6.0,
@@ -4342,7 +4542,7 @@
   },
   "source": {
    "page": "Woodcraft Wanderer",
-   "revid": 66278
+   "revid": 80571
   },
   "stagger_hp": 170.0,
   "stagger_recovery": 7.0,
@@ -4392,7 +4592,7 @@
   },
   "source": {
    "page": "YSTF Captain Blightshade",
-   "revid": 66275
+   "revid": 80568
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -4442,7 +4642,7 @@
   },
   "source": {
    "page": "YSTF Elite Blightshade",
-   "revid": 66273
+   "revid": 80566
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -4492,7 +4692,7 @@
   },
   "source": {
    "page": "YSTF Glaiver Blightshade",
-   "revid": 66274
+   "revid": 80567
   },
   "stagger_hp": 320.0,
   "stagger_recovery": 9.0,
@@ -4542,7 +4742,7 @@
   },
   "source": {
    "page": "YSTF Vanguard Blightshade",
-   "revid": 66272
+   "revid": 80565
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,
@@ -4592,7 +4792,7 @@
   },
   "source": {
    "page": "Æthillu",
-   "revid": 66261
+   "revid": 80543
   },
   "stagger_hp": 80.0,
   "stagger_recovery": 6.0,

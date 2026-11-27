@@ -599,6 +599,101 @@ def skill_hits(char_id: str, suffix: str) -> list[dict] | None:
     return out or None
 
 
+# Combos pressed in sequences, each its own client skill: the files in
+# sequence order. Rossi: ``combo_2_skill`` carries ``atk_scale`` 0.67 (the
+# wiki's `SEQ 1 DMG Multiplier` at level 1) and allows ``combo_3_skill``,
+# whose ``atk_scale_s``/``atk_scale_f`` 1.33 are `SEQ 2` (SkillPatchTable).
+# ``combo_1_skill`` (0.40) matches no wiki row and allows a
+# ``normal_v4_skill`` the client does not have: a leftover.
+COMBO_SEQUENCES = {"Rossi": ("combo_2_skill", "combo_3_skill")}
+
+# A status that lands only on a target carrying this buff: Rossi's second
+# sequence sets ``..._combo_hasinflict`` on a target whose Arts Infliction it
+# consumed, and lifts only those (measurements, #83).
+INFLICTED_BUFF = "_hasinflict"
+
+
+def _jump_on_fail(seq: object) -> int | None:
+    """``destFrame`` of a ``JumpToAction`` taken when a condition fails, anywhere in ``seq``."""
+    if isinstance(seq, dict):
+        if _short(seq.get("$type", "")) == "IfElseAction":
+            for action in (seq.get("failActions") or {}).get("actionData") or []:
+                if _short(action.get("$type", "")) == "JumpToAction" and action.get("destFrame"):
+                    return int(action["destFrame"])
+        for value in seq.values():
+            if (found := _jump_on_fail(value)) is not None:
+                return found
+    elif isinstance(seq, list):
+        for value in seq:
+            if (found := _jump_on_fail(value)) is not None:
+                return found
+    return None
+
+
+def _branch_hits(entries: list[dict], start: int, end: int) -> list[dict]:
+    """Hits of the timeline entries in ``[start, end)``, seconds from ``start``.
+
+    The reading of ``skill_hits``: a hit is an entry with a ``DamageAction``
+    and comes after the hit stops of the hits before it. ``status`` — an
+    entry on the same frame puts a status on the target; ``ifInflicted`` —
+    that status sits under a check for the ``INFLICTED_BUFF``.
+    """
+    hits: list[tuple[int, float]] = []
+    status: dict[int, bool] = {}
+    for entry in entries:
+        frame = entry["_startFrame"]
+        if not start <= frame < end:
+            continue
+        seq = entry.get("_sequenceActionData")
+        kinds = {_short(action.get("$type", "")) for action in _actions(seq)}
+        if "DamageAction" in kinds:
+            hits.append((frame, _stop(seq)))
+        if kinds & STATUS_ACTIONS:
+            status[frame] = status.get(frame, False) or INFLICTED_BUFF in json.dumps(seq)
+    hits.sort()
+    out: list[dict] = []
+    for frame, _ in hits:
+        stopped = sum(stop for other, stop in hits if other < frame)
+        hit: dict = {"at": round((frame - start) / FPS + stopped, 4)}
+        if frame in status:
+            hit["status"] = True
+            if status[frame]:
+                hit["ifInflicted"] = True
+        out.append(hit)
+    return out
+
+
+def combo_sequences(name: str, char_id: str) -> list[dict] | None:
+    """Hits of each sequence of a combo pressed in sequences (``COMBO_SEQUENCES``).
+
+    One record per sequence, seconds from its own press. A sequence that
+    branches on the timing of its press (Rossi's second: the client jumps
+    to a later frame when the press missed the window, ``timing_success``
+    0) gives the missed branch as ``hits`` and the perfectly timed one as
+    ``perfect``. ``None`` — not such a combo.
+    """
+    files = COMBO_SEQUENCES.get(name)
+    if not files:
+        return None
+    out: list[dict] = []
+    for suffix in files:
+        path = SKILLS / f"{char_id}_{suffix}.json"
+        if not path.exists():
+            return None
+        data = json.loads(path.read_text(encoding="utf-8"))
+        entries = data["actionGroupData"]["timelineActions"]
+        end = data["durationFrame"] + 1
+        jump = next(
+            (found for entry in entries if (found := _jump_on_fail(entry.get("_sequenceActionData"))) is not None),
+            None,
+        )
+        if jump is None:
+            out.append({"hits": _branch_hits(entries, 0, end)})
+        else:
+            out.append({"hits": _branch_hits(entries, jump, end), "perfect": _branch_hits(entries, 0, jump)})
+    return out
+
+
 def chain_hits(chain: list[Skill]) -> list[list[float]]:
     """Hits of the basic chain on an enemy, in seconds from the start of the chain.
 
@@ -635,7 +730,7 @@ def skill_windows(name: str, char_id: str) -> dict:
 
     Combo: the first ``AllowNextSkillAction`` + 1 frame — the same reading as
     the basic chain, confirmed by video on the Endministrator: the window
-    lets another operator's battle skill in, though the list names only her
+    lets another operator's battle skill in, though the list names only their
     own. Without the action — ``exclusiveFrame`` + 1, a guess. Ultimate: the
     end of the cutscene (``UltimateTimeAction``, else ``HideUIAction``) + 1;
     measured on the Endministrator, where it came before ``exclusiveFrame``.
@@ -903,6 +998,8 @@ def cmd_export() -> int:
     when each hit lands: the engine schedules events by them
     (ENGINE_CORE_PLAN.md, stage Ya1). ``finalStrikeHit`` (``final_strike_hit``) is
     the hit that opens Final Strike combos.
+    ``comboSequences`` (``combo_sequences``) — the hits of a combo pressed
+    in sequences, one record per sequence (Rossi).
     """
     patches = json.loads(SKILL_PATCH.read_text(encoding="utf-8"))
     measured = _measured_cycles()
@@ -955,6 +1052,8 @@ def cmd_export() -> int:
             skill_hit_times.setdefault(label, hits)
         if skill_hit_times:
             record["skillHits"] = skill_hit_times
+        if sequences := combo_sequences(name, char_id):
+            record["comboSequences"] = sequences
         operators[name] = record
 
     pin = json.loads(UPSTREAM_PIN.read_text(encoding="utf-8")).get("endfield-data", {})

@@ -3,7 +3,7 @@
   "source": "client datamine: TableCfg/EnemyAttributeTemplateTable (*Resistance fields)",
   "upstream": {
    "url": "https://github.com/rmxlinux/EndfieldData.git",
-   "sha": "d847759f71d4549aba4727b3b0ac1a1ad0e37742"
+   "sha": "887923b9e56e132f2570a25e8c2cf5e971508736"
   },
   "generator": "tools/ef/datamine.py --export-resistances",
   "unit": "multiplier: resistance 20 % = 0.8"
@@ -57,6 +57,13 @@
    "Electric": 0.65,
    "Cryo": 1.0,
    "Nature": 1.0
+  },
+  "eny_0159_mushman": {
+   "Physical": 1.0,
+   "Heat": 1.2,
+   "Electric": 1.0,
+   "Cryo": 1.0,
+   "Nature": 0.65
   },
   "eny_0033_lbhunt": {
    "Physical": 1.0,
@@ -491,6 +498,27 @@
    "Electric": 1.0,
    "Cryo": 1.0,
    "Nature": 0.8
+  },
+  "eny_0158_mushbug": {
+   "Physical": 1.0,
+   "Heat": 1.2,
+   "Electric": 1.0,
+   "Cryo": 1.0,
+   "Nature": 0.8
+  },
+  "eny_0161_mushshd": {
+   "Physical": 1.0,
+   "Heat": 1.2,
+   "Electric": 1.0,
+   "Cryo": 1.0,
+   "Nature": 0.8
+  },
+  "eny_0160_mushro": {
+   "Physical": 1.0,
+   "Heat": 1.2,
+   "Electric": 1.0,
+   "Cryo": 1.0,
+   "Nature": 0.65
   },
   "eny_0134_jsspsi": {
    "Physical": 1.0,

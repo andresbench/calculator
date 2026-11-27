@@ -1,7 +1,7 @@
 p = {}
 
 -- Func to escape rgx sensetive characters that may be used in templates or pages text
-function escape_pattern(s)
+function p.escape_pattern(s)
     return (s:gsub("([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1"))
 end
 
@@ -34,13 +34,13 @@ function p.rgx_match ()
 	if pattern and pattern:match("%S") then
 		return table.concat({ text:match(pattern) }, "@@@")
 	else
-		return text:match(escape_pattern(start_s) .. '.-' .. escape_pattern(end_s))
+		return text:match(p.escape_pattern(start_s) .. '.-' .. p.escape_pattern(end_s))
 	end
 end
 
 function p.rgx_escape () 
 	args = mw.getCurrentFrame().args
-	return escape_pattern(args[1] or args.str)
+	return p.escape_pattern(args[1] or args.str)
 end
 
 return p

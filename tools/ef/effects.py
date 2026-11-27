@@ -47,6 +47,7 @@ STAT_UNITS: dict[str, str] = {
     "stagger_flat": "stagger",
     "sp_return": "sp",
     "sp_cost": "sp",
+    "ult_energy": "energy",
     # The rest are fractions: percentages are divided by 100 on export.
     "atk_pct": "frac",
     "atk_attr_factor": "frac",
@@ -208,8 +209,32 @@ def _apply_entry(
     # «… and [10 Stagger]»: the extra hit's own Stagger, a plain number.
     if raw.get("stagger") is not None:
         out["stagger"] = raw["stagger"]
+    # «If the target already has …, increase the buff to 1.5 times»: decided
+    # when the row fires, by the target as the step met it (Grizzled Edge).
+    if raw.get("boost") is not None:
+        boost = raw["boost"]
+        factor = boost.get("factor") if isinstance(boost, dict) else None
+        terms = boost.get("targetHas") if isinstance(boost, dict) else None
+        if not isinstance(factor, (int, float)) or not terms or not raw.get("trigger"):
+            problems.append(f"{where}: boost needs a factor, targetHas and a trigger")
+        else:
+            out["boost"] = {"factor": factor, "targetHas": list(terms)}
     if stat == "extra_hit" and not raw.get("trigger"):
         problems.append(f"{where}: extra_hit without a trigger")
+    # Energy an effect grants: «… does not benefit from other bonuses» — the
+    # client's `ignoreUspGainScalar`: Ultimate Gain Efficiency does not scale it.
+    if raw.get("ignoreUge"):
+        if stat != "ult_energy":
+            problems.append(f"{where}: ignoreUge is only for ult_energy")
+        out["ignoreUge"] = True
+    if stat == "ult_energy":
+        # A mistyped trigger would be a silent zero in the simulation.
+        for alternative in str(raw.get("trigger") or "").split("|"):
+            kind, _, arg = alternative.strip().partition(":")
+            if kind not in {"consumes", "applies", "team_applies", "cast"} or not arg.strip():
+                problems.append(f"{where}: ult_energy trigger «{alternative}» — knows consumes:/applies:/team_applies:/cast: with an argument")
+            elif kind == "cast" and arg.strip() not in SKILL_TYPES:
+                problems.append(f"{where}: ult_energy cast:«{arg}» is not a skill type")
     return out
 
 
@@ -334,7 +359,7 @@ def load_effects(operators: dict, weapons: dict | None = None, gear: dict | None
             problems.append(f"{path.name}: operator «{operator_key}» is not in operators.json")
             continue
         # `also` — the same parse for another key. Needed exactly for
-        # Endministrator: the wiki data has two operators, male and female,
+        # Endministrator: the wiki data has two variants, male and female,
         # differing only in gender and internal id.
         twins = [key for key in document.get("also") or [] if key in operators]
         for key in document.get("also") or []:

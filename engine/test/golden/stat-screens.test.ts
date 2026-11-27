@@ -101,6 +101,49 @@ describeWithBundle("Endministrator's stat screen: Grizzled Edge ATK +8 % (measur
     near(sheet.hp, screen.HP);
   });
 
+  // Swords on the same build, the weapon card and the stat screen out of
+  // combat (measurements, #6, 2026-11-25). The screen drops the fraction.
+  it.each([
+    [
+      'Lupine Scarlet',
+      { 'Agility [L]': 9, 'Critical Rate [L]': 9, 'Fracture: Gnashing Wolves': 4 },
+      { ATK: 5272, AGL: 635, STR: 307, INT: 96, WIL: 107, AI: 60, HP: 7030, CRIT: 0.245, PHYS: 0.748 },
+    ],
+    [
+      'Never Rest',
+      { 'Will [L]': 7, 'ATK [L]': 7, 'Flow: Reincarnation': 4 },
+      { ATK: 4498, AGL: 479, STR: 307, INT: 96, WIL: 223, AI: 60, HP: 7030, CRIT: 0.05, PHYS: 1.004 },
+    ],
+    [
+      'Glorious Memory',
+      { 'Agility [L]': 9, 'Critical Rate [L]': 9, 'Twilight: Lingering Glow': 8 },
+      { ATK: 4835, AGL: 635, STR: 307, INT: 96, WIL: 107, AI: 60, HP: 7030, CRIT: 0.245, PHYS: 0.748 },
+    ],
+    [
+      'Thermite Cutter',
+      { 'Will [L]': 9, 'ATK [L]': 9, 'Flow: Thermal Release': 4 },
+      { ATK: 5286, AGL: 479, STR: 307, INT: 96, WIL: 263, AI: 60, HP: 7030, CRIT: 0.05, PHYS: 0.748 },
+    ],
+    [
+      // The same screen as 2026-10-17 (#30): the essence has not moved.
+      'Sundering Steel',
+      { 'Agility [M]': 6, 'Physical DMG [M]': 4, 'Combative: Anthem of Cinder': 5 },
+      { ATK: 3765, AGL: 559, STR: 307, INT: 96, WIL: 107, AI: 60, HP: 7030, CRIT: 0.05, PHYS: 0.899 },
+    ],
+  ] as const)('%s on the same build', (weapon, columns, screen) => {
+    const sheet = sheetOf({ ...full, weapon, columns });
+    near(sheet.attack, screen.ATK);
+    for (const [key, value] of [['AGL', screen.AGL], ['STR', screen.STR], ['INT', screen.INT], ['WIL', screen.WIL]] as const) {
+      expect(Math.floor(sheet.attributes[key]), key).toBe(value);
+    }
+    expect(Math.floor(sheet.artsIntensity)).toBe(screen.AI);
+    near(sheet.hp, screen.HP);
+    expect(sheet.critRate).toBeCloseTo(screen.CRIT, 6);
+    // The wiki gives each item's Physical DMG to 0.1 %, and three items carry
+    // it: 74.7 % summed, 74.8 % on screen.
+    expect(Math.abs(screenElementBonus(sheet, 'Physical') - screen.PHYS)).toBeLessThanOrEqual(0.0015);
+  });
+
   it("the set's ATK % is in one group with the weapon's: 39 % + 8 %", () => {
     expect(sheetOf(full).attackPercent).toBeCloseTo(0.47, 10);
     expect(sheetOf(broken).attackPercent).toBeCloseTo(0.39, 10);

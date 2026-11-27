@@ -4150,7 +4150,7 @@
   "skill_name": null,
   "source": {
    "page": "Jade Vessel",
-   "revid": 67090
+   "revid": 80624
   },
   "source_of_acquisition": "Acquisition Center: Arsenal Exchange",
   "type": "Great Sword"
@@ -4691,7 +4691,7 @@
   "skill_name": null,
   "source": {
    "page": "Long Heritage",
-   "revid": 64960
+   "revid": 80625
   },
   "source_of_acquisition": "Reward: Protocol Pass",
   "type": "Great Sword"
@@ -6872,6 +6872,122 @@
   "source_of_acquisition": "Acquisition Center: Arsenal Exchange",
   "type": "Great Sword"
  },
+ "Raid Comet": {
+  "base_attack": {
+   "base": 49.0,
+   "elite1_lv20": 142.0,
+   "elite2_lv40": 240.0,
+   "elite3_lv60": 338.0,
+   "elite4_lv80": 436.0,
+   "elite4_lv90": 485.0
+  },
+  "id": "wpn_lance_0018",
+  "key": "Raid Comet",
+  "manufacturer": null,
+  "name": "Raid Comet",
+  "page": "Raid Comet",
+  "potential": {
+   "terms": [],
+   "text": "Skill Detonate: Skybreaker improved."
+  },
+  "rarity": 6,
+  "skill": {
+   "name": "Detonate: Skybreaker",
+   "stat1": "Strength [L]",
+   "stat2": "ULT Efficiency [L]",
+   "weapon_type": "Polearm"
+  },
+  "skill_components": [
+   {
+    "key": "Strength [L]",
+    "tag": "Strength",
+    "terms": [],
+    "text_template": "Strength +{0}",
+    "values_by_rank": [
+     [
+      20.0,
+      36.0,
+      52.0,
+      68.0,
+      84.0,
+      100.0,
+      116.0,
+      132.0,
+      156.0
+     ]
+    ]
+   },
+   {
+    "key": "ULT Efficiency [L]",
+    "tag": "ULT Efficiency",
+    "terms": [],
+    "text_template": "Ultimate Gain Efficiency +{0}%",
+    "values_by_rank": [
+     [
+      5.95,
+      10.71,
+      15.48,
+      20.24,
+      25.0,
+      29.76,
+      34.52,
+      39.29,
+      46.43
+     ]
+    ]
+   },
+   {
+    "key": "Detonate: Skybreaker",
+    "tag": "Detonate",
+    "terms": [
+     "Nature Burst"
+    ],
+    "text_template": "Nature DMG Dealt +{0}%. After the wielder applies a Nature Burst, the wielder gains Nature DMG Dealt +{1}% for 20.00s. After the wielder's skill recovers SP, the entire team gains Arts DMG Dealt +{2}% for 20.00s. The two effects apply separately and do not stack with themselves.",
+    "values_by_rank": [
+     [
+      7.0,
+      8.4,
+      9.8,
+      11.2,
+      12.6,
+      14.0,
+      15.4,
+      16.8,
+      19.6
+     ],
+     [
+      12.0,
+      14.4,
+      16.8,
+      19.2,
+      21.6,
+      24.0,
+      26.4,
+      28.8,
+      33.6
+     ],
+     [
+      2.0,
+      2.4,
+      2.8,
+      3.2,
+      3.6,
+      4.0,
+      4.4,
+      4.8,
+      5.6
+     ]
+    ]
+   }
+  ],
+  "skill_name": null,
+  "source": {
+   "page": "Raid Comet",
+   "revid": 80627
+  },
+  "source_of_acquisition": "Reward: Protocol Pass",
+  "type": "Polearm"
+ },
  "Rapid Ascent": {
   "base_attack": {
    "base": 50.0,
@@ -7614,6 +7730,122 @@
   },
   "source_of_acquisition": "Acquisition Center: Arsenal Exchange",
   "type": "Sword"
+ },
+ "Sweet Deal": {
+  "base_attack": {
+   "base": 51.0,
+   "elite1_lv20": 146.0,
+   "elite2_lv40": 247.0,
+   "elite3_lv60": 348.0,
+   "elite4_lv80": 449.0,
+   "elite4_lv90": 500.0
+  },
+  "id": "wpn_lance_0017",
+  "key": "Sweet Deal",
+  "manufacturer": null,
+  "name": "Sweet Deal",
+  "page": "Sweet Deal",
+  "potential": {
+   "terms": [],
+   "text": "Skill Flow: Sweetening Function improved."
+  },
+  "rarity": 6,
+  "skill": {
+   "name": "Flow: Sweetening Function",
+   "stat1": "Strength [L]",
+   "stat2": "Nature DMG [L]",
+   "weapon_type": "Polearm"
+  },
+  "skill_components": [
+   {
+    "key": "Strength [L]",
+    "tag": "Strength",
+    "terms": [],
+    "text_template": "Strength +{0}",
+    "values_by_rank": [
+     [
+      20.0,
+      36.0,
+      52.0,
+      68.0,
+      84.0,
+      100.0,
+      116.0,
+      132.0,
+      156.0
+     ]
+    ]
+   },
+   {
+    "key": "Nature DMG [L]",
+    "tag": "Nature DMG",
+    "terms": [],
+    "text_template": "Nature DMG Dealt +{0}%",
+    "values_by_rank": [
+     [
+      5.56,
+      10.0,
+      14.44,
+      18.89,
+      23.33,
+      27.78,
+      32.22,
+      36.67,
+      43.33
+     ]
+    ]
+   },
+   {
+    "key": "Flow: Sweetening Function",
+    "tag": "Flow",
+    "terms": [
+     "Arts Burst"
+    ],
+    "text_template": "Ultimate Gain Efficiency +{0}%. After the wielder's skill recovers SP, the entire team gains ATK +{1}% for 30.00s. Max stacks for this effect: 3.00. Duration of each stack is counted separately. Effect only triggers once every 0.1s. After the wielder's skill applies an Arts Burst, the entire team gains Arts DMG Dealt +{2}% for 15.00s. This effect cannot stack.",
+    "values_by_rank": [
+     [
+      18.0,
+      21.6,
+      25.2,
+      28.8,
+      32.4,
+      36.0,
+      39.6,
+      43.2,
+      50.4
+     ],
+     [
+      2.0,
+      2.4,
+      2.8,
+      3.2,
+      3.6,
+      4.0,
+      4.4,
+      4.8,
+      5.6
+     ],
+     [
+      6.0,
+      7.2,
+      8.4,
+      9.6,
+      10.8,
+      12.0,
+      13.2,
+      14.4,
+      16.8
+     ]
+    ]
+   }
+  ],
+  "skill_name": null,
+  "source": {
+   "page": "Sweet Deal",
+   "revid": 80626
+  },
+  "source_of_acquisition": "Acquisition Center: Arsenal Exchange",
+  "type": "Polearm"
  },
  "Tarr 11": {
   "base_attack": {

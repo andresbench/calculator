@@ -3,7 +3,7 @@
   "source": "client datamine: Json/SkillData (frames), TableCfg/SkillPatchTable (atb)",
   "upstream": {
    "url": "https://github.com/rmxlinux/EndfieldData.git",
-   "sha": "d847759f71d4549aba4727b3b0ac1a1ad0e37742"
+   "sha": "887923b9e56e132f2570a25e8c2cf5e971508736"
   },
   "fps": 30,
   "generator": "tools/ef/frames.py --export"
@@ -1421,6 +1421,89 @@
     ]
    }
   },
+  "Kay": {
+   "id": "chr_0040_sweetpie",
+   "finalStrikeSp": 20.0,
+   "sequenceSeconds": 4.54,
+   "finalStrikeSeconds": 2.0167,
+   "chain": "closed",
+   "skillWindows": {
+    "BS": {
+     "seconds": 1.8,
+     "from": "allowNext",
+     "other": 0.2667,
+     "lands": 1.7
+    },
+    "CS": {
+     "seconds": 0.5667,
+     "from": "allowNext",
+     "dilation": 0.6
+    },
+    "ULT": {
+     "seconds": 2.5,
+     "from": "ultimateTime",
+     "cutscene": 2.5
+    }
+   },
+   "dive": {
+    "seconds": 1.0533,
+    "hit": 0.52
+   },
+   "finisher": {
+    "seconds": 2.6333,
+    "hits": [
+     1.2667
+    ],
+    "fitted": true
+   },
+   "chainHits": [
+    [
+     0.1667
+    ],
+    [
+     0.4633,
+     0.66
+    ],
+    [
+     1.1233
+    ],
+    [
+     1.89,
+     1.99,
+     2.1233,
+     2.2233,
+     2.3567,
+     2.4567
+    ],
+    [
+     3.19
+    ]
+   ],
+   "finalStrikeHit": 3.19,
+   "skillHits": {
+    "BS": [
+     {
+      "at": 0.2
+     },
+     {
+      "at": 1.7,
+      "status": true
+     }
+    ],
+    "ULT": [
+     {
+      "at": 3.1667,
+      "status": true
+     },
+     {
+      "at": 3.8
+     },
+     {
+      "at": 4.8
+     }
+    ]
+   }
+  },
   "Laevatain": {
    "id": "chr_0016_laevat",
    "finalStrikeSp": 20.0,
@@ -2211,7 +2294,35 @@
       "status": true
      }
     ]
-   }
+   },
+   "comboSequences": [
+    {
+     "hits": [
+      {
+       "at": 0.4333
+      },
+      {
+       "at": 1.04
+      }
+     ]
+    },
+    {
+     "hits": [
+      {
+       "at": 0.5,
+       "status": true,
+       "ifInflicted": true
+      }
+     ],
+     "perfect": [
+      {
+       "at": 0.9667,
+       "status": true,
+       "ifInflicted": true
+      }
+     ]
+    }
+   ]
   },
   "Si": {
    "id": "chr_0036_jsspsi",

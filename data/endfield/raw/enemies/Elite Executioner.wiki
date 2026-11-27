@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 14
+|upgrade = 
+|sortId = 14
 }}
 '''Elite Executioner''' is an [[Elite enemy]] in ''[[Arknights: Endfield]]''.
 

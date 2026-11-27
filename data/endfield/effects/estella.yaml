@@ -55,5 +55,8 @@ potentials:
       - {stat: attr, attribute: WIL, value: 10}
       - {stat: attr, attribute: STR, value: 10}
   - rank: 5
+    confidence: inferred
+    evidence: "the client: buff_chr_0021_whiten_potential_5 is an aura on enemies; its _inaura listener fires on any Solidification (abilityEvent 9, no applier check), 5 energy, 1 s, UGE applies — Estella forces no Solidification herself; the wiki sentence is ambiguous (measurements #77)"
     seen: "After applying Solidification to an enemy, Estella gains 5 Ultimate Energy. Effect can only trigger once every 1s."
-    unmodeled: "ultimate energy from effects cannot be expressed in the vocabulary"
+    apply:
+      - {stat: ult_energy, value: 5, trigger: "team_applies:Solidification", cooldown: 1, target: self}

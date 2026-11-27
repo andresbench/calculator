@@ -1,0 +1,24 @@
+title: D2 Argent Flow / Chen / Rossi / Endmin
+team: Argent Flow, Chen Qianyu, Rossi, Endministrator
+priority: Endministrator
+ultimates: charged
+
+cycle 1:
+Chen Qianyu: BS
+Argent Flow: CS
+Chen Qianyu: CS
+Argent Flow: BS
+Endministrator: CS
+Endministrator: ULT
+Rossi: CS1 > CS2
+Endministrator: BA > FS
+Endministrator: BS
+cycle 2:
+Argent Flow: ULT
+Endministrator: BA > FS
+Endministrator: BA > FS
+Chen Qianyu: BS
+Endministrator: WAIT 0.5s
+Argent Flow: CS > Chen Qianyu: CS > Endministrator: CS
+Argent Flow: BS
+Rossi: CS1 > CS2 > Endministrator: BA > FS > BS

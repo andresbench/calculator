@@ -264,7 +264,7 @@ describeWithBundle('what the vocabulary cannot express is visible, not lost', ()
   });
 
   it('Endministrator is parsed onto both wiki keys', () => {
-    // The wiki has two operators, male and female; in the data only gender
+    // The wiki has two variants, male and female; in the data only gender
     // and the internal id differ, so there is one parse and two keys.
     for (const key of ['Endministrator (female)', 'Endministrator (male)']) {
       expect(bundle!.effects.covered, key).toContain(key);

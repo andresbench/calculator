@@ -165,6 +165,7 @@ formula is not a stat.
 | `sp_return`, `sp_cost` | SP | sp |
 | `cooldown_flat` | cooldown in seconds | sec |
 | `cooldown_pct`, `ult_cost_pct` | fraction of the original | frac |
+| `ult_energy` (+`trigger`, `cooldown`, `skillType`, `ignoreUge`) | not a buff: Ultimate Energy to the wearer when the trigger fires, paid by the simulation (`SimModifiers.energyOn`). Triggers: `consumes:<term>` with `skillType` (the Endministrator's P3), `applies:<term>`, `team_applies:<term>` (anyone in the squad applied it, Alesh), `cast:<type>`; rows of one effect share the `cooldown`. `ignoreUge: true` — «does not benefit from other bonuses» (the client's `ignoreUspGainScalar`) | energy |
 | `extra_hit` (+`element`, `trigger`, `cooldown`, `stagger`) | not a buff: an instance of `value` × ATK when the trigger fires, at most once per `cooldown` seconds (Swordmancer's 250 % hit); damage like a status hit — no skill-type bonus; `stagger` — its own Stagger, before the wearer's Stagger Efficiency | frac |
 | `reaction_duration_mult`, `reaction_dot_mult` (+`reaction`, `skillType`) | a reaction the wearer's skill of that type applies: its duration, its damage per tick (Laevatain's P3) | mult |
 
@@ -191,7 +192,10 @@ operator with `Multiplier` appears, it will need a new `stat`, not `atk_pct`.
 `susceptibility` a bonus to each arts element.
 
 Filters on `dmg_bonus` and `skill_multiplier`: `element`, `skillType`,
-`skill`, `staggered`, `targetHas` (a list of terms, any of them).
+`skill`, `staggered`, `targetHas` (a list of terms, any of them). On
+`dmg_bonus`, two or more of `element`, `skillType` and `staggered` together
+must all match: «Battle skills and ultimates gain Physical DMG Dealt» is
+`{element: Physical, skillType: Battle Skill}` (Rapid Ascent).
 
 `perAttribute: [INT, WIL]` — a value **per point** of the listed attributes.
 For `atk_attr_factor` the meaning differs: it is a bonus to the point
@@ -218,7 +222,9 @@ shown by `python3 tools/ef/datamine.py "<operator>"`.
 
 ## Triggers
 
-The same vocabulary as for combos in `rotation.py`: `skill_hit`,
+The same vocabulary as for combos in `rotation.py`: `skill_hit`
+(`skill_hit:Battle Skill` — only that type's hits; an on-hit buff reaches
+neither the hit nor that cast's statuses, measurements #60),
 `cast:<type>` (`cast:Combo Skill@2` — that sequence of the cast; `team_cast:<type>` — a cast of that type by anyone in the squad, Type 50 Yinglung), `applies:<term>`
 (`applies:Solidification@Battle Skill` — applied by the wearer's own skill of that type), `consumes:<term>`, `target_has:<term>`,
 `sp_recovered:<N>` (without `:<N>` — any refund), `hp_restored`,
@@ -226,7 +232,9 @@ The same vocabulary as for combos in `rotation.py`: `skill_hit`,
 `Synergy.ownStacks`, Laevatain's Melting Flame — crossed N at this step). Items add `crit` (the wearer's crit), `hp_above:<N>` (HP
 above N %), `final_strike` (the wearer's own Final Strike) and
 `charge_spent:<name>` (a point of the wearer's charge — Pogranichnik's Steel
-Oath, `Synergy.charges` — spent at this step, by anyone). `|` — any of: `applies:Amp|applies:Weakness`. No trigger — the
+Oath, `Synergy.charges` — spent at this step, by anyone) and `battle_start`
+(«when entering battle», Farsight: up from the fight's first moment, before
+any step, for `duration`). `|` — any of: `applies:Amp|applies:Weakness`. No trigger — the
 effect is permanent and goes into the stat sheet.
 
 A potential that edits another effect of the same operator instead of
@@ -250,6 +258,13 @@ triggering step; the build editor assumes the wearer is controlled.
 
 A row with `cooldown: <s>` fires at most once per that many seconds
 (Mi Fu's P3: the shield's trigger cooldown, 60 − 15 s).
+
+`boost: {factor: 1.5, targetHas: [Physical Susceptibility, Staggered,
+Originium Crystals]}` — «if the target already has …, increase the buff to
+1.5 times» (Grizzled Edge). Decided when the row fires, by the target as the
+step met it (the seal the Crush itself shatters still counts, measurements
+#12); the instance keeps the factor until it runs out. The build editor
+does not know the target and shows the plain value.
 
 Two adjustments to stacks and duration:
 

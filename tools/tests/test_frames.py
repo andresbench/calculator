@@ -79,6 +79,19 @@ class HitTimeline(unittest.TestCase):
         self.assertAlmostEqual(record["hits"][1] - record["hits"][0], 1.0, places=2)
         self.assertAlmostEqual(record["seconds"], 2.2, places=2)
 
+    def test_combo_in_sequences(self):
+        # Rossi's combo is two client skills (combo_2, combo_3): the first only
+        # hits; the second lifts — only a target it consumed Arts Infliction
+        # from (#83) — and its perfectly timed press is a branch of its own (#85).
+        first, second = frame_data()["Rossi"]["comboSequences"]
+        self.assertFalse(any(hit.get("status") for hit in first["hits"]))
+        self.assertNotIn("perfect", first)
+        for branch in (second["hits"], second["perfect"]):
+            lifts = [hit for hit in branch if hit.get("status")]
+            self.assertEqual(len(lifts), 1)
+            self.assertTrue(lifts[0]["ifInflicted"])
+        self.assertNotIn("comboSequences", frame_data()["Chen Qianyu"])
+
     def test_hits_are_in_order(self):
         for name, record in frame_data().items():
             for kind, hits in (record.get("skillHits") or {}).items():

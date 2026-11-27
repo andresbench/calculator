@@ -704,6 +704,50 @@
   "Description": "Assign to Manufacturing Cabin to slow Mood Drop of all operators in it by 18%"
  },
  {
+  "_pageName": "Kay",
+  "BaseSkill": "Honey Waffle Break",
+  "Postfix": "β",
+  "Icon": "MFG-manufacture_power_consume.png",
+  "Operator": "Kay",
+  "Facility": "1",
+  "Slot": "2",
+  "Phase": "2",
+  "Description": "Assign to Manufacturing Cabin to slow Mood Drop of all operators in it by 14%"
+ },
+ {
+  "_pageName": "Kay",
+  "BaseSkill": "Honey Waffle Break",
+  "Postfix": "γ",
+  "Icon": "MFG-manufacture_power_consume.png",
+  "Operator": "Kay",
+  "Facility": "1",
+  "Slot": "2",
+  "Phase": "4",
+  "Description": "Assign to Manufacturing Cabin to slow Mood Drop of all operators in it by 18%"
+ },
+ {
+  "_pageName": "Kay",
+  "BaseSkill": "Truly Wild Smithing",
+  "Postfix": "β",
+  "Icon": "MFG-manufacture_efficiency.png",
+  "Operator": "Kay",
+  "Facility": "1",
+  "Slot": "1",
+  "Phase": "1",
+  "Description": "Assign to Manufacturing Cabin to grant weapon EXP material production efficiency +20%"
+ },
+ {
+  "_pageName": "Kay",
+  "BaseSkill": "Truly Wild Smithing",
+  "Postfix": "γ",
+  "Icon": "MFG-manufacture_efficiency.png",
+  "Operator": "Kay",
+  "Facility": "1",
+  "Slot": "1",
+  "Phase": "3",
+  "Description": "Assign to Manufacturing Cabin to grant weapon EXP material production efficiency +30%"
+ },
+ {
   "_pageName": "Laevatain",
   "BaseSkill": "Memory Crucible",
   "Postfix": "β",

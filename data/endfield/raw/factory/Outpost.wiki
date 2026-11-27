@@ -164,12 +164,15 @@ Wuling=
 |-
 | {{I|LC Wuling Battery}} || {{Cur|Wuling Stock Bill|25}} || 1 || {{I|SC Wuling Battery}} || {{Cur|Wuling Stock Bill|54}} || 2 || {{I|SC Wuling Battery}} || {{Cur|Wuling Stock Bill|54}} || 1
 |-
-| {{I|Hetonite Part}} || {{Cur|Wuling Stock Bill|48}} || 3 || {{I|Hetonite Part}} || {{Cur|Wuling Stock Bill|48}} || 3 || {{I|Pyrrolite Part}} || {{Cur|Wuling Stock Bill|70}} || 1
+| {{I|Heavy Xiranite}} || {{Cur|Wuling Stock Bill|27}} || 4 || {{I|Hetonite Part}} || {{Cur|Wuling Stock Bill|48}} || 3 || {{I|Pyrrolite Part}} || {{Cur|Wuling Stock Bill|70}} || 1
 |-
-| {{I|SC Wuling Battery}} || {{Cur|Wuling Stock Bill|54}} || 3 || {{I|Pyrrolite Part}} || {{Cur|Wuling Stock Bill|70}} || 3 || - || - || -
+| {{I|Hetonite Part}} || {{Cur|Wuling Stock Bill|48}} || 4 || {{I|Pyrrolite Part}} || {{Cur|Wuling Stock Bill|70}} || 3 || - || - || -
 |-
-| {{I|Heavy Xiranite}} || {{Cur|Wuling Stock Bill|27}} || 1 || - || - || - || - || - || -
+| {{I|SC Wuling Battery}} || {{Cur|Wuling Stock Bill|54}} || 4 || - || - || - || - || - || -
 |}
+
+
+
 </tabber>
 
 == Navigation ==

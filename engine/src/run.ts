@@ -12,7 +12,7 @@
 import { analyse, type Build } from './build.js';
 import type { Bundle, SkillType } from './bundle.js';
 import { canonicalTerm } from './buffs.js';
-import { activeEffects, effectModifiers } from './effects.js';
+import { activeEffects, effectModifiers, type Effect } from './effects.js';
 import { formatMessage, type Message } from './messages.js';
 import type { RotStep } from './rot.js';
 import {
@@ -24,7 +24,9 @@ import {
   type StaggerModifiers,
   type Target,
   type TeamMember,
+  type EnergyRule,
 } from './simulate.js';
+import { talentGate } from './talents.js';
 import { FALLBACK_TIMINGS } from './timing.js';
 import { EMPTY_SYNERGY } from './triggers.js';
 
@@ -133,10 +135,14 @@ export function simModifiersFor(
 ): Record<string, SimModifiers> {
   const out: Record<string, SimModifiers> = {};
   for (const member of team.values()) {
+    const build = buildOf?.(member.key);
+    // The showcase's talent nodes gate the talents here as on the stat sheet
+    // (`build.ts`): Alesh with his node locked gains no energy from it.
     const active = activeEffects(bundle.effects, {
       operator: member.key,
       elite: member.elite ?? 4,
       potential: potentialOf(member.key),
+      ...(build?.talentNodes ? { talentGate: talentGate(bundle.operators[member.key], build.talentNodes) } : {}),
     });
     const mods = effectModifiers(active);
     const spOnConsume: NonNullable<SimModifiers['spOnConsume']> = [];
@@ -156,7 +162,9 @@ export function simModifiersFor(
         });
       }
     }
+    const energyOn = energyRulesFor(active);
     out[member.key] = {
+      ...(energyOn.length > 0 ? { energyOn } : {}),
       cooldownFlat: mods.cooldownFlat,
       cooldownPct: mods.cooldownPct,
       ultCostPct: mods.ultCostPct,
@@ -165,11 +173,55 @@ export function simModifiersFor(
       reactionEdits: mods.reactionEdits,
       grants: active.flatMap((effect) => effect.grants ?? []),
     };
-    const build = buildOf?.(member.key);
-    const stagger = build ? staggerModifiersFor(bundle, build) : null;
+    const analysis = build ? analyse(build, bundle, { enemyKey: null, tier: 5, staggered: false, crit: false, assume: {} }) : null;
+    const stagger = build ? staggerModifiersFor(bundle, build, analysis) : null;
     if (stagger) out[member.key]!.stagger = stagger;
+    // «Ultimate Gain Efficiency can increase the amount of Ultimate Energy
+    // gained» (wiki, `Ultimate Energy`): gear and set bonuses, static.
+    const ultGain = analysis?.sheet.ultGainEfficiency ?? 0;
+    if (ultGain !== 0) out[member.key]!.ultGain = ultGain;
   }
   return out;
+}
+
+/**
+ * `ult_energy` rows → the simulation's energy rules. A trigger list
+ * (`team_applies:Solidification|team_applies:Originium Crystals`) gives a
+ * rule per alternative; the rows of one effect share its cooldown («This
+ * effect can only trigger once every 3s», Alesh).
+ */
+export function energyRulesFor(active: Effect[]): EnergyRule[] {
+  const rules: EnergyRule[] = [];
+  for (const effect of active) {
+    effect.apply.forEach((apply, index) => {
+      if (apply.stat !== 'ult_energy' || !apply.trigger) return;
+      for (const alternative of apply.trigger.split('|')) {
+        const at = alternative.indexOf(':');
+        const kind = (at < 0 ? alternative : alternative.slice(0, at)).trim();
+        const arg = at < 0 ? null : alternative.slice(at + 1).trim();
+        if (kind !== 'consumes' && kind !== 'applies' && kind !== 'team_applies' && kind !== 'cast') continue;
+        const rule: EnergyRule = {
+          on: kind,
+          energy: apply.value,
+          group: effect.id,
+          row: `${effect.id}#${index}`,
+          source: effect.source.name,
+          ...(apply.ignoreUge ? { ignoreUge: true } : {}),
+          ...(apply.cooldown != null ? { cooldown: apply.cooldown } : {}),
+        };
+        if (kind === 'cast') {
+          if (!arg) continue;
+          rule.skillType = arg as SkillType;
+        } else {
+          if (!arg) continue;
+          rule.term = canonicalTerm(arg);
+          if (apply.skillType) rule.skillType = apply.skillType;
+        }
+        rules.push(rule);
+      }
+    });
+  }
+  return rules;
 }
 
 /**
@@ -178,8 +230,8 @@ export function simModifiersFor(
  * Intensity for Lift and Knock Down, and effect hits with their own Stagger
  * (`extra_hit` with `stagger`).
  */
-export function staggerModifiersFor(bundle: Bundle, build: Build): StaggerModifiers | null {
-  const analysis = analyse(build, bundle, { enemyKey: null, tier: 5, staggered: false, crit: false, assume: {} });
+export function staggerModifiersFor(bundle: Bundle, build: Build, analysed?: ReturnType<typeof analyse>): StaggerModifiers | null {
+  const analysis = analysed !== undefined ? analysed : analyse(build, bundle, { enemyKey: null, tier: 5, staggered: false, crit: false, assume: {} });
   if (!analysis) return null;
   const hits: StaggerModifiers['hits'] = [];
   for (const effect of analysis.effects.active) {

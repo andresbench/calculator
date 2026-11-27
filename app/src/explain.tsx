@@ -76,7 +76,8 @@ export function describeApply(apply: EffectApply): string {
   const stacks = apply.stacks ? t.apply.upTo(apply.stacks.max) : '';
   const duration = apply.duration != null ? t.apply.for(apply.duration) : '';
   const needs = apply.targetHas ? t.apply.needs(apply.targetHas.join(t.apply.or)) : '';
-  return `${amount}${per} ${t.stat[apply.stat] ?? apply.stat}${where ? ` (${where})` : ''}${stacks}${duration}${needs}`;
+  const boost = apply.boost ? t.apply.boost(apply.boost.factor, apply.boost.targetHas.join(t.apply.or)) : '';
+  return `${amount}${per} ${t.stat[apply.stat] ?? apply.stat}${where ? ` (${where})` : ''}${stacks}${duration}${needs}${boost}`;
 }
 
 /**

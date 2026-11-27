@@ -1,0 +1,56 @@
+{{Enemy infobox
+|name = Shroomkrusher Sporeguard
+|image = Shroomkrusher_Sporeguard_sprite.png
+|filename = eny_0161_mushshd
+|cnname = 碾菇先锋
+|tcname = 碾菇先鋒
+|jpname = キノコクラッシャーの先鋒
+|krname = 머쉬룸 크러셔 돌격수
+|spname = Guardiaespora Rompehongos
+|runame = Споростраж Гриболомов
+|type = Landbreakers
+|class = Common
+|attack = 
+|damage = 
+|base = 
+|upgrade = 
+}}
+'''Shroomkrusher Sporeguard''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
+
+{{Enemy description|A spore-affected Landbreaker with erratic behavior. Their shield is now ... complete.}}
+
+==Stats==
+{{Enemy data
+|HP = 166, 1192, 7544, 29700, 71443, 110060
+|ATK = 26, 124, 386, 958, 1442, 1652
+|DEF = 100, 100, 100, 100, 100, 100
+|SHP = 80
+|SR = 6
+|SD = 1
+|SPG = 25
+|AR = 6
+|Weight = 1
+|wphysical = 1
+|wfire = 1.2
+|welectric = 1
+|wice = 1
+|wnature = 0.8
+|waether = 1
+|abilities = *The Shroomkrusher Sporeguard can raise his shield to block the operators' basic attacks.
+|location = *[[Old Dam]]
+*[[Energy Alluvium: Old Dam]]
+|drops = {{I|Shiny Mycelial Mass}}
+|addendum = }}
+
+==Overview==
+
+
+==See Also==
+
+
+==Changelog==
+
+
+==Navigation==
+{{Enemies}}
+[[Category:Common enemies]]

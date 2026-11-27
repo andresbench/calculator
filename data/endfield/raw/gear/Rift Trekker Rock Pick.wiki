@@ -1,0 +1,39 @@
+{{Gear infobox
+|name = Rift Trekker Rock Pick
+|image = Rift_Trekker_Rock_Pick.png
+|filename = item_equip_t4_parts_wuling02_edc_03
+|cnname = 涉渊破岩锥
+|tcname = 涉淵破岩錐
+|jpname = 渡淵破岩錐
+|krname = 심연을 건너는 자 암석 파쇄추
+|spname = Pico de roca de Trotagrietas
+|runame = Скальный молоток «Путник разлома»
+|rarity = 5
+|artifice = yes
+|type = Kit
+|level = 70
+|region = Wuling
+|source = Talosite Exchange
+}}
+'''Rift Trekker Rock Pick''' is a {{gear|5|Kit}}gear item.
+
+{{Item description|Designed by Hongshan Swordmancers and assembled by the AIC. This equipment can improve the wearer's combat capabilities.|The Bureau of Swordmancers designed this special set of equipment for combatants who frequently carry out missions in high threat areas. 
+"I carry entire mountains, to bear the strikes of bright thunder."}}
+
+==Stats==
+{{Gear data
+|defense = +21
+|pstat = Strength
+|pvalue = +43, +47, +51, +55
+|sstat = Battle Skill DMG Bonus
+|svalue = +43.2%, +47.5%, +51.8%, +56.2%
+|tstat = 
+|tvalue = 
+|setname = 
+|seteffect = 
+|recipe = {{I|Wuling Stock Bill|360}} {{I|Pyrrolite Component|50}}
+}}
+
+
+
+{{Gears|state=collapsed}}

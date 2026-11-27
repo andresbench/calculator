@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 4
+|upgrade = 
+|sortId = 4
 }}
 '''Bonekrusher Pyromancer''' is an [[Advanced enemy]] in ''[[Arknights: Endfield]]''.
 

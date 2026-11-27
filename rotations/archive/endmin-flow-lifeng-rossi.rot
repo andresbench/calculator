@@ -1,0 +1,27 @@
+title: E1 without the cycle-2 Lifeng CS (not lit any more)
+team: Argent Flow, Lifeng, Rossi, Endministrator
+priority: Endministrator
+ultimates: charged
+
+cycle 1:
+Lifeng: BS
+Argent Flow: CS
+Argent Flow: BS
+Endministrator: CS
+Endministrator: ULT
+Rossi: CS1 > CS2
+Endministrator: BA > FS
+Lifeng: CS
+Endministrator: BS
+cycle 2:
+Argent Flow: ULT
+Endministrator: BA > FS
+Endministrator: BA > FS
+Lifeng: BS
+Endministrator: WAIT 1.5s
+Argent Flow: CS
+Argent Flow: BS
+Endministrator: CS
+Rossi: CS1 > CS2
+Endministrator: BA > FS
+Endministrator: BS

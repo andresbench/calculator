@@ -1,0 +1,27 @@
+title: C5 Argent Flow / Pogranichnik / Rossi / Endmin
+team: Argent Flow, Pogranichnik, Rossi, Endministrator
+priority: Endministrator
+ultimates: charged
+
+cycle 1:
+Argent Flow: BS
+Argent Flow: CS
+Argent Flow: BS
+Endministrator: CS
+Endministrator: ULT
+Rossi: CS1 > CS2
+Endministrator: BA > FS
+Endministrator: BS
+Pogranichnik: CS
+cycle 2:
+Argent Flow: ULT
+Endministrator: BA > FS
+Endministrator: BA > FS
+Argent Flow: BS
+Argent Flow: CS
+Argent Flow: BS
+Endministrator: CS
+Rossi: CS1 > CS2
+Endministrator: BA > FS
+Endministrator: BS
+Pogranichnik: CS

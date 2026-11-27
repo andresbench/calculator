@@ -5,7 +5,7 @@
 |cnname = 涉渊重甲
 |tcname = 涉淵重甲
 |jpname = 渡淵重防具
-|krname = 절망 중갑
+|krname = 심연을 건너는 자 중갑
 |spname = Armadura pesada de Trotagrietas
 |runame = Тяжелая броня «Путник разлома»
 |rarity = 5

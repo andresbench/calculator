@@ -130,7 +130,7 @@ function stringList(value: unknown): string[] | null {
 function draftStep(raw: unknown): DraftStep | null {
   if (!isRecord(raw) || !text(raw.id) || !text(raw.actor)) return null;
   if (!ACTION_KINDS.includes(raw.kind as ActionKind)) return null;
-  const { seconds, ...rest } = raw;
+  const { seconds, perfect, ...rest } = raw;
   const out: DraftStep = {
     ...rest,
     id: raw.id,
@@ -143,6 +143,7 @@ function draftStep(raw: unknown): DraftStep | null {
     cycle: numberOr(raw.cycle, 1),
   };
   if (isNumber(seconds)) out.seconds = seconds;
+  if (perfect === true) out.perfect = true;
   return out;
 }
 

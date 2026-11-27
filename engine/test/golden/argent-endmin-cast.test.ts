@@ -4,13 +4,13 @@
  *
  * Source — `docs/measurements.md`, #59 and #61 (2026-11-05). The builds are
  * the showcase's of that day, pinned here. Argent Flow: battle skill →
- * combo → Bolt Rush; the Endministrator: combo, then her battle skill after
+ * combo → Bolt Rush; the Endministrator: combo, then their battle skill after
  * the seal had run out (Teo: «the seal expired before I pressed it»). No
- * crits. Her battle skill showed three numbers:
+ * crits. Their battle skill showed three numbers:
  *
  * | hit | game |
  * |---|---|
- * | her own hit | 33,415 |
+ * | their own hit | 33,415 |
  * | Crush SL 2 (×1.2 on Sunderization) | 160,586 |
  * | Sunderization's explosion (2 stacks) | 87,292 |
  *
@@ -77,7 +77,7 @@ describeWithBundle('the Endministrator on a Sunderized target (measurements, #59
     expect(Math.abs(part!.nonCrit / game - 1), `${part!.nonCrit.toFixed(0)} vs ${game}`).toBeLessThanOrEqual(RELATIVE);
   };
 
-  it('her own hit', () => near(/^DMG Multiplier/, 33415));
+  it('their own hit', () => near(/^DMG Multiplier/, 33415));
   it('Crush SL 2 on the mark', () => near(/^Crush SL 2/, 160586));
   it('the explosion of two Sunderization stacks', () => near(/^Sunderization/, 87292));
 });

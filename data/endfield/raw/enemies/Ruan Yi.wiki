@@ -14,7 +14,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 10
+|upgrade = 
+|sortId = 10
 }}
 '''Ruan Yi''' is a [[Boss enemy]] in ''[[Arknights: Endfield]]''.
 

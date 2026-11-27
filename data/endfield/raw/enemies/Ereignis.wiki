@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = }}
+|upgrade = 
+}}
 '''Ereignis''' is a [[Boss enemy]] in ''[[Arknights: Endfield]]''.
 
 {{Enemy description|What is the meaning of progress? What constitutes meaning? What is the nature of life?}}
@@ -41,7 +42,14 @@
 |addendum = }}
 
 ==Overview==
+{{Stub|section}}
+Ereignis, controlled by the [[Mysterious Girl]], serves as the final boss for [[Process: Cold Start]], in which a team composing of {{Character|Endministrator|g=0}}, {{Character|Perlica|g=0}}, {{Character|Laevatain|g=0}} and {{Character|Gilberta|g=0}} are given control. All units in this fight are at Lv.50. 
 
+He has several skills as follows:
+
+The only ways to damage him is by attacking his fist when he slam his fist to the battlefield, and when he is [[Stagger]]ed and expose his core close to the ground. The fight ends immediately followed by a cutscene when he is reduced to approx. 25% (~ 24784) HP.
+
+Since an unknown update, the fight can be skipped at the player's discretion.
 
 ==See Also==
 

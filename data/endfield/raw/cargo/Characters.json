@@ -1,5 +1,41 @@
 [
  {
+  "_pageName": "\"Job Rusher\"",
+  "Chara": "\"Job Rusher\"",
+  "Id": "",
+  "Image": "",
+  "Gender": "",
+  "Race": "?",
+  "Faction": "[[Hongshan]]"
+ },
+ {
+  "_pageName": "\"Loud Speaker\"",
+  "Chara": "\"Loud Speaker\"",
+  "Id": "",
+  "Image": "",
+  "Gender": "",
+  "Race": "?",
+  "Faction": "[[Hongshan]]"
+ },
+ {
+  "_pageName": "\"Speed Dasher\"",
+  "Chara": "\"Speed Dasher\"",
+  "Id": "",
+  "Image": "",
+  "Gender": "",
+  "Race": "?",
+  "Faction": "[[Hongshan]]"
+ },
+ {
+  "_pageName": "\"Witty\"",
+  "Chara": "\"Witty\"",
+  "Id": "",
+  "Image": "",
+  "Gender": "",
+  "Race": "?",
+  "Faction": "[[Hongshan]]"
+ },
+ {
   "_pageName": "Aburrey The Hero",
   "Chara": "Madam Aburrey",
   "Id": "",
@@ -16,6 +52,15 @@
   "Gender": "Female",
   "Race": "?",
   "Faction": "[[HAS]]"
+ },
+ {
+  "_pageName": "Ah Sheng",
+  "Chara": "Ah Sheng",
+  "Id": "",
+  "Image": "",
+  "Gender": "Male",
+  "Race": "",
+  "Faction": ""
  },
  {
   "_pageName": "Ah Tu",
@@ -250,6 +295,15 @@
   "Gender": "Female",
   "Race": "possibly [[Feline]]",
   "Faction": "[[HAS]]"
+ },
+ {
+  "_pageName": "Caden",
+  "Chara": "Caden",
+  "Id": "",
+  "Image": "",
+  "Gender": "Male",
+  "Race": "[[Kuranta]]",
+  "Faction": "[[TGCC]]"
  },
  {
   "_pageName": "Camille/Story",
@@ -504,6 +558,15 @@
   "Faction": "[[UWST]]"
  },
  {
+  "_pageName": "Defoe",
+  "Chara": "Defoe",
+  "Id": "",
+  "Image": "",
+  "Gender": "Male",
+  "Race": "[[Kuranta]]",
+  "Faction": "[[Endfield Industries]]"
+ },
+ {
   "_pageName": "Dirt Rinser",
   "Chara": "Dirt Rinser",
   "Id": "",
@@ -627,6 +690,15 @@
   "Image": "Fraissy.png",
   "Gender": "",
   "Race": "?",
+  "Faction": "[[UWST]]"
+ },
+ {
+  "_pageName": "Frank",
+  "Chara": "Frank",
+  "Id": "",
+  "Image": "",
+  "Gender": "Male",
+  "Race": "",
   "Faction": "[[UWST]]"
  },
  {
@@ -900,15 +972,6 @@
   "Faction": "Valley IV Refugees"
  },
  {
-  "_pageName": "Kay",
-  "Chara": "Kay",
-  "Id": "",
-  "Image": "Kay.png",
-  "Gender": "",
-  "Race": "[[Perro]] ([[Cerberus]])",
-  "Faction": "[[Rhodes Island]]"
- },
- {
   "_pageName": "Kitt",
   "Chara": "Kitt",
   "Id": "",
@@ -987,6 +1050,15 @@
   "Image": "Laskova.png",
   "Gender": "Female",
   "Race": "possibly [[Ursus]]",
+  "Faction": "[[UWST]]"
+ },
+ {
+  "_pageName": "Leon",
+  "Chara": "Frank",
+  "Id": "",
+  "Image": "",
+  "Gender": "Male",
+  "Race": "",
   "Faction": "[[UWST]]"
  },
  {
@@ -1629,6 +1701,15 @@
   "Faction": "[[HAS]]"
  },
  {
+  "_pageName": "Richardson",
+  "Chara": "Richardson",
+  "Id": "",
+  "Image": "",
+  "Gender": "Male",
+  "Race": "",
+  "Faction": "[[Endfield Industries]]"
+ },
+ {
   "_pageName": "Rick",
   "Chara": "Rick",
   "Id": "",
@@ -2041,6 +2122,15 @@
   "Gender": "Male",
   "Race": "?",
   "Faction": "[[HAS]]"
+ },
+ {
+  "_pageName": "Xiao Ran",
+  "Chara": "Xiao Ran",
+  "Id": "",
+  "Image": "",
+  "Gender": "Female",
+  "Race": "",
+  "Faction": ""
  },
  {
   "_pageName": "Xiao Xiang",

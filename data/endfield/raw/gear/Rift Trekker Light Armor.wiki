@@ -5,7 +5,7 @@
 |cnname = 涉渊轻甲
 |tcname = 涉淵輕甲
 |jpname = 渡淵軽防具
-|krname = 절망 경갑
+|krname = 심연을 건너는 자 경갑
 |spname = Armadura ligera de Trotagrietas
 |runame = Легкая броня «Путник разлома»
 |rarity = 5

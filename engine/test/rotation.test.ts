@@ -22,6 +22,7 @@ import {
   FALLBACK_SP,
   FALLBACK_TIMINGS,
   finalStrikeSp,
+  formatRot,
   inflictionElement,
   MAX_STACKS,
   spAt,
@@ -106,6 +107,23 @@ describe('.rot parsing', () => {
     expect(rot.steps[0]!.sequence).toBe(2);
     expect(rot.steps[1]!.optional).toBe(true);
     expect(rot.steps[2]!.uncertain).toBe(true);
+  });
+
+  it('reads `!` as a perfectly timed press, and only where written', () => {
+    const rot = parseRot('Chen Qianyu: CS1 > CS2! > CS2~!', aliases);
+    expect(rot.warnings).toEqual([]);
+    expect(rot.steps.map((step) => step.perfect ?? false)).toEqual([false, true, true]);
+    expect(rot.steps.map((step) => step.sequence)).toEqual([1, 2, 2]);
+    expect(rot.steps[2]!.optional).toBe(true);
+    // Unmarked steps carry no field at all: the default is «not perfect».
+    expect('perfect' in rot.steps[0]!).toBe(false);
+  });
+
+  it('writes `!` back', () => {
+    const rot = parseRot('Chen Qianyu: CS1 > CS2!', aliases);
+    const text = formatRot(rot, (key) => key);
+    expect(text).toContain('CS2!');
+    expect(parseRot(text, aliases).steps.map((step) => step.perfect ?? false)).toEqual([false, true]);
   });
 
   it('keeps an actor change within a line', () => {

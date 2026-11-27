@@ -14,13 +14,20 @@ talents:
       - {condition: Elite 4, seen: "Operator Strength +20.", apply: [{stat: attr, attribute: STR, value: 20}]}
 
   - name: Flash-frozen for Freshness
+    stacking: replaces
+    confidence: inferred
+    evidence: "by the text; the base and the bonus are one effect and share «once every 3s»; the client scales it by UGE (no ignoreUspGainScalar)"
     levels:
       - condition: Elite 1
         seen: "After Solidification or Originium Crystals are applied to a nearby enemy, Alesh gains 3 Ultimate Energy. If the said Solidification is applied by Alesh, he gains an additional 6 Ultimate Energy. This effect can only trigger once every 3s."
-        unmodeled: "ultimate energy from effects cannot be expressed in the vocabulary"
+        apply:
+          - {stat: ult_energy, value: 3, trigger: "team_applies:Solidification|team_applies:Originium Crystals", cooldown: 3, target: self}
+          - {stat: ult_energy, value: 6, trigger: "applies:Solidification", cooldown: 3, target: self}
       - condition: Elite 2
         seen: "After Solidification or Originium Crystals are applied to a nearby enemy, Alesh gains 4 Ultimate Energy. If the said Solidification is applied by Alesh, he gains an additional 8 Ultimate Energy. This effect can only trigger once every 3s."
-        unmodeled: "ultimate energy from effects cannot be expressed in the vocabulary"
+        apply:
+          - {stat: ult_energy, value: 4, trigger: "team_applies:Solidification|team_applies:Originium Crystals", cooldown: 3, target: self}
+          - {stat: ult_energy, value: 8, trigger: "applies:Solidification", cooldown: 3, target: self}
 
   - name: Veteran Angler
     levels:

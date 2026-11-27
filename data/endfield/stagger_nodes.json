@@ -3,7 +3,7 @@
   "source": "client datamine: TableCfg/EnemyAttributeTemplateTable (poiseKnotPctList)",
   "upstream": {
    "url": "https://github.com/rmxlinux/EndfieldData.git",
-   "sha": "d847759f71d4549aba4727b3b0ac1a1ad0e37742"
+   "sha": "887923b9e56e132f2570a25e8c2cf5e971508736"
   },
   "generator": "tools/ef/datamine.py --export-nodes"
  },
@@ -22,6 +22,12 @@
   },
   "Blitzcrash Blightshade": {
    "id": "eny_0120_klbear",
+   "nodes": [
+    0.5
+   ]
+  },
+  "Bolete Prince": {
+   "id": "eny_0159_mushman",
    "nodes": [
     0.5
    ]
@@ -115,6 +121,12 @@
   },
   "Sentinel": {
    "id": "eny_0039_agcanno",
+   "nodes": [
+    0.5
+   ]
+  },
+  "Shroomkrusher Sporeknuckles": {
+   "id": "eny_0160_mushro",
    "nodes": [
     0.5
    ]

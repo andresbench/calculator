@@ -1,0 +1,39 @@
+{{Gear infobox
+|name = Frontiers LITE Gloves
+|image = Frontiers_LITE_Gloves.png
+|filename = item_equip_t4_suit_atb01_hand_05
+|cnname = 拓荒减重护手
+|tcname = 拓荒減重護手
+|jpname = パイオニア軽量プロテクター
+|krname = 개척자 경량 보호 장갑
+|spname = Guantes LIGEROS Fronteras
+|runame = Легкие перчатки «Колонист»
+|rarity = 5
+|artifice = yes
+|type = Gloves
+|level = 70
+|region = Wuling
+|source = Exploring and Gathering
+}}
+'''Frontiers LITE Gloves''' is a {{gear|5|Gloves}}gear item.
+
+{{Item description|Designed by Northmarch Support Hub and assembled by the AIC. This equipment improves the wearer's combat capabilities.|A set of integrated Frontiersmate support handwear for field mobility — Well-balanced and does not wear down your fingers ... Apologies. It is hard to come up with a creative promo slogan for auxiliary products.}}
+
+==Stats==
+{{Gear data
+|defense = +42
+|pstat = Will
+|pvalue = +65, +71, +78, +84
+|sstat = Agility
+|svalue = +43, +47, +51, +55
+|tstat = Ultimate Gain Efficiency
+|tvalue = +20.5%, +22.6%, +24.6%, +26.7%
+|setname = Frontiers
+|seteffect = 3-piece set effect: Wearer's Combo Skill Cooldown Reduction {{Color|+15%|1d}}.
+After the wearer's skill recovers SP, the team gains DMG {{Color|+16%|1d}} for 15s. This effect cannot stack.
+|recipe = {{I|Wuling Stock Bill|360}} {{I|Pyrrolite Component|50}}
+}}
+
+==Set Items==
+{{Gear Set|Frontiers}}
+{{Gears|state=collapsed}}

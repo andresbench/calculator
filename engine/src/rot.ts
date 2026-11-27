@@ -20,8 +20,9 @@
  * ```
  *
  * Actions: `BA` `FS` `FIN` `DIVE` `BS` `CS` `ULT`, with an optional stage
- * number (`BS2`, `CS1`) and the modifiers `~` (optional step) and `?`
- * (questionable, check by hand). Two fillers take time and nothing else:
+ * number (`BS2`, `CS1`) and the modifiers `~` (optional step), `?`
+ * (questionable, check by hand) and `!` (pressed with perfect timing:
+ * Rossi's `CS2!`; without it the press is not perfect). Two fillers take time and nothing else:
  * `DODGE` (a perfect dodge) and `WAIT 2.5s` (a pause of that length). The
  * cycle header also accepts the Russian `цикл`.
  *
@@ -46,6 +47,11 @@ export interface RotStep {
   seconds?: number | null;
   optional: boolean;
   uncertain: boolean;
+  /**
+   * `!` — pressed with perfect timing (Rossi's second combo sequence).
+   * Absent means not: a perfect press is the player's skill, not a given.
+   */
+  perfect?: boolean;
   note: string | null;
   variant: string | null;
   cycle: number;
@@ -78,7 +84,7 @@ export interface Rotation {
   warnings: Message[];
 }
 
-const ACTION_RE = /^(BA|FS|FIN|DIVE|BS|CS|ULT|DODGE)(\d+)?([~?]*)$/i;
+const ACTION_RE = /^(BA|FS|FIN|DIVE|BS|CS|ULT|DODGE)(\d+)?([~?!]*)$/i;
 const WAIT_RE = /^WAIT\s*(\d+(?:\.\d+)?)\s*s?([~?]*)$/i;
 /** An empty team slot in the `team:` line. */
 export const EMPTY_SLOT = '-';
@@ -193,6 +199,7 @@ export function parseRot(text: string, aliases: Map<string, string> = new Map())
         ...(pause ? { seconds: Number(pause[1]) } : {}),
         optional: modifiers.includes('~'),
         uncertain: modifiers.includes('?'),
+        ...(modifiers.includes('!') ? { perfect: true } : {}),
         note,
         variant,
         cycle,
@@ -253,7 +260,7 @@ export function formatRot(rotation: Rotation, nameOf: (key: string) => string): 
       lines.push(`cycle ${cycle}:`);
     }
     const verb = step.kind === 'WAIT' ? `WAIT ${step.seconds ?? 0}s` : `${step.kind}${step.sequence ?? ''}`;
-    const action = `${verb}${step.optional ? '~' : ''}${step.uncertain ? '?' : ''}`;
+    const action = `${verb}${step.optional ? '~' : ''}${step.uncertain ? '?' : ''}${step.perfect ? '!' : ''}`;
     const actor = step.actor ? nameOf(step.actor) : step.actorRaw;
     lines.push(`${actor}: ${action}${step.note ? `   [${step.note}]` : ''}`);
   }
@@ -269,11 +276,11 @@ export function formatRot(rotation: Rotation, nameOf: (key: string) => string): 
  * against.
  *
  * **A name can be ambiguous, and it is resolved the same way everywhere.**
- * The wiki has two Endministrators, male and female, with the same name —
+ * The wiki has two Endministrator variants, male and female, with the same name —
  * only the key differs. Two paths through this map used to disagree: the
  * name overwrote itself (the last one won), while an alias from
  * `aliases.yaml` looked the name up and took the first match. So the same
- * operator, run through `formatRot` and parsed back, changed gender.
+ * operator, run through `formatRot` and parsed back, switched variant.
  *
  * Now there is one order: an exact key beats a name, and among equal names
  * the first by sorted key wins — so the choice does not depend on the

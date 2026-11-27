@@ -1,0 +1,25 @@
+{{Facility infobox
+|name = Forge of Equilibrium
+|filename = item_port_magic_balancer_1
+|images = Forge_of_Equilibrium.png
+|cnname = 平衡炉
+|tcname = 平衡爐
+|jpname = 均衡炉
+|krname = 균형로
+|spname = Forja de Equilibrio
+|runame = Равновесная кузница
+|type = Facilities
+|rarity = 4
+|power = }}
+'''Forge of Equilibrium''' is an [[AIC]] [[Facilities|facility]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|A facility that can combine Luminous and Turbid forms of a material to create a novel, equilibrated form.|A facility for the process of harmonization. After a material is sorted into its luminous (L) and turbid (T) forms, they can be recombined to create something novel and open up additional possibilities for material scientists.}}
+==Usage==
+
+==Acquisition==
+Construction: Requires Specified Wuling AIC Plan Tech
+{{RecipeTable|product=Forge of Equilibrium}}
+
+==Navigation==
+{{Facilities}}
+[[Category:Facilities]]

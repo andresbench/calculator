@@ -638,6 +638,150 @@
    ],
    "type": "Kit"
   },
+  "AIC Fieldwork Mecha-Armor": {
+   "artifice": true,
+   "defense": 48,
+   "key": "AIC Fieldwork Mecha-Armor",
+   "level": 60,
+   "manufacturer": null,
+   "name": "AIC Fieldwork Mecha-Armor",
+   "page": "AIC Fieldwork Mecha-Armor",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "AIC Fieldwork",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Main Attribute",
+     "values": [
+      74.0,
+      81.0,
+      88.0,
+      96.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Secondary Attribute",
+     "values": [
+      49.0,
+      53.0,
+      58.0,
+      63.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "tertiary",
+     "stat": "Critical Rate",
+     "values": [
+      0.044,
+      0.049,
+      0.053,
+      0.058
+     ]
+    }
+   ],
+   "type": "Armor"
+  },
+  "AIC Fieldwork Mecha-Gloves": {
+   "artifice": true,
+   "defense": 36,
+   "key": "AIC Fieldwork Mecha-Gloves",
+   "level": 60,
+   "manufacturer": null,
+   "name": "AIC Fieldwork Mecha-Gloves",
+   "page": "AIC Fieldwork Mecha-Gloves",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "AIC Fieldwork",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Main Attribute",
+     "values": [
+      55.0,
+      60.0,
+      66.0,
+      71.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Secondary Attribute",
+     "values": [
+      37.0,
+      40.0,
+      44.0,
+      48.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "tertiary",
+     "stat": "Critical Rate",
+     "values": [
+      0.074,
+      0.081,
+      0.088,
+      0.096
+     ]
+    }
+   ],
+   "type": "Gloves"
+  },
+  "AIC Fieldwork Mecha-Slab": {
+   "artifice": true,
+   "defense": 18,
+   "key": "AIC Fieldwork Mecha-Slab",
+   "level": 60,
+   "manufacturer": null,
+   "name": "AIC Fieldwork Mecha-Slab",
+   "page": "AIC Fieldwork Mecha-Slab",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "AIC Fieldwork",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Main Attribute",
+     "values": [
+      27.0,
+      29.0,
+      32.0,
+      35.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Secondary Attribute",
+     "values": [
+      18.0,
+      19.0,
+      21.0,
+      23.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "tertiary",
+     "stat": "Critical Rate",
+     "values": [
+      0.088,
+      0.097,
+      0.106,
+      0.115
+     ]
+    }
+   ],
+   "type": "Kit"
+  },
   "AIC Fieldwork Medic Armor": {
    "artifice": true,
    "defense": 48,
@@ -3533,6 +3677,54 @@
    ],
    "type": "Gloves"
   },
+  "Eternal Xiranite HVY Gauntlets": {
+   "artifice": true,
+   "defense": 42,
+   "key": "Eternal Xiranite HVY Gauntlets",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Eternal Xiranite HVY Gauntlets",
+   "page": "Eternal Xiranite HVY Gauntlets",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "Eternal Xiranite",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Will",
+     "values": [
+      65.0,
+      71.0,
+      78.0,
+      84.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Strength",
+     "values": [
+      43.0,
+      47.0,
+      51.0,
+      55.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "tertiary",
+     "stat": "Ultimate Gain Efficiency",
+     "values": [
+      0.205,
+      0.226,
+      0.246,
+      0.267
+     ]
+    }
+   ],
+   "type": "Gloves"
+  },
   "Eternal Xiranite Hands": {
    "artifice": true,
    "defense": 42,
@@ -4375,6 +4567,102 @@
    ],
    "type": "Kit"
   },
+  "Frontiers Composite RHA": {
+   "artifice": true,
+   "defense": 21,
+   "key": "Frontiers Composite RHA",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Frontiers Composite RHA",
+   "page": "Frontiers Composite RHA",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "Frontiers",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Agility",
+     "values": [
+      32.0,
+      35.0,
+      38.0,
+      41.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Strength",
+     "values": [
+      21.0,
+      23.0,
+      25.0,
+      27.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "tertiary",
+     "stat": "Secondary Attribute",
+     "values": [
+      0.207,
+      0.228,
+      0.248,
+      0.269
+     ]
+    }
+   ],
+   "type": "Kit"
+  },
+  "Frontiers Compressed Slab": {
+   "artifice": true,
+   "defense": 21,
+   "key": "Frontiers Compressed Slab",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Frontiers Compressed Slab",
+   "page": "Frontiers Compressed Slab",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "Frontiers",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Will",
+     "values": [
+      32.0,
+      35.0,
+      38.0,
+      41.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Agility",
+     "values": [
+      21.0,
+      23.0,
+      25.0,
+      27.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "tertiary",
+     "stat": "Arts Intensity",
+     "values": [
+      41.4,
+      45.5,
+      49.7,
+      53.8
+     ]
+    }
+   ],
+   "type": "Kit"
+  },
   "Frontiers Extra O2 Tube": {
    "artifice": true,
    "defense": 21,
@@ -4535,6 +4823,198 @@
      "is_percent": false,
      "slot": "primary",
      "stat": "Intellect",
+     "values": [
+      65.0,
+      71.0,
+      78.0,
+      84.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Agility",
+     "values": [
+      43.0,
+      47.0,
+      51.0,
+      55.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "tertiary",
+     "stat": "Ultimate Gain Efficiency",
+     "values": [
+      0.205,
+      0.226,
+      0.246,
+      0.267
+     ]
+    }
+   ],
+   "type": "Gloves"
+  },
+  "Frontiers HVY Gauntlets": {
+   "artifice": true,
+   "defense": 42,
+   "key": "Frontiers HVY Gauntlets",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Frontiers HVY Gauntlets",
+   "page": "Frontiers HVY Gauntlets",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "Frontiers",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Agility",
+     "values": [
+      65.0,
+      71.0,
+      78.0,
+      84.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Strength",
+     "values": [
+      43.0,
+      47.0,
+      51.0,
+      55.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "tertiary",
+     "stat": "Ultimate Gain Efficiency",
+     "values": [
+      0.205,
+      0.226,
+      0.246,
+      0.267
+     ]
+    }
+   ],
+   "type": "Gloves"
+  },
+  "Frontiers HVY Steel Plate": {
+   "artifice": true,
+   "defense": 56,
+   "key": "Frontiers HVY Steel Plate",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Frontiers HVY Steel Plate",
+   "page": "Frontiers HVY Steel Plate",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "Frontiers",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Agility",
+     "values": [
+      87.0,
+      95.0,
+      104.0,
+      113.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Strength",
+     "values": [
+      58.0,
+      63.0,
+      69.0,
+      75.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "tertiary",
+     "stat": "Ultimate Gain Efficiency",
+     "values": [
+      0.123,
+      0.136,
+      0.148,
+      0.16
+     ]
+    }
+   ],
+   "type": "Armor"
+  },
+  "Frontiers LITE Armor": {
+   "artifice": true,
+   "defense": 56,
+   "key": "Frontiers LITE Armor",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Frontiers LITE Armor",
+   "page": "Frontiers LITE Armor",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "Frontiers",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Will",
+     "values": [
+      87.0,
+      95.0,
+      104.0,
+      113.0
+     ]
+    },
+    {
+     "is_percent": false,
+     "slot": "secondary",
+     "stat": "Agility",
+     "values": [
+      58.0,
+      63.0,
+      69.0,
+      75.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "tertiary",
+     "stat": "Ultimate Gain Efficiency",
+     "values": [
+      0.123,
+      0.136,
+      0.148,
+      0.16
+     ]
+    }
+   ],
+   "type": "Armor"
+  },
+  "Frontiers LITE Gloves": {
+   "artifice": true,
+   "defense": 42,
+   "key": "Frontiers LITE Gloves",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Frontiers LITE Gloves",
+   "page": "Frontiers LITE Gloves",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": "Frontiers",
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Will",
      "values": [
       65.0,
       71.0,
@@ -9362,6 +9842,80 @@
    ],
    "type": "Gloves"
   },
+  "Rift Trekker HVY Gauntlets": {
+   "artifice": true,
+   "defense": 42,
+   "key": "Rift Trekker HVY Gauntlets",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Rift Trekker HVY Gauntlets",
+   "page": "Rift Trekker HVY Gauntlets",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": null,
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Agility",
+     "values": [
+      86.0,
+      94.0,
+      103.0,
+      111.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "secondary",
+     "stat": "Heat & Nature DMG",
+     "values": [
+      0.2,
+      0.22,
+      0.24,
+      0.26
+     ]
+    }
+   ],
+   "type": "Gloves"
+  },
+  "Rift Trekker HVY Plate": {
+   "artifice": true,
+   "defense": 56,
+   "key": "Rift Trekker HVY Plate",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Rift Trekker HVY Plate",
+   "page": "Rift Trekker HVY Plate",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": null,
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Strength",
+     "values": [
+      115.0,
+      126.0,
+      138.0,
+      149.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "secondary",
+     "stat": "Cryo & Electric DMG",
+     "values": [
+      0.12,
+      0.132,
+      0.144,
+      0.156
+     ]
+    }
+   ],
+   "type": "Armor"
+  },
   "Rift Trekker Hands": {
    "artifice": true,
    "defense": 42,
@@ -9436,6 +9990,80 @@
    ],
    "type": "Armor"
   },
+  "Rift Trekker LITE Armor": {
+   "artifice": true,
+   "defense": 56,
+   "key": "Rift Trekker LITE Armor",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Rift Trekker LITE Armor",
+   "page": "Rift Trekker LITE Armor",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": null,
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Will",
+     "values": [
+      115.0,
+      126.0,
+      138.0,
+      149.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "secondary",
+     "stat": "Ultimate DMG Bonus",
+     "values": [
+      0.27,
+      0.297,
+      0.324,
+      0.351
+     ]
+    }
+   ],
+   "type": "Armor"
+  },
+  "Rift Trekker LITE Wraps": {
+   "artifice": true,
+   "defense": 42,
+   "key": "Rift Trekker LITE Wraps",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Rift Trekker LITE Wraps",
+   "page": "Rift Trekker LITE Wraps",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": null,
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Intellect",
+     "values": [
+      86.0,
+      94.0,
+      103.0,
+      111.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "secondary",
+     "stat": "Combo Skill DMG Bonus",
+     "values": [
+      0.36,
+      0.396,
+      0.432,
+      0.468
+     ]
+    }
+   ],
+   "type": "Gloves"
+  },
   "Rift Trekker Light Armor": {
    "artifice": true,
    "defense": 56,
@@ -9509,6 +10137,43 @@
     }
    ],
    "type": "Armor"
+  },
+  "Rift Trekker Rock Pick": {
+   "artifice": true,
+   "defense": 21,
+   "key": "Rift Trekker Rock Pick",
+   "level": 70,
+   "manufacturer": null,
+   "name": "Rift Trekker Rock Pick",
+   "page": "Rift Trekker Rock Pick",
+   "rarity": 5,
+   "region": "Wuling",
+   "set": null,
+   "stats": [
+    {
+     "is_percent": false,
+     "slot": "primary",
+     "stat": "Strength",
+     "values": [
+      43.0,
+      47.0,
+      51.0,
+      55.0
+     ]
+    },
+    {
+     "is_percent": true,
+     "slot": "secondary",
+     "stat": "Battle Skill DMG Bonus",
+     "values": [
+      0.432,
+      0.475,
+      0.518,
+      0.562
+     ]
+    }
+   ],
+   "type": "Kit"
   },
   "Rift Trekker Silver Blade": {
    "artifice": true,
@@ -11918,7 +12583,7 @@
   "AIC Fieldwork": {
    "conflict": true,
    "effect_known": true,
-   "effect_source": "item pages (18)",
+   "effect_source": "item pages (21)",
    "level": 60,
    "manufacturer": "[[Endfield Industries]]",
    "name": "AIC Fieldwork",
@@ -12010,7 +12675,7 @@
   "Eternal Xiranite": {
    "conflict": true,
    "effect_known": true,
-   "effect_source": "item pages (17)",
+   "effect_source": "item pages (18)",
    "level": 70,
    "manufacturer": "[[Hongshan Swordmancers]]",
    "name": "Eternal Xiranite",

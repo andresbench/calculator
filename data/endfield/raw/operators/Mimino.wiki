@@ -1,0 +1,81 @@
+{{Upcoming}}
+{{Operator infobox
+|name = Mimino
+|rarity = 5
+|class = Supporter
+|weapon = Handcannon
+|element = Physical
+|faction = United Workers' Syndicates of Talos II
+|tags = Protect, Vulnerable, Amp
+|main = 
+|sub = 
+|starting = 
+|headhunting = welfare
+|welfare = [[Workers' Guards: Roll Call]] (Login Reward)
+|quote = 
+|image = Mimino Splash Art.png
+|filename = 
+|cnname = 
+|tcname = 
+|jpname = 
+|krname =
+|spname =
+|runame = 
+|fullname = 
+|fileno = 
+|theme = 
+|illustrator = 
+|jpcv = Hana Hishikawa
+|cncv = Chen Zhang
+|encv = Elizaveta Sheikh
+|krcv = Kim Ye-ryeong
+|gender = Female
+|authentication = United Workers' Syndicates of Talos II
+|birthdate = 
+|race = Feline
+|infection = 
+|strength = 
+|tactical = 
+|skill = 
+|originium = 
+|exp1 = 
+|exp1d = 
+|exp2 = 
+|exp2d =
+|hb1 = 
+|hb1d = 
+|hb2 = 
+|hb2d = 
+|prefer = 
+|matskill = Star of Tomorrow
+|matstats = 
+}}
+
+'''Mimino''' is a Physical supporter. She can throw a portable device and detonate it with her battle skill or combo skill. Detonating the device applies Vulnerability and creates a buff zone on the ground.
+
+==Profile==
+"Did someone call for heavy artillery?! Ah... Okay. Maybe I misheard it."
+
+Mimino was born in Valley IV and grew up listening to stories about the Endministrator. She later moved to Simonch with her parents, where she became a top student with excellent grades and conduct. She soon joined the Workers' Guards and became one of their youngest elites.
+
+Although Mimino was not selected during her practical training before heading to the Northern Front, she did not give up on herself. Instead, she proactively requested to return to Valley IV to participate in and assist with the internship work at Endfield. Mimino is a warrior and activity organizer with great potential. As long as everyone can tolerate her simple, somewhat stubborn personality and her overly serious approach to doing things, she will be a good companion.
+
+Though she's still young and has yet to accomplish anything truly great, she knows that one day, history will turn into a legend, and all she hopes is to carve her name into its pages — for those who did not survive and for those who long to survive.
+
+"Mat' Gorodov, I have taken another step to completing your grand enterprise!"
+
+==Stats==
+
+==Combat Skills==
+
+==Talents==
+
+==Base Skills==
+
+==Changelog==
+{{Changelog|
+* '''[[Meeting You in the World o'Shrooms]]''' introduced.
+}}
+
+==Navigation==
+{{Operators_nav}}

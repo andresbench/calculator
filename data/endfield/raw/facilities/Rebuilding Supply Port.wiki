@@ -1,0 +1,25 @@
+{{Facility infobox
+|name = Rebuilding Supply Port
+|filename = item_port_wonder_supply_port_1
+|images = Rebuilding_Supply_Port.png
+|cnname = 重建供应端口
+|tcname = 重建供應接口
+|jpname = 再建用供給口
+|krname = 재건 공급 포트
+|spname = Puerto de Suministro de reconstrucción
+|runame = Восстановительный порт снабжения
+|type = Facilities
+|rarity = 4
+|power = }}
+'''Rebuilding Supply Port''' is an [[AIC]] [[Facilities|facility]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|A supply port for the North Wuling Exclusion Zone (NWEZ) Rebuilding project. Input the required rebuilding materials into this port to automatically raise project progression.|A special supply port for transporting special cuprium-packaged (CuPKG) items. It is safe and easy to use.}}
+==Usage==
+
+==Acquisition==
+Construction: Requires Specified Wuling AIC Plan Tech
+{{RecipeTable|product=Rebuilding Supply Port}}
+
+==Navigation==
+{{Facilities}}
+[[Category:Facilities]]

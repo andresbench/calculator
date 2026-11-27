@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 10
+|upgrade = 
+|sortId = 10
 }}
 '''Hazefyre Tuskbeast''' is a [[Common enemy]] in ''[[Arknights: Endfield]]''.
 

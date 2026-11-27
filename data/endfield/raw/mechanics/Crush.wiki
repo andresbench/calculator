@@ -39,7 +39,7 @@ Some skills such as {{Icon|Mi Fu icon|[[Mi Fu]]'s}} {{Color|World Splitter|7}} d
 == Calculations ==
 ===Physical DMG Instance/Crush DMG Instance===
 {{Main|Damage calculation}}
-Some operator combat skills are able to deal increased Crush DMG under certain conditions. This stacks <u>multiplicatively</u> with the base Crush DMG and with other damage multipliers.
+Some operator abilities increase the Crush damage dealt. These bonuses stacks <u>multiplicatively</u> with other abilities, with the base Crush DMG, and with other damage multipliers.
 {{Operator table
 |content =
 {{Operator table row
@@ -53,12 +53,45 @@ Some operator combat skills are able to deal increased Crush DMG under certain c
 <b>COMBO TRIGGER:</b> When an enemy reaches 4 stacks of {{G|Vulnerable|Vulnerability}}. <br /><b>SKILL DESCRIPTION:</b> Swings the wok at the enemy to deal massive {{Color|Physical DMG|1}} and {{G|Crush|Crush}}. This {{G|Crush|Crush}} also deals more DMG.
 }}
 }}
+{{Operator table row
+| name = Argent Flow
+| content =
+{{Operator table row/Combat skill
+| icon = Argent Flow Talent 1 icon
+| name = Zenith of Voltmancy
+| type = Talent
+| content = 
+{{Icon|Elite 1|text=false}}: When Argent Flow applies {{G|Electrification|Electrification}}, this {{G|Electrification|Electrification}} also increases all types of DMG Taken of the target for the same duration, and he also applies {{Color|Sunderization|7}} stack(s) on the target, the number of stacks is equal to the {{G|Electrification|Electrification}} {{G|Status Level|Status Level}} and maxes out at 12. {{Color|Sunderization|7}} lasts for 60s.
+When dealing {{G|Crush|Crush DMG}} to a target with {{Color|Sunderization|7}}, this {{G|Crush|Crush DMG}} is increased to {{Color|1.2|1d}} times the original and detonates all {{Color|Sunderization|7}} stacks. The explosion deals {{Color|[Number of Sunderization stacks × 220% ATK]|1d}} of {{Color|Electric DMG|6}} to the target and 40% of that DMG to other enemies near the said target.
+{{Color|When the explosion DMG of Sunderization is dealt to another enemy with Sunderization, it also detonates all Sunderization stacks of that enemy.|9}}<hr>
+{{Icon|Elite 2|text=false}}:  When Argent Flow applies {{G|Electrification|Electrification}}, this {{G|Electrification|Electrification}} also increases all types of DMG Taken of the target for the same duration, and he also applies {{Color|Sunderization|7}} stack(s) on the target, the number of stacks is equal to the {{G|Electrification|Electrification}} {{G|Status Level|Status Level}} and maxes out at 12. {{Color|Sunderization|7}} lasts for 60s.
+When dealing {{G|Crush|Crush DMG}} to a target with {{Color|Sunderization|7}}, this {{G|Crush|Crush DMG}} is increased to {{Color|1.2|1d}} times the original and detonates all {{Color|Sunderization|7}} stacks. The explosion deals {{Color|[Number of Sunderization stacks × 330% ATK]|1d}} of {{Color|Electric DMG|6}} to the target and 40% of that DMG to other enemies near the said target.
+{{Color|When the explosion DMG of Sunderization is dealt to another enemy with Sunderization, it also detonates all Sunderization stacks of that enemy.|9}}
+}}
+{{Operator table row/Combat skill
+| icon = Potential 3
+| name = Wildswept Storm
+| content = 
+Talent {{Color|Zenith of Voltmancy|7}} improved: When applying {{G|Crush|Crush}} to a target with {{Color|Sunderization|7}}, the DMG dealt by this {{G|Crush|Crush}} is increased to {{Color|1.4|1d}} times the original. Proportion of {{Color|Sunderization|7}} explosion DMG dealt to other enemies near the target is increased to {{Color|50%|1d}}.
+}}
+}}
 }}
 ==Crush Sources==
 {{Patch-dependent}}
 {{Operator table
 |header = Source
 |content =
+{{Operator table row
+|name = Argent Flow
+|content = 
+{{Operator table row/Combat skill
+|icon = Ult-Argentflow
+|name = Heavens Sundered
+|type = Ultimate
+|content = 
+<b>SKILL DESCRIPTION:</b> Argent Flow mounts Nuli and charges with his lance, dealing continuous {{Color|Electric DMG|6}} to targets in front of him while impaling and carrying weak enemies before him throughout the charge. After the charge ends, Argent Flow leaps into the air and unleashes a Cleansing Cleave at the ground. The slash deals {{Color|Electric DMG|6}} and applies 1 stack of {{G|Electric Infliction|Electric Infliction}}. Argent Flow then pierces the ground with his lance, applying {{G|Crush|Crush}} and dealing {{Color|Electric DMG|6}} to enemies within a large area.<br />{{Color|If Argent Flow's ultimate charges into a non-weak enemy (that cannot be impaled and pushed), his charge will end early.|9}}
+}}
+}}
 {{Operator table row
 |name = Da Pan
 |content = 

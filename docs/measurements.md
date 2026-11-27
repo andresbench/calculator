@@ -74,6 +74,8 @@ Ordered by how many of the calculator's numbers depend on the answer.
 | 55 | Laevatain's Melting Flame | Laevatain | the stack counter |
 | 56 | Laevatain's battle skill inside her ultimate | Laevatain | inflictions after the cast |
 | 58 | Typhoeus's Signs: how many a Power Shot gives | Typhoeus | the Sign counter |
+| 76 | Eminent Repute: Brutality on the Crush that consumed the stacks | the Endministrator's signature | two battle skills in a row, each hit against itself |
+| 77 | Estella's P5: whose Solidification pays 5 energy | Estella's ultimate energy, rotations with Alesh and Yvonne | Estella's gauge, Alesh's battle skill after hers; her battle skill on Nature |
 
 Leftovers of closed items — at the end of this part.
 
@@ -211,7 +213,7 @@ is the **Final Strike** again (SEQ 5 numbers and +20 SP), not the first
 hit. The chain remembers where it was cut. A long pause (~3.5 s of
 running) resets it. Open: a short move (by the player's experience, it
 does not reset), the time limit, another operator's battle skill. The
-attack after her own battle skill started 37 client frames in — later
+attack after their own battle skill started 37 client frames in — later
 than its `exclusiveFrame` (28).
 
 **Dash — 2026-11-05, `inferred`.** A dash on the Final Strike's wind-up
@@ -543,6 +545,66 @@ the counter before and after.
 
 **Prediction.** a) +2; b) +1; c) +1.
 
+## 76. Eminent Repute: does Brutality reach the Crush that consumed the stacks — `open`
+
+«After the wielder consumes Vulnerability stack(s), the wielder gains ATK
++[X % + Y % × Stacks Consumed]…». Only an analogue is measured — `Sundering
+Steel`: a weapon buff «after a status» acts on the very Crush that raised it
+(#30); for `Eminent Repute` that is «by analogy». The condition here is
+«after consuming», and a Crush both eats the stacks and is a status itself;
+the client does not show the order inside. The engine gives Brutality to the
+Crush of the same cast but not to the battle skill's own hit.
+
+**Question.** a) Is the Crush that consumed the stacks already counted with
+the buff? b) Does the battle skill's own hit get it?
+
+**How to close.** A signature weapon is needed. The Endministrator with
+`Eminent Repute`, gear without stacking buffs, Rhodagn out of stagger. Two
+Vulnerable stacks from Chen, the Endministrator's battle skill — the Crush
+and own-hit numbers (run 1); two more stacks and a second battle skill
+before the 20 s are up — the same numbers (run 2). Two ratios: Crush 2 /
+Crush 1 and own hit 2 / own hit 1.
+
+**Prediction.** Crush 2 / Crush 1 = 1 (in run 1 the Crush already carried
+the buff); own hit 2 / own hit 1 = f = (ATK with the buff) / (ATK without
+it) > 1 (in run 1 the own hit did not carry it).
+
+## 77. Estella's Survival is a Win: whose Solidification pays 5 energy — `open`
+
+P5: «After applying Solidification to an enemy, Estella gains 5 Ultimate
+Energy. Effect can only trigger once every 1s.» It reads as (a) only her own
+Solidification or (b) any. Estella forces no Solidification herself (her
+battle skill puts a Cryo Infliction); hers is the natural reaction, her
+Cryo onto a Nature Infliction.
+
+Client `inferred` (pin `887923b`, `buff_chr_0021_whiten_potential_5*.json`):
+Estella's buff is an aura on enemies (`AuraAction`, `factionTarget` 1 — read
+as «enemies» by the neighbouring auras), the listener on the target
+(`abilityEvent` 9) checks the tag for Solidification (the same one as
+Alesh's Solidification branch), a 1 s timer and pays 5 energy to the aura's
+source, `ignoreUspGainScalar: false`; there is no check of who applied it in
+the chain. That is an argument for (b), not a proof: the meaning of
+`abilityEvent` 9 is not decoded, and if it already says «the aura's owner
+applied», no check is needed.
+
+Engine: `team_applies:Solidification` — any pays, a 1 s cooldown, UGE
+scales it (`estella.yaml`, `inferred`). Alesh's and Yvonne's battle skills
+force Solidification every time, so in a rotation the difference is 5
+energy per such cast.
+
+**Questions.** a) Does P5 pay on an ally's Solidification? b) On her own
+natural one — Estella's Cryo onto Nature?
+
+**How to close.** Estella with P5, Alesh (or Yvonne), the ultimate not
+charged, no UGE items on Estella. Run 1: Estella's battle skill (Cryo), then
+Alesh's battle skill — Estella's gauge before and after Alesh's battle
+skill. Run 2: Fluorite's battle skill (Nature), then Estella's battle skill
+— the gauge before and after. A battle skill gives everyone 6.5 per 100 SP;
+Alesh's returns SP per stack, so its part is smaller by up to ~1.
+
+**Prediction.** (b): both runs ≈ 11.5 (6.5 + 5). If (a) holds, run 1 ≈ 6.5;
+if the natural one does not pay either, run 2 ≈ 6.5.
+
 ## Leftovers of closed items
 
 The main question has an answer, these remain. Measure when a clean frame
@@ -576,8 +638,11 @@ turns up.
   cancels in the ratio but is not resolved.
 * **#24 — stagger as a condition** for `Grizzled Edge`'s ×1.5 is not
   measured on its own (`inferred` from the text): the ×1.5 is decided when
-  Crush is applied, so it needs her Crush on a staggered target; the same
-  clause with crystals is confirmed (#12).
+  Crush is applied, so it needs the Endministrator's Crush on a staggered
+  target. Crystals are confirmed (#12), and so is Physical Susceptibility
+  (2026-11-26: Lifeng's battle skill on a clean target, Chen's battle skill,
+  the Endministrator's Crush on 2 stacks with no seal — the screen read
+  Physical DMG Bonus **92.8 %** = 74.8 + 6 × 2 × 1.5).
 * **#45 — the Endministrator's finisher** is 0.15 % below the engine
   (102,967 vs 103,118) with no buffs up (checked on screen); not explained.
 * **#30 — `Eminent Repute`** ("consumes Vulnerability → ATK +…") on its own
@@ -732,6 +797,28 @@ A term matches **by family**, not by name: `Combative: Anthem of Cinder`
 raised `Combative: Virtuous Gain`. Test:
 `tools/tests/test_weapon_columns.py`.
 
+**Swords on the Endministrator, 2026-11-25** — the weapon card and the stat
+screen with it, out of combat; the build as in #24. `Lupine Scarlet`
+(9 / 9 / 4): ATK 5272, Agility 635, Strength 307, Arts Intensity 60, crit
+24.5 %, Physical 74.8 % — the engine 5272.0 / 635.8 / 307.7 / 60.9 /
+24.5 % / 74.7 %. `Never Rest` (7 / 7 / 4): ATK 4498, Will 223, Agility
+479, Physical 100.4 % — the engine 4498.2 / 223.2 / 479.8 / 100.3 %.
+`Glorious Memory`, rank 5 (9 / 9 / 8 — the effect's cap 3 + 5): ATK 4835 —
+the engine 4835.1. `Thermite Cutter` (9 / 9 / 4): ATK 5286, Will 263 — the
+engine 5286.5 / 263.2. `Sundering Steel` (6 / 4 / 5, the same screen as in
+#30): ATK 3765 — the engine 3765.7. The screen drops the fraction; Physical is 0.1 % above the sum because the wiki
+rounds item stats to 0.1 %. Test: `golden/stat-screens.test.ts`.
+
+**Swords without an essence, 2026-11-25** — the cards of eight swords
+(`Farsight`, `White Night Nova`, `Complexed Industry`, `OBJ Edge of
+Lightness`, `Aspirant`, `Twelve Questions`, `Dessert Moment`, `Prominent
+Edge`): every number matched the data at the level the game draws. **The
+named effect without an essence sits at the rank** (cap − 3), which is
+`cost + rank` at `cost = 0` — eight swords and `Valiant`. Stats without an
+essence grow with breakthroughs (`inferred`): with none both lines are at
+1, after the first `Prominent Edge` has 2 and 1, `Valiant` at level 90 has
+3 and 3.
+
 **Set texts are as on the item pages.** For six sets the set page
 disagrees with the item pages; the in-game set screen repeats the item
 pages word for word (`AIC Fieldwork`, `Eternal Xiranite`, `Pulser Labs`,
@@ -826,7 +913,11 @@ broken: Physical DMG Bonus **150.4 % = 74.8 + 57.6 + 18.0**, where 18.0 is
 `Grizzled Edge` 6 % × 2 stacks × **1.5** for crystals on the target.
 Physical DMG Dealt and Physical DMG Bonus are one additive group.
 
-Test: `golden/endmin-ultimate.test.ts`.
+Test: `golden/endmin-ultimate.test.ts`. On the track the ×1.5 is decided by
+the target at the moment of the Crush and kept until the buff runs out
+(since 2026-11-25): test `golden/grizzled-boost.test.ts`; Physical
+Susceptibility (92.8 %) and Staggered (180.4 %) are confirmed on the
+screen — #24.
 
 ## 13. The Crush ladder — `confirmed` 2026-09-06
 
@@ -907,7 +998,7 @@ attacks too — both to be fixed.
 Endministrator with `Lupine Scarlet` and three `MI Security` pieces,
 Rhodagn. One critting basic hit — +1 to each buff (stat screen: ATK +5 %
 of base, Physical and Heat +1.6 %). A battle skill on a target with two
-Vulnerable stacks, both numbers critting (her own hit 21,980, Crush
+Vulnerable stacks, both numbers critting (their own hit 21,980, Crush
 12,689) — +2 to each. **A stack per critting hit, and a status's instant
 hit (Crush) counts too.** DoT does not crit (client) and gives no stacks.
 
@@ -924,9 +1015,9 @@ ATK: stacks × 330 % × (1 + Electric) × (1 + DMG Taken) × (1 + 0.6 % × AI)
 — 87,313 against 87,292. Open: whether two Bolt Rushes add stacks,
 potentials.
 
-## 61. The Endministrator's battle skill after her combo, with Argent Flow — `confirmed` 2026-11-05
+## 61. The Endministrator's battle skill after their combo, with Argent Flow — `confirmed` 2026-11-05
 
-Her battle skill on Argent's marked target after the seal had run out: her
+Their battle skill on Argent's marked target after the seal had run out: their
 own hit 33,415, Crush SL 2 160,586, the explosion 87,292 — the engine
 33,408 / 160,584 / 87,264. Physical = the screen + `Grand Vision` +57.6 % +
 `Grizzled Edge` 6 % × 2. Rules: an expired effect on the target does not
@@ -961,6 +1052,229 @@ Lifeng's combo, then nothing pressed: the team's Link icon goes away on its
 own after 20 s. The combo's `Combo Duration (s)` = 20 row is the Link's own
 duration.
 
+## 87. The Endministrator's ultimates and Crushes in live fights — off the HP bar — `measured` 2026-11-27
+
+Ten of Teo's recordings with key logs (2026-11-26/27), 41 fights against
+Rhodagn: 45 ultimates and 86 Endministrator battle skills. Damage is the
+HP bar's drop (4,817 HP per pixel, #84, ±1 pixel); an ultimate lands in
+one frame 0.20 s after the HUD returns, a Crush in the frame ~0.49 s after
+the press. The seal is an icon in the status row under the HP bar (a fixed
+search window, x 719–750). Vulnerability stacks are shown by a round icon
+with diagonal stripes at the right end of the HP bar; the frame analysis
+did not read it.
+
+| team | ultimate into the seal | damage into the seal | missed |
+|---|---|---|---|
+| Lifeng / Chen / Pogranichnik | 7 of 7 | median 265k (197–284) | — |
+| Perlica / Chen / Ardelia | 5 of 6 | 265k (226–279) | 125k |
+| Alesh / Chen / Estella | 5 of 5 | 229k (217–241) | — |
+| Camille / Chen / Rossi | **1 of 4** | 217k | 110–149k |
+| Perlica / Chen / Argent Flow | 3 of 3 | 169–188k | — |
+| Lifeng / Argent Flow / Rossi | 3 of 6 | 202–241k | 57–120k |
+| Argent Flow / Chen / Rossi | **7 of 7** | 169–173k | — |
+| Argent Flow / Chen / Pogranichnik | 6 of 7 | 169–193k | 159k |
+
+* **Into the seal — 37 of 45, a lower bound:** the 159k "missed" ultimate
+  is only 2 pixels below a cold one into the seal — most likely the icon
+  was not found.
+* The calculator: a cold ultimate into the seal is 167k, in the main team
+  with the allies' battle skills 200–285k; the fights (197–284k) fall in
+  that range.
+* In Argent Flow / Chen / Rossi the ultimate into the seal is exactly cold
+  (169–173k). Inferred from the magnitude (`inferred`): no Bolt Rush
+  Electrification on it — the seal and the ultimate go before Bolt Rush
+  (not checked against the key logs). The calculator's draft puts the
+  ultimate after Bolt Rush — 219k.
+* "Rossi breaks the seal before the ultimate" — 1 of 4 into the seal for
+  Camille / Chen / Rossi, 3 of 6 for Lifeng / Argent Flow / Rossi.
+* Crushes (medians): the main team into the seal 405k, without the seal
+  279–347k; Argent Flow / Chen / Rossi without the seal 282k (+ a second
+  drop of 38–48k — looks like the blast of one Sunderization mark); Argent
+  Flow / Chen / Pogranichnik 506k. In the teams with Argent Flow and with
+  Pogranichnik a Crush often lands 15 % or more above the calculator's SL4
+  ladder — the HP bar cannot tell why.
+
+## 86. Bolt Rush — one per Argent Flow combo — `confirmed` 2026-11-27
+
+Argent Flow's combo → battle skill (Bolt Rush) → the next battle skill
+within 20 s is already ordinary (Lift): the window ends at the first Bolt
+Rush.
+
+Test: `golden/bolt-rush-once.test.ts`.
+
+## 85. Rossi's combo: the stacks in parts — `confirmed` 2026-11-27
+
+After the first part no Vulnerability is added; after the second, +1, and
+with a perfect-timing press, +2. With no Arts Infliction on the target the
+second part applies no Vulnerability (#83). The engine does this since
+`3b70381`: the Lift on CS2, the perfect-timing stack by `!` in the `.rot`.
+
+Test: `golden/rossi-sequences.test.ts`.
+
+## 81. Crush on a clean target — one Vulnerability stack — `confirmed` 2026-11-27
+
+The Endministrator's battle skill on a fresh Rhodagn applies one stack, and
+the second battle skill is already a Crush — like Lift (#47, #60) and as
+the wiki says. Argent Flow's ultimate (the last hit is a Crush): on stacks
+it consumes them all and applies Electric Infliction, on an empty target —
+1 Vulnerability and 1 Electric.
+
+Test: `golden/crush-clean-target.test.ts`.
+
+## 84. The calculator against live fights: absolute DPS — HP calibration `confirmed`, comparison `measured` 2026-11-27
+
+Rhodagn's HP at level 90 is 2,292,909, as on the wiki: the ultimate's
+32,151 + 57,873 + 77,163 = 167,187 took 35 pixels off 476 (−0.8 %); the bar
+is linear (`confirmed`).
+
+The comparison (`measured`): a fight's DPS = HP / time without the idle
+after the cutscene, averaged over Teo's aggressive series (the cautious
+series are left out: SP and cooldowns run during the idle, so their idle-
+free time is biased). The calculator runs draft rotations on the boss
+dummy with the same builds; the difference is the calculator relative to
+the fight (calculator / fight − 1):
+
+| team | idle-free, s (attempts) | fight | calculator | difference |
+|---|---|---|---|---|
+| Endministrator, Chen, Pogranichnik, Lifeng | 56.6 (5) | 40.5k | 42.8k | +6 % |
+| … Ember instead of Lifeng | 56.3 (5) | 40.7k | 40.7k | 0 % |
+| … Alesh instead of Lifeng | 63.3 (4) | 36.2k | 30.0k ¹ | −17 % |
+| … Ardelia instead of Lifeng | 68.4 (4) | 33.5k | 27.5k ¹ | −18 % |
+| Estella and Alesh with Chen | 66.7 (4) | 34.4k | 31.2k ¹ | −9 % |
+| Argent Flow, Chen, Rossi, Endministrator | 40.5 (7) | 56.6k | 48.9k | −14 % |
+| Argent Flow, Chen, Pogranichnik, Endministrator (Crush on four) | 50.8 (7) | 45.1k | 39.3k | −13 % |
+| Argent Flow, Lifeng, Rossi, Endministrator | 54.5 (6) | 42.1k | 43.8k | +4 % |
+| Perlica, Chen, Argent Flow, Endministrator | 61.2 (3) | 37.5k | 41.4k ² | +10 % |
+
+¹ One-cycle drafts, not touched by the 2026-11-27 engine fixes.
+² Computed before the 2026-11-27 engine fixes.
+
+The spread is from −18 % to +10 % (up to +6 % without row ²); within 5 % —
+2 teams of 9. The calculator should run high on the main team: its cycle
+puts the ultimate and the Crush into the dummy's stagger, while on Rhodagn
+the one stagger comes at the end (#80). Argent Flow / Chen / Rossi comes
+out 14 % low because the draft has no ultimates from Rossi and Chen, while
+5 of 7 fights used them: the same draft with both ultimates right after
+Bolt Rush (under Electrification) gives 60,364 DPS in cycle 1 and 62,014 in
+cycle 2 against 48,929 without them (Rossi and Chen go from 3–6 % to
+11–14 % of the team's damage), i.e. 7–10 % above the fight — the usual gap
+between an ideal rotation and a live one. Argent Flow / Chen /
+Pogranichnik (−13 %) has not been rerun this way. What stays open is
+different: the Crush frames in the Argent Flow teams often land above the
+calculator's SL4 ladder (#87; `TECH_DEBT.md`, #19). After the
+engine fixes for #81, #83, #85 (`3b70381`) Argent Flow / Chen / Rossi went
+58.0k → 48.9k, Argent Flow / Lifeng / Rossi 60.1k → 43.8k.
+
+*Corrected 2026-11-27:* the first edition took the main team and Estella
+with Alesh together with the cautious series (41.8k and 35.9k) and said
+"well-modelled rotations come within 2 %"; on the aggressive series that
+does not hold.
+
+Rhodagn's cutscene threshold is 70 % HP, not a third as on the wiki (#80).
+
+## 83. Rossi after Bolt Rush applies no Vulnerability — `confirmed` 2026-11-27 (player's report)
+
+If Argent Flow's Bolt Rush has already eaten the Electric Infliction,
+Rossi's combo applies no Vulnerability. Bolt Rush and Rossi share one
+Electric, and each consumes all of it. The engine used to give Rossi both
+stacks even after Bolt Rush (`TECH_DEBT.md`, #16) — fixed (`3b70381`).
+
+Test: `golden/rossi-sequences.test.ts`.
+
+## 82. E: the Endministrator's combo before Antal's at any priority — `confirmed` 2026-11-27 (player's report); the rule — `inferred`
+
+The observation (`confirmed`, player's report): in the Argent Flow / Antal
+/ Rossi / Endministrator team, after Argent Flow's combo E hands out the
+Endministrator's combo before Antal's wherever Antal stands in the
+priority. The Endministrator lights on the first hit of Argent Flow's
+combo, Antal and Rossi — on the last one (Electric). Between the two
+sequences of Rossi's combo, E hands out another lit combo.
+
+The rule (`inferred`): of the lit combos, E hands out the one that lit
+first; combo priority (#66) decides only between combos lit by the same
+event. The alternative is not excluded: the Endministrator was the
+controlled operator in every attempt, so the controlled operator's combo
+may simply go first. The check: two non-controlled operators lit by
+different hits of one event, the priority set against the lighting order.
+The engine checks only the simultaneous ones (`TECH_DEBT.md`, #18).
+
+## 80. Stagger on Rhodagn over a whole fight — `confirmed` 2026-11-26, partially
+
+Five videos from Teo, 24 fights of five teams, 23 staggers; the gauge and
+the HP read by pixels at 60 fps (`tools/ef/gauge.py --state`). After the
+break the bar is yellow and runs down — that is the countdown.
+
+* **The countdown drains at 10 s per bar**, as the wiki's
+  `stagger_recovery`: 47.0 ± 0.8 pixels a second on 470 pixels, 59
+  segments. The end of a stagger was never seen, so the stagger's length
+  itself (10 s) is `inferred`. Under a combo's slowdown it
+  stands still, like the timers in #70; the engine stretches it the same
+  way. The bar also stops under an ultimate's cutscene, but with the HUD
+  hidden the countdown frames freeze while the timer itself runs (#35),
+  so that is no argument.
+* **No decay**, a plateau up to 7.5 s. **The break at 280**: the last mark
+  before the break is 254–277.
+* **The cutscene at ~70 % HP zeroes the gauge** — 24 fights out of 24
+  (168–273 before it). Before the cutscene it was never broken, so there is
+  one stagger in a fight — at the end, at 6–33 % HP, and the kill cut 21 of
+  the 23 short. The dummy does not know this (`TECH_DEBT.md`, #13).
+* **The 2026-11-27 series** (ten more recordings, `tools/capture/fight.py`):
+  the break at 2–35 % HP, without Argent Flow 5–35 % (Lifeng 5–21 %,
+  Estella and Alesh 17–33 %); the Argent Flow teams without Perlica
+  usually kill before the break.
+
+Not visible (the end of a stagger never made it into a frame): whether the
+stagger ends with the countdown, whether the gauge is zeroed after it,
+whether 280 is needed again.
+
+## 79. Ardelia's cloud: how soon the Corrosion — `confirmed` 2026-11-26
+
+Teo's video, 60 fps, eight Ardelia combos in four fights against Rhodagn.
+From the press (the first frame of the darkening) to the Corrosion icon on
+the boss — **2.78 s of video time** (the median of seven clean combos,
+2.68–3.23). Of that: the combo's darkening 0.67 s (the world at ×0.05), the
+cloud's flight 0.23–0.52 s, the fuse 1.73 s (104 frames in six of the
+eight), the icon 2–5 frames after the blast's number. **In world time
+~2.0–2.1 s** — derived, not measured: 2.78 minus the combo's slowdown
+(0.67 or 0.8 s × 0.95 — 2.14 or 2.02). The blast applies the Corrosion. The engine applies it at the
+press (`TECH_DEBT.md`, #12).
+
+Open: the screen darkens for 0.67 s while the client's `TimeDilationAction`
+is 0.8 (Chen's: 0.60 against 0.633, #64); the blast hits ~2.6 times harder
+than the first hit, though the text says «half».
+
+## 78. Eternal Xiranite on Ember: her Protection counts — `confirmed` 2026-11-26 (Teo)
+
+The set: «After the wearer applies Amp, Protection, Susceptibility, or
+Weakness, other teammates gain DMG Dealt +16 %». Ember in Eternal Xiranite
+×3: the buff comes up on the teammates after both her battle skill and her
+combo — the Protection her talent gives herself on those casts counts as an
+application. The engine counts effect rows of `protect`, `amp`, `weaken`
+and `susceptibility` as the term applied by their holder. Test:
+`golden/ember-xiranite.test.ts`.
+
+## 75. UGE scales the battle-skill energy too — `confirmed` 2026-11-26
+
+Echoes of War, Pogranichnik's battle skills in a row, in `Frontiers LITE
+Gloves` (UGE +26.7 %) and in `Frontiers Fiber Gloves` (0); the four
+ultimate rings under the skill buttons read by pixels. The first battle
+skill: Pogranichnik's ring +0.093 against +0.074 (×1.257, expected 1.267
+= 1 + UGE); Lifeng, at UGE +106.7 %, +0.158 against 0.072 without the
+factor. Ring ratios Pogranichnik / Endministrator (UGE 0): 1.11–1.17 with
+LITE, 0.81–0.93 without (expected 1.125 and 0.89). The 6.5 per 100 SP goes
+through the receiver's UGE like any other gain. Table and method — in the
+lab journal.
+
+## 74. The Endministrator's P3: 15 energy only from the ultimate — `confirmed` 2026-11-26 (players' word)
+
+The text: «Ultimate Bombardment Sequence improved: After consuming
+Originium Crystals, the Endministrator gains 15 Ultimate Energy». Checked by
+players (a forum thread, per Teo): the energy comes only when the
+Endministrator's ultimate breaks the seal; a seal broken by an ally gives
+none. The client agrees: the energy hangs on the seal's `igniteType: 6`
+ignite, which only the ultimate sends, and bypasses UGE
+(`ignoreUspGainScalar: true`). The engine does not count P3's energy yet.
+
 ## 73. Lifeng's ultimate: two slams, two Knock Downs — `confirmed` 2026-11-07
 
 Two Vulnerable stacks from one ultimate, one per slam (player). The text
@@ -973,6 +1287,11 @@ second's at +286 (4.767 s) with Chen's combo pressed between them — its
 0.633 s slowdown at ×0.05 taken out, 4.167 s = 125 client frames of the
 ultimate's own clock. A combo waiting for the second stack waits for the
 second slam. Test — `engine/test/golden/lifeng-ultimate.test.ts`.
+
+2026-11-26, Teo's video: after the second slam ordinary enemies are still
+down from the Knock Down, and the Endministrator's ultimate pressed then
+does not scatter them. The engine has no enemy positions; this is advice
+for rotations on a crowd.
 
 ## 72. A trigger during the cooldown is lost — `confirmed` 2026-11-06 (player)
 
@@ -992,8 +1311,8 @@ a combo puts on is stretched by its own slowdown too: Lifeng's Link runs
 
 ## 71. Another operator's battle skill does not hold a fresh chain — `confirmed` 2026-11-06
 
-The Endministrator standing, Lifeng's battle skill, the attack at once: her
-first hit 0.30 s after his press, where 8 frames plus her own 0.2 s would
+The Endministrator standing, Lifeng's battle skill, the attack at once: their
+first hit 0.30 s after his press, where 8 frames plus their own 0.2 s would
 make it 0.467. Mid-chain it did not hold the chain either (#68b). The
 8 frames are the skill buttons' only (#35).
 
@@ -1002,7 +1321,7 @@ make it 0.467. Mid-chain it did not hold the chain either (#68b). The
 Arcane's INT trigger reads like a state ("at least 2 stacks of non-Nature
 Arts Infliction"). Two battle skills of Tangtang's, nothing else: her bubble
 lit with the second stack at 15.30 and faded at 21.30 — **6.00 s**, the
-stacks still up. Tangtang's own bubble burned longer: his trigger fires again
+stacks still up. Tangtang's own bubble burned longer: her trigger fires again
 on every Cryo hit. A combo is held only as long as its trigger keeps firing;
 the engine counts from the term's latest application.
 
@@ -1029,7 +1348,7 @@ fading; the ring counts it down. Not in the client's tables
 the client's frame.
 
 **#66 — the next combo goes at once, and stops the one before.** Chen's,
-Lifeng's and the Endministrator's combos (his thrust opened hers): the
+Lifeng's and the Endministrator's combos (his thrust opened theirs): the
 second pressed 0.15–0.16 s after the first — the fingers. Chen's hit came
 2.10 / 2.15 s after her press instead of 0.567: she stood under Lifeng's and
 then the Endministrator's slowdown. A new slowdown takes over from the
@@ -1060,7 +1379,7 @@ now include the attacker's stops: up to +1.2 s per chain for heavy hitters.
 ## 63. When a background battle skill lands — `confirmed` 2026-11-06
 
 The Endministrator controlled, Lifeng's battle skill, the Endministrator
-keeps up her chain. The recording: SP spent at 6.000 s, Knock Down's +9.9
+keeps up their chain. The recording: SP spent at 6.000 s, Knock Down's +9.9
 on Rhodagn's gauge at 8.050 s, Chen's combo lit with it — **2.05 s** after
 the cast (±0.07: a recording frame each side and the UI's client frame of
 lag, #35). The other operator acts after 8 client frames (#35), but the
@@ -1167,13 +1486,19 @@ without ATK +8 %, without Crush and with one condition of three.
 | 2/3 | 551 | 252 | 6755 | 64 | 39 % weapon | 4848.5 | 4848 |
 
 `ATK = 819 × (1 + ATK%) × (1 + 0.005·AGL + 0.002·STR)`; the set's percent
-is in one group with the weapon's ATK %. ×1.5 against a target with
-crystals — #12.
+is in one group with the weapon's ATK %.
+
+**×1.5 — all three conditions measured.** Crystals — #12. Physical
+Susceptibility (2026-11-26): a Crush on 2 stacks after Lifeng's battle
+skill, no seal — 92.8 % = 74.8 + 6 × 2 × 1.5. Staggered (2026-11-27): a
+Crush on 4 stacks in stagger, no seal and no Susceptibility — 180.4 % =
+74.8 + 57.6 (`Grand Vision`) + 6 × 4 × 1.5 + 12 (a teammate's `Never
+Rest`, 3 stacks of 4 %).
 
 **Rule.** Mechanics pages retell set effects and can lag a patch behind;
 the truth for a set is the item pages.
 
-Test: `golden/stat-screens.test.ts`.
+Test: `golden/grizzled-boost.test.ts`.
 
 ## 25. Shatter: whose damage — `confirmed` 2026-10-29
 

@@ -80,6 +80,16 @@
   "SortId": "4"
  },
  {
+  "_pageName": "Bolete Prince",
+  "Enemy": "Bolete Prince",
+  "Id": "eny_0159_mushman",
+  "Name": "Bolete Prince",
+  "Image": "",
+  "Type": "Wildlife",
+  "Class": "Elite",
+  "SortId": ""
+ },
+ {
   "_pageName": "Bonekrusher Ambusher",
   "Enemy": "Bonekrusher Ambusher",
   "Id": "eny_0033_lbhunt",
@@ -700,6 +710,36 @@
   "SortId": "9"
  },
  {
+  "_pageName": "Shroomkrusher Nidwyrm",
+  "Enemy": "Shroomkrusher Nidwyrm",
+  "Id": "eny_0158_mushbug",
+  "Name": "Shroomkrusher Nidwyrm",
+  "Image": "",
+  "Type": "Wildlife",
+  "Class": "Advanced",
+  "SortId": ""
+ },
+ {
+  "_pageName": "Shroomkrusher Sporeguard",
+  "Enemy": "Shroomkrusher Sporeguard",
+  "Id": "eny_0161_mushshd",
+  "Name": "Shroomkrusher Sporeguard",
+  "Image": "",
+  "Type": "Landbreakers",
+  "Class": "Common",
+  "SortId": ""
+ },
+ {
+  "_pageName": "Shroomkrusher Sporeknuckles",
+  "Enemy": "Shroomkrusher Sporeknuckles",
+  "Id": "eny_0160_mushro",
+  "Name": "Shroomkrusher Sporeknuckles",
+  "Image": "",
+  "Type": "Landbreakers",
+  "Class": "Elite",
+  "SortId": ""
+ },
+ {
   "_pageName": "Si/Enemy",
   "Enemy": "Si/Enemy",
   "Id": "eny_0134_jsspsi",
@@ -854,7 +894,7 @@
   "Enemy": "Wild Tuskbeast",
   "Id": "eny_0057_dog",
   "Name": "Wild Tuskbeast",
-  "Image": "",
+  "Image": "Wild_Tuskbeast_sprite.png",
   "Type": "",
   "Class": "Common",
   "SortId": ""

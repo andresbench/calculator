@@ -31,7 +31,7 @@ import { formatMessage, type Message } from './messages.js';
 import type { SkillType } from './bundle.js';
 import type { Effect, EffectApply } from './effects.js';
 import { timerEnd, type Frame, type TargetState } from './simulate.js';
-import { INFLICTION_ELEMENTS, inflictionElement, VULNERABILITY_BUILDERS, VULNERABILITY_CONSUMERS } from './status.js';
+import { ARTS_REACTIONS, INFLICTION_ELEMENTS, inflictionElement, VULNERABILITY_BUILDERS, VULNERABILITY_CONSUMERS } from './status.js';
 
 /** An effect holder: a squad operator and everything enabled on their build. */
 export interface BuffHolder {
@@ -118,13 +118,16 @@ export function canonicalTerm(term: string): string {
  *
  * "Amp" catches "Arts Amp" and "Cryo Amp" — an elemental Amp is an Amp too
  * (#29); "Susceptibility" catches "Physical Susceptibility"; the generic
- * "Arts Infliction" and "Physical Status" catch any of their kinds.
+ * "Arts Infliction", "Arts Reaction" and "Physical Status" catch any of
+ * their kinds: Twelve Questions «consumes an Arts Reaction» fires on
+ * Electrification.
  */
 export function termMatches(term: string, wanted: string): boolean {
   const want = ALIASES[wanted] ?? wanted;
   if (term === want) return true;
   if (term.endsWith(` ${want}`)) return true;
   if (want === 'Arts Infliction') return inflictionElement(term) !== null;
+  if (want === 'Arts Reaction') return ARTS_REACTIONS.has(term);
   if (want === 'Physical Status') return VULNERABILITY_BUILDERS.has(term) || VULNERABILITY_CONSUMERS.has(term);
   return false;
 }
@@ -203,7 +206,7 @@ function linesOf(holder: BuffHolder): Line[] {
       if (apply.trigger == null && apply.stacks == null) return;
       // SP returned on a trigger is a resource: the simulation pays it
       // (`spOnConsume`, `spOnCast`), and it is no buff with a duration.
-      if (apply.stat === 'sp_return') return;
+      if (apply.stat === 'sp_return' || apply.stat === 'ult_energy') return;
       let trigger = apply.trigger ?? '';
       let max = apply.stacks?.max ?? 1;
       let edited = apply;
@@ -274,9 +277,18 @@ export function trackBuffs(frames: Frame[], holders: BuffHolder[], critHits?: Cr
   });
 
   /** Instance → row and stack expiry times. */
-  const live = new Map<string, { line: Line; expires: number[] }>();
+  const live = new Map<string, { line: Line; expires: number[]; boost?: number }>();
   /** Recovered SP accumulated per holder — for `sp_recovered:N`. */
   const recovered = new Map<string, number>();
+  // «When entering battle, the entire team gains …» (Farsight): up from the
+  // fight's first moment, before any step, for its own duration.
+  for (const line of lines) {
+    if (!line.trigger.split('|').some((alternative) => splitTrigger(alternative)[0] === 'battle_start')) continue;
+    if (line.apply.stat === 'extra_hit') continue;
+    // A combo's slowdown stretches it like any other timer (#70).
+    const until = line.apply.duration != null ? timerEnd(frames[0]?.dilations ?? [], 0, line.apply.duration) : Infinity;
+    live.set(instanceKey(line), { line, expires: [until] });
+  }
   /** `extra_hit` rows: when each may fire again, and what fired. */
   const readyAt = new Map<string, number>();
   const extraHits: ExtraHit[] = [];
@@ -308,7 +320,7 @@ export function trackBuffs(frames: Frame[], holders: BuffHolder[], critHits?: Cr
     /** Live instances and target states, as a list per receiver. */
     const snapshot = (target: TargetState | undefined): ActiveBuff[] => {
       const active: ActiveBuff[] = [];
-      const push = (line: Line, stacks: number, until?: number): void => {
+      const push = (line: Line, stacks: number, until?: number, boost = 1): void => {
         for (const { receiver, scale } of receiversOf(line, team)) {
           active.push({
             effect: line.effect,
@@ -316,13 +328,13 @@ export function trackBuffs(frames: Frame[], holders: BuffHolder[], critHits?: Cr
             source: line.source,
             receiver,
             stacks,
-            scale,
+            scale: scale * boost,
             ...(until != null && Number.isFinite(until) ? { until } : {}),
           });
         }
       };
       for (const instance of live.values()) {
-        push(instance.line, Math.min(instance.expires.length, instance.line.max), Math.max(...instance.expires));
+        push(instance.line, Math.min(instance.expires.length, instance.line.max), Math.max(...instance.expires), instance.boost);
       }
       for (const line of lines) {
         for (const alternative of line.trigger.split('|')) {
@@ -340,7 +352,10 @@ export function trackBuffs(frames: Frame[], holders: BuffHolder[], critHits?: Cr
       }
       return active;
     };
-    out.push(snapshot(previous));
+    // The target as the cast met it (`Frame.met`): after its waits and the
+    // hits in flight. «… to targets with Cryo Infliction» is read there.
+    const met = frame.met ?? previous;
+    out.push(snapshot(met));
 
     // "Next cast" buffs are spent by this cast — after it has received
     // them, its statuses included: Grand Vision's +57.6 % was in the Crush
@@ -355,8 +370,21 @@ export function trackBuffs(frames: Frame[], holders: BuffHolder[], critHits?: Cr
     // By whose skill, not whose step: Steel Oath recovers Pogranichnik's SP on a teammate's step.
     for (const [key, sp] of Object.entries(frame.spRecoveredBy)) recovered.set(key, (recovered.get(key) ?? 0) + sp);
 
+    // What the holders' own effect rows put up at this step counts as
+    // applying it: Ember's talent gives her Protection on her battle skill and
+    // combo, and Eternal Xiranite's «after the wearer applies … Protection»
+    // fires from it (measurements, #78). Rows on `applies:` triggers are left
+    // out, so a set cannot feed itself.
+    const byEffects = new Map<string, string[]>();
+    for (const line of lines) {
+      const term = appliedTermOf(line.apply);
+      if (!term || line.trigger.split('|').some((alternative) => splitTrigger(alternative)[0] === 'applies')) continue;
+      if (timesFired(line, frame, met, recovered, note, critHits ? crits : null) === 0) continue;
+      byEffects.set(line.source, [...(byEffects.get(line.source) ?? []), term]);
+    }
+
     for (const template of lines) {
-      const fired = timesFired(template, frame, previous, recovered, note, critHits ? crits : null);
+      const fired = timesFired(template, frame, met, recovered, note, critHits ? crits : null, byEffects);
       if (fired === 0) continue;
       // A `spender` buff is the instance of whoever's step this is.
       const actor = frame.step.actor;
@@ -387,7 +415,7 @@ export function trackBuffs(frames: Frame[], holders: BuffHolder[], critHits?: Cr
       if (line.apply.duration == null) {
         note({ code: 'buffNoDuration', effect: line.effect.source.name });
       }
-      const instance = live.get(key) ?? { line, expires: [] };
+      const instance: { line: Line; expires: number[]; boost?: number } = live.get(key) ?? { line, expires: [] };
       // One slot, two skills: the one that fired last holds it (Liino's stances).
       if (line.effect.source.kind === 'skill') instance.line = line;
       if (line.apply.stacks?.from === 'consumed') {
@@ -411,6 +439,15 @@ export function trackBuffs(frames: Frame[], holders: BuffHolder[], critHits?: Cr
         instance.expires.sort((a, b) => a - b);
         while (instance.expires.length > line.max) instance.expires.shift();
       }
+      // «If the target already has …, 1.5 times»: the target as the cast met
+      // it, after its waits and the hits in flight — the seal the Crush itself
+      // shatters still counts (measurements, #12); the stagger as the cast's
+      // hits go by it.
+      const boost = line.apply.boost;
+      if (boost) {
+        const holds = (term: string) => (term === 'Staggered' ? frame.staggeredAtStart : targetHas(met, term, now));
+        instance.boost = boost.targetHas.some(holds) ? boost.factor : 1;
+      }
       live.set(key, instance);
     }
 
@@ -420,6 +457,22 @@ export function trackBuffs(frames: Frame[], holders: BuffHolder[], critHits?: Cr
   }
 
   return { frames: out, after, notes: [...notes.values()], extraHits };
+}
+
+/** The term an effect row puts up, for «after the wearer applies …» triggers; null for other stats. */
+function appliedTermOf(apply: EffectApply): string | null {
+  switch (apply.stat) {
+    case 'protect':
+      return 'Protect';
+    case 'weaken':
+      return 'Weaken';
+    case 'amp':
+      return apply.element ? `${apply.element} Amp` : 'Amp';
+    case 'susceptibility':
+      return apply.element ? `${apply.element} Susceptibility` : 'Susceptibility';
+    default:
+      return null;
+  }
 }
 
 /** Whether the step's cast matches a list like `cast:Battle Skill|cast:Ultimate`. */
@@ -467,6 +520,7 @@ function timesFired(
   recovered: Map<string, number>,
   note: (message: Message) => void,
   crits: Map<string, { total: number; added: number }> | null,
+  byEffects: ReadonlyMap<string, readonly string[]> = new Map(),
 ): number {
   const holder = line.source;
   const mine = frame.step.actor === holder;
@@ -486,7 +540,8 @@ function timesFired(
         if (arg && castIs(arg, frame)) fired = Math.max(fired, 1);
         break;
       case 'skill_hit':
-        if (mine && ['BS', 'CS', 'ULT'].includes(frame.step.kind)) fired = Math.max(fired, 1);
+        // `skill_hit:Battle Skill` — only that type's hits (Prominent Edge).
+        if (mine && ['BS', 'CS', 'ULT'].includes(frame.step.kind) && (!arg || KIND_TO_SKILL[frame.step.kind] === arg)) fired = Math.max(fired, 1);
         break;
       case 'final_strike':
         if (mine && frame.step.kind === 'FS') fired = Math.max(fired, 1);
@@ -495,7 +550,8 @@ function timesFired(
         // `applies:<term>@<skill type>` — applied by the holder's own skill of that type.
         const [term, by] = (arg ?? '').split('@');
         if (by && (!mine || KIND_TO_SKILL[frame.step.kind] !== by)) break;
-        if (term && appliedBy(frame, holder).some((applied) => termMatches(applied, term))) fired = Math.max(fired, 1);
+        const terms = [...appliedBy(frame, holder), ...(by ? [] : (byEffects.get(holder) ?? []))];
+        if (term && terms.some((applied) => termMatches(applied, term))) fired = Math.max(fired, 1);
         break;
       }
       case 'consumes':
@@ -528,6 +584,9 @@ function timesFired(
       case 'charge_spent':
         // A point of the holder's charge spent at this step, by anyone (Steel Oath).
         if (arg && frame.charges.some((charge) => charge.owner === holder && charge.name === arg)) fired = Math.max(fired, 1);
+        break;
+      case 'battle_start':
+        // Put up before the first step (above), never fired again.
         break;
       case 'target_has':
       case 'hp_above':

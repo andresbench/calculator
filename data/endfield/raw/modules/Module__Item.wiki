@@ -28,6 +28,7 @@ local data = {
 	Headhunting = mw.loadData('Module:Item/Headhunting'),
 	Miscellaneous = mw.loadData('Module:Item/Miscellaneous'),
 	Personal_Device = mw.loadData('Module:Item/Personal_Devices'),
+	Vinyls = mw.loadData('Module:Item/Vinyls'),
 }
 function p.getItemAttr(itemKey, attr)
 	if type(itemKey) ~= "string" then

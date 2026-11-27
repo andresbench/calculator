@@ -3392,7 +3392,7 @@
   ],
   "source": {
    "page": "Arcane",
-   "revid": 67096
+   "revid": 80658
   },
   "sub_attribute": "Will",
   "tags": [
@@ -5559,7 +5559,7 @@
   ],
   "source": {
    "page": "Argent Flow",
-   "revid": 67128
+   "revid": 80667
   },
   "sub_attribute": "Strength",
   "tags": [
@@ -13291,6 +13291,788 @@
   ],
   "weapon_type": "Arts Unit"
  },
+ "Kay": {
+  "attack_range": "6 Meters",
+  "attack_speed": 100.0,
+  "attributes": {
+   "AGL": {
+    "base": 14.969,
+    "elite1_lv20": 37.711,
+    "elite2_lv40": 61.65,
+    "elite3_lv60": 85.59,
+    "elite4_lv80": 109.529,
+    "elite4_lv90": 121.499
+   },
+   "ATK": {
+    "base": 30.0,
+    "elite1_lv20": 91.0,
+    "elite2_lv40": 156.0,
+    "elite3_lv60": 221.0,
+    "elite4_lv80": 285.0,
+    "elite4_lv90": 318.0
+   },
+   "HP": {
+    "base": 500.0,
+    "elite1_lv20": 1566.0,
+    "elite2_lv40": 2689.0,
+    "elite3_lv60": 3811.0,
+    "elite4_lv80": 4934.0,
+    "elite4_lv90": 5495.0
+   },
+   "INT": {
+    "base": 9.278,
+    "elite1_lv20": 26.475,
+    "elite2_lv40": 44.577,
+    "elite3_lv60": 62.679,
+    "elite4_lv80": 80.782,
+    "elite4_lv90": 89.833
+   },
+   "STR": {
+    "base": 22.268,
+    "elite1_lv20": 54.215,
+    "elite2_lv40": 87.845,
+    "elite3_lv60": 121.474,
+    "elite4_lv80": 155.103,
+    "elite4_lv90": 171.918
+   },
+   "WIL": {
+    "base": 11.34,
+    "elite1_lv20": 29.432,
+    "elite2_lv40": 48.477,
+    "elite3_lv60": 67.522,
+    "elite4_lv80": 86.567,
+    "elite4_lv90": 96.089
+   }
+  },
+  "base_skills": [
+   {
+    "facility": "Manufacturing Cabin",
+    "levels": [
+     {
+      "condition": "Elite 1",
+      "postfix": "β",
+      "terms": [],
+      "text": "Assign to Manufacturing Cabin to grant weapon EXP material production efficiency +20%"
+     },
+     {
+      "condition": "Elite 3",
+      "postfix": "γ",
+      "terms": [],
+      "text": "Assign to Manufacturing Cabin to grant weapon EXP material production efficiency +30%"
+     }
+    ],
+    "name": "Truly Wild Smithing"
+   },
+   {
+    "facility": "Manufacturing Cabin",
+    "levels": [
+     {
+      "condition": "Elite 2",
+      "postfix": "β",
+      "terms": [],
+      "text": "Assign to Manufacturing Cabin to slow Mood Drop of all operators in it by 14%"
+     },
+     {
+      "condition": "Elite 4",
+      "postfix": "γ",
+      "terms": [],
+      "text": "Assign to Manufacturing Cabin to slow Mood Drop of all operators in it by 18%"
+     }
+    ],
+    "name": "Honey Waffle Break"
+   }
+  ],
+  "breakpoints": [
+   "base",
+   "elite1_lv20",
+   "elite2_lv40",
+   "elite3_lv60",
+   "elite4_lv80",
+   "elite4_lv90"
+  ],
+  "class": "Vanguard",
+  "crit_rate": 0.05,
+  "element": "Nature",
+  "elite_costs": {
+   "elite1": "Protodisk x8, Pink Bolete x3, T-Creds x1600",
+   "elite2": "Protodisk x25, Red Bolete x5, T-Creds x6500",
+   "elite3": "Protoset x24, Ruby Bolete x5, T-Creds x18000",
+   "elite4": "Protoset x36, Metadiastima Photoemission Tube x20, Bloodcap x8, T-Creds x100000"
+  },
+  "faction": "Rhodes Island",
+  "gender": "Female",
+  "headhunting": "chartered",
+  "id": "chr_0040_sweetpie",
+  "key": "Kay",
+  "main_attribute": "Strength",
+  "name": "Kay",
+  "page": "Kay",
+  "potentials": [
+   {
+    "rank": 1,
+    "terms": [
+     "DMG Type"
+    ],
+    "text": "When entering battle, Kay gains 1 stack of Hot Edgy Naives.\nTalent Bottomless Arsenal improved: Each Weapon salvage gives the entire team an additional Arts DMG Dealt +2%, with additional Nature DMG Dealt getting another +2%, for an additional duration of +10s.",
+    "title": "Wildness Ignited"
+   },
+   {
+    "rank": 2,
+    "terms": [],
+    "text": "Strength +20, Nature DMG Dealt +10%.",
+    "title": "Expert Roamer"
+   },
+   {
+    "rank": 3,
+    "terms": [],
+    "text": "Battle skill \"Really Heavy Bash\" enhanced: Bonus DMG Multiplier per Hot Edgy Naives stack is increased to 1.2 times the original. Ultimate \"Really Sweet Combi-Bonker!\" improved: DMG Multiplier is increased to 1.2 times the original.",
+    "title": "Picnic Prep"
+   },
+   {
+    "rank": 4,
+    "terms": [],
+    "text": "Ultimate \"Really Sweet Combi-Bonker!\" improved: Ultimate Energy cost -15%.",
+    "title": "\"Bonkie I Made\""
+   },
+   {
+    "rank": 5,
+    "terms": [],
+    "text": "Combo skill \"Really Kwik Smash\" improved: Length of cooldown -1s. DMG Multiplier is increased to 1.2 times the original. SP Recovery is increased to 1.3 times the original.",
+    "title": "\"Kwikker Smash\""
+   }
+  ],
+  "race": "Perro",
+  "rarity": 6,
+  "skills": [
+   {
+    "icon": "Attack-Polearm",
+    "name": "Wild Wacky-Whack",
+    "slot": 1,
+    "stats": [
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 1 Multiplier",
+      "values": [
+       0.21,
+       0.23,
+       0.26,
+       0.28,
+       0.3,
+       0.32,
+       0.34,
+       0.36,
+       0.38,
+       0.41,
+       0.44,
+       0.48
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 2 Multiplier",
+      "values": [
+       0.24,
+       0.26,
+       0.28,
+       0.3,
+       0.32,
+       0.34,
+       0.36,
+       0.4,
+       0.42,
+       0.44,
+       0.48,
+       0.52
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 3 Multiplier",
+      "values": [
+       0.28,
+       0.28,
+       0.32,
+       0.36,
+       0.36,
+       0.4,
+       0.44,
+       0.44,
+       0.48,
+       0.52,
+       0.56,
+       0.6
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 4 Multiplier",
+      "values": [
+       0.42,
+       0.42,
+       0.48,
+       0.54,
+       0.54,
+       0.6,
+       0.66,
+       0.66,
+       0.72,
+       0.78,
+       0.84,
+       0.9
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 5 Multiplier",
+      "values": [
+       0.59,
+       0.65,
+       0.7,
+       0.76,
+       0.82,
+       0.88,
+       0.94,
+       1.0,
+       1.06,
+       1.13,
+       1.22,
+       1.32
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Finisher ATK Multiplier",
+      "values": [
+       4.0,
+       4.4,
+       4.8,
+       5.2,
+       5.6,
+       6.0,
+       6.4,
+       6.8,
+       7.2,
+       7.7,
+       8.3,
+       9.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Dive ATK Multiplier",
+      "values": [
+       0.8,
+       0.88,
+       0.96,
+       1.04,
+       1.12,
+       1.2,
+       1.28,
+       1.36,
+       1.44,
+       1.54,
+       1.66,
+       1.8
+      ]
+     }
+    ],
+    "terms": [
+     "Final Strike"
+    ],
+    "text": "BASIC ATTACK: \nAn attack with up to 5 sequences that deals Physical DMG. As the controlled operator, Final Strike also deals 17 Stagger. \nDIVE ATTACK: \nBasic attack performed in mid-air becomes a dive attack that deals Physical DMG to nearby enemies. \nFINISHER: \nBasic attack performed near a Staggered enemy becomes a finisher attack that deals massive Physical DMG and recovers some SP.",
+    "type": "Basic Attack",
+    "variant": null
+   },
+   {
+    "icon": "Skill-Kay",
+    "name": "\"Really Heavy Bash\"",
+    "slot": 2,
+    "stats": [
+     {
+      "is_percent": false,
+      "label": "SP Cost",
+      "values": [
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "DMG Multiplier",
+      "values": [
+       1.33,
+       1.47,
+       1.6,
+       1.73,
+       1.87,
+       2.0,
+       2.13,
+       2.27,
+       2.4,
+       2.57,
+       2.77,
+       3.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Stagger",
+      "values": [
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Bonus DMG Multiplier per Hot Edgy Naives",
+      "values": [
+       0.44,
+       0.49,
+       0.53,
+       0.58,
+       0.62,
+       0.67,
+       0.71,
+       0.76,
+       0.8,
+       0.86,
+       0.92,
+       1.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Combustion Duration (s)",
+      "values": [
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ]
+     }
+    ],
+    "terms": [
+     "Nature Infliction",
+     "Combustion"
+    ],
+    "text": "SKILL DESCRIPTION: Kay leaps into mid-air for a short power-up, salvages all her Weapons, then unleashes a powerful ground bash with her heavy hammer. The bash deals Nature DMG (based on her Hot Edgy Naives stacks), applies Nature Infliction on enemies within the area of effect, and consumes all Hot Edgy Naives stacks. If Kay consumes 3 Hot Edgy Naives stacks, she also forcibly applies Combustion on enemies.\nIf ＞ 3 Hot Edgy Naives stacks are consumed, the effects will be the same as those for 3 stacks.",
+    "type": "Battle Skill",
+    "variant": null
+   },
+   {
+    "icon": "Combo-Kay",
+    "name": "\"Really Kwik Smash\"",
+    "slot": 3,
+    "stats": [
+     {
+      "is_percent": false,
+      "label": "Cooldown",
+      "values": [
+       7.0,
+       7.0,
+       7.0,
+       7.0,
+       7.0,
+       7.0,
+       7.0,
+       7.0,
+       7.0,
+       7.0,
+       7.0,
+       6.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "DMG Multiplier",
+      "values": [
+       0.31,
+       0.34,
+       0.37,
+       0.4,
+       0.44,
+       0.47,
+       0.5,
+       0.53,
+       0.56,
+       0.6,
+       0.65,
+       0.7
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Stagger",
+      "values": [
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Ultimate Energy Gain",
+      "values": [
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "SP Recovery",
+      "values": [
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       11.0,
+       11.0,
+       11.0,
+       12.0
+      ]
+     }
+    ],
+    "terms": [
+     "Nature Infliction",
+     "Arts Burst",
+     "Nature Burst"
+    ],
+    "text": "COMBO TRIGGER: While Kay has ≥ 1 Weapon and either Nature Infliction is applied OR Arts Burst DMG is dealt to the enemy.\nSKILL DESCRIPTION: Kay throws a Weapon at the target to deal Nature DMG. Hitting the enemy recovers some SP and also forcibly applies a Nature Burst. The Weapon will then drop at a random location in the battlefield. Kay salvages the said Weapon when the controlled operator touches it.",
+    "type": "Combo Skill",
+    "variant": null
+   },
+   {
+    "icon": "Ult-Kay",
+    "name": "\"Really Sweet Combi-Bonker!\"",
+    "slot": 4,
+    "stats": [
+     {
+      "is_percent": false,
+      "label": "Ultimate Energy Cost",
+      "values": [
+       150.0,
+       150.0,
+       150.0,
+       150.0,
+       150.0,
+       150.0,
+       150.0,
+       150.0,
+       150.0,
+       150.0,
+       150.0,
+       150.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "SEQ 1 DMG Multiplier",
+      "values": [
+       0.71,
+       0.78,
+       0.85,
+       0.92,
+       1.0,
+       1.07,
+       1.14,
+       1.21,
+       1.28,
+       1.37,
+       1.48,
+       1.6
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "SEQ 2 DMG Multiplier",
+      "values": [
+       0.89,
+       0.98,
+       1.07,
+       1.16,
+       1.24,
+       1.33,
+       1.42,
+       1.51,
+       1.6,
+       1.71,
+       1.84,
+       2.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "SEQ 3 DMG Multiplier",
+      "values": [
+       1.07,
+       1.17,
+       1.28,
+       1.39,
+       1.49,
+       1.6,
+       1.71,
+       1.81,
+       1.92,
+       2.05,
+       2.21,
+       2.4
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Stagger",
+      "values": [
+       20.0,
+       20.0,
+       20.0,
+       20.0,
+       20.0,
+       20.0,
+       20.0,
+       20.0,
+       20.0,
+       20.0,
+       20.0,
+       20.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "SP Recovery",
+      "values": [
+       24.0,
+       24.0,
+       24.0,
+       24.0,
+       24.0,
+       24.0,
+       24.0,
+       24.0,
+       27.0,
+       27.0,
+       27.0,
+       30.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Base Treatment",
+      "values": [
+       180.0,
+       216.0,
+       252.0,
+       288.0,
+       306.0,
+       324.0,
+       342.0,
+       360.0,
+       378.0,
+       387.0,
+       396.0,
+       405.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Treatment Increase per Agility",
+      "values": [
+       0.42,
+       0.5,
+       0.59,
+       0.67,
+       0.71,
+       0.76,
+       0.8,
+       0.84,
+       0.88,
+       0.9,
+       0.92,
+       0.95
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "SP Recovery per Picnic Snack",
+      "values": [
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0
+      ]
+     }
+    ],
+    "terms": [
+     "Nature Infliction"
+    ],
+    "text": "SKILL DESCRIPTION: Kay kitbashes a combi-bonker that she swings multiple times before throwing it to cause an explosion that deals Nature DMG and applies Nature Infliction on enemies within the area of effect, recovers some SP, and leaves behind multiple Picnic Snacks. When the controlled operator touches a Picnic Snack and picks it up, Kay grants HP treatment to the said operator and recovers some SP. The attribute of Agility increases the amount of HP treatment.",
+    "type": "Ultimate",
+    "variant": null
+   }
+  ],
+  "source": {
+   "page": "Kay",
+   "revid": 80670
+  },
+  "sub_attribute": "Agility",
+  "tags": [
+   "SP Recovery",
+   "Nature Infliction"
+  ],
+  "talents": [
+   {
+    "icon": "Strength",
+    "levels": [
+     {
+      "condition": "Elite 1",
+      "terms": [],
+      "text": "Operator Strength +10."
+     },
+     {
+      "condition": "Elite 2",
+      "terms": [],
+      "text": "Operator Strength +15."
+     },
+     {
+      "condition": "Elite 3",
+      "terms": [],
+      "text": "Operator Strength +15."
+     },
+     {
+      "condition": "Elite 4",
+      "terms": [],
+      "text": "Operator Strength +20."
+     }
+    ],
+    "name": "Forged"
+   },
+   {
+    "icon": "Kay Talent 1 icon",
+    "levels": [
+     {
+      "condition": "Elite 0",
+      "terms": [],
+      "text": "Kay starts with 3 Weapons. When the battle ends, Kay salvages all thrown Weapons.\nSalvaging a Weapon grants Kay 1 stack of Hot Edgy Naives."
+     },
+     {
+      "condition": "Elite 1",
+      "terms": [
+       "DMG Type"
+      ],
+      "text": "Kay starts with 3 Weapons. When the battle ends, Kay salvages all thrown Weapons.\nSalvaging a Weapon grants Kay 1 stack of Hot Edgy Naives and grants the entire team Arts DMG Dealt +1%, with Nature DMG Dealt getting another +1%. Duration: 15s. Max stacks for this effect: 3."
+     },
+     {
+      "condition": "Elite 3",
+      "terms": [
+       "DMG Type"
+      ],
+      "text": "Kay starts with 3 Weapons. When the battle ends, Kay salvages all thrown Weapons.\nSalvaging a Weapon grants Kay 1 stack of Hot Edgy Naives and grants the entire team Arts DMG Dealt +1.5%, with Nature DMG Dealt getting another +1.5%. Duration: 15s. Max stacks for this effect: 3."
+     }
+    ],
+    "name": "Bottomless Arsenal"
+   },
+   {
+    "icon": "Kay Talent 2 icon",
+    "levels": [
+     {
+      "condition": "Elite 2",
+      "terms": [
+       "Stagger Node"
+      ],
+      "text": "When an enemy is Staggered or triggers a Stagger Node, it drops 1 Picnic Waffle. Effect only triggers once every 30s.\nPicnic Waffle has the same effects as Picnic Snack."
+     },
+     {
+      "condition": "Elite 3",
+      "terms": [
+       "Stagger Node"
+      ],
+      "text": "When an enemy is Staggered or triggers a Stagger Node, it drops 1 Picnic Waffle. Effect only triggers once every 20s.\nPicnic Waffle has the same effects as Picnic Snack."
+     }
+    ],
+    "name": "Have a Waffle!"
+   },
+   {
+    "icon": "Gear icon",
+    "levels": [
+     {
+      "condition": "Elite 1",
+      "terms": [],
+      "text": "Activate this to let the operator equip blue quality gear"
+     },
+     {
+      "condition": "Elite 2",
+      "terms": [],
+      "text": "Activate this to let the operator equip purple quality gear"
+     },
+     {
+      "condition": "Elite 3",
+      "terms": [],
+      "text": "Activate this to let the operator equip gold quality gear"
+     }
+    ],
+    "name": "Outfitting"
+   }
+  ],
+  "weapon_type": "Polearm"
+ },
  "Laevatain": {
   "attack_range": "5 Meters",
   "attack_speed": 100.0,
@@ -17502,6 +18284,35 @@
   ],
   "weapon_type": "Great Sword"
  },
+ "Mimino": {
+  "base_skills": [],
+  "class": "Supporter",
+  "element": "Physical",
+  "faction": "United Workers' Syndicates of Talos II",
+  "gender": "Female",
+  "headhunting": "welfare",
+  "id": null,
+  "key": "Mimino",
+  "main_attribute": null,
+  "name": "Mimino",
+  "page": "Mimino",
+  "race": "Feline",
+  "rarity": 5,
+  "skills": [],
+  "source": {
+   "page": "Mimino",
+   "revid": 80129
+  },
+  "sub_attribute": null,
+  "tags": [
+   "Protect",
+   "Vulnerable",
+   "Amp"
+  ],
+  "talents": [],
+  "upcoming": true,
+  "weapon_type": "Handcannon"
+ },
  "Perlica": {
   "attack_range": "10 Meters",
   "attack_speed": 100.0,
@@ -21280,7 +22091,8 @@
     "terms": [
      "Immobilization",
      "Cryo Infliction",
-     "Heat Infliction"
+     "Heat Infliction",
+     "Fixed DMG"
     ],
     "text": "SKILL DESCRIPTION: Si deals Cryo DMG and applies Artful Intent, Immobilization, and Cryo Infliction (or Heat Infliction if a Heat element operator is in Team Position 01) on the target. After a target with Artful Intent takes DMG, part of the DMG taken is recorded. When the duration of Artful Intent ends, it bursts and deals Fixed DMG equal to the DMG recorded. After casting the skill, Si's battle skill is temporarily changed to Initial Stroke.\nInitial Stroke: Costs 15 SP. Si pulls an Inksoul from a target with Artful Intent. All DMG dealt and effects applied to the Inksoul will also be dealt to its host (the said target). The Inksoul lasts as long as the remaining duration of Artful Intent. After casting the skill, Si's battle skill is temporarily changed to Final Stroke.\nFinal Stroke: Costs no SP. Makes the Inksoul disappear early. When disappearing, the Inksoul will move to its host and trigger a burst like the ending burst of Artful Intent.\nWhen dealing DMG or applying effects to both the Inksoul and the host, only 1 instance of the DMG or effect is dealt/applied. If the host is defeated during the Inksoul's duration, it will link to another enemy in combat and apply Artful Intent to it. This does not reset the duration of Artful Intent. If a target with Artful Intent is defeated without having its Inksoul drawn out of it, the defeated target will drop an Inksoul at its location.",
     "type": "Battle Skill",
@@ -21499,7 +22311,7 @@
   ],
   "source": {
    "page": "Si",
-   "revid": 67095
+   "revid": 80665
   },
   "sub_attribute": "Strength",
   "tags": [

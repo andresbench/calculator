@@ -440,8 +440,8 @@ export function TrackCanvas({
                   onPick={onControl ? () => onControl(controlChosen && view.controlledAtStart === lane.key ? null : lane.key) : undefined}
                 />
                 <span
-                  className={`ultbar${charge >= 1 ? ' ultbar--full' : ''}`}
-                  title={t.ultCharge(Math.floor(energy), Math.round(lane.ultCost))}
+                  className={`ultbar${charge >= 1 - 1e-9 ? ' ultbar--full' : ''}`}
+                  title={t.ultCharge(Math.floor(energy + 1e-9), Math.round(lane.ultCost))}
                 >
                   <span className="ultbar__fill" style={{ width: `${charge * 100}%` }} />
                 </span>

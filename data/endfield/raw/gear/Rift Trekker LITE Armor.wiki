@@ -1,0 +1,39 @@
+{{Gear infobox
+|name = Rift Trekker LITE Armor
+|image = Rift_Trekker_LITE_Armor.png
+|filename = item_equip_t4_parts_wuling02_body_06
+|cnname = 涉渊轻护甲
+|tcname = 涉淵輕護甲
+|jpname = 渡淵ライトアーマー
+|krname = 심연을 건너는 자 경량 방어구
+|spname = Armadura LITE de Trotagrietas
+|runame = Облегченная броня «Путник разлома»
+|rarity = 5
+|artifice = yes
+|type = Armor
+|level = 70
+|region = Wuling
+|source = Talosite Exchange
+}}
+'''Rift Trekker LITE Armor''' is a {{gear|5|Armor}}gear item.
+
+{{Item description|Designed by Hongshan Swordmancers and assembled by the AIC. This equipment can improve the wearer's combat capabilities.|The Bureau of Swordmancers designed this special set of equipment for combatants who frequently carry out missions in high threat areas. 
+"I scale precipitous peaks, and gather the flowing clouds and mists."}}
+
+==Stats==
+{{Gear data
+|defense = +56
+|pstat = Will
+|pvalue = +115, +126, +138, +149
+|sstat = Ultimate DMG Bonus
+|svalue = +27.0%, +29.7%, +32.4%, +35.1%
+|tstat = 
+|tvalue = 
+|setname = 
+|seteffect = 
+|recipe = {{I|Wuling Stock Bill|360}} {{I|Pyrrolite Component|50}}
+}}
+
+
+
+{{Gears|state=collapsed}}

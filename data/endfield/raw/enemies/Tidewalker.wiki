@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 17
+|upgrade = 
+|sortId = 17
 }}
 '''Tidewalker''' is an [[Elite enemy]] in ''[[Arknights: Endfield]]''.
 

@@ -1,0 +1,25 @@
+{{Facility infobox
+|name = Forge of Luminance
+|filename = item_port_magic_spawner_1
+|images = Forge_of_Luminance.png
+|cnname = 明晦炉
+|tcname = 明晦爐
+|jpname = 晦明炉
+|krname = 명회로
+|spname = Forja de Luminiscencia
+|runame = Световая кузница
+|type = Facilities
+|rarity = 4
+|power = }}
+'''Forge of Luminance''' is an [[AIC]] [[Facilities|facility]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|A facility that can be activated with Xiragen to project 1 specified array in front of it.|This forge precisely sorts Xiranite to change its activity levels. The lighter form is called Luminarite, while the heavier form is called Turbidarite.}}
+==Usage==
+
+==Acquisition==
+Construction: Requires Specified Wuling AIC Plan Tech
+{{RecipeTable|product=Forge of Luminance}}
+
+==Navigation==
+{{Facilities}}
+[[Category:Facilities]]

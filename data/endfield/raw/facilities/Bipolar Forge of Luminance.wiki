@@ -1,0 +1,25 @@
+{{Facility infobox
+|name = Bipolar Forge of Luminance
+|filename = item_port_magic_spawner_2
+|images = Bipolar_Forge_of_Luminance.png
+|cnname = 分影明晦炉
+|tcname = 分影明晦爐
+|jpname = 双影晦明炉
+|krname = 분화 명회로
+|spname = Forja de Luminiscencia Bipolar
+|runame = Двухполюсная световая кузница
+|type = Facilities
+|rarity = 4
+|power = }}
+'''Bipolar Forge of Luminance''' is an [[AIC]] [[Facilities|facility]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|A facility that can be activated with Xiragen to project 2 specified arrays to its front and side.|An upgrade of the original Forge of Luminance that features greatly enhanced performance efficiency.}}
+==Usage==
+
+==Acquisition==
+Construction: Requires Specified Wuling AIC Plan Tech
+{{RecipeTable|product=Bipolar Forge of Luminance}}
+
+==Navigation==
+{{Facilities}}
+[[Category:Facilities]]

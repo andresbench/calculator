@@ -497,6 +497,27 @@ def vulnerable_stacks(operator: dict) -> dict[str, dict]:
     return out
 
 
+# «If COMBO SEQUENCE 2 is cast with perfect timing, it applies 1 more stack of
+# Vulnerability» — a stack only a perfectly timed press adds, and only on the
+# sequence named. The rotation says which presses are perfect (`!`).
+PERFECT_RE = re.compile(
+    r"If (?:COMBO SEQUENCE (?P<sequence>\d+) )?(?:is )?cast with perfect timing, it applies (?P<count>\d+) more stacks? of Vulnerability"
+)
+
+
+def perfect_timing(operator: dict) -> dict[str, dict]:
+    """skill → the Vulnerable stacks a perfectly timed press adds, and on which sequence."""
+    out: dict[str, dict] = {}
+    for _, name, text in skill_texts(operator):
+        found = PERFECT_RE.search(re.sub(r"\s+", " ", text))
+        if found:
+            out[name] = {
+                "count": int(found["count"]),
+                "sequence": int(found["sequence"]) if found["sequence"] else None,
+            }
+    return out
+
+
 # «The Slam … applies Knock Down … After a while, the Slam unleashes one more
 # hit that … applies another Knock Down» — one cast, the same term twice. The
 # earlier application has to stand in the same paragraph: Arcane's «applies

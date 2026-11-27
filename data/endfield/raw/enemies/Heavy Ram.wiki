@@ -13,7 +13,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 2
+|upgrade = 
+|sortId = 2
 }}
 '''Heavy Ram''' is an [[Advanced enemy]] in ''[[Arknights: Endfield]]''.
 

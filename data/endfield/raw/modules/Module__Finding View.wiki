@@ -1,0 +1,56 @@
+local p = {}
+
+local function parseNames(text)
+    local names = {}
+    for n, v in text:gmatch("|%s*name(%d+)%s*=%s*([^\n]*)") do
+        names[tonumber(n)] = mw.text.trim(v)
+    end
+    return names
+end
+
+local function parseTexts(text)
+    local texts = {}
+    for n, c in text:gmatch("|%s*text(%d+)%s*=%s*(.-)\n%s*[|}]") do
+        texts[tonumber(n)] = c
+    end
+    return texts
+end
+
+function p.main(frame)
+	local frame = mw.getCurrentFrame()
+    local page = frame.args.page or frame.args[1] or ""
+    local name = frame.args.name or frame.args[2] or ""
+    local count = tonumber(frame.args.count or frame.args[3] or 3)
+    
+    local text = mw.title.new(page).content
+    
+    assert(text, 'Page\'s "' .. page .. '" text isn\'t found on wiki. Check the name for typo or namespace' )
+
+    local names = parseNames(text)
+    local texts = parseTexts(text)
+
+    local target = nil
+    for n, v in pairs(names) do
+        if v == name then target = n; break end
+    end
+	assert(target ~= nil, 'Finding called "' .. name .. '" isn\'t found on page. Check the name for typo or existence' )
+
+    local content = texts[target] or ""
+
+    if count ~= 0 then
+        local lines = { target }
+        for line in content:gmatch("[^\n]+") do
+            line = line:match("^%s*(.-)%s*$")
+            if line ~= "" then
+                table.insert(lines, line)
+                if #lines > count then break end
+            end
+        end
+        
+        return table.concat(lines, "@@@")
+    end
+    
+    return { target, content }
+end
+
+return p

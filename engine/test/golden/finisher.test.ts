@@ -47,7 +47,7 @@ describeWithBundle("Chen's finisher on Rhodagn (measurements, #45 b)", (bundle) 
   }
 
   // The Endministrator, the same day: SEQ 1 at the start of the fight 2,569;
-  // her finisher, two hits, 10,135 + 92,832 = 102,967, with no buff up (no
+  // their finisher, two hits, 10,135 + 92,832 = 102,967, with no buff up (no
   // Crush in the window, so no Grizzled Edge). The engine is 0.15 % above —
   // not explained, inside 0.2 %.
   it("the Endministrator's finisher, absolute", () => {

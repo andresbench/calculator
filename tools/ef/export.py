@@ -39,7 +39,7 @@ DEFAULT_OUT = ROOT / "app" / "public" / "data" / "bundle.json"
 
 # The bundle contract version. The app refuses to work with another version
 # instead of silently reading fields wrong.
-SCHEMA = 43
+SCHEMA = 46
 
 WIKI = "https://endfield.wiki.gg"
 LICENSE = "CC BY-SA 4.0"
@@ -1671,6 +1671,8 @@ def read_basic_attacks() -> dict:
             row["finisher"] = record["finisher"]
         if record.get("skillHits"):
             row["skillHits"] = record["skillHits"]
+        if record.get("comboSequences"):
+            row["comboSequences"] = record["comboSequences"]
         out[key] = row
     uncertain = sum(1 for row in out.values() if "uncertain" in row)
     print(f"    basic attacks  {len(out)} operators from the datamine, duration questionable for {uncertain}")
@@ -1754,6 +1756,7 @@ def export_synergy(operators: dict) -> dict:
         forced_levels as forced_level_effects,
         marks as mark_effects,
         vulnerable_stacks as vulnerable_effects,
+        perfect_timing as perfect_effects,
         repeats as repeat_effects,
         stocks as stock_effects,
         own_stacks as own_stack_effects,
@@ -1808,6 +1811,7 @@ def export_synergy(operators: dict) -> dict:
     forced_level: dict = {}
     marked: dict = {}
     vulnerable_added: dict = {}
+    perfect: dict = {}
     repeated_terms: dict = {}
     deferred: dict = {}
     takes_control: dict = {}
@@ -1863,6 +1867,8 @@ def export_synergy(operators: dict) -> dict:
             marked[key] = mark
         if added := vulnerable_effects(record):
             vulnerable_added[key] = added
+        if timed := perfect_effects(record):
+            perfect[key] = timed
         if repeated := repeat_effects(record):
             repeated_terms[key] = repeated
         if effects["deferred"]:
@@ -1895,6 +1901,7 @@ def export_synergy(operators: dict) -> dict:
         "forcedLevels": forced_level,
         "marks": marked,
         "vulnerableStacks": vulnerable_added,
+        "perfect": perfect,
         "repeats": repeated_terms,
         "deferred": deferred,
         "takesControl": takes_control,

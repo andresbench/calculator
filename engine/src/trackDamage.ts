@@ -297,7 +297,8 @@ export function trackDamage(
     // Chen's Lift and Swordmancer hit came with her ATK before the new
     // talent stack (measurements, #60). Such a buff keeps its standing
     // before the step for them.
-    const onHit = (buff: ActiveBuff) => (buff.apply.trigger ?? '').split('|').some((trigger) => trigger.trim() === 'skill_hit');
+    const onHit = (buff: ActiveBuff) =>
+      (buff.apply.trigger ?? '').split('|').some((trigger) => trigger.trim() === 'skill_hit' || trigger.trim().startsWith('skill_hit:'));
     const settled = after.flatMap((buff) => {
       if (!onHit(buff)) return [buff];
       const was = before.find((standing) => standing.effect.id === buff.effect.id && standing.apply === buff.apply && standing.receiver === buff.receiver);
@@ -310,7 +311,7 @@ export function trackDamage(
     const afterBreak = staggered || frame.brokenByFirstHit === true;
     // A buff the cast switches on by applying something reaches the hit
     // that applied it when the cast is one hit: Grizzled Edge's +6 % ×
-    // consumed Vulnerable, fired by the Crush of her one-hit battle skill,
+    // consumed Vulnerable, fired by the Crush of their one-hit battle skill,
     // was in that hit (measurements, #61). In a cast of several moves the
     // first one comes before the application (Pogranichnik's SEQ 1, #23).
     const sequences = new Set(

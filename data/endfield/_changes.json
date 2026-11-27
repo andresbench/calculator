@@ -1654,5 +1654,790 @@
     "to_timestamp": "2026-10-26T16:31:25Z"
    }
   }
+ },
+ {
+  "synced_at": "2026-11-25T04:53:10Z",
+  "pages": {
+   "operators:Arcane": {
+    "from_revid": 67096,
+    "to_revid": 80658,
+    "from_timestamp": "2026-11-05T05:12:29Z",
+    "to_timestamp": "2026-11-25T02:15:05Z"
+   },
+   "operators:Argent Flow": {
+    "from_revid": 67128,
+    "to_revid": 80667,
+    "from_timestamp": "2026-11-05T06:14:40Z",
+    "to_timestamp": "2026-11-25T02:16:35Z"
+   },
+   "operators:Si": {
+    "from_revid": 67095,
+    "to_revid": 80665,
+    "from_timestamp": "2026-11-05T05:12:10Z",
+    "to_timestamp": "2026-11-25T02:16:15Z"
+   },
+   "weapons:Jade Vessel": {
+    "from_revid": 67090,
+    "to_revid": 80624,
+    "from_timestamp": "2026-11-05T05:10:27Z",
+    "to_timestamp": "2026-11-25T02:09:21Z"
+   },
+   "weapons:Long Heritage": {
+    "from_revid": 64960,
+    "to_revid": 80625,
+    "from_timestamp": "2026-10-15T01:55:11Z",
+    "to_timestamp": "2026-11-25T02:09:31Z"
+   },
+   "gear:Rift Trekker Armor Slab": {
+    "from_revid": 61720,
+    "to_revid": 80591,
+    "from_timestamp": "2026-09-02T01:46:00Z",
+    "to_timestamp": "2026-11-25T02:03:46Z"
+   },
+   "gear:Rift Trekker Gauntlets": {
+    "from_revid": 64928,
+    "to_revid": 80597,
+    "from_timestamp": "2026-10-15T01:49:57Z",
+    "to_timestamp": "2026-11-25T02:04:46Z"
+   },
+   "gear:Rift Trekker Gloves": {
+    "from_revid": 61721,
+    "to_revid": 80594,
+    "from_timestamp": "2026-09-02T01:46:10Z",
+    "to_timestamp": "2026-11-25T02:04:16Z"
+   },
+   "gear:Rift Trekker Hands": {
+    "from_revid": 61722,
+    "to_revid": 80595,
+    "from_timestamp": "2026-09-02T01:46:20Z",
+    "to_timestamp": "2026-11-25T02:04:26Z"
+   },
+   "gear:Rift Trekker Heavy Armor": {
+    "from_revid": 61718,
+    "to_revid": 80585,
+    "from_timestamp": "2026-09-02T01:45:40Z",
+    "to_timestamp": "2026-11-25T02:02:46Z"
+   },
+   "gear:Rift Trekker Light Armor": {
+    "from_revid": 61719,
+    "to_revid": 80586,
+    "from_timestamp": "2026-09-02T01:45:50Z",
+    "to_timestamp": "2026-11-25T02:02:56Z"
+   },
+   "gear:Rift Trekker Overalls": {
+    "from_revid": 64925,
+    "to_revid": 80588,
+    "from_timestamp": "2026-10-15T01:49:27Z",
+    "to_timestamp": "2026-11-25T02:03:16Z"
+   },
+   "gear:Rift Trekker Silver Blade": {
+    "from_revid": 64926,
+    "to_revid": 80592,
+    "from_timestamp": "2026-10-15T01:49:37Z",
+    "to_timestamp": "2026-11-25T02:03:56Z"
+   },
+   "gear:Rift Trekker Steel Armor": {
+    "from_revid": 64924,
+    "to_revid": 80587,
+    "from_timestamp": "2026-10-15T01:49:17Z",
+    "to_timestamp": "2026-11-25T02:03:06Z"
+   },
+   "gear:Rift Trekker Wraps": {
+    "from_revid": 64927,
+    "to_revid": 80596,
+    "from_timestamp": "2026-10-15T01:49:47Z",
+    "to_timestamp": "2026-11-25T02:04:36Z"
+   },
+   "gear:Type 50 Yinglung Hands PPE": {
+    "from_revid": 67086,
+    "to_revid": 80606,
+    "from_timestamp": "2026-11-05T05:09:21Z",
+    "to_timestamp": "2026-11-25T02:06:16Z"
+   },
+   "enemies:Acid Originium Slug": {
+    "from_revid": 66243,
+    "to_revid": 80522,
+    "from_timestamp": "2026-10-22T04:47:01Z",
+    "to_timestamp": "2026-11-25T01:52:13Z"
+   },
+   "enemies:Acid Originium Slug α": {
+    "from_revid": 66221,
+    "to_revid": 80548,
+    "from_timestamp": "2026-10-22T04:46:14Z",
+    "to_timestamp": "2026-11-25T01:56:33Z"
+   },
+   "enemies:Alleikhreos, Chiliarch": {
+    "from_revid": 67183,
+    "to_revid": 80569,
+    "from_timestamp": "2026-11-05T15:06:46Z",
+    "to_timestamp": "2026-11-25T02:00:03Z"
+   },
+   "enemies:Armored Manglerbeast": {
+    "from_revid": 66266,
+    "to_revid": 80559,
+    "from_timestamp": "2026-10-22T04:47:50Z",
+    "to_timestamp": "2026-11-25T01:58:23Z"
+   },
+   "enemies:Axe Armorbeast": {
+    "from_revid": 66237,
+    "to_revid": 80520,
+    "from_timestamp": "2026-10-22T04:46:47Z",
+    "to_timestamp": "2026-11-25T01:51:53Z"
+   },
+   "enemies:Blazemist Originium Slug": {
+    "from_revid": 66252,
+    "to_revid": 80556,
+    "from_timestamp": "2026-10-22T04:47:21Z",
+    "to_timestamp": "2026-11-25T01:57:53Z"
+   },
+   "enemies:Blitzcrash Blightshade": {
+    "from_revid": 66271,
+    "to_revid": 80564,
+    "from_timestamp": "2026-10-22T04:48:01Z",
+    "to_timestamp": "2026-11-25T01:59:13Z"
+   },
+   "enemies:Bonekrusher Ambusher": {
+    "from_revid": 66205,
+    "to_revid": 80493,
+    "from_timestamp": "2026-10-22T04:45:40Z",
+    "to_timestamp": "2026-11-25T01:47:23Z"
+   },
+   "enemies:Bonekrusher Arsonist": {
+    "from_revid": 66214,
+    "to_revid": 80497,
+    "from_timestamp": "2026-10-22T04:45:59Z",
+    "to_timestamp": "2026-11-25T01:48:03Z"
+   },
+   "enemies:Bonekrusher Ballista": {
+    "from_revid": 66215,
+    "to_revid": 80498,
+    "from_timestamp": "2026-10-22T04:46:02Z",
+    "to_timestamp": "2026-11-25T01:48:13Z"
+   },
+   "enemies:Bonekrusher Executioner": {
+    "from_revid": 66216,
+    "to_revid": 80487,
+    "from_timestamp": "2026-10-22T04:46:04Z",
+    "to_timestamp": "2026-11-25T01:45:26Z"
+   },
+   "enemies:Bonekrusher Infiltrator": {
+    "from_revid": 66208,
+    "to_revid": 80499,
+    "from_timestamp": "2026-10-22T04:45:47Z",
+    "to_timestamp": "2026-11-25T01:48:23Z"
+   },
+   "enemies:Bonekrusher Pyromancer": {
+    "from_revid": 66213,
+    "to_revid": 80496,
+    "from_timestamp": "2026-10-22T04:45:57Z",
+    "to_timestamp": "2026-11-25T01:47:53Z"
+   },
+   "enemies:Bonekrusher Raider": {
+    "from_revid": 66202,
+    "to_revid": 80492,
+    "from_timestamp": "2026-10-22T04:45:34Z",
+    "to_timestamp": "2026-11-25T01:47:13Z"
+   },
+   "enemies:Bonekrusher Ripptusk": {
+    "from_revid": 66207,
+    "to_revid": 80500,
+    "from_timestamp": "2026-10-22T04:45:44Z",
+    "to_timestamp": "2026-11-25T01:48:33Z"
+   },
+   "enemies:Bonekrusher Siegeknuckles": {
+    "from_revid": 66248,
+    "to_revid": 80524,
+    "from_timestamp": "2026-10-22T04:47:12Z",
+    "to_timestamp": "2026-11-25T01:52:33Z"
+   },
+   "enemies:Bonekrusher Vanguard": {
+    "from_revid": 66241,
+    "to_revid": 80523,
+    "from_timestamp": "2026-10-22T04:46:56Z",
+    "to_timestamp": "2026-11-25T01:52:23Z"
+   },
+   "enemies:Breaking Gust": {
+    "from_revid": 66255,
+    "to_revid": 80552,
+    "from_timestamp": "2026-10-22T04:47:27Z",
+    "to_timestamp": "2026-11-25T01:57:13Z"
+   },
+   "enemies:Brutal Pincerbeast": {
+    "from_revid": 66244,
+    "to_revid": 80547,
+    "from_timestamp": "2026-10-22T04:47:03Z",
+    "to_timestamp": "2026-11-25T01:56:23Z"
+   },
+   "enemies:Cloud Obliterator": {
+    "from_revid": 67182,
+    "to_revid": 80545,
+    "from_timestamp": "2026-11-05T15:04:56Z",
+    "to_timestamp": "2026-11-25T01:56:03Z"
+   },
+   "enemies:Cloud Stalker": {
+    "from_revid": 66257,
+    "to_revid": 80505,
+    "from_timestamp": "2026-10-22T04:47:31Z",
+    "to_timestamp": "2026-11-25T01:49:23Z"
+   },
+   "enemies:Craghowler": {
+    "from_revid": 66267,
+    "to_revid": 80560,
+    "from_timestamp": "2026-10-22T04:47:52Z",
+    "to_timestamp": "2026-11-25T01:58:33Z"
+   },
+   "enemies:Effigy": {
+    "from_revid": 66210,
+    "to_revid": 80507,
+    "from_timestamp": "2026-10-22T04:45:51Z",
+    "to_timestamp": "2026-11-25T01:49:43Z"
+   },
+   "enemies:Elite Ambusher": {
+    "from_revid": 66206,
+    "to_revid": 80515,
+    "from_timestamp": "2026-10-22T04:45:42Z",
+    "to_timestamp": "2026-11-25T01:51:03Z"
+   },
+   "enemies:Elite Executioner": {
+    "from_revid": 66217,
+    "to_revid": 80517,
+    "from_timestamp": "2026-10-22T04:46:07Z",
+    "to_timestamp": "2026-11-25T01:51:23Z"
+   },
+   "enemies:Elite Raider": {
+    "from_revid": 66209,
+    "to_revid": 80514,
+    "from_timestamp": "2026-10-22T04:45:49Z",
+    "to_timestamp": "2026-11-25T01:50:53Z"
+   },
+   "enemies:Elite Ripptusk": {
+    "from_revid": 66195,
+    "to_revid": 80516,
+    "from_timestamp": "2026-10-22T04:45:19Z",
+    "to_timestamp": "2026-11-25T01:51:13Z"
+   },
+   "enemies:Ereignis": {
+    "from_revid": 61656,
+    "to_revid": 80529,
+    "from_timestamp": "2026-09-02T01:34:26Z",
+    "to_timestamp": "2026-11-25T01:53:23Z"
+   },
+   "enemies:Falsewings": {
+    "from_revid": 66224,
+    "to_revid": 80525,
+    "from_timestamp": "2026-10-22T04:46:21Z",
+    "to_timestamp": "2026-11-25T01:52:43Z"
+   },
+   "enemies:Falsewings α": {
+    "from_revid": 66235,
+    "to_revid": 80549,
+    "from_timestamp": "2026-10-22T04:46:43Z",
+    "to_timestamp": "2026-11-25T01:56:43Z"
+   },
+   "enemies:Firemist Originium Slug": {
+    "from_revid": 66251,
+    "to_revid": 80540,
+    "from_timestamp": "2026-10-22T04:47:18Z",
+    "to_timestamp": "2026-11-25T01:55:13Z"
+   },
+   "enemies:Fortune's Stash": {
+    "from_revid": 66280,
+    "to_revid": 80573,
+    "from_timestamp": "2026-10-22T04:48:19Z",
+    "to_timestamp": "2026-11-25T02:00:43Z"
+   },
+   "enemies:Glaring Rakerbeast": {
+    "from_revid": 66234,
+    "to_revid": 80550,
+    "from_timestamp": "2026-10-22T04:46:41Z",
+    "to_timestamp": "2026-11-25T01:56:53Z"
+   },
+   "enemies:Gloomwald's Rage": {
+    "from_revid": 66277,
+    "to_revid": 80570,
+    "from_timestamp": "2026-10-22T04:48:14Z",
+    "to_timestamp": "2026-11-25T02:00:13Z"
+   },
+   "enemies:Grove Archer": {
+    "from_revid": 66227,
+    "to_revid": 80533,
+    "from_timestamp": "2026-10-22T04:46:27Z",
+    "to_timestamp": "2026-11-25T01:54:03Z"
+   },
+   "enemies:Hazefyre Axe Armorbeast": {
+    "from_revid": 66233,
+    "to_revid": 80546,
+    "from_timestamp": "2026-10-22T04:46:39Z",
+    "to_timestamp": "2026-11-25T01:56:13Z"
+   },
+   "enemies:Hazefyre Claw": {
+    "from_revid": 66240,
+    "to_revid": 80509,
+    "from_timestamp": "2026-10-22T04:46:53Z",
+    "to_timestamp": "2026-11-25T01:50:03Z"
+   },
+   "enemies:Hazefyre Tuskbeast": {
+    "from_revid": 66247,
+    "to_revid": 80508,
+    "from_timestamp": "2026-10-22T04:47:10Z",
+    "to_timestamp": "2026-11-25T01:49:53Z"
+   },
+   "enemies:Heavy Ram": {
+    "from_revid": 66200,
+    "to_revid": 80489,
+    "from_timestamp": "2026-10-22T04:45:29Z",
+    "to_timestamp": "2026-11-25T01:46:43Z"
+   },
+   "enemies:Heavy Ram α": {
+    "from_revid": 66204,
+    "to_revid": 80518,
+    "from_timestamp": "2026-10-22T04:45:38Z",
+    "to_timestamp": "2026-11-25T01:51:33Z"
+   },
+   "enemies:Heavy Sting": {
+    "from_revid": 66201,
+    "to_revid": 80491,
+    "from_timestamp": "2026-10-22T04:45:31Z",
+    "to_timestamp": "2026-11-25T01:47:03Z"
+   },
+   "enemies:Heavy Sting α": {
+    "from_revid": 66203,
+    "to_revid": 80519,
+    "from_timestamp": "2026-10-22T04:45:36Z",
+    "to_timestamp": "2026-11-25T01:51:43Z"
+   },
+   "enemies:Hedron": {
+    "from_revid": 66230,
+    "to_revid": 80536,
+    "from_timestamp": "2026-10-22T04:46:33Z",
+    "to_timestamp": "2026-11-25T01:54:33Z"
+   },
+   "enemies:Hedron δ": {
+    "from_revid": 66239,
+    "to_revid": 80554,
+    "from_timestamp": "2026-10-22T04:46:51Z",
+    "to_timestamp": "2026-11-25T01:57:33Z"
+   },
+   "enemies:Highway Reaver": {
+    "from_revid": 66253,
+    "to_revid": 80544,
+    "from_timestamp": "2026-10-22T04:47:23Z",
+    "to_timestamp": "2026-11-25T01:55:53Z"
+   },
+   "enemies:Hill Smasher": {
+    "from_revid": 66256,
+    "to_revid": 80504,
+    "from_timestamp": "2026-10-22T04:47:29Z",
+    "to_timestamp": "2026-11-25T01:49:13Z"
+   },
+   "enemies:Imbued Quillbeast": {
+    "from_revid": 66223,
+    "to_revid": 80557,
+    "from_timestamp": "2026-10-22T04:46:19Z",
+    "to_timestamp": "2026-11-25T01:58:03Z"
+   },
+   "enemies:Indigenous Pincerbeast": {
+    "from_revid": 66222,
+    "to_revid": 80521,
+    "from_timestamp": "2026-10-22T04:46:16Z",
+    "to_timestamp": "2026-11-25T01:52:03Z"
+   },
+   "enemies:Maned Measure": {
+    "from_revid": 66283,
+    "to_revid": 80576,
+    "from_timestamp": "2026-10-22T04:48:25Z",
+    "to_timestamp": "2026-11-25T02:01:13Z"
+   },
+   "enemies:Marble Aggelomoirai (palecore)": {
+    "from_revid": 66250,
+    "to_revid": 80510,
+    "from_timestamp": "2026-10-22T04:47:16Z",
+    "to_timestamp": "2026-11-25T01:50:13Z"
+   },
+   "enemies:Marble Aggelomoirai (palesent)": {
+    "from_revid": 66218,
+    "to_revid": 80502,
+    "from_timestamp": "2026-10-22T04:46:09Z",
+    "to_timestamp": "2026-11-25T01:48:53Z"
+   },
+   "enemies:Marble Appendage": {
+    "from_revid": 66219,
+    "to_revid": 80511,
+    "from_timestamp": "2026-10-22T04:46:10Z",
+    "to_timestamp": "2026-11-25T01:50:23Z"
+   },
+   "enemies:Mudflow": {
+    "from_revid": 66228,
+    "to_revid": 80535,
+    "from_timestamp": "2026-10-22T04:46:29Z",
+    "to_timestamp": "2026-11-25T01:54:23Z"
+   },
+   "enemies:Mudflow δ": {
+    "from_revid": 66246,
+    "to_revid": 80553,
+    "from_timestamp": "2026-10-22T04:47:08Z",
+    "to_timestamp": "2026-11-25T01:57:23Z"
+   },
+   "enemies:Nefarith, \"Bonekrusher\"": {
+    "from_revid": 66263,
+    "to_revid": 80527,
+    "from_timestamp": "2026-10-22T04:47:44Z",
+    "to_timestamp": "2026-11-25T01:53:03Z"
+   },
+   "enemies:Nefarith, \"Conqueror\"": {
+    "from_revid": 66264,
+    "to_revid": 80528,
+    "from_timestamp": "2026-10-22T04:47:47Z",
+    "to_timestamp": "2026-11-25T01:53:13Z"
+   },
+   "enemies:Nimbus Razor": {
+    "from_revid": 66254,
+    "to_revid": 80534,
+    "from_timestamp": "2026-10-22T04:47:25Z",
+    "to_timestamp": "2026-11-25T01:54:13Z"
+   },
+   "enemies:Prism": {
+    "from_revid": 66242,
+    "to_revid": 80537,
+    "from_timestamp": "2026-10-22T04:46:58Z",
+    "to_timestamp": "2026-11-25T01:54:43Z"
+   },
+   "enemies:Quillbeast": {
+    "from_revid": 66231,
+    "to_revid": 80541,
+    "from_timestamp": "2026-10-22T04:46:35Z",
+    "to_timestamp": "2026-11-25T01:55:23Z"
+   },
+   "enemies:Quillbeast Blightshade": {
+    "from_revid": 66269,
+    "to_revid": 80562,
+    "from_timestamp": "2026-10-22T04:47:56Z",
+    "to_timestamp": "2026-11-25T01:58:53Z"
+   },
+   "enemies:Rakerbeast Blightshade": {
+    "from_revid": 66270,
+    "to_revid": 80563,
+    "from_timestamp": "2026-10-22T04:47:58Z",
+    "to_timestamp": "2026-11-25T01:59:03Z"
+   },
+   "enemies:Ram": {
+    "from_revid": 66198,
+    "to_revid": 80488,
+    "from_timestamp": "2026-10-22T04:45:25Z",
+    "to_timestamp": "2026-11-25T01:46:33Z"
+   },
+   "enemies:Ram α": {
+    "from_revid": 66199,
+    "to_revid": 80512,
+    "from_timestamp": "2026-10-22T04:45:27Z",
+    "to_timestamp": "2026-11-25T01:50:33Z"
+   },
+   "enemies:Rhodagn the Bonekrushing Fist": {
+    "from_revid": 66236,
+    "to_revid": 80501,
+    "from_timestamp": "2026-10-22T04:46:45Z",
+    "to_timestamp": "2026-11-25T01:48:43Z"
+   },
+   "enemies:Road Plunderer": {
+    "from_revid": 66212,
+    "to_revid": 80503,
+    "from_timestamp": "2026-10-22T04:45:55Z",
+    "to_timestamp": "2026-11-25T01:49:03Z"
+   },
+   "enemies:Rockhowler": {
+    "from_revid": 66265,
+    "to_revid": 80558,
+    "from_timestamp": "2026-10-22T04:47:48Z",
+    "to_timestamp": "2026-11-25T01:58:13Z"
+   },
+   "enemies:Ruan Yi": {
+    "from_revid": 66260,
+    "to_revid": 80530,
+    "from_timestamp": "2026-10-22T04:47:37Z",
+    "to_timestamp": "2026-11-25T01:53:33Z"
+   },
+   "enemies:Scroll of Tactics": {
+    "from_revid": 66281,
+    "to_revid": 80574,
+    "from_timestamp": "2026-10-22T04:48:21Z",
+    "to_timestamp": "2026-11-25T02:00:53Z"
+   },
+   "enemies:Sentinel": {
+    "from_revid": 66238,
+    "to_revid": 80494,
+    "from_timestamp": "2026-10-22T04:46:49Z",
+    "to_timestamp": "2026-11-25T01:47:33Z"
+   },
+   "enemies:Si/Enemy": {
+    "from_revid": 67085,
+    "to_revid": 80577,
+    "from_timestamp": "2026-11-05T04:59:12Z",
+    "to_timestamp": "2026-11-25T02:01:23Z"
+   },
+   "enemies:Simmer's Purge": {
+    "from_revid": 66282,
+    "to_revid": 80575,
+    "from_timestamp": "2026-10-22T04:48:23Z",
+    "to_timestamp": "2026-11-25T02:01:03Z"
+   },
+   "enemies:Skydrummer": {
+    "from_revid": 66262,
+    "to_revid": 80531,
+    "from_timestamp": "2026-10-22T04:47:42Z",
+    "to_timestamp": "2026-11-25T01:53:43Z"
+   },
+   "enemies:Spotted Rakerbeast": {
+    "from_revid": 66226,
+    "to_revid": 80532,
+    "from_timestamp": "2026-10-22T04:46:25Z",
+    "to_timestamp": "2026-11-25T01:53:53Z"
+   },
+   "enemies:Sting": {
+    "from_revid": 66196,
+    "to_revid": 80490,
+    "from_timestamp": "2026-10-22T04:45:21Z",
+    "to_timestamp": "2026-11-25T01:46:53Z"
+   },
+   "enemies:Sting α": {
+    "from_revid": 66197,
+    "to_revid": 80513,
+    "from_timestamp": "2026-10-22T04:45:23Z",
+    "to_timestamp": "2026-11-25T01:50:43Z"
+   },
+   "enemies:Sweeping Wind": {
+    "from_revid": 66259,
+    "to_revid": 80551,
+    "from_timestamp": "2026-10-22T04:47:35Z",
+    "to_timestamp": "2026-11-25T01:57:03Z"
+   },
+   "enemies:Tidalklast": {
+    "from_revid": 66229,
+    "to_revid": 80538,
+    "from_timestamp": "2026-10-22T04:46:31Z",
+    "to_timestamp": "2026-11-25T01:54:53Z"
+   },
+   "enemies:Tidewalker": {
+    "from_revid": 66225,
+    "to_revid": 80539,
+    "from_timestamp": "2026-10-22T04:46:23Z",
+    "to_timestamp": "2026-11-25T01:55:03Z"
+   },
+   "enemies:Tidewalker δ": {
+    "from_revid": 66249,
+    "to_revid": 80555,
+    "from_timestamp": "2026-10-22T04:47:14Z",
+    "to_timestamp": "2026-11-25T01:57:43Z"
+   },
+   "enemies:Triaggelos": {
+    "from_revid": 66211,
+    "to_revid": 80495,
+    "from_timestamp": "2026-10-22T04:45:53Z",
+    "to_timestamp": "2026-11-25T01:47:43Z"
+   },
+   "enemies:Tunneling Nidwyrm": {
+    "from_revid": 66220,
+    "to_revid": 80486,
+    "from_timestamp": "2026-10-22T04:46:12Z",
+    "to_timestamp": "2026-11-25T01:45:16Z"
+   },
+   "enemies:Tuskbeast Blightshade": {
+    "from_revid": 66268,
+    "to_revid": 80561,
+    "from_timestamp": "2026-10-22T04:47:54Z",
+    "to_timestamp": "2026-11-25T01:58:43Z"
+   },
+   "enemies:Walking Chrysopolis": {
+    "from_revid": 66245,
+    "to_revid": 80526,
+    "from_timestamp": "2026-10-22T04:47:05Z",
+    "to_timestamp": "2026-11-25T01:52:53Z"
+   },
+   "enemies:Waterlamp": {
+    "from_revid": 66232,
+    "to_revid": 80542,
+    "from_timestamp": "2026-10-22T04:46:37Z",
+    "to_timestamp": "2026-11-25T01:55:33Z"
+   },
+   "enemies:Wild Tuskbeast": {
+    "from_revid": 61631,
+    "to_revid": 80506,
+    "from_timestamp": "2026-09-02T01:30:36Z",
+    "to_timestamp": "2026-11-25T01:49:33Z"
+   },
+   "enemies:Woodcraft Slug": {
+    "from_revid": 66279,
+    "to_revid": 80572,
+    "from_timestamp": "2026-10-22T04:48:17Z",
+    "to_timestamp": "2026-11-25T02:00:33Z"
+   },
+   "enemies:Woodcraft Wanderer": {
+    "from_revid": 66278,
+    "to_revid": 80571,
+    "from_timestamp": "2026-10-22T04:48:16Z",
+    "to_timestamp": "2026-11-25T02:00:23Z"
+   },
+   "enemies:YSTF Captain Blightshade": {
+    "from_revid": 66275,
+    "to_revid": 80568,
+    "from_timestamp": "2026-10-22T04:48:10Z",
+    "to_timestamp": "2026-11-25T01:59:53Z"
+   },
+   "enemies:YSTF Elite Blightshade": {
+    "from_revid": 66273,
+    "to_revid": 80566,
+    "from_timestamp": "2026-10-22T04:48:06Z",
+    "to_timestamp": "2026-11-25T01:59:33Z"
+   },
+   "enemies:YSTF Glaiver Blightshade": {
+    "from_revid": 66274,
+    "to_revid": 80567,
+    "from_timestamp": "2026-10-22T04:48:08Z",
+    "to_timestamp": "2026-11-25T01:59:43Z"
+   },
+   "enemies:YSTF Vanguard Blightshade": {
+    "from_revid": 66272,
+    "to_revid": 80565,
+    "from_timestamp": "2026-10-22T04:48:03Z",
+    "to_timestamp": "2026-11-25T01:59:23Z"
+   },
+   "enemies:Æthillu": {
+    "from_revid": 66261,
+    "to_revid": 80543,
+    "from_timestamp": "2026-10-22T04:47:39Z",
+    "to_timestamp": "2026-11-25T01:55:43Z"
+   },
+   "modules:Module:Glossary": {
+    "from_revid": 64643,
+    "to_revid": 72602,
+    "from_timestamp": "2026-10-11T17:29:43Z",
+    "to_timestamp": "2026-11-14T17:23:29Z"
+   },
+   "modules:Module:HelperFuncs": {
+    "from_revid": 67187,
+    "to_revid": 67247,
+    "from_timestamp": "2026-11-05T15:41:23Z",
+    "to_timestamp": "2026-11-06T11:24:05Z"
+   },
+   "modules:Module:Infobox/Hooks": {
+    "from_revid": 24190,
+    "to_revid": 67417,
+    "from_timestamp": "2025-12-24T06:29:19Z",
+    "to_timestamp": "2026-11-07T20:03:26Z"
+   },
+   "modules:Module:Item": {
+    "from_revid": 62467,
+    "to_revid": 67496,
+    "from_timestamp": "2026-09-04T17:02:16Z",
+    "to_timestamp": "2026-11-08T15:21:34Z"
+   },
+   "modules:Module:Item/Containers": {
+    "from_revid": 66761,
+    "to_revid": 67526,
+    "from_timestamp": "2026-11-01T12:35:38Z",
+    "to_timestamp": "2026-11-09T16:37:00Z"
+   },
+   "modules:Module:Item/Facilities": {
+    "from_revid": 66069,
+    "to_revid": 67245,
+    "from_timestamp": "2026-10-20T04:25:44Z",
+    "to_timestamp": "2026-11-06T10:21:26Z"
+   },
+   "modules:Module:Item/Headhunting": {
+    "from_revid": 65548,
+    "to_revid": 67627,
+    "from_timestamp": "2026-10-17T12:33:11Z",
+    "to_timestamp": "2026-11-11T18:55:08Z"
+   },
+   "modules:Module:Item/Photo": {
+    "from_revid": 65549,
+    "to_revid": 67298,
+    "from_timestamp": "2026-10-17T13:06:57Z",
+    "to_timestamp": "2026-11-06T17:45:23Z"
+   },
+   "modules:Module:Weapon skill/data": {
+    "from_revid": 67093,
+    "to_revid": 80628,
+    "from_timestamp": "2026-11-05T05:11:29Z",
+    "to_timestamp": "2026-11-25T02:10:04Z"
+   },
+   "mechanics:Class": {
+    "from_revid": 60986,
+    "to_revid": 67954,
+    "from_timestamp": "2026-08-25T09:28:03Z",
+    "to_timestamp": "2026-11-13T15:15:32Z"
+   },
+   "mechanics:Combat Mechanic": {
+    "from_revid": 58993,
+    "to_revid": 79238,
+    "from_timestamp": "2026-08-02T20:29:44Z",
+    "to_timestamp": "2026-11-15T13:04:02Z"
+   },
+   "mechanics:Combustion": {
+    "from_revid": 66915,
+    "to_revid": 80824,
+    "from_timestamp": "2026-11-02T05:35:29Z",
+    "to_timestamp": "2026-11-25T03:07:23Z"
+   },
+   "mechanics:Crush": {
+    "from_revid": 66685,
+    "to_revid": 67608,
+    "from_timestamp": "2026-10-30T03:42:07Z",
+    "to_timestamp": "2026-11-10T15:10:41Z"
+   },
+   "mechanics:Immobilization": {
+    "from_revid": 65297,
+    "to_revid": 74862,
+    "from_timestamp": "2026-10-15T12:59:13Z",
+    "to_timestamp": "2026-11-15T05:51:06Z"
+   },
+   "mechanics:Knock Down": {
+    "from_revid": 66687,
+    "to_revid": 72598,
+    "from_timestamp": "2026-10-30T06:44:54Z",
+    "to_timestamp": "2026-11-14T16:55:26Z"
+   },
+   "mechanics:Lift": {
+    "from_revid": 66683,
+    "to_revid": 72597,
+    "from_timestamp": "2026-10-30T03:23:27Z",
+    "to_timestamp": "2026-11-14T16:54:48Z"
+   },
+   "mechanics:Link": {
+    "from_revid": 64560,
+    "to_revid": 67889,
+    "from_timestamp": "2026-10-10T15:12:37Z",
+    "to_timestamp": "2026-11-12T18:56:45Z"
+   },
+   "mechanics:Skill Points": {
+    "from_revid": 63790,
+    "to_revid": 72608,
+    "from_timestamp": "2026-09-30T12:30:50Z",
+    "to_timestamp": "2026-11-15T02:58:23Z"
+   },
+   "mechanics:Stagger": {
+    "from_revid": 64620,
+    "to_revid": 79240,
+    "from_timestamp": "2026-10-11T09:20:53Z",
+    "to_timestamp": "2026-11-15T13:13:17Z"
+   },
+   "mechanics:Vulnerability": {
+    "from_revid": 66699,
+    "to_revid": 67611,
+    "from_timestamp": "2026-10-30T07:07:38Z",
+    "to_timestamp": "2026-11-10T15:16:38Z"
+   },
+   "factory:Outpost": {
+    "from_revid": 63331,
+    "to_revid": 80030,
+    "from_timestamp": "2026-09-20T06:16:13Z",
+    "to_timestamp": "2026-11-21T03:58:56Z"
+   },
+   "factory:Yuanyuan Manor Inn": {
+    "from_revid": 66546,
+    "to_revid": 70907,
+    "from_timestamp": "2026-10-26T16:31:25Z",
+    "to_timestamp": "2026-11-14T08:26:09Z"
+   }
+  }
  }
 ]

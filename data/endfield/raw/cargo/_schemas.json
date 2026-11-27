@@ -18,11 +18,11 @@
   },
   {
    "name": "Origin",
-   "type": "List of"
+   "type": "List (,) of String"
   },
   {
    "name": "DMGTypes",
-   "type": "List of"
+   "type": "List (,) of String"
   },
   {
    "name": "AssociatedElement",
@@ -41,35 +41,47 @@
    "type": "Integer"
   },
   {
+   "name": "AbilityTrigger",
+   "type": "List (;;) of String"
+  },
+  {
    "name": "Applies",
-   "type": "List of"
+   "type": "List (;;) of String"
   },
   {
    "name": "Interacts",
-   "type": "List of"
+   "type": "List (;;) of String"
   },
   {
    "name": "Consumes",
-   "type": "List of"
+   "type": "List (;;) of String"
   },
   {
    "name": "Absorbs",
-   "type": "List of"
+   "type": "List (;;) of String"
   },
   {
    "name": "Dispels",
-   "type": "List of"
+   "type": "List (;;) of String"
   },
   {
    "name": "Removes",
-   "type": "List of"
+   "type": "List (;;) of String"
   },
   {
-   "name": "Triggers",
-   "type": "List of"
+   "name": "TriggerText",
+   "type": "Text"
   },
   {
    "name": "Description",
+   "type": "Text"
+  },
+  {
+   "name": "Description2",
+   "type": "Text"
+  },
+  {
+   "name": "Description3",
    "type": "Text"
   }
  ],

@@ -14,7 +14,8 @@
 |attack = 
 |damage = 
 |base = 
-|upgrade = |sortId = 1
+|upgrade = 
+|sortId = 1
 }}
 '''Si''' is a [[Boss enemy]] in ''[[Arknights: Endfield]]''.
 

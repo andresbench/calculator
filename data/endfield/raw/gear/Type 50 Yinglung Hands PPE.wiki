@@ -6,7 +6,7 @@
 |tcname = 50式應龍手套
 |jpname = 50式応龍グローブ
 |krname = 응룡 50식 장갑
-|spname = EPP para Manos Yinglung tipo 50
+|spname = EPP para Manos Yinglung Tipo 50
 |runame = СИЗ для рук «Инлун-50»
 |rarity = 5
 |artifice = yes

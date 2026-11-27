@@ -321,20 +321,6 @@
   "revid": 63148,
   "timestamp": "2026-09-11T16:02:46Z"
  },
- "Acid Originium Slug": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Acid Originium Slug.wiki",
-  "revid": 66243,
-  "timestamp": "2026-10-22T04:47:01Z"
- },
- "Acid Originium Slug α": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Acid Originium Slug α.wiki",
-  "revid": 66221,
-  "timestamp": "2026-10-22T04:46:14Z"
- },
  "Acid Resistant Pump Mk II": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -376,13 +362,6 @@
   "path": "raw/operators/Alesh.wiki",
   "revid": 66946,
   "timestamp": "2026-11-02T12:01:02Z"
- },
- "Alleikhreos, Chiliarch": {
-  "fetched_at": "2026-11-05T18:27:36Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Alleikhreos, Chiliarch.wiki",
-  "revid": 67183,
-  "timestamp": "2026-11-05T15:06:46Z"
  },
  "Amaranthine Tassel": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -426,13 +405,6 @@
   "revid": 64986,
   "timestamp": "2026-10-15T01:59:35Z"
  },
- "Arcane": {
-  "fetched_at": "2026-11-05T18:27:21Z",
-  "kind": "operators",
-  "path": "raw/operators/Arcane.wiki",
-  "revid": 67096,
-  "timestamp": "2026-11-05T05:12:29Z"
- },
  "Arclight": {
   "fetched_at": "2026-10-15T22:18:39Z",
   "kind": "operators",
@@ -446,13 +418,6 @@
   "path": "raw/operators/Ardelia.wiki",
   "revid": 64988,
   "timestamp": "2026-10-15T01:59:55Z"
- },
- "Argent Flow": {
-  "fetched_at": "2026-11-05T18:27:21Z",
-  "kind": "operators",
-  "path": "raw/operators/Argent Flow.wiki",
-  "revid": 67128,
-  "timestamp": "2026-11-05T06:14:40Z"
  },
  "Armored MSGR": {
   "fetched_at": "2026-09-02T23:38:45Z",
@@ -524,13 +489,6 @@
   "revid": 55733,
   "timestamp": "2026-07-16T02:24:47Z"
  },
- "Armored Manglerbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Armored Manglerbeast.wiki",
-  "revid": 66266,
-  "timestamp": "2026-10-22T04:47:50Z"
- },
  "Arts Amp": {
   "fetched_at": "2026-10-15T22:19:06Z",
   "kind": "mechanics",
@@ -600,13 +558,6 @@
   "path": "raw/operators/Avywenna.wiki",
   "revid": 64975,
   "timestamp": "2026-10-15T01:57:45Z"
- },
- "Axe Armorbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Axe Armorbeast.wiki",
-  "revid": 66237,
-  "timestamp": "2026-10-22T04:46:47Z"
  },
  "Ballpea Plot": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -678,26 +629,12 @@
   "revid": 46601,
   "timestamp": "2026-04-24T17:03:56Z"
  },
- "Blazemist Originium Slug": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Blazemist Originium Slug.wiki",
-  "revid": 66252,
-  "timestamp": "2026-10-22T04:47:21Z"
- },
  "Blessing of Lustrous Carmine": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
   "path": "raw/weapons/Blessing of Lustrous Carmine.wiki",
   "revid": 61863,
   "timestamp": "2026-09-02T02:06:53Z"
- },
- "Blitzcrash Blightshade": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Blitzcrash Blightshade.wiki",
-  "revid": 66271,
-  "timestamp": "2026-10-22T04:48:01Z"
  },
  "Bonekrusha": {
   "fetched_at": "2026-09-02T23:38:45Z",
@@ -804,76 +741,6 @@
   "revid": 61732,
   "timestamp": "2026-09-02T01:47:40Z"
  },
- "Bonekrusher Ambusher": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Ambusher.wiki",
-  "revid": 66205,
-  "timestamp": "2026-10-22T04:45:40Z"
- },
- "Bonekrusher Arsonist": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Arsonist.wiki",
-  "revid": 66214,
-  "timestamp": "2026-10-22T04:45:59Z"
- },
- "Bonekrusher Ballista": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Ballista.wiki",
-  "revid": 66215,
-  "timestamp": "2026-10-22T04:46:02Z"
- },
- "Bonekrusher Executioner": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Executioner.wiki",
-  "revid": 66216,
-  "timestamp": "2026-10-22T04:46:04Z"
- },
- "Bonekrusher Infiltrator": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Infiltrator.wiki",
-  "revid": 66208,
-  "timestamp": "2026-10-22T04:45:47Z"
- },
- "Bonekrusher Pyromancer": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Pyromancer.wiki",
-  "revid": 66213,
-  "timestamp": "2026-10-22T04:45:57Z"
- },
- "Bonekrusher Raider": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Raider.wiki",
-  "revid": 66202,
-  "timestamp": "2026-10-22T04:45:34Z"
- },
- "Bonekrusher Ripptusk": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Ripptusk.wiki",
-  "revid": 66207,
-  "timestamp": "2026-10-22T04:45:44Z"
- },
- "Bonekrusher Siegeknuckles": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Siegeknuckles.wiki",
-  "revid": 66248,
-  "timestamp": "2026-10-22T04:47:12Z"
- },
- "Bonekrusher Vanguard": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Bonekrusher Vanguard.wiki",
-  "revid": 66241,
-  "timestamp": "2026-10-22T04:46:56Z"
- },
  "Breach": {
   "fetched_at": "2026-11-05T18:27:51Z",
   "kind": "mechanics",
@@ -881,26 +748,12 @@
   "revid": 66908,
   "timestamp": "2026-11-02T03:28:13Z"
  },
- "Breaking Gust": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Breaking Gust.wiki",
-  "revid": 66255,
-  "timestamp": "2026-10-22T04:47:27Z"
- },
  "Brigand's Calling": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
   "path": "raw/weapons/Brigand's Calling.wiki",
   "revid": 61875,
   "timestamp": "2026-09-02T02:08:53Z"
- },
- "Brutal Pincerbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Brutal Pincerbeast.wiki",
-  "revid": 66244,
-  "timestamp": "2026-10-22T04:47:03Z"
  },
  "Buckflower Plot": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -1035,47 +888,12 @@
   "revid": 61873,
   "timestamp": "2026-09-02T02:08:33Z"
  },
- "Class": {
-  "fetched_at": "2026-09-02T23:38:57Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Class.wiki",
-  "revid": 60986,
-  "timestamp": "2026-08-25T09:28:03Z"
- },
- "Cloud Obliterator": {
-  "fetched_at": "2026-11-05T18:27:36Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Cloud Obliterator.wiki",
-  "revid": 67182,
-  "timestamp": "2026-11-05T15:04:56Z"
- },
- "Cloud Stalker": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Cloud Stalker.wiki",
-  "revid": 66257,
-  "timestamp": "2026-10-22T04:47:31Z"
- },
  "Cohesive Traction": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
   "path": "raw/weapons/Cohesive Traction.wiki",
   "revid": 61854,
   "timestamp": "2026-09-02T02:05:23Z"
- },
- "Combat Mechanic": {
-  "fetched_at": "2026-09-02T23:38:57Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Combat Mechanic.wiki",
-  "revid": 58993,
-  "timestamp": "2026-08-02T20:29:44Z"
- },
- "Combustion": {
-  "fetched_at": "2026-11-05T18:27:51Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Combustion.wiki",
-  "revid": 66915,
-  "timestamp": "2026-11-02T05:35:29Z"
  },
  "Complexed Industry": {
   "fetched_at": "2026-10-15T22:18:42Z",
@@ -1126,13 +944,6 @@
   "revid": 64483,
   "timestamp": "2026-10-08T08:50:23Z"
  },
- "Craghowler": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Craghowler.wiki",
-  "revid": 66267,
-  "timestamp": "2026-10-22T04:47:52Z"
- },
  "Critical Rate": {
   "fetched_at": "2026-09-02T23:38:57Z",
   "kind": "mechanics",
@@ -1146,13 +957,6 @@
   "path": "raw/facilities/Crunchcane Plot.wiki",
   "revid": 66062,
   "timestamp": "2026-10-20T04:00:10Z"
- },
- "Crush": {
-  "fetched_at": "2026-11-05T18:27:51Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Crush.wiki",
-  "revid": 66685,
-  "timestamp": "2026-10-30T03:42:07Z"
  },
  "Cryo Amp": {
   "fetched_at": "2026-10-15T22:19:06Z",
@@ -1315,13 +1119,6 @@
   "revid": 46668,
   "timestamp": "2026-04-24T22:14:16Z"
  },
- "Effigy": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Effigy.wiki",
-  "revid": 66210,
-  "timestamp": "2026-10-22T04:45:51Z"
- },
  "Electric Amp": {
   "fetched_at": "2026-10-15T22:19:06Z",
   "kind": "mechanics",
@@ -1399,34 +1196,6 @@
   "revid": 58005,
   "timestamp": "2026-07-28T12:10:02Z"
  },
- "Elite Ambusher": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Elite Ambusher.wiki",
-  "revid": 66206,
-  "timestamp": "2026-10-22T04:45:42Z"
- },
- "Elite Executioner": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Elite Executioner.wiki",
-  "revid": 66217,
-  "timestamp": "2026-10-22T04:46:07Z"
- },
- "Elite Raider": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Elite Raider.wiki",
-  "revid": 66209,
-  "timestamp": "2026-10-22T04:45:49Z"
- },
- "Elite Ripptusk": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Elite Ripptusk.wiki",
-  "revid": 66195,
-  "timestamp": "2026-10-22T04:45:19Z"
- },
  "Ember": {
   "fetched_at": "2026-10-15T22:18:39Z",
   "kind": "operators",
@@ -1468,13 +1237,6 @@
   "path": "raw/factory/Environment.wiki",
   "revid": 59956,
   "timestamp": "2026-08-09T12:58:56Z"
- },
- "Ereignis": {
-  "fetched_at": "2026-09-02T23:38:47Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Ereignis.wiki",
-  "revid": 61656,
-  "timestamp": "2026-09-02T01:34:26Z"
  },
  "Estella": {
   "fetched_at": "2026-10-15T22:18:39Z",
@@ -1630,20 +1392,6 @@
   "revid": 63985,
   "timestamp": "2026-10-04T03:40:06Z"
  },
- "Falsewings": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Falsewings.wiki",
-  "revid": 66224,
-  "timestamp": "2026-10-22T04:46:21Z"
- },
- "Falsewings α": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Falsewings α.wiki",
-  "revid": 66235,
-  "timestamp": "2026-10-22T04:46:43Z"
- },
  "Farsight": {
   "fetched_at": "2026-10-15T22:18:42Z",
   "kind": "weapons",
@@ -1671,13 +1419,6 @@
   "path": "raw/weapons/Finishing Call.wiki",
   "revid": 61818,
   "timestamp": "2026-09-02T02:00:43Z"
- },
- "Firemist Originium Slug": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Firemist Originium Slug.wiki",
-  "revid": 66251,
-  "timestamp": "2026-10-22T04:47:18Z"
  },
  "Fitting Unit": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -1769,13 +1510,6 @@
   "path": "raw/weapons/Fortmaker.wiki",
   "revid": 61880,
   "timestamp": "2026-09-02T02:09:43Z"
- },
- "Fortune's Stash": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Fortune's Stash.wiki",
-  "revid": 66280,
-  "timestamp": "2026-10-22T04:48:19Z"
  },
  "Freedom to Proselytize": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -1931,20 +1665,6 @@
   "revid": 64976,
   "timestamp": "2026-10-15T01:57:55Z"
  },
- "Glaring Rakerbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Glaring Rakerbeast.wiki",
-  "revid": 66234,
-  "timestamp": "2026-10-22T04:46:41Z"
- },
- "Gloomwald's Rage": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Gloomwald's Rage.wiki",
-  "revid": 66277,
-  "timestamp": "2026-10-22T04:48:14Z"
- },
  "Glorious Memory": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
@@ -2029,13 +1749,6 @@
   "revid": 55800,
   "timestamp": "2026-07-16T02:34:47Z"
  },
- "Grove Archer": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Grove Archer.wiki",
-  "revid": 66227,
-  "timestamp": "2026-10-22T04:46:27Z"
- },
  "Gun Tower": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -2063,27 +1776,6 @@
   "path": "raw/mechanics/Haste.wiki",
   "revid": 65599,
   "timestamp": "2026-10-18T02:15:37Z"
- },
- "Hazefyre Axe Armorbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Hazefyre Axe Armorbeast.wiki",
-  "revid": 66233,
-  "timestamp": "2026-10-22T04:46:39Z"
- },
- "Hazefyre Claw": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Hazefyre Claw.wiki",
-  "revid": 66240,
-  "timestamp": "2026-10-22T04:46:53Z"
- },
- "Hazefyre Tuskbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Hazefyre Tuskbeast.wiki",
-  "revid": 66247,
-  "timestamp": "2026-10-22T04:47:10Z"
  },
  "Heat Amp": {
   "fetched_at": "2026-10-15T22:19:06Z",
@@ -2119,62 +1811,6 @@
   "path": "raw/facilities/Heavy Gun Tower.wiki",
   "revid": 46703,
   "timestamp": "2026-04-24T22:58:13Z"
- },
- "Heavy Ram": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Heavy Ram.wiki",
-  "revid": 66200,
-  "timestamp": "2026-10-22T04:45:29Z"
- },
- "Heavy Ram α": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Heavy Ram α.wiki",
-  "revid": 66204,
-  "timestamp": "2026-10-22T04:45:38Z"
- },
- "Heavy Sting": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Heavy Sting.wiki",
-  "revid": 66201,
-  "timestamp": "2026-10-22T04:45:31Z"
- },
- "Heavy Sting α": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Heavy Sting α.wiki",
-  "revid": 66203,
-  "timestamp": "2026-10-22T04:45:36Z"
- },
- "Hedron": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Hedron.wiki",
-  "revid": 66230,
-  "timestamp": "2026-10-22T04:46:33Z"
- },
- "Hedron δ": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Hedron δ.wiki",
-  "revid": 66239,
-  "timestamp": "2026-10-22T04:46:51Z"
- },
- "Highway Reaver": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Highway Reaver.wiki",
-  "revid": 66253,
-  "timestamp": "2026-10-22T04:47:23Z"
- },
- "Hill Smasher": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Hill Smasher.wiki",
-  "revid": 66256,
-  "timestamp": "2026-10-22T04:47:29Z"
  },
  "Home Longing": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -2302,27 +1938,6 @@
   "revid": 61827,
   "timestamp": "2026-09-02T02:01:43Z"
  },
- "Imbued Quillbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Imbued Quillbeast.wiki",
-  "revid": 66223,
-  "timestamp": "2026-10-22T04:46:19Z"
- },
- "Immobilization": {
-  "fetched_at": "2026-10-15T22:19:06Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Immobilization.wiki",
-  "revid": 65297,
-  "timestamp": "2026-10-15T12:59:13Z"
- },
- "Indigenous Pincerbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Indigenous Pincerbeast.wiki",
-  "revid": 66222,
-  "timestamp": "2026-10-22T04:46:16Z"
- },
  "Industry 0.1": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
@@ -2351,13 +1966,6 @@
   "revid": 61859,
   "timestamp": "2026-09-02T02:06:13Z"
  },
- "Jade Vessel": {
-  "fetched_at": "2026-11-05T18:27:24Z",
-  "kind": "weapons",
-  "path": "raw/weapons/Jade Vessel.wiki",
-  "revid": 67090,
-  "timestamp": "2026-11-05T05:10:27Z"
- },
  "Jiminy 12": {
   "fetched_at": "2026-10-15T22:18:42Z",
   "kind": "weapons",
@@ -2385,13 +1993,6 @@
   "path": "raw/weapons/Khravengger.wiki",
   "revid": 61820,
   "timestamp": "2026-09-02T02:00:53Z"
- },
- "Knock Down": {
-  "fetched_at": "2026-11-05T18:27:51Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Knock Down.wiki",
-  "revid": 66687,
-  "timestamp": "2026-10-30T06:44:54Z"
  },
  "LN Tower": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -2505,13 +2106,6 @@
   "revid": 64978,
   "timestamp": "2026-10-15T01:58:15Z"
  },
- "Lift": {
-  "fetched_at": "2026-11-05T18:27:51Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Lift.wiki",
-  "revid": 66683,
-  "timestamp": "2026-10-30T03:23:27Z"
- },
  "Liino": {
   "fetched_at": "2026-10-15T22:18:39Z",
   "kind": "operators",
@@ -2519,26 +2113,12 @@
   "revid": 64998,
   "timestamp": "2026-10-15T02:01:35Z"
  },
- "Link": {
-  "fetched_at": "2026-10-15T22:19:06Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Link.wiki",
-  "revid": 64560,
-  "timestamp": "2026-10-10T15:12:37Z"
- },
  "Lone Barge": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
   "path": "raw/weapons/Lone Barge.wiki",
   "revid": 61844,
   "timestamp": "2026-09-02T02:04:03Z"
- },
- "Long Heritage": {
-  "fetched_at": "2026-10-15T22:18:42Z",
-  "kind": "weapons",
-  "path": "raw/weapons/Long Heritage.wiki",
-  "revid": 64960,
-  "timestamp": "2026-10-15T01:55:11Z"
  },
  "Long Road": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -2693,34 +2273,6 @@
   "path": "raw/gear/MI Security Toolkit.wiki",
   "revid": 54025,
   "timestamp": "2026-06-26T05:07:55Z"
- },
- "Maned Measure": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Maned Measure.wiki",
-  "revid": 66283,
-  "timestamp": "2026-10-22T04:48:25Z"
- },
- "Marble Aggelomoirai (palecore)": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Marble Aggelomoirai (palecore).wiki",
-  "revid": 66250,
-  "timestamp": "2026-10-22T04:47:16Z"
- },
- "Marble Aggelomoirai (palesent)": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Marble Aggelomoirai (palesent).wiki",
-  "revid": 66218,
-  "timestamp": "2026-10-22T04:46:09Z"
- },
- "Marble Appendage": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Marble Appendage.wiki",
-  "revid": 66219,
-  "timestamp": "2026-10-22T04:46:10Z"
  },
  "Marsh Gas Mk I": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -3044,13 +2596,6 @@
   "revid": 2773,
   "timestamp": "2025-01-26T03:42:31Z"
  },
- "Module:Glossary": {
-  "fetched_at": "2026-10-15T22:18:59Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Glossary.wiki",
-  "revid": 64643,
-  "timestamp": "2026-10-11T17:29:43Z"
- },
  "Module:Glossary/misc": {
   "fetched_at": "2026-11-05T18:27:44Z",
   "kind": "modules",
@@ -3065,33 +2610,12 @@
   "revid": 57135,
   "timestamp": "2026-07-23T03:24:24Z"
  },
- "Module:HelperFuncs": {
-  "fetched_at": "2026-11-05T18:27:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__HelperFuncs.wiki",
-  "revid": 67187,
-  "timestamp": "2026-11-05T15:41:23Z"
- },
  "Module:Infobox": {
   "fetched_at": "2026-09-02T23:38:52Z",
   "kind": "modules",
   "path": "raw/modules/Module__Infobox.wiki",
   "revid": 55251,
   "timestamp": "2026-07-12T02:51:18Z"
- },
- "Module:Infobox/Hooks": {
-  "fetched_at": "2026-09-02T23:38:52Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Infobox~Hooks.wiki",
-  "revid": 24190,
-  "timestamp": "2025-12-24T06:29:19Z"
- },
- "Module:Item": {
-  "fetched_at": "2026-09-24T19:51:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item.wiki",
-  "revid": 62467,
-  "timestamp": "2026-09-04T17:02:16Z"
  },
  "Module:Item/AIC Products": {
   "fetched_at": "2026-10-25T00:45:54Z",
@@ -3106,13 +2630,6 @@
   "path": "raw/modules/Module__Item~Consumables.wiki",
   "revid": 66844,
   "timestamp": "2026-11-01T15:56:47Z"
- },
- "Module:Item/Containers": {
-  "fetched_at": "2026-11-05T18:27:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Containers.wiki",
-  "revid": 66761,
-  "timestamp": "2026-11-01T12:35:38Z"
  },
  "Module:Item/Currency": {
   "fetched_at": "2026-11-05T18:27:44Z",
@@ -3142,13 +2659,6 @@
   "revid": 30317,
   "timestamp": "2026-01-13T05:49:44Z"
  },
- "Module:Item/Facilities": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Facilities.wiki",
-  "revid": 66069,
-  "timestamp": "2026-10-20T04:25:44Z"
- },
  "Module:Item/Formulas": {
   "fetched_at": "2026-11-05T18:27:44Z",
   "kind": "modules",
@@ -3176,13 +2686,6 @@
   "path": "raw/modules/Module__Item~Gifts.wiki",
   "revid": 65812,
   "timestamp": "2026-10-18T09:13:01Z"
- },
- "Module:Item/Headhunting": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Headhunting.wiki",
-  "revid": 65548,
-  "timestamp": "2026-10-17T12:33:11Z"
  },
  "Module:Item/Miscellaneous": {
   "fetched_at": "2026-10-25T00:45:54Z",
@@ -3225,13 +2728,6 @@
   "path": "raw/modules/Module__Item~Personal Devices.wiki",
   "revid": 65814,
   "timestamp": "2026-10-18T10:22:20Z"
- },
- "Module:Item/Photo": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Photo.wiki",
-  "revid": 65549,
-  "timestamp": "2026-10-17T13:06:57Z"
  },
  "Module:Item/Profile": {
   "fetched_at": "2026-10-25T00:45:54Z",
@@ -3723,13 +3219,6 @@
   "revid": 43081,
   "timestamp": "2026-03-23T03:34:35Z"
  },
- "Module:Weapon skill/data": {
-  "fetched_at": "2026-11-05T18:27:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Weapon skill~data.wiki",
-  "revid": 67093,
-  "timestamp": "2026-11-05T05:11:29Z"
- },
  "Module:Weapon/weapon3": {
   "fetched_at": "2026-09-02T23:38:52Z",
   "kind": "modules",
@@ -3926,20 +3415,6 @@
   "revid": 61860,
   "timestamp": "2026-09-02T02:06:23Z"
  },
- "Mudflow": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Mudflow.wiki",
-  "revid": 66228,
-  "timestamp": "2026-10-22T04:46:29Z"
- },
- "Mudflow δ": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Mudflow δ.wiki",
-  "revid": 66246,
-  "timestamp": "2026-10-22T04:47:08Z"
- },
  "Nature Amp": {
   "fetched_at": "2026-10-15T22:19:06Z",
   "kind": "mechanics",
@@ -3975,33 +3450,12 @@
   "revid": 61869,
   "timestamp": "2026-09-02T02:07:53Z"
  },
- "Nefarith, \"Bonekrusher\"": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Nefarith, _Bonekrusher_.wiki",
-  "revid": 66263,
-  "timestamp": "2026-10-22T04:47:44Z"
- },
- "Nefarith, \"Conqueror\"": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Nefarith, _Conqueror_.wiki",
-  "revid": 66264,
-  "timestamp": "2026-10-22T04:47:47Z"
- },
  "Never Rest": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
   "path": "raw/weapons/Never Rest.wiki",
   "revid": 61889,
   "timestamp": "2026-09-02T02:11:13Z"
- },
- "Nimbus Razor": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Nimbus Razor.wiki",
-  "revid": 66254,
-  "timestamp": "2026-10-22T04:47:25Z"
  },
  "OBJ Arts Identifier": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -4086,13 +3540,6 @@
   "path": "raw/weapons/Opus__ The Living.wiki",
   "revid": 61870,
   "timestamp": "2026-09-02T02:08:03Z"
- },
- "Outpost": {
-  "fetched_at": "2026-10-25T00:46:04Z",
-  "kind": "factory",
-  "path": "raw/factory/Outpost.wiki",
-  "revid": 63331,
-  "timestamp": "2026-09-20T06:16:13Z"
  },
  "Packaging Unit": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -4205,13 +3652,6 @@
   "path": "raw/facilities/Portable Originium Rig.wiki",
   "revid": 58146,
   "timestamp": "2026-07-29T09:30:31Z"
- },
- "Prism": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Prism.wiki",
-  "revid": 66242,
-  "timestamp": "2026-10-22T04:46:58Z"
  },
  "Prominent Edge": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -4409,47 +3849,12 @@
   "revid": 61813,
   "timestamp": "2026-09-02T02:00:13Z"
  },
- "Quillbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Quillbeast.wiki",
-  "revid": 66231,
-  "timestamp": "2026-10-22T04:46:35Z"
- },
- "Quillbeast Blightshade": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Quillbeast Blightshade.wiki",
-  "revid": 66269,
-  "timestamp": "2026-10-22T04:47:56Z"
- },
  "Rainbow": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
   "path": "raw/facilities/Rainbow.wiki",
   "revid": 62338,
   "timestamp": "2026-09-03T16:59:01Z"
- },
- "Rakerbeast Blightshade": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Rakerbeast Blightshade.wiki",
-  "revid": 66270,
-  "timestamp": "2026-10-22T04:47:58Z"
- },
- "Ram": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Ram.wiki",
-  "revid": 66198,
-  "timestamp": "2026-10-22T04:45:25Z"
- },
- "Ram α": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Ram α.wiki",
-  "revid": 66199,
-  "timestamp": "2026-10-22T04:45:27Z"
  },
  "Rapid Ascent": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -4591,103 +3996,12 @@
   "revid": 65031,
   "timestamp": "2026-10-15T02:07:41Z"
  },
- "Rhodagn the Bonekrushing Fist": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Rhodagn the Bonekrushing Fist.wiki",
-  "revid": 66236,
-  "timestamp": "2026-10-22T04:46:45Z"
- },
  "Rift Trekker": {
   "fetched_at": "2026-09-02T23:38:45Z",
   "kind": "gear_sets",
   "path": "raw/gear_sets/Rift Trekker.wiki",
   "revid": 58033,
   "timestamp": "2026-07-28T15:53:40Z"
- },
- "Rift Trekker Armor Slab": {
-  "fetched_at": "2026-09-04T03:28:21Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Armor Slab.wiki",
-  "revid": 61720,
-  "timestamp": "2026-09-02T01:46:00Z"
- },
- "Rift Trekker Gauntlets": {
-  "fetched_at": "2026-10-15T22:18:51Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Gauntlets.wiki",
-  "revid": 64928,
-  "timestamp": "2026-10-15T01:49:57Z"
- },
- "Rift Trekker Gloves": {
-  "fetched_at": "2026-09-04T03:28:21Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Gloves.wiki",
-  "revid": 61721,
-  "timestamp": "2026-09-02T01:46:10Z"
- },
- "Rift Trekker Hands": {
-  "fetched_at": "2026-09-04T03:28:21Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Hands.wiki",
-  "revid": 61722,
-  "timestamp": "2026-09-02T01:46:20Z"
- },
- "Rift Trekker Heavy Armor": {
-  "fetched_at": "2026-09-04T03:28:21Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Heavy Armor.wiki",
-  "revid": 61718,
-  "timestamp": "2026-09-02T01:45:40Z"
- },
- "Rift Trekker Light Armor": {
-  "fetched_at": "2026-09-04T03:28:21Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Light Armor.wiki",
-  "revid": 61719,
-  "timestamp": "2026-09-02T01:45:50Z"
- },
- "Rift Trekker Overalls": {
-  "fetched_at": "2026-10-15T22:18:51Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Overalls.wiki",
-  "revid": 64925,
-  "timestamp": "2026-10-15T01:49:27Z"
- },
- "Rift Trekker Silver Blade": {
-  "fetched_at": "2026-10-15T22:18:51Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Silver Blade.wiki",
-  "revid": 64926,
-  "timestamp": "2026-10-15T01:49:37Z"
- },
- "Rift Trekker Steel Armor": {
-  "fetched_at": "2026-10-15T22:18:51Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Steel Armor.wiki",
-  "revid": 64924,
-  "timestamp": "2026-10-15T01:49:17Z"
- },
- "Rift Trekker Wraps": {
-  "fetched_at": "2026-10-15T22:18:51Z",
-  "kind": "gear",
-  "path": "raw/gear/Rift Trekker Wraps.wiki",
-  "revid": 64927,
-  "timestamp": "2026-10-15T01:49:47Z"
- },
- "Road Plunderer": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Road Plunderer.wiki",
-  "revid": 66212,
-  "timestamp": "2026-10-22T04:45:55Z"
- },
- "Rockhowler": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Rockhowler.wiki",
-  "revid": 66265,
-  "timestamp": "2026-10-22T04:47:48Z"
  },
  "Rossi": {
   "fetched_at": "2026-10-25T00:45:28Z",
@@ -4766,13 +4080,6 @@
   "revid": 55722,
   "timestamp": "2026-07-16T02:23:17Z"
  },
- "Ruan Yi": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Ruan Yi.wiki",
-  "revid": 66260,
-  "timestamp": "2026-10-22T04:47:37Z"
- },
  "Sandleaf Plot": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -4787,13 +4094,6 @@
   "revid": 58119,
   "timestamp": "2026-07-29T09:08:50Z"
  },
- "Scroll of Tactics": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Scroll of Tactics.wiki",
-  "revid": 66281,
-  "timestamp": "2026-10-22T04:48:21Z"
- },
  "Seed-Picking Unit": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -4807,13 +4107,6 @@
   "path": "raw/weapons/Seeker of Dark Lung.wiki",
   "revid": 61817,
   "timestamp": "2026-09-02T02:00:33Z"
- },
- "Sentinel": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Sentinel.wiki",
-  "revid": 66238,
-  "timestamp": "2026-10-22T04:46:49Z"
  },
  "Sentry Tower": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -4849,41 +4142,6 @@
   "path": "raw/facilities/Shredding Unit.wiki",
   "revid": 46586,
   "timestamp": "2026-04-24T16:42:42Z"
- },
- "Si": {
-  "fetched_at": "2026-11-05T18:27:21Z",
-  "kind": "operators",
-  "path": "raw/operators/Si.wiki",
-  "revid": 67095,
-  "timestamp": "2026-11-05T05:12:10Z"
- },
- "Si/Enemy": {
-  "fetched_at": "2026-11-05T18:27:36Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Si~Enemy.wiki",
-  "revid": 67085,
-  "timestamp": "2026-11-05T04:59:12Z"
- },
- "Simmer's Purge": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Simmer's Purge.wiki",
-  "revid": 66282,
-  "timestamp": "2026-10-22T04:48:23Z"
- },
- "Skill Points": {
-  "fetched_at": "2026-10-15T22:19:06Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Skill Points.wiki",
-  "revid": 63790,
-  "timestamp": "2026-09-30T12:30:50Z"
- },
- "Skydrummer": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Skydrummer.wiki",
-  "revid": 66262,
-  "timestamp": "2026-10-22T04:47:42Z"
  },
  "Sledgehammer Mortar": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -4941,13 +4199,6 @@
   "revid": 46600,
   "timestamp": "2026-04-24T17:03:38Z"
  },
- "Spotted Rakerbeast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Spotted Rakerbeast.wiki",
-  "revid": 66226,
-  "timestamp": "2026-10-22T04:46:25Z"
- },
  "Sprinkler": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -4955,33 +4206,12 @@
   "revid": 46672,
   "timestamp": "2026-04-24T22:15:18Z"
  },
- "Stagger": {
-  "fetched_at": "2026-10-15T22:19:06Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Stagger.wiki",
-  "revid": 64620,
-  "timestamp": "2026-10-11T09:20:53Z"
- },
  "Stanza of Memorials": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
   "path": "raw/weapons/Stanza of Memorials.wiki",
   "revid": 61832,
   "timestamp": "2026-09-02T02:02:23Z"
- },
- "Sting": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Sting.wiki",
-  "revid": 66196,
-  "timestamp": "2026-10-22T04:45:21Z"
- },
- "Sting α": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Sting α.wiki",
-  "revid": 66197,
-  "timestamp": "2026-10-22T04:45:23Z"
  },
  "Stock Redistribution": {
   "fetched_at": "2026-10-25T03:38:38Z",
@@ -5031,13 +4261,6 @@
   "path": "raw/mechanics/Susceptibility.wiki",
   "revid": 64615,
   "timestamp": "2026-10-11T03:45:30Z"
- },
- "Sweeping Wind": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Sweeping Wind.wiki",
-  "revid": 66259,
-  "timestamp": "2026-10-22T04:47:35Z"
  },
  "Swordmancer": {
   "fetched_at": "2026-09-02T23:38:45Z",
@@ -5165,13 +4388,6 @@
   "revid": 61811,
   "timestamp": "2026-09-02T01:59:53Z"
  },
- "Tidalklast": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Tidalklast.wiki",
-  "revid": 66229,
-  "timestamp": "2026-10-22T04:46:31Z"
- },
  "Tide Fall Light Armor": {
   "fetched_at": "2026-09-04T03:28:21Z",
   "kind": "gear",
@@ -5200,20 +4416,6 @@
   "revid": 61738,
   "timestamp": "2026-09-02T01:48:40Z"
  },
- "Tidewalker": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Tidewalker.wiki",
-  "revid": 66225,
-  "timestamp": "2026-10-22T04:46:23Z"
- },
- "Tidewalker δ": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Tidewalker δ.wiki",
-  "revid": 66249,
-  "timestamp": "2026-10-22T04:47:14Z"
- },
  "Tiger Cage": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -5235,13 +4437,6 @@
   "revid": 52528,
   "timestamp": "2026-06-15T13:30:38Z"
  },
- "Triaggelos": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Triaggelos.wiki",
-  "revid": 66211,
-  "timestamp": "2026-10-22T04:45:53Z"
- },
  "Trial of Swordmancy": {
   "fetched_at": "2026-10-25T03:38:38Z",
   "kind": "factory",
@@ -5256,13 +4451,6 @@
   "revid": 58123,
   "timestamp": "2026-07-29T09:11:10Z"
  },
- "Tunneling Nidwyrm": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Tunneling Nidwyrm.wiki",
-  "revid": 66220,
-  "timestamp": "2026-10-22T04:46:12Z"
- },
  "Turbid Cutting Torch": {
   "fetched_at": "2026-09-04T03:28:21Z",
   "kind": "gear",
@@ -5276,13 +4464,6 @@
   "path": "raw/gear/Turbid Cutting Torch T1.wiki",
   "revid": 61737,
   "timestamp": "2026-09-02T01:48:30Z"
- },
- "Tuskbeast Blightshade": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Tuskbeast Blightshade.wiki",
-  "revid": 66268,
-  "timestamp": "2026-10-22T04:47:54Z"
  },
  "Twelve Questions": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -5325,13 +4506,6 @@
   "path": "raw/gear/Type 50 Yinglung Gloves T1.wiki",
   "revid": 55781,
   "timestamp": "2026-07-16T02:31:47Z"
- },
- "Type 50 Yinglung Hands PPE": {
-  "fetched_at": "2026-11-05T18:27:32Z",
-  "kind": "gear",
-  "path": "raw/gear/Type 50 Yinglung Hands PPE.wiki",
-  "revid": 67086,
-  "timestamp": "2026-11-05T05:09:21Z"
  },
  "Type 50 Yinglung Heavy Armor": {
   "fetched_at": "2026-09-04T03:28:21Z",
@@ -5445,33 +4619,12 @@
   "revid": 61858,
   "timestamp": "2026-09-02T02:06:03Z"
  },
- "Vulnerability": {
-  "fetched_at": "2026-11-05T18:27:51Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Vulnerability.wiki",
-  "revid": 66699,
-  "timestamp": "2026-10-30T07:07:38Z"
- },
- "Walking Chrysopolis": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Walking Chrysopolis.wiki",
-  "revid": 66245,
-  "timestamp": "2026-10-22T04:47:05Z"
- },
  "Water Treatment Unit": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
   "path": "raw/facilities/Water Treatment Unit.wiki",
   "revid": 58099,
   "timestamp": "2026-07-29T08:45:07Z"
- },
- "Waterlamp": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Waterlamp.wiki",
-  "revid": 66232,
-  "timestamp": "2026-10-22T04:46:37Z"
  },
  "Wave Swell Heavy Armor": {
   "fetched_at": "2026-09-04T03:28:21Z",
@@ -5522,33 +4675,12 @@
   "revid": 66066,
   "timestamp": "2026-10-20T04:01:39Z"
  },
- "Wild Tuskbeast": {
-  "fetched_at": "2026-09-02T23:38:47Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Wild Tuskbeast.wiki",
-  "revid": 61631,
-  "timestamp": "2026-09-02T01:30:36Z"
- },
  "Wild Wanderer": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
   "path": "raw/weapons/Wild Wanderer.wiki",
   "revid": 61831,
   "timestamp": "2026-09-02T02:02:13Z"
- },
- "Woodcraft Slug": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Woodcraft Slug.wiki",
-  "revid": 66279,
-  "timestamp": "2026-10-22T04:48:17Z"
- },
- "Woodcraft Wanderer": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Woodcraft Wanderer.wiki",
-  "revid": 66278,
-  "timestamp": "2026-10-22T04:48:16Z"
  },
  "Wulfgard": {
   "fetched_at": "2026-10-15T22:18:39Z",
@@ -5606,47 +4738,12 @@
   "revid": 46666,
   "timestamp": "2026-04-24T22:13:20Z"
  },
- "YSTF Captain Blightshade": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/YSTF Captain Blightshade.wiki",
-  "revid": 66275,
-  "timestamp": "2026-10-22T04:48:10Z"
- },
- "YSTF Elite Blightshade": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/YSTF Elite Blightshade.wiki",
-  "revid": 66273,
-  "timestamp": "2026-10-22T04:48:06Z"
- },
- "YSTF Glaiver Blightshade": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/YSTF Glaiver Blightshade.wiki",
-  "revid": 66274,
-  "timestamp": "2026-10-22T04:48:08Z"
- },
- "YSTF Vanguard Blightshade": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/YSTF Vanguard Blightshade.wiki",
-  "revid": 66272,
-  "timestamp": "2026-10-22T04:48:03Z"
- },
  "Yazhen Plot": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
   "path": "raw/facilities/Yazhen Plot.wiki",
   "revid": 48346,
   "timestamp": "2026-05-11T12:56:54Z"
- },
- "Yuanyuan Manor Inn": {
-  "fetched_at": "2026-11-05T18:27:55Z",
-  "kind": "factory",
-  "path": "raw/factory/Yuanyuan Manor Inn.wiki",
-  "revid": 66546,
-  "timestamp": "2026-10-26T16:31:25Z"
  },
  "Yvonne": {
   "fetched_at": "2026-10-15T22:18:39Z",
@@ -5677,190 +4774,1093 @@
   "timestamp": "2026-04-24T22:15:04Z"
  },
  "cargo:Abilities": {
-  "fetched_at": "2026-11-05T18:26:09Z",
+  "fetched_at": "2026-11-25T04:51:15Z",
   "kind": "cargo",
   "path": "raw/cargo/Abilities.json",
-  "rows": 13
+  "rows": 24
  },
  "cargo:AbilityMatrixUpgrades": {
-  "fetched_at": "2026-11-05T18:26:10Z",
+  "fetched_at": "2026-11-25T04:51:16Z",
   "kind": "cargo",
   "path": "raw/cargo/AbilityMatrixUpgrades.json",
-  "rows": 136
+  "rows": 140
  },
  "cargo:Banners": {
-  "fetched_at": "2026-11-05T18:26:11Z",
+  "fetched_at": "2026-11-25T04:51:17Z",
   "kind": "cargo",
   "path": "raw/cargo/Banners.json",
-  "rows": 18
+  "rows": 21
  },
  "cargo:BaseFacilities": {
-  "fetched_at": "2026-11-05T18:26:12Z",
+  "fetched_at": "2026-11-25T04:51:18Z",
   "kind": "cargo",
   "path": "raw/cargo/BaseFacilities.json",
   "rows": 4
  },
  "cargo:BaseSkills": {
-  "fetched_at": "2026-11-05T18:26:13Z",
+  "fetched_at": "2026-11-25T04:51:19Z",
   "kind": "cargo",
   "path": "raw/cargo/BaseSkills.json",
-  "rows": 132
+  "rows": 136
  },
  "cargo:CameraPose": {
-  "fetched_at": "2026-11-05T18:26:14Z",
+  "fetched_at": "2026-11-25T04:51:20Z",
   "kind": "cargo",
   "path": "raw/cargo/CameraPose.json",
-  "rows": 24
+  "rows": 25
  },
  "cargo:Characters": {
-  "fetched_at": "2026-11-05T18:26:15Z",
+  "fetched_at": "2026-11-25T04:51:21Z",
   "kind": "cargo",
   "path": "raw/cargo/Characters.json",
-  "rows": 243
+  "rows": 253
  },
  "cargo:Enemies": {
-  "fetched_at": "2026-11-05T18:26:16Z",
+  "fetched_at": "2026-11-25T04:51:22Z",
   "kind": "cargo",
   "path": "raw/cargo/Enemies.json",
-  "rows": 92
+  "rows": 96
  },
  "cargo:Events": {
-  "fetched_at": "2026-11-05T18:26:17Z",
+  "fetched_at": "2026-11-25T04:51:23Z",
   "kind": "cargo",
   "path": "raw/cargo/Events.json",
-  "rows": 105
+  "rows": 117
  },
  "cargo:Facilities": {
-  "fetched_at": "2026-11-05T18:26:18Z",
+  "fetched_at": "2026-11-25T04:51:24Z",
   "kind": "cargo",
   "path": "raw/cargo/Facilities.json",
-  "rows": 115
+  "rows": 120
  },
  "cargo:Formulas": {
-  "fetched_at": "2026-11-05T18:26:19Z",
+  "fetched_at": "2026-11-25T04:51:25Z",
   "kind": "cargo",
   "path": "raw/cargo/Formulas.json",
   "rows": 0
  },
  "cargo:GearSets": {
-  "fetched_at": "2026-11-05T18:26:20Z",
+  "fetched_at": "2026-11-25T04:51:26Z",
   "kind": "cargo",
   "path": "raw/cargo/GearSets.json",
   "rows": 30
  },
  "cargo:GearStats": {
-  "fetched_at": "2026-11-05T18:26:21Z",
+  "fetched_at": "2026-11-25T04:51:27Z",
   "kind": "cargo",
   "path": "raw/cargo/GearStats.json",
-  "rows": 281
+  "rows": 291
  },
  "cargo:Gears": {
-  "fetched_at": "2026-11-05T18:26:22Z",
+  "fetched_at": "2026-11-25T04:51:28Z",
   "kind": "cargo",
   "path": "raw/cargo/Gears.json",
-  "rows": 276
+  "rows": 291
  },
  "cargo:Gifts": {
-  "fetched_at": "2026-11-05T18:26:23Z",
+  "fetched_at": "2026-11-25T04:51:29Z",
   "kind": "cargo",
   "path": "raw/cargo/Gifts.json",
   "rows": 20
  },
  "cargo:Ingredients": {
-  "fetched_at": "2026-11-05T18:26:24Z",
+  "fetched_at": "2026-11-25T04:51:30Z",
   "kind": "cargo",
   "path": "raw/cargo/Ingredients.json",
   "rows": 0
  },
  "cargo:Issues": {
-  "fetched_at": "2026-11-05T18:26:25Z",
+  "fetched_at": "2026-11-25T04:51:31Z",
   "kind": "cargo",
   "path": "raw/cargo/Issues.json",
-  "rows": 22
+  "rows": 25
  },
  "cargo:ItemDescriptions": {
-  "fetched_at": "2026-11-05T18:26:27Z",
+  "fetched_at": "2026-11-25T04:51:33Z",
   "kind": "cargo",
   "path": "raw/cargo/ItemDescriptions.json",
   "rows": 61
  },
  "cargo:Items": {
-  "fetched_at": "2026-11-05T18:26:31Z",
+  "fetched_at": "2026-11-25T04:51:38Z",
   "kind": "cargo",
   "path": "raw/cargo/Items.json",
-  "rows": 1964
+  "rows": 2104
  },
  "cargo:Locales": {
-  "fetched_at": "2026-11-05T18:27:10Z",
+  "fetched_at": "2026-11-25T04:52:19Z",
   "kind": "cargo",
   "path": "raw/cargo/Locales.json",
-  "rows": 18553
+  "rows": 19868
  },
  "cargo:Music": {
-  "fetched_at": "2026-11-05T18:27:10Z",
+  "fetched_at": "2026-11-25T04:52:19Z",
   "kind": "cargo",
   "path": "raw/cargo/Music.json",
-  "rows": 240
+  "rows": 251
  },
  "cargo:Operators": {
-  "fetched_at": "2026-11-05T18:27:11Z",
+  "fetched_at": "2026-11-25T04:52:20Z",
   "kind": "cargo",
   "path": "raw/cargo/Operators.json",
-  "rows": 35
+  "rows": 37
  },
  "cargo:Products": {
-  "fetched_at": "2026-11-05T18:27:12Z",
+  "fetched_at": "2026-11-25T04:52:21Z",
   "kind": "cargo",
   "path": "raw/cargo/Products.json",
   "rows": 0
  },
  "cargo:ProtocolPasses": {
-  "fetched_at": "2026-11-05T18:27:13Z",
+  "fetched_at": "2026-11-25T04:52:22Z",
   "kind": "cargo",
   "path": "raw/cargo/ProtocolPasses.json",
-  "rows": 7
+  "rows": 8
  },
  "cargo:Servers": {
-  "fetched_at": "2026-11-05T18:27:14Z",
+  "fetched_at": "2026-11-25T04:52:25Z",
   "kind": "cargo",
   "path": "raw/cargo/Servers.json",
   "rows": 4
  },
  "cargo:Soundtracks": {
-  "fetched_at": "2026-11-05T18:27:15Z",
+  "fetched_at": "2026-11-25T04:52:25Z",
   "kind": "cargo",
   "path": "raw/cargo/Soundtracks.json",
-  "rows": 18
+  "rows": 20
  },
  "cargo:Versions": {
-  "fetched_at": "2026-11-05T18:27:16Z",
+  "fetched_at": "2026-11-25T04:52:26Z",
   "kind": "cargo",
   "path": "raw/cargo/Versions.json",
-  "rows": 7
+  "rows": 8
  },
  "cargo:Vinyl": {
-  "fetched_at": "2026-11-05T18:27:17Z",
+  "fetched_at": "2026-11-25T04:52:27Z",
   "kind": "cargo",
   "path": "raw/cargo/Vinyl.json",
-  "rows": 9
+  "rows": 11
  },
  "cargo:WeaponSkills": {
-  "fetched_at": "2026-11-05T18:27:18Z",
+  "fetched_at": "2026-11-25T04:52:28Z",
   "kind": "cargo",
   "path": "raw/cargo/WeaponSkills.json",
-  "rows": 84
+  "rows": 86
  },
  "cargo:Weapons": {
-  "fetched_at": "2026-11-05T18:27:19Z",
+  "fetched_at": "2026-11-25T04:52:29Z",
   "kind": "cargo",
   "path": "raw/cargo/Weapons.json",
-  "rows": 84
+  "rows": 86
  },
  "cargo:_schemas": {
-  "fetched_at": "2026-11-05T18:27:19Z",
+  "fetched_at": "2026-11-25T04:52:29Z",
   "kind": "cargo",
   "path": "raw/cargo/_schemas.json",
   "rows": 30
+ },
+ "enemies:Acid Originium Slug": {
+  "fetched_at": "2026-11-25T04:52:47Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Acid Originium Slug.wiki",
+  "revid": 80522,
+  "timestamp": "2026-11-25T01:52:13Z"
+ },
+ "enemies:Acid Originium Slug α": {
+  "fetched_at": "2026-11-25T04:52:47Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Acid Originium Slug α.wiki",
+  "revid": 80548,
+  "timestamp": "2026-11-25T01:56:33Z"
+ },
+ "enemies:Alleikhreos, Chiliarch": {
+  "fetched_at": "2026-11-25T04:52:47Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Alleikhreos, Chiliarch.wiki",
+  "revid": 80569,
+  "timestamp": "2026-11-25T02:00:03Z"
+ },
+ "enemies:Armored Manglerbeast": {
+  "fetched_at": "2026-11-25T04:52:47Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Armored Manglerbeast.wiki",
+  "revid": 80559,
+  "timestamp": "2026-11-25T01:58:23Z"
+ },
+ "enemies:Axe Armorbeast": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Axe Armorbeast.wiki",
+  "revid": 80520,
+  "timestamp": "2026-11-25T01:51:53Z"
+ },
+ "enemies:Blazemist Originium Slug": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Blazemist Originium Slug.wiki",
+  "revid": 80556,
+  "timestamp": "2026-11-25T01:57:53Z"
+ },
+ "enemies:Blitzcrash Blightshade": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Blitzcrash Blightshade.wiki",
+  "revid": 80564,
+  "timestamp": "2026-11-25T01:59:13Z"
+ },
+ "enemies:Bolete Prince": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bolete Prince.wiki",
+  "revid": 80579,
+  "timestamp": "2026-11-25T02:01:43Z"
+ },
+ "enemies:Bonekrusher Ambusher": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Ambusher.wiki",
+  "revid": 80493,
+  "timestamp": "2026-11-25T01:47:23Z"
+ },
+ "enemies:Bonekrusher Arsonist": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Arsonist.wiki",
+  "revid": 80497,
+  "timestamp": "2026-11-25T01:48:03Z"
+ },
+ "enemies:Bonekrusher Ballista": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Ballista.wiki",
+  "revid": 80498,
+  "timestamp": "2026-11-25T01:48:13Z"
+ },
+ "enemies:Bonekrusher Executioner": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Executioner.wiki",
+  "revid": 80487,
+  "timestamp": "2026-11-25T01:45:26Z"
+ },
+ "enemies:Bonekrusher Infiltrator": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Infiltrator.wiki",
+  "revid": 80499,
+  "timestamp": "2026-11-25T01:48:23Z"
+ },
+ "enemies:Bonekrusher Pyromancer": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Pyromancer.wiki",
+  "revid": 80496,
+  "timestamp": "2026-11-25T01:47:53Z"
+ },
+ "enemies:Bonekrusher Raider": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Raider.wiki",
+  "revid": 80492,
+  "timestamp": "2026-11-25T01:47:13Z"
+ },
+ "enemies:Bonekrusher Ripptusk": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Ripptusk.wiki",
+  "revid": 80500,
+  "timestamp": "2026-11-25T01:48:33Z"
+ },
+ "enemies:Bonekrusher Siegeknuckles": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Siegeknuckles.wiki",
+  "revid": 80524,
+  "timestamp": "2026-11-25T01:52:33Z"
+ },
+ "enemies:Bonekrusher Vanguard": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Bonekrusher Vanguard.wiki",
+  "revid": 80523,
+  "timestamp": "2026-11-25T01:52:23Z"
+ },
+ "enemies:Breaking Gust": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Breaking Gust.wiki",
+  "revid": 80552,
+  "timestamp": "2026-11-25T01:57:13Z"
+ },
+ "enemies:Brutal Pincerbeast": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Brutal Pincerbeast.wiki",
+  "revid": 80547,
+  "timestamp": "2026-11-25T01:56:23Z"
+ },
+ "enemies:Cloud Obliterator": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Cloud Obliterator.wiki",
+  "revid": 80545,
+  "timestamp": "2026-11-25T01:56:03Z"
+ },
+ "enemies:Cloud Stalker": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Cloud Stalker.wiki",
+  "revid": 80505,
+  "timestamp": "2026-11-25T01:49:23Z"
+ },
+ "enemies:Craghowler": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Craghowler.wiki",
+  "revid": 80560,
+  "timestamp": "2026-11-25T01:58:33Z"
+ },
+ "enemies:Effigy": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Effigy.wiki",
+  "revid": 80507,
+  "timestamp": "2026-11-25T01:49:43Z"
+ },
+ "enemies:Elite Ambusher": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Elite Ambusher.wiki",
+  "revid": 80515,
+  "timestamp": "2026-11-25T01:51:03Z"
+ },
+ "enemies:Elite Executioner": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Elite Executioner.wiki",
+  "revid": 80517,
+  "timestamp": "2026-11-25T01:51:23Z"
+ },
+ "enemies:Elite Raider": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Elite Raider.wiki",
+  "revid": 80514,
+  "timestamp": "2026-11-25T01:50:53Z"
+ },
+ "enemies:Elite Ripptusk": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Elite Ripptusk.wiki",
+  "revid": 80516,
+  "timestamp": "2026-11-25T01:51:13Z"
+ },
+ "enemies:Ereignis": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Ereignis.wiki",
+  "revid": 80529,
+  "timestamp": "2026-11-25T01:53:23Z"
+ },
+ "enemies:Falsewings": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Falsewings.wiki",
+  "revid": 80525,
+  "timestamp": "2026-11-25T01:52:43Z"
+ },
+ "enemies:Falsewings α": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Falsewings α.wiki",
+  "revid": 80549,
+  "timestamp": "2026-11-25T01:56:43Z"
+ },
+ "enemies:Firemist Originium Slug": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Firemist Originium Slug.wiki",
+  "revid": 80540,
+  "timestamp": "2026-11-25T01:55:13Z"
+ },
+ "enemies:Fortune's Stash": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Fortune's Stash.wiki",
+  "revid": 80573,
+  "timestamp": "2026-11-25T02:00:43Z"
+ },
+ "enemies:Glaring Rakerbeast": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Glaring Rakerbeast.wiki",
+  "revid": 80550,
+  "timestamp": "2026-11-25T01:56:53Z"
+ },
+ "enemies:Gloomwald's Rage": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Gloomwald's Rage.wiki",
+  "revid": 80570,
+  "timestamp": "2026-11-25T02:00:13Z"
+ },
+ "enemies:Grove Archer": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Grove Archer.wiki",
+  "revid": 80533,
+  "timestamp": "2026-11-25T01:54:03Z"
+ },
+ "enemies:Hazefyre Axe Armorbeast": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Hazefyre Axe Armorbeast.wiki",
+  "revid": 80546,
+  "timestamp": "2026-11-25T01:56:13Z"
+ },
+ "enemies:Hazefyre Claw": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Hazefyre Claw.wiki",
+  "revid": 80509,
+  "timestamp": "2026-11-25T01:50:03Z"
+ },
+ "enemies:Hazefyre Tuskbeast": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Hazefyre Tuskbeast.wiki",
+  "revid": 80508,
+  "timestamp": "2026-11-25T01:49:53Z"
+ },
+ "enemies:Heavy Ram": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Heavy Ram.wiki",
+  "revid": 80489,
+  "timestamp": "2026-11-25T01:46:43Z"
+ },
+ "enemies:Heavy Ram α": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Heavy Ram α.wiki",
+  "revid": 80518,
+  "timestamp": "2026-11-25T01:51:33Z"
+ },
+ "enemies:Heavy Sting": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Heavy Sting.wiki",
+  "revid": 80491,
+  "timestamp": "2026-11-25T01:47:03Z"
+ },
+ "enemies:Heavy Sting α": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Heavy Sting α.wiki",
+  "revid": 80519,
+  "timestamp": "2026-11-25T01:51:43Z"
+ },
+ "enemies:Hedron": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Hedron.wiki",
+  "revid": 80536,
+  "timestamp": "2026-11-25T01:54:33Z"
+ },
+ "enemies:Hedron δ": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Hedron δ.wiki",
+  "revid": 80554,
+  "timestamp": "2026-11-25T01:57:33Z"
+ },
+ "enemies:Highway Reaver": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Highway Reaver.wiki",
+  "revid": 80544,
+  "timestamp": "2026-11-25T01:55:53Z"
+ },
+ "enemies:Hill Smasher": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Hill Smasher.wiki",
+  "revid": 80504,
+  "timestamp": "2026-11-25T01:49:13Z"
+ },
+ "enemies:Imbued Quillbeast": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Imbued Quillbeast.wiki",
+  "revid": 80557,
+  "timestamp": "2026-11-25T01:58:03Z"
+ },
+ "enemies:Indigenous Pincerbeast": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Indigenous Pincerbeast.wiki",
+  "revid": 80521,
+  "timestamp": "2026-11-25T01:52:03Z"
+ },
+ "enemies:Maned Measure": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Maned Measure.wiki",
+  "revid": 80576,
+  "timestamp": "2026-11-25T02:01:13Z"
+ },
+ "enemies:Marble Aggelomoirai (palecore)": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Marble Aggelomoirai (palecore).wiki",
+  "revid": 80510,
+  "timestamp": "2026-11-25T01:50:13Z"
+ },
+ "enemies:Marble Aggelomoirai (palesent)": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Marble Aggelomoirai (palesent).wiki",
+  "revid": 80502,
+  "timestamp": "2026-11-25T01:48:53Z"
+ },
+ "enemies:Marble Appendage": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Marble Appendage.wiki",
+  "revid": 80511,
+  "timestamp": "2026-11-25T01:50:23Z"
+ },
+ "enemies:Mudflow": {
+  "fetched_at": "2026-11-25T04:52:48Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Mudflow.wiki",
+  "revid": 80535,
+  "timestamp": "2026-11-25T01:54:23Z"
+ },
+ "enemies:Mudflow δ": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Mudflow δ.wiki",
+  "revid": 80553,
+  "timestamp": "2026-11-25T01:57:23Z"
+ },
+ "enemies:Nefarith, \"Bonekrusher\"": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Nefarith, _Bonekrusher_.wiki",
+  "revid": 80527,
+  "timestamp": "2026-11-25T01:53:03Z"
+ },
+ "enemies:Nefarith, \"Conqueror\"": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Nefarith, _Conqueror_.wiki",
+  "revid": 80528,
+  "timestamp": "2026-11-25T01:53:13Z"
+ },
+ "enemies:Nimbus Razor": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Nimbus Razor.wiki",
+  "revid": 80534,
+  "timestamp": "2026-11-25T01:54:13Z"
+ },
+ "enemies:Prism": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Prism.wiki",
+  "revid": 80537,
+  "timestamp": "2026-11-25T01:54:43Z"
+ },
+ "enemies:Quillbeast": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Quillbeast.wiki",
+  "revid": 80541,
+  "timestamp": "2026-11-25T01:55:23Z"
+ },
+ "enemies:Quillbeast Blightshade": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Quillbeast Blightshade.wiki",
+  "revid": 80562,
+  "timestamp": "2026-11-25T01:58:53Z"
+ },
+ "enemies:Rakerbeast Blightshade": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Rakerbeast Blightshade.wiki",
+  "revid": 80563,
+  "timestamp": "2026-11-25T01:59:03Z"
+ },
+ "enemies:Ram": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Ram.wiki",
+  "revid": 80488,
+  "timestamp": "2026-11-25T01:46:33Z"
+ },
+ "enemies:Ram α": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Ram α.wiki",
+  "revid": 80512,
+  "timestamp": "2026-11-25T01:50:33Z"
+ },
+ "enemies:Rhodagn the Bonekrushing Fist": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Rhodagn the Bonekrushing Fist.wiki",
+  "revid": 80501,
+  "timestamp": "2026-11-25T01:48:43Z"
+ },
+ "enemies:Road Plunderer": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Road Plunderer.wiki",
+  "revid": 80503,
+  "timestamp": "2026-11-25T01:49:03Z"
+ },
+ "enemies:Rockhowler": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Rockhowler.wiki",
+  "revid": 80558,
+  "timestamp": "2026-11-25T01:58:13Z"
+ },
+ "enemies:Ruan Yi": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Ruan Yi.wiki",
+  "revid": 80530,
+  "timestamp": "2026-11-25T01:53:33Z"
+ },
+ "enemies:Scroll of Tactics": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Scroll of Tactics.wiki",
+  "revid": 80574,
+  "timestamp": "2026-11-25T02:00:53Z"
+ },
+ "enemies:Sentinel": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Sentinel.wiki",
+  "revid": 80494,
+  "timestamp": "2026-11-25T01:47:33Z"
+ },
+ "enemies:Shroomkrusher Nidwyrm": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Shroomkrusher Nidwyrm.wiki",
+  "revid": 80578,
+  "timestamp": "2026-11-25T02:01:33Z"
+ },
+ "enemies:Shroomkrusher Sporeguard": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Shroomkrusher Sporeguard.wiki",
+  "revid": 80581,
+  "timestamp": "2026-11-25T02:02:03Z"
+ },
+ "enemies:Shroomkrusher Sporeknuckles": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Shroomkrusher Sporeknuckles.wiki",
+  "revid": 80580,
+  "timestamp": "2026-11-25T02:01:53Z"
+ },
+ "enemies:Si/Enemy": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Si~Enemy.wiki",
+  "revid": 80577,
+  "timestamp": "2026-11-25T02:01:23Z"
+ },
+ "enemies:Simmer's Purge": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Simmer's Purge.wiki",
+  "revid": 80575,
+  "timestamp": "2026-11-25T02:01:03Z"
+ },
+ "enemies:Skydrummer": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Skydrummer.wiki",
+  "revid": 80531,
+  "timestamp": "2026-11-25T01:53:43Z"
+ },
+ "enemies:Spotted Rakerbeast": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Spotted Rakerbeast.wiki",
+  "revid": 80532,
+  "timestamp": "2026-11-25T01:53:53Z"
+ },
+ "enemies:Sting": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Sting.wiki",
+  "revid": 80490,
+  "timestamp": "2026-11-25T01:46:53Z"
+ },
+ "enemies:Sting α": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Sting α.wiki",
+  "revid": 80513,
+  "timestamp": "2026-11-25T01:50:43Z"
+ },
+ "enemies:Sweeping Wind": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Sweeping Wind.wiki",
+  "revid": 80551,
+  "timestamp": "2026-11-25T01:57:03Z"
+ },
+ "enemies:Tidalklast": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Tidalklast.wiki",
+  "revid": 80538,
+  "timestamp": "2026-11-25T01:54:53Z"
+ },
+ "enemies:Tidewalker": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Tidewalker.wiki",
+  "revid": 80539,
+  "timestamp": "2026-11-25T01:55:03Z"
+ },
+ "enemies:Tidewalker δ": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Tidewalker δ.wiki",
+  "revid": 80555,
+  "timestamp": "2026-11-25T01:57:43Z"
+ },
+ "enemies:Triaggelos": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Triaggelos.wiki",
+  "revid": 80495,
+  "timestamp": "2026-11-25T01:47:43Z"
+ },
+ "enemies:Tunneling Nidwyrm": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Tunneling Nidwyrm.wiki",
+  "revid": 80486,
+  "timestamp": "2026-11-25T01:45:16Z"
+ },
+ "enemies:Tuskbeast Blightshade": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Tuskbeast Blightshade.wiki",
+  "revid": 80561,
+  "timestamp": "2026-11-25T01:58:43Z"
+ },
+ "enemies:Walking Chrysopolis": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Walking Chrysopolis.wiki",
+  "revid": 80526,
+  "timestamp": "2026-11-25T01:52:53Z"
+ },
+ "enemies:Waterlamp": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Waterlamp.wiki",
+  "revid": 80542,
+  "timestamp": "2026-11-25T01:55:33Z"
+ },
+ "enemies:Wild Tuskbeast": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Wild Tuskbeast.wiki",
+  "revid": 80506,
+  "timestamp": "2026-11-25T01:49:33Z"
+ },
+ "enemies:Woodcraft Slug": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Woodcraft Slug.wiki",
+  "revid": 80572,
+  "timestamp": "2026-11-25T02:00:33Z"
+ },
+ "enemies:Woodcraft Wanderer": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Woodcraft Wanderer.wiki",
+  "revid": 80571,
+  "timestamp": "2026-11-25T02:00:23Z"
+ },
+ "enemies:YSTF Captain Blightshade": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/YSTF Captain Blightshade.wiki",
+  "revid": 80568,
+  "timestamp": "2026-11-25T01:59:53Z"
+ },
+ "enemies:YSTF Elite Blightshade": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/YSTF Elite Blightshade.wiki",
+  "revid": 80566,
+  "timestamp": "2026-11-25T01:59:33Z"
+ },
+ "enemies:YSTF Glaiver Blightshade": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/YSTF Glaiver Blightshade.wiki",
+  "revid": 80567,
+  "timestamp": "2026-11-25T01:59:43Z"
+ },
+ "enemies:YSTF Vanguard Blightshade": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/YSTF Vanguard Blightshade.wiki",
+  "revid": 80565,
+  "timestamp": "2026-11-25T01:59:23Z"
+ },
+ "enemies:Æthillu": {
+  "fetched_at": "2026-11-25T04:52:49Z",
+  "kind": "enemies",
+  "path": "raw/enemies/Æthillu.wiki",
+  "revid": 80543,
+  "timestamp": "2026-11-25T01:55:43Z"
+ },
+ "facilities:Bipolar Forge of Luminance": {
+  "fetched_at": "2026-11-25T04:52:54Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Bipolar Forge of Luminance.wiki",
+  "revid": 80703,
+  "timestamp": "2026-11-25T02:23:28Z"
+ },
+ "facilities:Forge of Equilibrium": {
+  "fetched_at": "2026-11-25T04:52:54Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Forge of Equilibrium.wiki",
+  "revid": 80701,
+  "timestamp": "2026-11-25T02:23:08Z"
+ },
+ "facilities:Forge of Luminance": {
+  "fetched_at": "2026-11-25T04:52:54Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Forge of Luminance.wiki",
+  "revid": 80702,
+  "timestamp": "2026-11-25T02:23:18Z"
+ },
+ "facilities:Rebuilding Supply Port": {
+  "fetched_at": "2026-11-25T04:52:54Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Rebuilding Supply Port.wiki",
+  "revid": 80704,
+  "timestamp": "2026-11-25T02:23:38Z"
+ },
+ "facilities:Rocking Nuli": {
+  "fetched_at": "2026-11-25T04:52:54Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Rocking Nuli.wiki",
+  "revid": 67300,
+  "timestamp": "2026-11-06T17:55:29Z"
+ },
+ "factory:Outpost": {
+  "fetched_at": "2026-11-25T04:53:10Z",
+  "kind": "factory",
+  "path": "raw/factory/Outpost.wiki",
+  "revid": 80030,
+  "timestamp": "2026-11-21T03:58:56Z"
+ },
+ "factory:Yuanyuan Manor Inn": {
+  "fetched_at": "2026-11-25T04:53:10Z",
+  "kind": "factory",
+  "path": "raw/factory/Yuanyuan Manor Inn.wiki",
+  "revid": 70907,
+  "timestamp": "2026-11-14T08:26:09Z"
+ },
+ "gear:AIC Fieldwork Mecha-Armor": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/AIC Fieldwork Mecha-Armor.wiki",
+  "revid": 80582,
+  "timestamp": "2026-11-25T02:02:16Z"
+ },
+ "gear:AIC Fieldwork Mecha-Gloves": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/AIC Fieldwork Mecha-Gloves.wiki",
+  "revid": 80584,
+  "timestamp": "2026-11-25T02:02:36Z"
+ },
+ "gear:AIC Fieldwork Mecha-Slab": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/AIC Fieldwork Mecha-Slab.wiki",
+  "revid": 80583,
+  "timestamp": "2026-11-25T02:02:26Z"
+ },
+ "gear:Eternal Xiranite HVY Gauntlets": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Eternal Xiranite HVY Gauntlets.wiki",
+  "revid": 80607,
+  "timestamp": "2026-11-25T02:06:26Z"
+ },
+ "gear:Frontiers Composite RHA": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Frontiers Composite RHA.wiki",
+  "revid": 80602,
+  "timestamp": "2026-11-25T02:05:36Z"
+ },
+ "gear:Frontiers Compressed Slab": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Frontiers Compressed Slab.wiki",
+  "revid": 80603,
+  "timestamp": "2026-11-25T02:05:46Z"
+ },
+ "gear:Frontiers HVY Gauntlets": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Frontiers HVY Gauntlets.wiki",
+  "revid": 80604,
+  "timestamp": "2026-11-25T02:05:56Z"
+ },
+ "gear:Frontiers HVY Steel Plate": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Frontiers HVY Steel Plate.wiki",
+  "revid": 80600,
+  "timestamp": "2026-11-25T02:05:16Z"
+ },
+ "gear:Frontiers LITE Armor": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Frontiers LITE Armor.wiki",
+  "revid": 80601,
+  "timestamp": "2026-11-25T02:05:26Z"
+ },
+ "gear:Frontiers LITE Gloves": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Frontiers LITE Gloves.wiki",
+  "revid": 80605,
+  "timestamp": "2026-11-25T02:06:06Z"
+ },
+ "gear:Rift Trekker Armor Slab": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Armor Slab.wiki",
+  "revid": 80591,
+  "timestamp": "2026-11-25T02:03:46Z"
+ },
+ "gear:Rift Trekker Gauntlets": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Gauntlets.wiki",
+  "revid": 80597,
+  "timestamp": "2026-11-25T02:04:46Z"
+ },
+ "gear:Rift Trekker Gloves": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Gloves.wiki",
+  "revid": 80594,
+  "timestamp": "2026-11-25T02:04:16Z"
+ },
+ "gear:Rift Trekker HVY Gauntlets": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker HVY Gauntlets.wiki",
+  "revid": 80599,
+  "timestamp": "2026-11-25T02:05:06Z"
+ },
+ "gear:Rift Trekker HVY Plate": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker HVY Plate.wiki",
+  "revid": 80589,
+  "timestamp": "2026-11-25T02:03:26Z"
+ },
+ "gear:Rift Trekker Hands": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Hands.wiki",
+  "revid": 80595,
+  "timestamp": "2026-11-25T02:04:26Z"
+ },
+ "gear:Rift Trekker Heavy Armor": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Heavy Armor.wiki",
+  "revid": 80585,
+  "timestamp": "2026-11-25T02:02:46Z"
+ },
+ "gear:Rift Trekker LITE Armor": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker LITE Armor.wiki",
+  "revid": 80590,
+  "timestamp": "2026-11-25T02:03:36Z"
+ },
+ "gear:Rift Trekker LITE Wraps": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker LITE Wraps.wiki",
+  "revid": 80598,
+  "timestamp": "2026-11-25T02:04:56Z"
+ },
+ "gear:Rift Trekker Light Armor": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Light Armor.wiki",
+  "revid": 80586,
+  "timestamp": "2026-11-25T02:02:56Z"
+ },
+ "gear:Rift Trekker Overalls": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Overalls.wiki",
+  "revid": 80588,
+  "timestamp": "2026-11-25T02:03:16Z"
+ },
+ "gear:Rift Trekker Rock Pick": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Rock Pick.wiki",
+  "revid": 80593,
+  "timestamp": "2026-11-25T02:04:06Z"
+ },
+ "gear:Rift Trekker Silver Blade": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Silver Blade.wiki",
+  "revid": 80592,
+  "timestamp": "2026-11-25T02:03:56Z"
+ },
+ "gear:Rift Trekker Steel Armor": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Steel Armor.wiki",
+  "revid": 80587,
+  "timestamp": "2026-11-25T02:03:06Z"
+ },
+ "gear:Rift Trekker Wraps": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Rift Trekker Wraps.wiki",
+  "revid": 80596,
+  "timestamp": "2026-11-25T02:04:36Z"
+ },
+ "gear:Type 50 Yinglung Hands PPE": {
+  "fetched_at": "2026-11-25T04:52:42Z",
+  "kind": "gear",
+  "path": "raw/gear/Type 50 Yinglung Hands PPE.wiki",
+  "revid": 80606,
+  "timestamp": "2026-11-25T02:06:16Z"
  },
  "img:File:AIC Alloy Plate icon.png": {
   "bytes": 27311,
@@ -9019,6 +9019,17 @@
   "source_url": "https://endfield.wiki.gg/images/Junction_Point_icon.png?ae6679",
   "width": 256
  },
+ "img:File:Kay icon.png": {
+  "bytes": 40673,
+  "fetched_at": "2026-11-25T04:54:41Z",
+  "height": 120,
+  "kind": "img/operators",
+  "mime": "image/png",
+  "path": "img/operators/Kay icon.png",
+  "sha1": "8b0a6151b1d87b864e036ce4cac4c0ef7476a48f",
+  "source_url": "https://endfield.wiki.gg/images/Kay_icon.png?8b0a61",
+  "width": 120
+ },
  "img:File:Khravengger icon.png": {
   "bytes": 51999,
   "fetched_at": "2026-09-12T17:37:09Z",
@@ -9567,6 +9578,17 @@
   "path": "img/operators/Mi Fu icon.png",
   "sha1": "c33032a912361b1c9175fbf64f3fb106a7f24fa5",
   "source_url": "https://endfield.wiki.gg/images/Mi_Fu_icon.png?c33032",
+  "width": 120
+ },
+ "img:File:Mimino icon.png": {
+  "bytes": 41410,
+  "fetched_at": "2026-11-25T04:54:41Z",
+  "height": 120,
+  "kind": "img/operators",
+  "mime": "image/png",
+  "path": "img/operators/Mimino icon.png",
+  "sha1": "acba144909f14af41617f0388c0260b5452a42a2",
+  "source_url": "https://endfield.wiki.gg/images/Mimino_icon.png?acba14",
   "width": 120
  },
  "img:File:Miner Armor T1 icon.png": {
@@ -12715,6 +12737,230 @@
   "source_url": "https://endfield.wiki.gg/images/%C3%86thertech_Watch.png?13ddfb",
   "width": 254
  },
+ "mechanics:Class": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Class.wiki",
+  "revid": 67954,
+  "timestamp": "2026-11-13T15:15:32Z"
+ },
+ "mechanics:Combat Mechanic": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Combat Mechanic.wiki",
+  "revid": 79238,
+  "timestamp": "2026-11-15T13:04:02Z"
+ },
+ "mechanics:Combustion": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Combustion.wiki",
+  "revid": 80824,
+  "timestamp": "2026-11-25T03:07:23Z"
+ },
+ "mechanics:Crowd control": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Crowd control.wiki",
+  "revid": 75202,
+  "timestamp": "2026-11-15T06:08:02Z"
+ },
+ "mechanics:Crush": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Crush.wiki",
+  "revid": 67608,
+  "timestamp": "2026-11-10T15:10:41Z"
+ },
+ "mechanics:Immobilization": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Immobilization.wiki",
+  "revid": 74862,
+  "timestamp": "2026-11-15T05:51:06Z"
+ },
+ "mechanics:Knock Down": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Knock Down.wiki",
+  "revid": 72598,
+  "timestamp": "2026-11-14T16:55:26Z"
+ },
+ "mechanics:Lift": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Lift.wiki",
+  "revid": 72597,
+  "timestamp": "2026-11-14T16:54:48Z"
+ },
+ "mechanics:Link": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Link.wiki",
+  "revid": 67889,
+  "timestamp": "2026-11-12T18:56:45Z"
+ },
+ "mechanics:Skill Points": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Skill Points.wiki",
+  "revid": 72608,
+  "timestamp": "2026-11-15T02:58:23Z"
+ },
+ "mechanics:Stagger": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Stagger.wiki",
+  "revid": 79240,
+  "timestamp": "2026-11-15T13:13:17Z"
+ },
+ "mechanics:Vulnerability": {
+  "fetched_at": "2026-11-25T04:53:06Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Vulnerability.wiki",
+  "revid": 67611,
+  "timestamp": "2026-11-10T15:16:38Z"
+ },
+ "modules:Module:Finding View": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Finding View.wiki",
+  "revid": 67255,
+  "timestamp": "2026-11-06T11:44:16Z"
+ },
+ "modules:Module:Glossary": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Glossary.wiki",
+  "revid": 72602,
+  "timestamp": "2026-11-14T17:23:29Z"
+ },
+ "modules:Module:HelperFuncs": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__HelperFuncs.wiki",
+  "revid": 67247,
+  "timestamp": "2026-11-06T11:24:05Z"
+ },
+ "modules:Module:Infobox/Hooks": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Infobox~Hooks.wiki",
+  "revid": 67417,
+  "timestamp": "2026-11-07T20:03:26Z"
+ },
+ "modules:Module:Item": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item.wiki",
+  "revid": 67496,
+  "timestamp": "2026-11-08T15:21:34Z"
+ },
+ "modules:Module:Item/Containers": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Containers.wiki",
+  "revid": 67526,
+  "timestamp": "2026-11-09T16:37:00Z"
+ },
+ "modules:Module:Item/Facilities": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Facilities.wiki",
+  "revid": 67245,
+  "timestamp": "2026-11-06T10:21:26Z"
+ },
+ "modules:Module:Item/Headhunting": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Headhunting.wiki",
+  "revid": 67627,
+  "timestamp": "2026-11-11T18:55:08Z"
+ },
+ "modules:Module:Item/Photo": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Photo.wiki",
+  "revid": 67298,
+  "timestamp": "2026-11-06T17:45:23Z"
+ },
+ "modules:Module:Item/Vinyls": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Vinyls.wiki",
+  "revid": 67497,
+  "timestamp": "2026-11-08T15:33:48Z"
+ },
+ "modules:Module:Weapon skill/data": {
+  "fetched_at": "2026-11-25T04:52:59Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Weapon skill~data.wiki",
+  "revid": 80628,
+  "timestamp": "2026-11-25T02:10:04Z"
+ },
+ "operators:Arcane": {
+  "fetched_at": "2026-11-25T04:52:31Z",
+  "kind": "operators",
+  "path": "raw/operators/Arcane.wiki",
+  "revid": 80658,
+  "timestamp": "2026-11-25T02:15:05Z"
+ },
+ "operators:Argent Flow": {
+  "fetched_at": "2026-11-25T04:52:31Z",
+  "kind": "operators",
+  "path": "raw/operators/Argent Flow.wiki",
+  "revid": 80667,
+  "timestamp": "2026-11-25T02:16:35Z"
+ },
+ "operators:Kay": {
+  "fetched_at": "2026-11-25T04:52:31Z",
+  "kind": "operators",
+  "path": "raw/operators/Kay.wiki",
+  "revid": 80670,
+  "timestamp": "2026-11-25T02:17:05Z"
+ },
+ "operators:Mimino": {
+  "fetched_at": "2026-11-25T04:52:31Z",
+  "kind": "operators",
+  "path": "raw/operators/Mimino.wiki",
+  "revid": 80129,
+  "timestamp": "2026-11-21T21:01:56Z"
+ },
+ "operators:Si": {
+  "fetched_at": "2026-11-25T04:52:31Z",
+  "kind": "operators",
+  "path": "raw/operators/Si.wiki",
+  "revid": 80665,
+  "timestamp": "2026-11-25T02:16:15Z"
+ },
+ "weapons:Jade Vessel": {
+  "fetched_at": "2026-11-25T04:52:34Z",
+  "kind": "weapons",
+  "path": "raw/weapons/Jade Vessel.wiki",
+  "revid": 80624,
+  "timestamp": "2026-11-25T02:09:21Z"
+ },
+ "weapons:Long Heritage": {
+  "fetched_at": "2026-11-25T04:52:34Z",
+  "kind": "weapons",
+  "path": "raw/weapons/Long Heritage.wiki",
+  "revid": 80625,
+  "timestamp": "2026-11-25T02:09:31Z"
+ },
+ "weapons:Raid Comet": {
+  "fetched_at": "2026-11-25T04:52:34Z",
+  "kind": "weapons",
+  "path": "raw/weapons/Raid Comet.wiki",
+  "revid": 80627,
+  "timestamp": "2026-11-25T02:09:51Z"
+ },
+ "weapons:Sweet Deal": {
+  "fetched_at": "2026-11-25T04:52:34Z",
+  "kind": "weapons",
+  "path": "raw/weapons/Sweet Deal.wiki",
+  "revid": 80626,
+  "timestamp": "2026-11-25T02:09:41Z"
+ },
  "Æthertech": {
   "fetched_at": "2026-09-02T23:38:45Z",
   "kind": "gear_sets",
@@ -12770,12 +13016,5 @@
   "path": "raw/gear/Æthertech Watch.wiki",
   "revid": 61761,
   "timestamp": "2026-09-02T01:52:20Z"
- },
- "Æthillu": {
-  "fetched_at": "2026-10-25T00:45:43Z",
-  "kind": "enemies",
-  "path": "raw/enemies/Æthillu.wiki",
-  "revid": 66261,
-  "timestamp": "2026-10-22T04:47:39Z"
  }
 }

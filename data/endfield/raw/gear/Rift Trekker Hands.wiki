@@ -5,7 +5,7 @@
 |cnname = 涉渊手套
 |tcname = 涉淵手套
 |jpname = 渡淵グローブ
-|krname = 절망 장갑
+|krname = 심연을 건너는 자 장갑
 |spname = Manos de Trotagrietas
 |runame = Краги «Путник разлома»
 |rarity = 5
