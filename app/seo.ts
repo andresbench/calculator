@@ -22,6 +22,7 @@ import { Marked, type Tokens } from 'marked';
 import markedFootnote from 'marked-footnote';
 import type { Plugin } from 'vite';
 
+import { ENDPOINT, SCRIPT } from './src/analytics';
 import { en } from './src/i18n/en';
 import { ru } from './src/i18n/ru';
 
@@ -232,7 +233,19 @@ function header(guide: Guide): string {
     </div>`;
 }
 
-function page(guide: Guide, body: string): string {
+/**
+ * GoatCounter's snippet for a page: the same server and the same rules as
+ * src/analytics.ts (no cookies, the address never goes). The path is fixed per
+ * page, without the trailing slash, so no URL of a visitor's can become a path;
+ * the title is the page's own (count.js takes it from the document), and the
+ * referrer is the browser's, which is the point: it shows where readers come from.
+ */
+function counter(guide: Guide): string {
+  const settings = escape(JSON.stringify({ path: guide.path.replace(/\/$/, '') }));
+  return `<script async src="${SCRIPT}" data-goatcounter="${ENDPOINT}" data-goatcounter-settings="${settings}"></script>`;
+}
+
+function page(guide: Guide, body: string, counted: boolean): string {
   const english = versions(guide).find((item) => item.lang === 'en')!;
   const alternates = versions(guide)
     .map((item) => `<link rel="alternate" hreflang="${item.lang}" href="${SITE}${item.path}">`)
@@ -276,7 +289,7 @@ function page(guide: Guide, body: string): string {
     <main>
 ${body}
     </main>
-    <script>${HEADER_SCRIPT}</script>${body.includes('<video') ? `\n    <script>${CLIPS_SCRIPT}</script>` : ''}
+    <script>${HEADER_SCRIPT}</script>${body.includes('<video') ? `\n    <script>${CLIPS_SCRIPT}</script>` : ''}${counted ? `\n    ${counter(guide)}` : ''}
     <footer>
       <a href="/">andresbench.moe</a> · <a href="${REPO}">GitHub</a> · <a href="https://ko-fi.com/andresbench">Ko-fi</a>
     </footer>
@@ -409,14 +422,19 @@ ${entries.join('\n')}
 
 /** Writes the guide pages, their Markdown and the sitemap into the build. */
 export function staticPages(): Plugin {
+  let counted = false;
   return {
     name: 'andresbench-static-pages',
     apply: 'build',
+    // Visits are counted in the production build only, as in the app.
+    configResolved(config) {
+      counted = config.isProduction;
+    },
     generateBundle() {
       for (const guide of GUIDES) {
         const markdown = readFileSync(`${DOCS}${guide.source}`, 'utf8');
         const dir = guide.path.slice(1);
-        this.emitFile({ type: 'asset', fileName: `${dir}index.html`, source: page(guide, render(markdown, guide)) });
+        this.emitFile({ type: 'asset', fileName: `${dir}index.html`, source: page(guide, render(markdown, guide), counted) });
         this.emitFile({ type: 'asset', fileName: `${dir}index.md`, source: absolute(markdown) });
       }
       for (const name of readdirSync(`${DOCS}img`)) {

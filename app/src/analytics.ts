@@ -12,10 +12,13 @@
  *
  * The script loads in the production build only; GoatCounter itself also
  * ignores localhost.
+ *
+ * The static pages (seo.ts: the guides) are counted by the same script, from
+ * a snippet of their own with a fixed path per page and the page's title.
  */
 
-const ENDPOINT = 'https://stats.andresbench.moe/count';
-const SCRIPT = 'https://stats.andresbench.moe/count.js';
+export const ENDPOINT = 'https://stats.andresbench.moe/count';
+export const SCRIPT = 'https://stats.andresbench.moe/count.js';
 
 interface Hit {
   path: string;

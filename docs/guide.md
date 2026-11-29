@@ -40,9 +40,9 @@ empty. To keep a copy or move to another device:
 * rotations: **Export → download .rot**, or copy the link.
 
 The site counts visits with [GoatCounter](https://www.goatcounter.com/) on
-its own server, without cookies. It counts which screen was opened (the
-track, an operator's editor), not what is on it: no builds, rotations or
-UIDs.
+its own server, without cookies. It counts which screen of the app or which
+guide page was opened (the track, an operator's editor), not what is on it:
+no builds, rotations or UIDs.
 
 ## Operators
 
