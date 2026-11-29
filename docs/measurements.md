@@ -15,7 +15,7 @@ assert stricter than that is a bug in the test, not in the engine.
 
 Item numbers are permanent: tests and code refer to them ("measurements,
 #23"). Skipped are items that are not damage measurements: the button
-order (14, arithmetic on #13) and the factory (31–34). The withdrawn #7
+order (14, arithmetic on #13) and the factory (31–34, 88–89). The withdrawn #7
 stays as a short note.
 
 Русская версия — [measurements.ru.md](measurements.ru.md).
@@ -76,6 +76,7 @@ Ordered by how many of the calculator's numbers depend on the answer.
 | 58 | Typhoeus's Signs: how many a Power Shot gives | Typhoeus | the Sign counter |
 | 76 | Eminent Repute: Brutality on the Crush that consumed the stacks | the Endministrator's signature | two battle skills in a row, each hit against itself |
 | 77 | Estella's P5: whose Solidification pays 5 energy | Estella's ultimate energy, rotations with Alesh and Yvonne | Estella's gauge, Alesh's battle skill after hers; her battle skill on Nature |
+| 90 | Perlica's Electrification and her Arts Intensity | Perlica: the Electrification debuff, kit choice | an ally's hit before and after her combo, geared and bare |
 
 Leftovers of closed items — at the end of this part.
 
@@ -605,6 +606,27 @@ Alesh's returns SP per stack, so its part is smaller by up to ~1.
 **Prediction.** (b): both runs ≈ 11.5 (6.5 + 5). If (a) holds, run 1 ≈ 6.5;
 if the natural one does not pay either, run 2 ≈ 6.5.
 
+## 90. Perlica's Electrification: does it grow with Arts Intensity — `open`
+
+Perlica's combo forcibly applies Electrification at SL I: Arts DMG Taken
++12 %, ×1.33 with P4 = 15.96 %. Per the wiki the debuff is further
+multiplied by the applier's `(3·AI + 300) / (AI + 300)`, and the engine
+computes it that way (`debuffIntensity`). For Breach the formula is
+confirmed (#23); for Electrification there is only the wiki. The engine does not
+model P4 (`unmodeled`). With AI ≈ 133
+(Pulser Labs ×3) that is ~26 %, not 16 %.
+
+**How to settle it.** Rhodagn, not staggered. An Arts ally (Ardelia) as the
+controlled operator: SEQ 1 before Perlica's combo and SEQ 1 right after,
+non-crit. Run A — Perlica geared (AI from the stats screen); run B — bare
+(AI 0), which separates P4 from AI. Run B needs a weapon without AI:
+`Wild Wanderer` carries its own +22.
+
+**Prediction** (P4 text and the wiki). "After / before" = `1 + 0.1596 × (3·AI + 300) / (AI + 300)`:
+A ≈ 1.258 (AI 133.5; with `Wild Wanderer` AI ≈ 155.5 and A ≈ 1.269), B ≈ 1.160.
+If AI does not matter — A ≈ 1.160; if P4 does not
+apply (how the engine counts now) — A ≈ 1.194, B ≈ 1.120.
+
 ## Leftovers of closed items
 
 The main question has an answer, these remain. Measure when a clean frame
@@ -818,6 +840,14 @@ named effect without an essence sits at the rank** (cap − 3), which is
 essence grow with breakthroughs (`inferred`): with none both lines are at
 1, after the first `Prominent Edge` has 2 and 1, `Valiant` at level 90 has
 3 and 3.
+
+**Not only swords, 2026-11-29** — the cards of four weapons, the first
+points on Arts Units and on ranks 2 and 3: `Grand Vision` rank 2 (9 / 9 / 5:
+Agility +156, ATK +39 %, AI +54), `Dreams of the Starry Beach` rank 3
+(7 / 7 / 6), `Wild Wanderer` rank 4 (7 / 7 / 7, and 4 / 3 / 7 with the
+previous essence), `Chivalric Virtues` rank 1 (3 / 6 / 4). Every visible
+number matched `cost + 3` / `cost + rank`; the named effect's cap is
+`3 + rank`.
 
 **Set texts are as on the item pages.** For six sets the set page
 disagrees with the item pages; the in-game set screen repeats the item

@@ -88,7 +88,7 @@ export const en = {
     alpha: 'alpha',
     alphaTitle: 'An alpha build: numbers, the interface and saved formats may still change, and bugs are expected. If something looks wrong, tell us (About → issues on GitHub).',
     navLabel: 'Sections',
-    nav: { roster: 'Operators', track: 'Rotation track', about: 'About' },
+    nav: { guides: 'Guides', roster: 'Operators', track: 'Rotation track', about: 'About' },
   },
 
   footer: {
@@ -109,6 +109,8 @@ export const en = {
       'Every number says where it comes from: data from the game wiki or the client, a measurement, or an assumption. What the engine does not account for is listed next to the numbers, not left out.',
     guide: 'New here? The guide walks through both tools step by step:',
     guideLink: 'how to use Andre’s Bench',
+    endminGuide: 'A text guide to the Endministrator, with numbers from this calculator:',
+    endminGuideLink: 'Endministrator guide',
     measured: 'The engine is checked against numbers measured in the game; each measurement is published with its protocol and tolerance:',
     madeTitle: 'Made with AI',
     made:

@@ -16,6 +16,7 @@ const MEASUREMENTS = `${REPO}/blob/main/docs/measurements.md`;
 const ISSUES = `${REPO}/issues`;
 /** The guide as plain pages on the site (seo.ts builds them from docs/). */
 const GUIDE = { en: '/guide/', ru: '/ru/guide/' };
+export const ENDMIN_GUIDE = { en: '/guides/endministrator/', ru: '/ru/guides/endministrator/' };
 /** A plain link, not Ko-fi's overlay widget: no third-party script on the page. */
 export const KOFI = 'https://ko-fi.com/andresbench';
 const COMMIT = typeof __BUILD_COMMIT__ === 'string' ? __BUILD_COMMIT__ : '';
@@ -33,6 +34,12 @@ export function About({ bundle }: { bundle: Bundle }): JSX.Element {
         {t.about.guide}{' '}
         <a href={GUIDE[lang]}>
           {t.about.guideLink}
+        </a>
+      </p>
+      <p>
+        {t.about.endminGuide}{' '}
+        <a href={ENDMIN_GUIDE[lang]}>
+          {t.about.endminGuideLink}
         </a>
       </p>
       <p>{t.about.honesty}</p>

@@ -6,8 +6,8 @@
 import type { Bundle } from '@engine/index.js';
 
 import logo from '../assets/logo.svg?raw';
-import { KOFI, LanguageSwitch } from './About.js';
-import { useT } from './i18n/index.js';
+import { ENDMIN_GUIDE, KOFI, LanguageSwitch } from './About.js';
+import { useLang, useT } from './i18n/index.js';
 
 export type Screen = 'roster' | 'track' | 'about';
 
@@ -21,6 +21,7 @@ const LOGO = logo.replace(/<style>[\s\S]*?<\/style>/, '');
 
 export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate: (screen: Screen) => void }): JSX.Element {
   const t = useT();
+  const lang = useLang((state) => state.lang);
   return (
     <header className="site">
       <a
@@ -40,6 +41,10 @@ export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate:
         <span className="site__tag">{t.site.tag}</span>
       </a>
       <nav className="site__nav" aria-label={t.site.navLabel}>
+        {/* Not a screen of the app: a page of its own (built by seo.ts), so a plain link. */}
+        <a className="chip" href={ENDMIN_GUIDE[lang]}>
+          {t.site.nav.guides}
+        </a>
         {SECTIONS.map((section) => (
           <button
             key={section}

@@ -18,6 +18,7 @@
  * | Rapid Ascent | «battle skills and ultimates»: Physical only on the first row, the stagger row for any element; not combos, not statuses |
  * | White Night Nova | after the wielder applies Combustion or Electrification, for 15 s |
  * | Clannibal | the same «Arts Reaction» trigger as Twelve Questions, putting a debuff on the enemy |
+ * | Wild Wanderer | Perlica's combo forces Electrification, and the whole team gets Physical and Electric DMG for 15 s |
  */
 
 import { expect, it } from 'vitest';
@@ -395,5 +396,44 @@ describeWithBundle('White Night Nova: after the wielder applies Electrification'
       expect(new Set(held(step).map((buff) => buff.apply.stat))).toEqual(new Set(triggered.map((apply) => apply.stat)));
       for (const buff of held(step)) expect(buff.until).toBeCloseTo(run.frames[ult]!.world + buff.apply.duration!, 9);
     }
+  });
+});
+
+describeWithBundle("Wild Wanderer: the team's buff from Perlica's forced Electrification", (bundle) => {
+  const id = 'weapon.wild-wanderer.infliction-wilderness-cluster';
+  const entry = bundle.effects.entries.find((item) => item.id === id);
+  const build = wielding(bundle, 'Perlica', 'Wild Wanderer');
+  const bare = without(bundle, id, (apply) => apply.trigger == null);
+  // The Endministrator's Final Strike opens Perlica's combo; her battle skill comes after it.
+  const run = play(bundle, ['team: Perlica, Endministrator', 'Endministrator: BA', 'Perlica: CS', 'Endministrator: BS'].join('\n'), [build]);
+  const withRows = run.damage(bundle);
+  const withoutRows = run.damage(bare);
+  const combo = indexOf(run.frames, 'Perlica', 'CS');
+  const after = indexOf(run.frames, EM, 'BS');
+  const held = (step: StepDamage) => step.buffs.filter((buff) => buff.effect.id === id && buff.apply.trigger != null && buff.receiver === EM);
+
+  it('is in the bundle: Arts Intensity always, Physical and Electric DMG on the trigger, for the team', () => {
+    expect(entry).toBeDefined();
+    const triggered = entry!.apply.filter((apply) => apply.trigger != null);
+    expect(triggered.map((apply) => apply.element).sort()).toEqual(['Electric', 'Physical']);
+    for (const apply of triggered) {
+      expect(apply).toMatchObject({ stat: 'dmg_bonus', target: 'team', trigger: 'applies:Electrification', duration: 15 });
+    }
+  });
+
+  it('the combo forces Electrification', () => {
+    expect(run.frames[combo]!.target.debuffs.some((item) => item.term === 'Electrification')).toBe(true);
+  });
+
+  it('before the combo nothing stands on the Endministrator, after it both rows do', () => {
+    expect(held(withRows[indexOf(run.frames, EM, 'BA')]!)).toEqual([]);
+    // `buffs` lists the first hit's buffs and then the later hits': a buff up for the whole cast is there twice.
+    expect(new Set(held(withRows[after]!).map((buff) => buff.apply.element))).toEqual(new Set(['Electric', 'Physical']));
+  });
+
+  it("the Endministrator's battle skill after the combo hits harder, by the Physical row", () => {
+    const hit = hitOf(withRows[after]!);
+    const plain = hitOf(withoutRows[after]!);
+    expect(hit.nonCrit).toBeGreaterThan(plain.nonCrit * 1.01);
   });
 });

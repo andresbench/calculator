@@ -125,6 +125,15 @@ weapons:
       - {stat: hp_pct, value: "{0}"}
     unmodeled: "ATK +{1} % for 20 s after the wearer's ultimate, only for operators of an element other than the wearer's — the vocabulary has no element filter on receivers"
 
+  - name: Wild Wanderer
+    confidence: inferred
+    evidence: "weapon screen 2026-11-29 (Perlica's, potential 4): the named line at 7/7 reads Arts Intensity +22 and +17.6 % — column 7 of the table, as the column rule says; the placement itself is not measured"
+    seen: "Arts Intensity +{0}. When the wielder applies Electrification, the team gains Physical DMG Dealt and Electric DMG Dealt +{1}% for 15.00s. Effects of the same name cannot stack."
+    apply:
+      - {stat: arts_intensity, value: "{0}"}
+      - {stat: dmg_bonus, element: Physical, value: "{1}", duration: 15, trigger: "applies:Electrification", target: team}
+      - {stat: dmg_bonus, element: Electric, value: "{1}", duration: 15, trigger: "applies:Electrification", target: team}
+
   - name: Brigand's Calling
     confidence: inferred
     seen: "Cryo DMG Dealt +{0}%. When the wielder applies Cryo Infliction via battle skills or ultimates, the wielder gains Cryo DMG Dealt +{1}% for 20.00s. When the wielder's battle skill or ultimate applies Arts Susceptibility, the target enemy suffers Arts DMG Taken +{2}% for 20.00s. The two effects apply separately and do not stack with themselves."
