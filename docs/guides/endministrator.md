@@ -4,16 +4,39 @@ Endmin is a physical Guard, the free protagonist and a strong operator at the sa
 
 Game version: **1.7** (before the event with the free Mimino). The default team is **Endmin / Chen / Pogranichnik / Lifeng**. The numbers come from the [Andre's Bench](https://andresbench.moe) calculator (recalculated 2026-11-27) and from in-game measurements. The footnotes show which is which. Endmin comes in two versions and you can pick either one, so I don't use he or she for Endmin in this text.
 
+[![Endministrator cheat sheet: weapons, gear, stats, upgrade order, teams](endministrator/card-en.webp)](endministrator/card-en.webp)
+
 ## Contents
 
-* In short
-* Endmin in high-end content
-* How to play
-* Common mistakes
-* Build: weapon, gear, stats
-* Upgrade order
-* Teams: main team, flex slot, Argent Flow, starter team, synergies, who to skip
-* In detail: abilities, potentials, breakdowns, how the numbers were calculated
+<nav class="toc" aria-label="Contents">
+
+* [In short](#in-short)
+  * [Endmin in high-end content](#endmin-in-high-end-content)
+* [How to play](#how-to-play)
+  * [Physical Statuses](#physical-statuses)
+  * [Rotation](#rotation)
+  * [Ultimates](#ultimates)
+  * [Ultimate on a crowd](#ultimate-on-a-crowd)
+* [Common mistakes](#common-mistakes)
+* [Build](#build)
+  * [Weapon](#weapon)
+  * [Gear](#gear)
+  * [Stats](#stats)
+* [Upgrade order](#upgrade-order)
+* [Teams](#teams)
+  * [Main team: Endmin / Chen / Pogranichnik / Lifeng](#main-team-endmin-chen-pogranichnik-lifeng)
+  * [Flex slot: who replaces Lifeng](#flex-slot-who-replaces-lifeng)
+  * [If you have Argent Flow](#if-you-have-argent-flow)
+  * [Starter team: Endmin / Chen / Perlica / Ardelia](#starter-team-endmin-chen-perlica-ardelia)
+  * [Synergies](#synergies)
+  * [Who to skip](#who-to-skip)
+* [In detail](#in-detail)
+  * [Abilities](#abilities)
+  * [Potentials](#potentials)
+  * [Breakdowns](#breakdowns)
+  * [How the numbers were calculated](#how-the-numbers-were-calculated)
+
+</nav>
 
 ## In short
 

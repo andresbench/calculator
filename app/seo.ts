@@ -115,6 +115,13 @@ function isShot(href: string): boolean {
   return /^\/guides\/[^/]+\/shots\/[^/]+\.webp$/.test(href);
 }
 
+/** The cheat-sheet card at the top of a guide: scaled to this size by publish/import_guide.py. */
+const CARD = { width: 1600, height: 1280 };
+
+function isCard(href: string): boolean {
+  return /^\/guides\/[^/]+\/card-[a-z]+\.webp$/.test(href);
+}
+
 /** An operator or weapon icon: the calculator's own file, small and in line with the text. */
 function isIcon(href: string): boolean {
   return /^\/img\/(operators|weapons)\//.test(href);
@@ -161,6 +168,15 @@ function render(markdown: string, guide: Guide): string {
         // A clip on a line of its own is a block, not text: no <p> around the <figure>.
         const only = parts.length === 1 ? parts[0] : undefined;
         if (only?.type === 'image' && isVideo((only as Tokens.Image).href)) return this.parser.parseInline(tokens);
+        // The card: a link to the whole file. It is the first screen, so it is not lazy.
+        const card = parts.length === 1 ? (parts[0] as Tokens.Link) : undefined;
+        if (card?.type === 'link' && isCard(card.href)) {
+          const image = card.tokens.find((inner) => inner.type === 'image') as Tokens.Image;
+          return (
+            `<figure class="card"><a href="${card.href}"><img src="${image.href}" alt="${escape(image.text)}" ` +
+            `width="${CARD.width}" height="${CARD.height}"></a></figure>\n`
+          );
+        }
         // Screenshots, each a link to the whole file: a gallery, with the alt as the caption.
         if (parts.length > 0 && parts.every((token) => token.type === 'link' && isShot((token as Tokens.Link).href))) {
           const figures = parts.map((token) => {
@@ -379,6 +395,18 @@ img.icon { display: inline-block; width: 28px; height: 28px; margin: -4px 6px -4
 td:has(> img.icon + strong):not(:has(img.icon + img.icon)) { white-space: nowrap; }
 p.icons { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
 p.icons img.icon { width: 32px; height: 32px; margin: 0; }
+figure.card { margin: 16px 0; }
+figure.card img { display: block; width: 100%; height: auto; margin: 0; }
+nav.toc { margin: 0 0 8px; font-size: 15px; line-height: 1.45; }
+nav.toc ul { margin: 0; padding-left: 18px; }
+nav.toc > ul { padding-left: 0; list-style: none; column-count: 2; column-gap: 32px; }
+nav.toc > ul > li { break-inside: avoid; margin: 0 0 8px; }
+nav.toc a { text-decoration: none; }
+nav.toc a:hover { text-decoration: underline; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { margin-top: 2px; font-size: 14px; }
+nav.toc li li { margin: 1px 0; }
+@media (max-width: 560px) { nav.toc > ul { column-count: 1; } }
 .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
 .gallery figure { margin: 0; }
 .gallery img.shot { display: block; width: 100%; height: auto; margin: 0; }

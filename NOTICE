@@ -18,4 +18,8 @@ values are committed, not the dump.
 Icons are game assets downloaded from the wiki at build time and are not
 committed; they are not covered by the wiki's licence or by this repository's.
 
+In docs/guides/, the clips, screenshots and cheat-sheet cards show the game
+(footage, interface, icons, art): that content is © its owners, shared as fan
+content, and is not covered by this repository's licences.
+
 The showcase import uses Enka.Network (https://enka.network).
