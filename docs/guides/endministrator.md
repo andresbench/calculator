@@ -183,7 +183,7 @@ If you don't have the signature weapon, this is how much of Endmin's damage you 
 | ![Eminent Repute](/img/weapons/Eminent%20Repute%20icon.png) `Eminent Repute` (6★) | **−16%** | in a long fight the loss is smaller[^eminent-assumption] |
 | ![Rapid Ascent](/img/weapons/Rapid%20Ascent%20icon.png) `Rapid Ascent` (6★) | −24% | on Rhodagn there is one stagger, at the end of the fight[^z80], and without a stagger the sword is noticeably worse |
 | ![Farsight](/img/weapons/Farsight%20icon.png) `Farsight` (6★) | −31% | free, from events |
-| ![Twelve Questions](/img/weapons/Twelve%20Questions%20icon.png) `Twelve Questions` (5★) | −33% | best spare 5★ |
+| ![Sundering Steel](/img/weapons/Sundering%20Steel%20icon.png) `Sundering Steel` (5★) | −32% | the best 5★ |
 
 The full table for twelve swords: ["Weapon: full breakdown"](#weapon-full-breakdown).
 
@@ -528,13 +528,13 @@ Ascent` weren't checked in the game at all: I don't have them.
 | `Lupine Scarlet` | 6 | **−14%** | ATK +25.6%, crit +19.5%. The Wolven Blood stacks are built by both basic attacks and the Crush. About 10 stacks out of 16 are gained per cycle, so the +38.4% on 16 stacks doesn't trigger here. In a long fight the sword is stronger |
 | `Eminent Repute` | 6 | **−16%** | ATK +16% always and up to +24% more for 20 s after a Crush on four stacks, half of it for the team. The calculator gives the buff to the Crush that triggered it too[^eminent-assumption]. The Crush is the last one in the cycle, and after that the buff barely works: in a long fight the loss is smaller. A hand calculation over two turns of the cycle, where the buff after the Crush works in the second one, gave −10%[^calc-hand] |
 | `Rapid Ascent` | 6 | −24% | +24% physical damage for the battle skill and the ultimate, and another +56% against a staggered enemy. In this rotation the ultimate and the battle skill hit into the dummy's stagger. On Rhodagn there's one stagger, at the end of the fight[^z80], and without a stagger the sword is noticeably worse: a hand calculation without the stagger gave −33%[^calc-hand], and in a fight the sword is most likely closer to that. Crush doesn't take the bonuses |
-| `Never Rest` | 6 | −24% | main stat Will, the effect doesn't trigger (Endmin has SP Return, not Recovery). Usually Pogranichnik's |
-| `Glorious Memory` | 6 | −27% | the effect requires the Vulnerability to be applied by Endmin's own skill, and Endmin almost only eats it (applies one stack only with a Crush on a clean target[^z81]). Give it to Chen |
-| `Thermite Cutter` | 6 | −27% | same as `Never Rest`. Pogranichnik's sword |
+| `Never Rest` | 6 | −24% | main stat Will, the effect doesn't trigger (Endmin has SP Return, not Recovery) |
+| `Glorious Memory` | 6 | −27% | the effect requires the Vulnerability to be applied by Endmin's own skill, and Endmin almost only eats it (applies one stack only with a Crush on a clean target[^z81]) |
+| `Thermite Cutter` | 6 | −27% | same as `Never Rest` |
 | `Farsight` | 6 | −31% | free, from events. Arts Intensity goes into the Crush. For the first 20 s of the fight: DMG +8% and Arts Intensity +16 for the whole team |
 | `White Night Nova` | 6 | −31% | Arts Intensity into the Crush, nothing else |
 | `Sundering Steel` | 5 | −32% | the best 5★ |
-| `Twelve Questions` | 5 | −33% | best spare 5★. Strength +8% |
+| `Twelve Questions` | 5 | −33% | Strength +8% |
 | `Aspirant` | 5 | −35% | the buff for Lift doesn't work: Endmin doesn't apply it |
 | `Prominent Edge` | 4 | −45% | ATK +19.2% for 20 s after the battle skill |
 
