@@ -541,7 +541,7 @@ Ascent` в игре не сверены вовсе: их у меня нет.
 | `Thermite Cutter` | 6 | −27 % | то же, что у `Never Rest`; меч Пограничника |
 | `Farsight` | 6 | −31 % | бесплатный, с ивентов; Arts Intensity идёт в краш; первые 20 с боя — DMG +8 % и Arts Intensity +16 всей команде |
 | `White Night Nova` | 6 | −31 % | Arts Intensity в краш, больше ничего |
-| `Sundering Steel` | 5 | −32 % | лучший 5★, но это меч Чень |
+| `Sundering Steel` | 5 | −32 % | лучший 5★ |
 | `Twelve Questions` | 5 | −33 % | лучший свободный 5★; Strength +8 % |
 | `Aspirant` | 5 | −35 % | бафф за Lift не работает: Эндмин его не накладывает |
 | `Prominent Edge` | 4 | −45 % | ATK +19.2 % на 20 с после боевого |

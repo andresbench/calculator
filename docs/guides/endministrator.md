@@ -533,7 +533,7 @@ Ascent` weren't checked in the game at all: I don't have them.
 | `Thermite Cutter` | 6 | −27% | same as `Never Rest`. Pogranichnik's sword |
 | `Farsight` | 6 | −31% | free, from events. Arts Intensity goes into the Crush. For the first 20 s of the fight: DMG +8% and Arts Intensity +16 for the whole team |
 | `White Night Nova` | 6 | −31% | Arts Intensity into the Crush, nothing else |
-| `Sundering Steel` | 5 | −32% | the best 5★, but it's Chen's sword |
+| `Sundering Steel` | 5 | −32% | the best 5★ |
 | `Twelve Questions` | 5 | −33% | best spare 5★. Strength +8% |
 | `Aspirant` | 5 | −35% | the buff for Lift doesn't work: Endmin doesn't apply it |
 | `Prominent Edge` | 4 | −45% | ATK +19.2% for 20 s after the battle skill |
