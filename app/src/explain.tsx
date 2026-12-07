@@ -8,7 +8,7 @@
  * project's own understanding to drift from the source.
  */
 
-import type { Bundle, Effect, EffectApply, Frame, Operator, Skill } from '@engine/index.js';
+import type { Bundle, Effect, EffectApply, Frame, Operator, Skill, TeamMember } from '@engine/index.js';
 import { classify, openedBy } from '@engine/index.js';
 
 import { currentT } from './i18n/index.js';
@@ -207,7 +207,12 @@ const STEP_NOTES = new Set([
   'waitsForComboHit',
 ]);
 
-export function explainFrame(bundle: Bundle, frame: Frame): JSX.Element | null {
+/**
+ * What a step on the track is. `skills` are the levels the track played the
+ * operator at (the active build: a variant, the showcase or a starter build),
+ * so the numbers quoted here are the ones the simulation used.
+ */
+export function explainFrame(bundle: Bundle, frame: Frame, skills?: TeamMember['skills']): JSX.Element | null {
   const operator = frame.step.actor ? bundle.operators[frame.step.actor] : null;
   if (!operator) return null;
 
@@ -237,15 +242,14 @@ export function explainFrame(bundle: Bundle, frame: Frame): JSX.Element | null {
   const skill = operator.skills.find((item) => item.type === type);
   if (!skill) return null;
 
-  const entry = bundle.roster?.operators?.[operator.key];
   const level =
     type === 'Battle Skill'
-      ? (entry?.skills?.battle ?? 1)
+      ? (skills?.battle ?? 1)
       : type === 'Combo Skill'
-        ? (entry?.skills?.combo ?? 1)
+        ? (skills?.combo ?? 1)
         : type === 'Ultimate'
-          ? (entry?.skills?.ultimate ?? 1)
-          : (entry?.skills?.basic ?? 1);
+          ? (skills?.ultimate ?? 1)
+          : (skills?.basic ?? 1);
 
   const t = currentT().explain;
   const opened = frame.verdicts.get(`${frame.step.index}:trigger`);

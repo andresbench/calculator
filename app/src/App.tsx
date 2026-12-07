@@ -7,7 +7,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-import type { Operator } from '@engine/index.js';
+import { isListed, type Operator } from '@engine/index.js';
 
 import { About } from './About.js';
 import { countView } from './analytics.js';
@@ -16,12 +16,12 @@ import { SiteFooter, SiteHeader, type Screen } from './Chrome.js';
 import BuildEditor from './BuildEditor.js';
 import { ELEMENT_COLOR } from './colors.js';
 import Track from './Track.js';
-import { iconUrl, listed, useBundle } from './data.js';
+import { iconUrl, useBundle } from './data.js';
 import { EnkaImport } from './EnkaImport.js';
 import { ErrorBoundary } from './ErrorBoundary.js';
 import { useLang, useT } from './i18n/index.js';
 import { useNames, useRuNames } from './i18n/names.js';
-import { rotFromHash } from './share.js';
+import { hasRotationLink } from './share.js';
 import { useApp } from './store.js';
 
 function OperatorCard({
@@ -135,7 +135,7 @@ export default function App(): JSX.Element {
       setScreenState(screenFromHash(hash));
       // A shared rotation link opened in this tab: the build editor, if one
       // is open, would otherwise stay on top of the track that gets it.
-      if (rotFromHash(hash)) select(null);
+      if (hasRotationLink(hash)) select(null);
     };
     window.addEventListener('hashchange', follow);
     return () => window.removeEventListener('hashchange', follow);
@@ -173,7 +173,7 @@ export default function App(): JSX.Element {
     const needle = query.trim().toLowerCase();
     return Object.values(bundle.operators)
       .filter((operator) => !mineOnly || rosterKeys.has(operator.key))
-      .filter((operator) => listed(operator.key, rosterKeys))
+      .filter((operator) => isListed(operator.key, rosterKeys))
       .filter((operator) => element === 'all' || operator.element === element)
       .filter(
         (operator) =>

@@ -536,7 +536,7 @@ export function TrackCanvas({
                       key={frame.step.index}
                       content={
                         <>
-                          {explainFrame(bundle, frame)}
+                          {explainFrame(bundle, frame, view.skills[frame.step.actor ?? ''])}
                           <DamageLines damage={damage?.steps[view.frames.indexOf(frame)]} />
                         </>
                       }

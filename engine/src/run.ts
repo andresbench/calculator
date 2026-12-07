@@ -29,6 +29,7 @@ import {
 import { talentGate } from './talents.js';
 import { FALLBACK_TIMINGS } from './timing.js';
 import { EMPTY_SYNERGY } from './triggers.js';
+import { rosterEntry } from './twins.js';
 
 /** Enemy classes as the game ranks them. */
 export const ENEMY_CLASSES = ['Common', 'Advanced', 'Elite', 'Alpha', 'Boss'] as const;
@@ -248,9 +249,9 @@ export function staggerModifiersFor(bundle: Bundle, build: Build, analysed?: Ret
   return { efficiency: analysis.sheet.staggerEfficiency, artsIntensity: analysis.sheet.artsIntensity, hits };
 }
 
-/** Potential as the roster snapshot has it; 0 when unknown. */
+/** Potential as the roster snapshot has it (a twin's entry included: `rosterEntry`); 0 when unknown. */
 export function rosterPotential(bundle: Bundle): (key: string) => number {
-  return (key) => bundle.roster?.operators?.[key]?.potential ?? 0;
+  return (key) => rosterEntry(bundle, key)?.potential ?? 0;
 }
 
 export interface VariantOptions {

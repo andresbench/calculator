@@ -15,7 +15,16 @@ How to read its numbers: every number is a fact (game data from the Endfield wik
 
 - [User guide](https://andresbench.moe/guide/index.md): quick start, build editor, Enka import, rotation track, the `.rot` notation, what to trust
 - [Руководство (Russian guide)](https://andresbench.moe/ru/guide/index.md): the same in Russian
+- [Use it from an AI assistant](https://andresbench.moe/agents/index.md): connect ChatGPT, Claude, Cursor or Claude Code, or paste a prompt into any chat; what to trust; privacy
+- [Использование из ИИ-ассистента (Russian)](https://andresbench.moe/ru/agents/index.md): the same in Russian
 - [Measurements](https://raw.githubusercontent.com/andresbench/calculator/main/docs/measurements.md): mechanics measured in the game, with protocols and tolerances; what the engine is checked against
+
+## AI agents
+
+- MCP server: https://mcp.andresbench.moe/mcp (stateless Streamable HTTP, no authentication). Tools: `notation` (read it first: the .rot reference and the loop), `search`, `operator`, `simulate` (plays a rotation: problems, damage, DPS, the not-counted list, a link to the track) and `damage`. Claude Code: `claude mcp add --transport http andresbench https://mcp.andresbench.moe/mcp`
+- Agent Skill for agents with file tools: [SKILL.md](https://raw.githubusercontent.com/andresbench/calculator/main/skills/andresbench/SKILL.md)
+- Link without any tool: `https://andresbench.moe/#track?text=<rot>`, where `<rot>` is the `.rot` text URL-encoded, lines joined by `|`, `+` for a space, `%26` for `&` and `%23` for `#`. It opens as a draft on the track.
+- `.rot`: `team: A, B, C, D` (squad order), then one step per line, `Operator: ACTION > ACTION` (BA, FS, FIN, DIVE, BS, CS, ULT, DODGE, WAIT 2.5s; BS2 and CS1 are stages; ~ optional, ? unsure, ! perfect timing). Steps are the order of presses, not times.
 
 ## Source
 

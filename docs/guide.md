@@ -41,8 +41,9 @@ empty. To keep a copy or move to another device:
 
 The site counts visits with [GoatCounter](https://www.goatcounter.com/) on
 its own server, without cookies. It counts which screen of the app or which
-guide page was opened (the track, an operator's editor), not what is on it:
-no builds, rotations or UIDs.
+guide page (this guide, the Endministrator guide, the AI assistants page) was
+opened (the track, an operator's editor), not what is on it: no builds,
+rotations or UIDs.
 
 ## Operators
 
@@ -254,6 +255,19 @@ not model. Don't skip it.
 as a file, or **copy link**. The link carries the whole rotation inside the
 address, so nothing is stored on a server, and it opens as long as the site
 can read the format.
+
+There is also a plain form of the link, for chats and forums:
+`#track?text=` followed by the `.rot` text, URL-encoded (a space is `+` or
+`%20`). In it `|` also ends a line, so a whole rotation fits on one line, and
+an assistant that cannot run code can still hand you a link that opens it
+([how to connect an assistant](agents.md)):
+
+```
+https://andresbench.moe/#track?text=team:+Chen,+Endmin,+Ember,+Pogranichnik|Chen:+BS+>+CS|Endmin:+CS
+```
+
+It opens as a draft, like any shared link. Write a literal `&` or `#` in the
+text as `%26` or `%23`. **Export** still makes the compact link.
 
 ## The `.rot` notation
 

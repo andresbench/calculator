@@ -15,13 +15,14 @@ import {
   CONTROLLED_KINDS,
   buildAliases,
   parseRot,
+  potentialOf,
   reactionBonusFor,
   simModifiersFor,
   simulateVariant,
   ultimateCost,
   splitVariants,
   targetFor,
-  teamFromRoster,
+  teamWithBuilds,
   type Build,
   type Bundle,
   type Frame,
@@ -120,6 +121,8 @@ export interface TrackView {
   problems: Array<{ step: number; message: Message }>;
   /** Verdicts that flip when action durations are scaled: these need measuring. */
   fragile: string[];
+  /** Skill levels each operator was played at: the step's explanation quotes the same ones. */
+  skills: Record<string, TeamMember['skills']>;
 }
 
 /**
@@ -147,21 +150,14 @@ export interface TrackSetup {
   buildOf?: ((key: string) => Build | null) | undefined;
 }
 
-/** Potential for the effects layer: the edited build first, then the roster. */
+/** Potential for the effects layer: the edited build first, then the roster (`potentialOf`). */
 function potentialFor(bundle: Bundle, setup: TrackSetup): (key: string) => number {
-  return (key) => setup.builds?.[key]?.potential ?? bundle.roster?.operators?.[key]?.potential ?? 0;
+  return potentialOf(bundle, setup.builds ?? {});
 }
 
+/** The squad with the edited builds' levels and skills: the engine's `teamWithBuilds`, which the CLI and the MCP server use too. */
 export function teamFor(bundle: Bundle, steps: RotStep[], setup: TrackSetup): Map<string, TeamMember> {
-  const team = teamFromRoster(bundle, setup.order, steps);
-  for (const member of team.values()) {
-    const build = setup.builds?.[member.key];
-    if (!build) continue;
-    member.level = build.level;
-    member.elite = build.elite;
-    member.skills = build.skills;
-  }
-  return team;
+  return teamWithBuilds(bundle, setup.order, steps, setup.builds ?? {});
 }
 
 /**
@@ -480,6 +476,7 @@ function viewFor(bundle: Bundle, part: { variant: string | null; steps: RotStep[
       frame.problems.map((message) => ({ step: frame.step.index, message })),
     ),
     fragile,
+    skills: Object.fromEntries([...team].map(([key, member]) => [key, member.skills])),
   };
 }
 

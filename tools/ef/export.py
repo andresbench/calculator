@@ -1710,14 +1710,90 @@ def export_rotations() -> dict:
     return out
 
 
-def export_aliases() -> dict:
-    """Operator aliases: without them, rotations written with short or localised names do not parse."""
+def export_aliases(operators: dict | None = None) -> dict:
+    """Operator aliases: without them, rotations written with short or localised names do not parse.
+
+    The hand-written `roster/aliases.yaml`, plus the official Russian names
+    (`locale_ru.json`, from `names_ru.py`) when `operators` is given: a
+    rotation written with them has to open on the site, not only in the MCP
+    server, and the site parses with the bundle's aliases alone.
+    """
     path = ROOT / "roster" / "aliases.yaml"
-    if not path.exists():
-        return {}
-    _yaml()  # fails loudly without PyYAML, see _yaml()
-    data = load_yaml(path) or {}
-    return {str(k): list(v or []) for k, v in data.items()}
+    aliases: dict = {}
+    if path.exists():
+        _yaml()  # fails loudly without PyYAML, see _yaml()
+        data = load_yaml(path) or {}
+        aliases = {str(k): list(v or []) for k, v in data.items()}
+    if operators is None:
+        return aliases
+    locale = DATA / "locale_ru.json"
+    if not locale.exists():
+        print("  ! no locale_ru.json: official Russian names are not aliases (python3 tools/ef/names_ru.py)")
+        return aliases
+    official = json.loads(locale.read_text(encoding="utf-8")).get("operators", {})
+    names = {key: record.get("name") or key for key, record in operators.items()}
+    added, collisions = merge_official_names(aliases, names, official)
+    print(f"    aliases     {sum(len(v) for v in aliases.values())} (official Russian names added: {added})")
+    for line in collisions:
+        print(f"  ! official Russian name skipped: {line}")
+    return aliases
+
+
+def alias_key(name: str) -> str:
+    """The engine's `.rot` name rule (`normalise` in engine/src/rot.ts): case, spaces, `_`, `-` and `'` do not matter."""
+    return re.sub(r"[\s_'-]+", "", name).lower()
+
+
+def merge_official_names(aliases: dict, names: dict, official: dict) -> tuple[int, list[str]]:
+    """Add each operator's official name to `aliases` unless it already means somebody.
+
+    `names` is key → English name, `official` key → official name. The
+    claims are built in the engine's order (`buildAliases`): keys, then names
+    (the first key by sort among equal ones), then the hand-written aliases.
+    A name already meaning this operator is left alone; one meaning another
+    operator is a collision: skipped and returned, so the hand-written alias
+    or the key keeps it. Twins (equal English names, the two Endministrator
+    records) share one official name, and it means the first, as their
+    English name does: not a collision. Mutates `aliases`; returns how many
+    names were added and the collisions.
+    """
+    ordered = sorted(names)
+    claims: dict[str, str] = {alias_key(key): key for key in ordered}
+    keys = set(claims)
+    for key in ordered:
+        claims.setdefault(alias_key(names[key]), key)
+
+    def canonical_key(canonical: str) -> str | None:
+        if canonical in names:
+            return canonical
+        return next((key for key in ordered if names[key] == canonical), None)
+
+    entry_of: dict[str, str] = {}
+    for canonical, spellings in aliases.items():
+        key = canonical_key(canonical)
+        if key is None:
+            continue
+        entry_of.setdefault(key, canonical)
+        for spelling in spellings:
+            if alias_key(spelling) not in keys:
+                claims[alias_key(spelling)] = key
+
+    added = 0
+    collisions: list[str] = []
+    for key in ordered:
+        name = official.get(key)
+        if not name:
+            continue
+        claimed = claims.get(alias_key(name))
+        if claimed == key or (claimed is not None and names[claimed] == names[key]):
+            continue
+        if claimed is not None:
+            collisions.append(f"{name} ({key}) already means {claimed}")
+            continue
+        aliases.setdefault(entry_of.setdefault(key, key), []).append(name)
+        claims[alias_key(name)] = key
+        added += 1
+    return added, collisions
 
 
 def export_synergy(operators: dict) -> dict:
@@ -2343,7 +2419,7 @@ def main() -> int:
         "synergy": export_synergy(operators),
         "rotations": export_rotations(),
         "showcase": export_showcase_tables(),
-        "aliases": export_aliases(),
+        "aliases": export_aliases(operators),
     }
 
     revids = sorted(
@@ -2375,9 +2451,10 @@ def main() -> int:
         json.dump(bundle, handle, ensure_ascii=False, indent=args.indent)
     temporary.replace(args.out)
 
-    # Official Russian names, for display only (tools/ef/names_ru.py). The
-    # bundle stays English: synergy and the effects layer match by English
-    # names, and nothing that reads data ever sees the Russian ones.
+    # Official Russian names, for display (tools/ef/names_ru.py). The bundle
+    # stays English: synergy and the effects layer match by English names.
+    # The one exception is the operator aliases (`export_aliases`), so a
+    # rotation written with the official names parses.
     locale_src = DATA / "locale_ru.json"
     locale_path = args.out.with_name("bundle.ru.json")
     if locale_src.exists():

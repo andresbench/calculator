@@ -18,6 +18,7 @@ import { useMemo, useState } from 'react';
 import {
   analyse,
   ATTRIBUTE_KEY,
+  rosterEntry,
   screenElementBonus,
   showcaseBuild,
   type Build,
@@ -46,7 +47,7 @@ export function VariantBar({ bundle, operatorKey }: { bundle: Bundle; operatorKe
 
   const variants = entry?.variants ?? [];
   const active = variants.find((item) => item.id === entry?.active) ?? null;
-  const inRoster = Boolean(bundle.roster?.operators[operatorKey]);
+  const inRoster = Boolean(rosterEntry(bundle, operatorKey));
 
   const submit = (): void => {
     if (naming === 'new') saveAs(operatorKey, name, bundle);
@@ -211,7 +212,7 @@ export function ComparePanel({
   const tv = useT().variants;
 
   const activeId = entry?.active ?? SHOWCASE;
-  const roster = bundle.roster?.operators[operatorKey];
+  const roster = rosterEntry(bundle, operatorKey);
   const options = [
     ...(activeId !== SHOWCASE ? [{ id: SHOWCASE, name: roster ? tv.showcase : tv.default }] : []),
     ...(entry?.variants ?? []).filter((item) => item.id !== activeId).map((item) => ({ id: item.id, name: item.name })),

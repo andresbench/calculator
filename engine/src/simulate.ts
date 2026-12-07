@@ -65,9 +65,11 @@ import {
   type ArtsElement,
   type StatusEvent,
 } from './status.js';
+import { starterBuild } from './build.js';
 import { BREACH_DEBUFF } from './damage.js';
 import { holds, type HitContext } from './hits.js';
 import type { Message } from './messages.js';
+import { rosterEntry } from './twins.js';
 
 export const SP_CAP = 300;
 /**
@@ -314,7 +316,10 @@ export interface TeamMember {
 
 /**
  * The squad from the roster: levels, elite and skills come from the profile
- * if there is one.
+ * if there is one (a twin's entry included: `rosterEntry`). Without one,
+ * skill levels are the starter build's: that build is the one the damage
+ * is computed with (`showcaseBuild`), so cooldowns and SP have to be read
+ * at the same levels.
  *
  * The order is squad position: first `order` (the `team:` line), then anyone
  * who acts in the steps but is not listed in the team. Keys unknown to the
@@ -334,7 +339,7 @@ export function teamFromRoster(
     if (!key || team.has(key)) continue;
     const operator = bundle.operators[key];
     if (!operator) continue;
-    const entry = bundle.roster?.operators?.[key];
+    const entry = rosterEntry(bundle, key);
     // Someone acting but not in `team:` takes the first free slot.
     let slot = index + 1;
     if (index >= order.length) {
@@ -348,7 +353,7 @@ export function teamFromRoster(
       operator,
       level: entry?.level ?? 90,
       ...(entry?.elite != null ? { elite: entry.elite } : {}),
-      skills: entry?.skills ?? { basic: 1, battle: 1, combo: 1, ultimate: 1 },
+      skills: entry?.skills ?? starterBuild(key, bundle).skills,
     });
   }
   return team;

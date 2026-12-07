@@ -9,6 +9,8 @@
  * * `/guides/endministrator/` and `/ru/guides/endministrator/` — the
  *   Endministrator guide (`docs/guides/endministrator*.md`), with its clips
  *   (`docs/guides/endministrator/*.webm`) and footnotes;
+ * * `/agents/` and `/ru/agents/` — how to use the calculator from an AI
+ *   assistant (`docs/agents*.md`);
  * * `<page>/index.md` — the same text of each page as Markdown (`llms.txt` points to it);
  * * `/sitemap.xml`.
  *
@@ -32,7 +34,7 @@ const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 
 interface Guide {
   /** The same text in two languages shares an id: they are each other's translation. */
-  id: 'app' | 'endministrator';
+  id: 'app' | 'endministrator' | 'agents';
   lang: 'en' | 'ru';
   source: string;
   path: string;
@@ -83,6 +85,26 @@ const GUIDES: Guide[] = [
       'Текстовый гайд по Эндминистратору в Arknights: Endfield: печать, ротация, оружие, гир и статы, порядок прокачки и команды. Числа взяты из калькулятора Andre’s Bench и из замеров в игре; версия игры 1.7.',
     footnotes: { title: 'Сноски', back: 'Назад к тексту, ссылка {0}' },
   },
+  {
+    id: 'agents',
+    lang: 'en',
+    source: 'agents.md',
+    path: '/agents/',
+    title: 'Use Andre’s Bench from your AI assistant — Arknights: Endfield rotations',
+    description:
+      'How to write, check and share Arknights: Endfield rotations through ChatGPT, Claude, Cursor or another AI assistant: connect the Andre’s Bench MCP server, or paste a prompt, and get a link that opens the rotation on the track.',
+    footnotes: { title: 'Footnotes', back: 'Back to the text, reference {0}' },
+  },
+  {
+    id: 'agents',
+    lang: 'ru',
+    source: 'agents.ru.md',
+    path: '/ru/agents/',
+    title: 'Andre’s Bench из вашего ИИ-ассистента — ротации Arknights: Endfield',
+    description:
+      'Как записывать, проверять и показывать ротации Arknights: Endfield через ChatGPT, Claude, Cursor или другого ИИ-ассистента: подключите MCP-сервер Andre’s Bench или вставьте промпт и получите ссылку, которая открывает ротацию на треке.',
+    footnotes: { title: 'Сноски', back: 'Назад к тексту, ссылка {0}' },
+  },
 ];
 
 /** The guide in every language, itself included. */
@@ -98,8 +120,10 @@ function rewrite(href: string): string {
   if (href.startsWith('img/')) return `/guide/${href}`;
   // Clips and screenshots sit in docs/guides/<name>/ and are served from /guides/<name>/, for both languages.
   if (/\.(webm|webp)$/i.test(href)) return `/guides/${href}`;
-  const own = GUIDES.find((guide) => guide.source === href);
-  if (own) return own.path;
+  // A page of the site, with or without a heading (`guide.md#what-to-trust`).
+  const [file = '', heading] = href.split('#');
+  const own = GUIDES.find((guide) => guide.source === file);
+  if (own) return heading ? `${own.path}#${heading}` : own.path;
   // Anything else in docs/ lives on GitHub.
   return new URL(href, `${REPO}/blob/main/docs/`).href;
 }

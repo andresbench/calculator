@@ -111,6 +111,8 @@ export const en = {
     guideLink: 'how to use Andre’s Bench',
     endminGuide: 'A text guide to the Endministrator, with numbers from this calculator:',
     endminGuideLink: 'Endministrator guide',
+    agents: 'Easier to describe a rotation in words? Your AI assistant can write it, check it in the engine and hand you a link:',
+    agentsLink: 'use Andre’s Bench from your AI assistant',
     measured: 'The engine is checked against numbers measured in the game; each measurement is published with its protocol and tolerance:',
     madeTitle: 'Made with AI',
     made:
@@ -124,7 +126,7 @@ export const en = {
       'Frame timings and Final Strike SP come from the game client data (rmxlinux/EndfieldData).',
     enka: 'Showcase import uses Enka.Network, through the site’s proxy: it sees the UID you ask for, keeps the answer for a minute and nothing else.',
     stats:
-      'Visits are counted by GoatCounter on the site’s own server, without cookies: which screen of the app or which guide page was opened, never what is on it — no builds, rotations or UIDs.',
+      'Visits are counted by GoatCounter on the site’s own server, without cookies: which screen of the app or which guide page (the manual, the Endministrator guide, the AI assistants page) was opened, never what is on it — no builds, rotations or UIDs.',
     assets: 'Game names, images and icons © GRYPHLINE / Hypergryph.',
     unofficial: 'Unofficial fan project, not affiliated with GRYPHLINE or Hypergryph.',
     codeTitle: 'Code',
@@ -337,6 +339,8 @@ export const en = {
     linkFailed: (error: string) => `Could not copy the link: ${error}`,
     import: 'Import',
     importHint: 'Paste .rot text or load a file. Each variant becomes a draft in this browser.',
+    importAgents: 'Slow to write by hand? Describe the rotation to your AI assistant:',
+    importAgentsLink: 'how to connect it',
     importPlaceholder: 'title: …\nteam: Lifeng, Chen Qianyu, Pogranichnik, Endministrator\n\nLifeng: BS > CS',
     importButton: 'import',
     importFile: 'from file…',

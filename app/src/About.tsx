@@ -17,6 +17,8 @@ const ISSUES = `${REPO}/issues`;
 /** The guide as plain pages on the site (seo.ts builds them from docs/). */
 const GUIDE = { en: '/guide/', ru: '/ru/guide/' };
 export const ENDMIN_GUIDE = { en: '/guides/endministrator/', ru: '/ru/guides/endministrator/' };
+/** How to use the calculator from an AI assistant (seo.ts builds it from docs/agents*.md). */
+export const AGENTS_GUIDE = { en: '/agents/', ru: '/ru/agents/' };
 /** A plain link, not Ko-fi's overlay widget: no third-party script on the page. */
 export const KOFI = 'https://ko-fi.com/andresbench';
 const COMMIT = typeof __BUILD_COMMIT__ === 'string' ? __BUILD_COMMIT__ : '';
@@ -40,6 +42,12 @@ export function About({ bundle }: { bundle: Bundle }): JSX.Element {
         {t.about.endminGuide}{' '}
         <a href={ENDMIN_GUIDE[lang]}>
           {t.about.endminGuideLink}
+        </a>
+      </p>
+      <p>
+        {t.about.agents}{' '}
+        <a href={AGENTS_GUIDE[lang]}>
+          {t.about.agentsLink}
         </a>
       </p>
       <p>{t.about.honesty}</p>

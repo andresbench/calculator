@@ -13,6 +13,7 @@
 import type { GearPiece, Bundle, Element, Operator, Provenance, RosterEntry, SkillType, StatRow, TalentNodes, WeaponColumn } from './bundle.js';
 import { computeDamage, type DamageResult } from './damage.js';
 import { talentGate } from './talents.js';
+import { rosterEntry } from './twins.js';
 import {
   buildStatsWithEffects,
   skillMultiplierFor,
@@ -85,10 +86,14 @@ export function buildFromRoster(entry: RosterEntry, bundle: Bundle): Build {
   };
 }
 
-/** What the showcase says about this operator, or a starter build. */
+/**
+ * What the showcase says about this operator (or about their twin, when the
+ * account has the other record: `rosterEntry`), or a starter build. The
+ * build keeps the asked key: it is that operator who plays it.
+ */
 export function showcaseBuild(operatorKey: string, bundle: Bundle): Build {
-  const entry = bundle.roster?.operators?.[operatorKey];
-  return entry ? buildFromRoster(entry, bundle) : starterBuild(operatorKey, bundle);
+  const entry = rosterEntry(bundle, operatorKey);
+  return entry ? { ...buildFromRoster(entry, bundle), operatorKey } : starterBuild(operatorKey, bundle);
 }
 
 /** Skill levels and weapon column levels of a starter build. */
@@ -190,7 +195,7 @@ export function weaponColumns(
   build: Build,
   bundle: Bundle,
 ): { columns: Record<string, number | null>; resolved: Record<string, WeaponColumn> | null } {
-  const roster = bundle.roster?.operators[build.operatorKey]?.weapon;
+  const roster = rosterEntry(bundle, build.operatorKey)?.weapon;
   const resolved = roster && roster.name === build.weaponKey ? roster.columns : null;
   if (build.weaponColumns) return { columns: build.weaponColumns, resolved };
   const columns: Record<string, number | null> = {};

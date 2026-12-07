@@ -25,6 +25,7 @@ import {
   draftSteps,
   draftToText,
   dummyTarget,
+  isListed,
   parseRot,
   perfectEntryFor,
   ENEMY_CLASSES,
@@ -57,8 +58,9 @@ const DEFAULT_PAUSE = 1;
 /** Target picker values for the dummy: `dummy:` alone has no meter, `dummy:Boss` a typical boss's. */
 const DUMMY_PREFIX = 'dummy:';
 
+import { AGENTS_GUIDE } from './About.js';
 import { countEvent } from './analytics.js';
-import { iconUrl, listed } from './data.js';
+import { iconUrl } from './data.js';
 import { RosterStrip } from './RosterStrip.js';
 import { compact, trackDamage, type TrackDamage } from './trackDamage.js';
 import { useApp } from './store.js';
@@ -66,7 +68,7 @@ import { ELEMENT_COLOR } from './colors.js';
 import { useLang, useT } from './i18n/index.js';
 import { opName, useNames } from './i18n/names.js';
 import { say } from './messages.js';
-import { decodeRot, rotFromHash, shareUrl } from './share.js';
+import { hasRotationLink, rotationFromHash, shareUrl } from './share.js';
 import { buildTrack, viewFromSteps, type TrackSetup, type TrackView } from './track.js';
 import {
   SpBar,
@@ -79,8 +81,9 @@ import {
 /** Operators the palette offers first: the ones actually in the account. */
 function rosterFirst(bundle: Bundle): string[] {
   const owned = Object.keys(bundle.roster?.operators ?? {});
+  const ownedSet = new Set(owned);
   const rest = Object.values(bundle.operators)
-    .filter((operator) => !owned.includes(operator.key) && !operator.upcoming && listed(operator.key))
+    .filter((operator) => !ownedSet.has(operator.key) && !operator.upcoming && isListed(operator.key, ownedSet))
     .map((operator) => operator.key);
   return [...owned.sort(), ...rest.sort()];
 }
@@ -498,6 +501,7 @@ function ImportPanel({
   onImport: (text: string, fallbackTitle: string) => ImportReport;
 }): JSX.Element {
   const t = useT().track;
+  const lang = useLang((state) => state.lang);
   const [text, setText] = useState('');
   const [report, setReport] = useState<ImportReport | null>(null);
 
@@ -505,6 +509,10 @@ function ImportPanel({
     <section className="panel panel--full">
       <h3>{t.import}</h3>
       <p className="hint">{t.importHint}</p>
+      <p className="hint">
+        {t.importAgents}{' '}
+        <a href={AGENTS_GUIDE[lang]}>{t.importAgentsLink}</a>
+      </p>
       <textarea
         className="export"
         value={text}
@@ -704,17 +712,16 @@ export default function Track({ bundle, onBack }: { bundle: Bundle; onBack: () =
     return { count: made.length, problems };
   };
 
-  // A shared link: `#track?rot=…`. Waits for the stored drafts, or saving
-  // the imported one would write over them; then the fragment goes back to
-  // plain `#track`, so a reload does not import it twice. The same goes for a
-  // link opened in a tab that already shows the track: that is a
-  // `hashchange`, not a mount.
+  // A shared link: `#track?rot=…` or `#track?text=…`. Waits for the stored
+  // drafts, or saving the imported one would write over them; then the
+  // fragment goes back to plain `#track`, so a reload does not import it
+  // twice. The same goes for a link opened in a tab that already shows the
+  // track: that is a `hashchange`, not a mount.
   const openLink = (hash: string): void => {
-    const data = rotFromHash(hash);
-    if (!data) return;
+    if (!hasRotationLink(hash)) return;
     window.history.replaceState(null, '', '#track');
     countEvent('rotation-link-opened');
-    decodeRot(data)
+    rotationFromHash(hash)
       .then((text) => setLinkReport(importText(text, t.importedTitle)))
       .catch(() => setLinkReport({ count: 0, problems: [{ code: 'importBadLink' }] }));
   };

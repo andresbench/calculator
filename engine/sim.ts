@@ -22,18 +22,10 @@ import {
   buildAliases,
   ENEMY_CLASSES,
   formatMessage,
-  openedBy,
   parseRot,
-  reactionBonusFor,
-  simModifiersFor,
-  rosterPotential,
-  showcaseBuild,
-  simulateVariant,
-  splitVariants,
+  playRotation,
   targetFor,
   teamFromRoster,
-  trackDamage,
-  type Bundle,
 } from './src/index.js';
 
 import { loadBundle } from './load.js';
@@ -88,31 +80,16 @@ function main(): void {
   );
   for (const warning of rotation.warnings) console.log(`  ! ${say(warning)}`);
 
-  for (const part of splitVariants(rotation.steps)) {
-    const team = teamFromRoster(bundle, rotation.team, part.steps);
-    const { result: base, fragile, passes } = simulateVariant(bundle, part.steps, team, {
-      target,
-      priority: rotation.priority,
-      controlled: rotation.controlled ?? null,
-      // The rotation's own `ultimates:` and `sp:` lines, as the app reads them.
-      ultimatesCharged: rotation.ultimatesCharged ?? false,
-      unlimitedSp: rotation.unlimitedSp ?? false,
-      reactionBonus: reactionBonusFor(bundle, team, rosterPotential(bundle)),
-      modifiers: simModifiersFor(bundle, team, rosterPotential(bundle), (key) => showcaseBuild(key, bundle)),
-    });
-
+  // The same walk the app's track and the MCP server take (`playRotation`).
+  const played = playRotation(bundle, rotation, { enemyKey: enemyName ?? null, dummyClass });
+  for (const part of played.variants) {
+    const { result: base } = part.run;
+    const damage = part.damage;
     const share = (100 * base.waited) / Math.max(base.real, 0.001);
     console.log(`\n-- variant: ${part.variant ?? 'none'} --`);
     console.log(
       `   ${part.steps.length} steps, ${base.real.toFixed(1)} s, ` +
         `of which ${base.waited.toFixed(1)} s waiting (${share.toFixed(0)} %)`,
-    );
-    // The same sum the app's track shows, on the roster's builds.
-    const damage = trackDamage(
-      bundle,
-      { frames: base.frames, length: base.real, team: [...team.keys()], target },
-      (key) => showcaseBuild(key, bundle),
-      enemyName ?? null,
     );
     const shares = damage.byOperator
       .filter((row) => row.damage > 0)
@@ -132,21 +109,19 @@ function main(): void {
       console.log(`   not counted: ${damage.notCounted.length} caveats (--caveats lists them)`);
     }
 
-    for (const frame of base.frames) {
-      const actor = frame.step.actor ?? frame.step.actorRaw;
-      const action = `${frame.step.kind}${frame.step.sequence ?? ''}`;
+    for (const row of part.timeline) {
+      const actor = row.step.actor ?? row.step.actorRaw;
+      const action = `${row.step.kind}${row.step.sequence ?? ''}`;
       const line =
-        `   ${frame.world.toFixed(1).padStart(5)} s  ${actor.padEnd(16)} ${action.padEnd(5)}` +
-        `  SP ${String(Math.floor(frame.sp)).padStart(3)}`;
-      const trigger = frame.verdicts.get(`${frame.step.index}:trigger`);
-      const applies = frame.verdicts.get(`${frame.step.index}:applies`);
+        `   ${row.at.toFixed(1).padStart(5)} s  ${actor.padEnd(16)} ${action.padEnd(5)}` +
+        `  SP ${String(Math.floor(row.sp)).padStart(3)}`;
       const tail =
-        frame.problems.length > 0
-          ? `   ← ${frame.problems.map(say).join('; ')}`
-          : openedBy(trigger)
-            ? `   opened by: ${say(trigger)}`
-            : applies
-              ? `   applies: ${say(applies)}`
+        row.problems.length > 0
+          ? `   ← ${row.problems.map(say).join('; ')}`
+          : row.openedBy
+            ? `   opened by: ${say(row.openedBy)}`
+            : row.applies
+              ? `   applies: ${say(row.applies)}`
               : '';
       console.log(line + tail);
     }
@@ -158,10 +133,10 @@ function main(): void {
       }
     }
 
-    if (fragile.length > 0) {
-      console.log(`   depend on the unmeasured action duration (${fragile.length}):`);
-      for (const key of fragile) {
-        const detail = passes.map((pass) => `×${pass.scale}→${say(pass.verdicts.get(key))}`).join(', ');
+    if (part.fragile.length > 0) {
+      console.log(`   depend on the unmeasured action duration (${part.fragile.length}):`);
+      for (const { key, passes } of part.fragile) {
+        const detail = passes.map((pass) => `×${pass.scale}→${say(pass.verdict)}`).join(', ');
         console.log(`     ${key}: ${detail}`);
       }
     } else {

@@ -25,6 +25,25 @@ The [guide](docs/guide.md) ([по-русски](docs/guide.ru.md)) goes through
 both tools: a quick start, the build editor, the rotation track, the `.rot`
 notation and how to read the numbers.
 
+## Use it from an AI assistant
+
+Describe a rotation in words and let your assistant write it, check it in
+the engine and give you a link that opens it on the track. The
+[`mcp/`](mcp/README.md) directory is an MCP server over the same engine
+code the site runs: five tools (`notation`, `search`, `operator`,
+`simulate`, `damage`), no second formula. Connect it to Claude, ChatGPT,
+Claude Code, Cursor or any MCP client at `https://mcp.andresbench.moe/mcp`
+(no account), or run it from a checkout. The server keeps nothing: its log
+is the tool name, the time and ok/error, never a rotation or a UID.
+
+The [page for players](docs/agents.md) ([по-русски](docs/agents.ru.md),
+also at [andresbench.moe/agents](https://andresbench.moe/agents/)) has the
+connection steps, a prompt for chats without tools, and what to trust.
+[`skills/andresbench`](skills/andresbench/SKILL.md) is an Agent Skill for
+agents with file tools. A plain link opens a rotation without any of
+that: `https://andresbench.moe/#track?text=` and the `.rot` text,
+URL-encoded, with `|` between lines.
+
 ## What to trust
 
 Every number is one of three kinds, and the app shows which:
