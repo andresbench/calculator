@@ -129,6 +129,12 @@ export type Message =
   | { code: 'rotNoActor'; line: number; token: string }
   | { code: 'rotNoAction'; line: number }
   | { code: 'rotUnknownOperator'; step: number; actor: string }
+  /** A name in `team:`, `priority:` or `controlled:` that is no operator: the line, the list it stands in, the name as written. */
+  | { code: 'rotUnknownTeamMember'; line: number; list: 'team' | 'priority' | 'controlled'; name: string }
+  /** A step's operator is missing from the file's `team:` line: the first step they press in, their key. */
+  | { code: 'rotActorNotInTeam'; step: number; actor: string }
+  /** More than four operators on the team and in the steps: the game has four slots. */
+  | { code: 'rotTeamSize'; count: number }
   | { code: 'draftStepCount'; before: number; after: number }
   | { code: 'draftStepChanged'; step: number; was: string; now: string }
   | { code: 'importUnknownOperator'; actor: string }
@@ -336,6 +342,9 @@ export const EN_MESSAGES: Catalog = {
   rotNoActor: (m) => `line ${m.line}: an action without an operator «${m.token}»`,
   rotNoAction: (m) => `line ${m.line}: no actions`,
   rotUnknownOperator: (m) => `step ${m.step}: unknown operator «${m.actor}»`,
+  rotUnknownTeamMember: (m) => `line ${m.line}: unknown operator «${m.name}» in the «${m.list}:» line`,
+  rotActorNotInTeam: (m, c) => `step ${m.step}: «${c.name(m.actor)}» acts but is not in the «team:» line`,
+  rotTeamSize: (m) => `${m.count} operators on the team and in the steps, and a team holds four`,
   draftStepCount: (m) => `${m.before} steps before, ${m.after} after reading back`,
   draftStepChanged: (m) => `step ${m.step}: was «${m.was}», now «${m.now}»`,
   importUnknownOperator: (m) => `unknown operator «${m.actor}» in the team`,

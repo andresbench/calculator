@@ -98,6 +98,77 @@ Steps:
 Older versions of ChatGPT asked you to turn on **Developer mode** first
 (**Settings → Connectors → Advanced**). Current ones say it is not needed.
 
+### Other chats: Gemini, DeepSeek and the rest
+
+Most chat services outside Claude and ChatGPT either have no place for a
+connector or put it behind a country or a plan. For them the prompt in the
+next section is the way in: it works in any chat. What we found, service by
+service:
+
+* **Gemini app (gemini.google.com).** It has custom apps, which take a
+  server URL, but with limits. Google's
+  [help page](https://support.google.com/gemini/answer/17209137) says you
+  must be 18 or over and in the US, signed in with a personal Google Account
+  (not a work or school one), with History on, and that custom apps work in
+  English only. Google's pages also tie them to Gemini Spark; we could not
+  confirm who has it. If all of that is you: open gemini.google.com in a
+  browser, go to **Settings → Connected Apps**, choose **Add a custom app**
+  under **Custom apps**, paste the URL above and click **Next**. You can add
+  it only on the website; afterwards it also works in the mobile app. If it
+  is not you, which is most players, paste the prompt below into the
+  ordinary Gemini chat.
+* **Gemini in a terminal.** For people at home in a command line; if that is
+  not you, skip it. In 2026 Google split its terminal tools: free personal
+  accounts moved from Gemini CLI to Antigravity CLI (`agy`), and Gemini CLI
+  now serves Gemini Code Assist Standard and Enterprise licenses and paid API
+  keys. Use the one your account works with:
+
+  ```bash
+  # Antigravity CLI
+  agy mcp add --type http andresbench https://mcp.andresbench.moe/mcp
+
+  # Gemini CLI
+  gemini mcp add --scope user --transport http andresbench https://mcp.andresbench.moe/mcp
+  ```
+
+  Without `--scope user`, Gemini CLI adds the server to the current folder
+  only. Run `agy mcp list` or `gemini mcp list` to see that it is connected.
+  To edit the settings by hand instead, Gemini CLI reads
+  `~/.gemini/settings.json`:
+
+  ```json
+  {
+    "mcpServers": {
+      "andresbench": {
+        "httpUrl": "https://mcp.andresbench.moe/mcp"
+      }
+    }
+  }
+  ```
+
+  The key is `httpUrl`; `url` in the same place means the older SSE
+  transport, and this server will not connect that way. Antigravity CLI
+  reads `~/.gemini/config/mcp_config.json` and calls the key `serverUrl`.
+  We checked these commands against Google's documentation; we have not run
+  them against the server.
+* **Gemini Enterprise** (Google's work product). An administrator adds the
+  server: in the Google Cloud console open **Gemini Enterprise**, your app,
+  **Connected Data Stores**, **New data store**, **Custom MCP Server**, and
+  choose **No authentication**. Your organization's policy may block this.
+* **DeepSeek.** We found no way to add an MCP server to the DeepSeek chat
+  (chat.deepseek.com and its apps). Use the prompt below. If you are
+  comfortable with software that asks for an API key, there is another way:
+  a chat app or editor extension that supports MCP servers and lets you pick
+  DeepSeek as its model, such as Cherry Studio or Cline and Roo Code in VS
+  Code. You give it your own DeepSeek API key (the API is a separate,
+  pay-per-use service from the free chat) and add the URL above as a remote
+  server of the **Streamable HTTP** kind. DeepSeek then runs the engine
+  itself. We have not tested these clients and their menus differ. Paste an
+  API key only into software you trust.
+* **Any other chat** (Grok, Mistral, Qwen and so on). If yours has a place to
+  add a custom MCP connector or server, use the URL above with no sign-in.
+  If it does not, use the prompt below.
+
 ### Claude Code
 
 ```bash
@@ -138,10 +209,11 @@ tells it to use the connector when there is one.
 
 ## Without a connector: paste this prompt
 
-Paste it as the first message of a chat, then describe your rotation. The
-assistant will write the `.rot` text and a link. It cannot check the
-rotation or count damage, so open the link and look at **Health of the
-model** and the numbers on the site.
+It works in any chat, Gemini and DeepSeek included. Paste it as the first
+message of a chat, then describe your rotation. The assistant will write the
+`.rot` text and a link. It cannot check the rotation or count damage, so
+open the link and look at **Health of the model** and the numbers on the
+site.
 
 ```
 You are helping me write a rotation for Andre's Bench, a damage calculator for
@@ -161,11 +233,15 @@ Chen Qianyu: CS
 Pogranichnik: CS~
 
 team: lists the four operators in squad order (write a dash for an empty slot). English
-names, short names such as Chen, and Russian names all work.
+names, short names such as Chen, and Russian names all work. Spell each name exactly
+(Endministrator, not Endminister) and write it the same way in team: and in the steps.
+If you are not sure of a name, ask me.
 A step is "Operator: ACTION". "A > B" means the same operator presses A, then B.
 Actions: BA basic attack chain (up to the Final Strike), FS Final Strike, FIN Finisher,
 DIVE dive attack, BS battle skill, CS combo skill, ULT ultimate, DODGE perfect dodge,
-WAIT 2.5s a pause.
+WAIT 2.5s a pause. WAIT is a step like the others and needs an operator:
+"Lifeng: WAIT 2.5s". A line with only WAIT is not a step. If I mention a pause without
+its length ("a couple of seconds"), ask me how long; do not pick a number.
 A number after BS or CS (BS2, CS1) is the stage of a skill with several presses, not a
 skill level.
 After an action: ~ optional, ? not sure, ! pressed with perfect timing (only if I said I

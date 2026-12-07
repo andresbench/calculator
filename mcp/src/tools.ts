@@ -442,8 +442,10 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
   out.push('');
 
   const warnings = rotation.warnings.map((warning) => {
-    if (warning.code === 'rotUnknownOperator') {
-      const close = names.closest(warning.actor, 'operator', 3).map((entry) => `"${entry.name}"`);
+    if (warning.code === 'rotUnknownOperator' || warning.code === 'rotUnknownTeamMember') {
+      const close = names
+        .closest(warning.code === 'rotUnknownOperator' ? warning.actor : warning.name, 'operator', 3)
+        .map((entry) => `"${entry.name}"`);
       return `${say(warning)}${close.length > 0 ? ` — did you mean ${close.join(', ')}?` : ''}`;
     }
     return say(warning);
@@ -463,7 +465,9 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
       `${part.steps.length} steps · ${result.real.toFixed(1)} s · waiting ${result.waited.toFixed(1)} s ` +
         `(${((100 * result.waited) / Math.max(result.real, 0.001)).toFixed(0)} %) · ` +
         `controlled at start: ${result.controlled ? operatorName(bundle, result.controlled) : 'nobody'} · ` +
-        `PROBLEMS: ${problems}`,
+        `PROBLEMS: ${problems}` +
+        // The count covers the timeline; a rotation that parsed with warnings is not clean, and must not read as such.
+        (warnings.length > 0 ? ` · PARSE WARNINGS: ${warnings.length} (above)` : ''),
     );
     out.push(`Damage ${fmt(damage.total)} · DPS ${fmt(damage.dps)} (expected damage: crit averaged; DPS over the whole length, waits included)`);
     const shares = damage.byOperator.map(

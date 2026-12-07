@@ -252,8 +252,11 @@ function header(guide: Guide): string {
   const t = guide.lang === 'ru' ? ru : en;
   const guides = GUIDES.find((item) => item.id === 'endministrator' && item.lang === guide.lang)!;
   const here = guide.id === 'endministrator';
+  const agents = GUIDES.find((item) => item.id === 'agents' && item.lang === guide.lang)!;
+  const onAgents = guide.id === 'agents';
   const sections = [
     `<a class="chip${here ? ' chip--on' : ''}" href="${guides.path}"${here ? ' aria-current="page"' : ''}>${t.site.nav.guides}</a>`,
+    `<a class="chip${onAgents ? ' chip--on' : ''}" href="${agents.path}"${onAgents ? ' aria-current="page"' : ''}>${t.site.nav.agents}</a>`,
     `<a class="chip" href="/">${t.site.nav.roster}</a>`,
     `<a class="chip" href="/#track">${t.site.nav.track}</a>`,
     `<a class="chip" href="/#about">${t.site.nav.about}</a>`,

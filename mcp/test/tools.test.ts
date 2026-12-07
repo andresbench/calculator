@@ -75,6 +75,23 @@ describeWithData('simulate', ({ data, names }) => {
     expect(text).toMatch(/Lifng.*did you mean "Lifeng"/);
   });
 
+  it('warns about a misspelled team member, and about the operator who takes the slot', () => {
+    // `Endminister` resolves to nothing and keeps slot 04, so the Endministrator
+    // who presses a step used to be played in a fifth slot with no warning at all.
+    const rot = 'team: Rossi, Arclight, Ember, Endminister\nRossi: CS1 > CS2!\nEndministrator: ULT\n';
+    const text = simulateTool(context, { rot }, null);
+    const section = text.slice(text.indexOf('## Parse warnings'), text.indexOf('## Variant'));
+    expect(section).toContain('line 1: unknown operator «Endminister» in the «team:» line — did you mean "Endministrator"');
+    expect(section).toContain('acts but is not in the «team:» line');
+    expect(section).toContain('5 operators on the team and in the steps, and a team holds four');
+  });
+
+  it('says nothing about the team when the rotation agrees with itself', () => {
+    const rot = 'team: Rossi, Arclight, Ember, Endministrator\nRossi: CS1 > CS2!\nEndministrator: ULT\n';
+    expect(simulateTool(context, { rot }, null)).not.toContain('Parse warnings');
+    expect(simulateTool(context, { rot: 'Rossi: BS\nEndministrator: ULT\n' }, null)).not.toContain('Parse warnings');
+  });
+
   it('plays an enemy and the dummy with a class meter', () => {
     const enemy = simulateTool(context, { rot: ENDMIN_CORE, enemy: 'Rhodagn' }, null);
     expect(enemy).toContain('Target: Rhodagn the Bonekrushing Fist (Boss)');

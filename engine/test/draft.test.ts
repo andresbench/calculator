@@ -154,7 +154,11 @@ describeWithBundle('import from text', () => {
 
   it('five operators do not fit in a team', () => {
     const text = 'team: Lifeng, Chen Qianyu, Pogranichnik, Mi Fu\nRossi: CS\n';
-    expect(draftsFromText(bundle!, text, 'x').problems.map((problem) => problem.code)).toEqual(['importTeamSize']);
+    // The parser names the fifth operator; the import adds the verdict that stops it.
+    expect(draftsFromText(bundle!, text, 'x').problems.map((problem) => problem.code)).toEqual([
+      'rotActorNotInTeam',
+      'importTeamSize',
+    ]);
   });
 
   it('empty text is nothing to import; a title without one falls back', () => {

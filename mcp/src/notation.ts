@@ -43,7 +43,7 @@ Pogranichnik: CS~
 * \`team:\` is SQUAD ORDER, slot 01 first. The game reads it: default combo priority, and some effects
   aim at slot 01 (Si's ultimate cuts slot 01's combo cooldown; her battle skill applies Heat instead of
   Cryo Infliction if slot 01 is a Heat operator). An empty slot is \`-\`: \`team: Lifeng, -, -, Endministrator\`.
-  Someone who acts but is not in \`team:\` takes the first free slot.
+  Someone who acts but is not in \`team:\` takes the first free slot, and the parser warns about it: a team holds four.
 * \`priority:\` is the in-game Combo Skill Priority: who casts first when combos trigger at the SAME moment
   (opened by the same event). Unlisted operators follow in squad order. A combo opened by the hit of a
   previous combo is a chain, not simultaneous.

@@ -18,7 +18,7 @@
 import { stagesArePresses } from './actions.js';
 import type { Message } from './messages.js';
 import type { Bundle } from './bundle.js';
-import { buildAliases, formatRot, parseRot, type Rotation, type RotStep } from './rot.js';
+import { buildAliases, formatRot, parseRot, TEAM_SIZE, type Rotation, type RotStep } from './rot.js';
 import type { ActionKind } from './timing.js';
 
 export interface DraftStep {
@@ -64,8 +64,6 @@ export interface Draft {
   origin: string | null;
   updatedAt: string;
 }
-
-export const TEAM_SIZE = 4;
 
 let counter = 0;
 
@@ -257,7 +255,12 @@ export function draftsFromText(
   fallbackTitle: string,
 ): { drafts: Draft[]; problems: Message[] } {
   const rotation = parseRot(text, buildAliases(bundle));
-  const problems: Message[] = [...rotation.warnings];
+  // The parser warns about an unknown name in `team:` and about a crowded
+  // squad; the import says both again with the verdict that stops it, so the
+  // parser's copy of those two stays out of the report.
+  const problems: Message[] = rotation.warnings.filter(
+    (warning) => !(warning.code === 'rotUnknownTeamMember' && warning.list === 'team') && warning.code !== 'rotTeamSize',
+  );
   const unknown = rotation.team.filter((key) => key && !bundle.operators[key]);
   for (const actor of unknown) problems.push({ code: 'importUnknownOperator', actor });
   const blocked = unknown.length > 0 || rotation.steps.some((step) => !step.actor || !bundle.operators[step.actor]);

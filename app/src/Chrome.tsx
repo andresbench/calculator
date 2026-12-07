@@ -6,7 +6,7 @@
 import type { Bundle } from '@engine/index.js';
 
 import logo from '../assets/logo.svg?raw';
-import { ENDMIN_GUIDE, KOFI, LanguageSwitch } from './About.js';
+import { AGENTS_GUIDE, ENDMIN_GUIDE, KOFI, LanguageSwitch } from './About.js';
 import { useLang, useT } from './i18n/index.js';
 
 export type Screen = 'roster' | 'track' | 'about';
@@ -44,6 +44,10 @@ export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate:
         {/* Not a screen of the app: a page of its own (built by seo.ts), so a plain link. */}
         <a className="chip" href={ENDMIN_GUIDE[lang]}>
           {t.site.nav.guides}
+        </a>
+        {/* The page on using the calculator from an AI assistant: the track is hard to learn, and this is the way around it. */}
+        <a className="chip" href={AGENTS_GUIDE[lang]}>
+          {t.site.nav.agents}
         </a>
         {SECTIONS.map((section) => (
           <button

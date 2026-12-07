@@ -94,6 +94,77 @@ ChatGPT, а не в мобильных приложениях. Как мы её 
 В старых версиях ChatGPT сначала нужно было включить **Developer mode**
 (**Settings → Connectors → Advanced**). В нынешних это не требуется.
 
+### Другие чаты: Gemini, DeepSeek и остальные
+
+В большинстве чат-сервисов, кроме Claude и ChatGPT, для коннектора либо нет
+места, либо он спрятан за страной или тарифом. Для них путь — промпт из
+следующего раздела: он работает в любом чате. Что мы выяснили, по сервисам:
+
+* **Приложение Gemini (gemini.google.com).** В нём есть custom apps, которым
+  даётся адрес сервера, но с ограничениями. [Справка
+  Google](https://support.google.com/gemini/answer/17209137) говорит, что вам
+  должно быть 18 или больше, вы должны быть в США, войти личным аккаунтом
+  Google (не рабочим и не учебным), с включённой историей (History), а custom
+  apps работают только на английском. Страницы Google также связывают их с
+  Gemini Spark; у кого он есть, мы выяснить не смогли. Если всё это про вас:
+  откройте gemini.google.com в браузере, зайдите в **Settings → Connected
+  Apps**, в разделе **Custom apps** выберите **Add a custom app**, вставьте
+  адрес выше и нажмите **Next**. Добавить можно только на сайте; потом он
+  работает и в мобильном приложении. Если это не про вас, а это большинство
+  игроков, вставьте промпт ниже в обычный чат Gemini.
+* **Gemini в терминале.** Для тех, кому командная строка привычна; если это
+  не вы, пропустите. В 2026 Google разделил свои терминальные инструменты:
+  бесплатные личные аккаунты переехали из Gemini CLI в Antigravity CLI
+  (`agy`), а Gemini CLI теперь обслуживает лицензии Gemini Code Assist
+  Standard и Enterprise и платные API-ключи. Берите тот, с которым работает
+  ваш аккаунт:
+
+  ```bash
+  # Antigravity CLI
+  agy mcp add --type http andresbench https://mcp.andresbench.moe/mcp
+
+  # Gemini CLI
+  gemini mcp add --scope user --transport http andresbench https://mcp.andresbench.moe/mcp
+  ```
+
+  Без `--scope user` Gemini CLI добавит сервер только для текущей папки.
+  Подключился ли сервер, покажет `agy mcp list` или `gemini mcp list`.
+  Если проще править настройки вручную, Gemini CLI читает
+  `~/.gemini/settings.json`:
+
+  ```json
+  {
+    "mcpServers": {
+      "andresbench": {
+        "httpUrl": "https://mcp.andresbench.moe/mcp"
+      }
+    }
+  }
+  ```
+
+  Ключ называется `httpUrl`; `url` на том же месте означает старый
+  транспорт SSE, и этот сервер так не подключится. Antigravity CLI читает
+  `~/.gemini/config/mcp_config.json` и называет ключ `serverUrl`. Команды мы
+  сверили с документацией Google, но с этим сервером не запускали.
+* **Gemini Enterprise** (рабочий продукт Google). Сервер добавляет
+  администратор: в консоли Google Cloud откройте **Gemini Enterprise**, своё
+  приложение, **Connected Data Stores**, **New data store**, **Custom MCP
+  Server** и выберите **No authentication**. Политика вашей организации
+  может это запрещать.
+* **DeepSeek.** Способа добавить MCP-сервер в чат DeepSeek (chat.deepseek.com
+  и его приложения) мы не нашли. Пользуйтесь промптом ниже. Если вам привычны
+  программы, которые просят API-ключ, есть другой путь: чат-приложение или
+  расширение для редактора, которое умеет MCP-серверы и позволяет выбрать
+  DeepSeek моделью, например Cherry Studio или Cline и Roo Code в VS Code.
+  Вы даёте ему свой API-ключ DeepSeek (API — отдельный сервис с оплатой за
+  использование, не то же, что бесплатный чат) и добавляете адрес выше как
+  удалённый сервер вида **Streamable HTTP**. Тогда движок запускает сам
+  DeepSeek. Эти клиенты мы не проверяли, и меню у них разные. Вставляйте
+  API-ключ только в программы, которым доверяете.
+* **Любой другой чат** (Grok, Mistral, Qwen и так далее). Если в нём есть
+  место для собственного MCP-коннектора или сервера, используйте адрес выше
+  без входа (sign-in). Если нет, воспользуйтесь промптом ниже.
+
 ### Claude Code
 
 ```bash
@@ -134,10 +205,11 @@ Cursor — в [mcp/README.md](../mcp/README.md).
 
 ## Без коннектора: вставьте этот промпт
 
-Вставьте его первым сообщением чата, затем опишите свою ротацию. Ассистент
-запишет текст `.rot` и ссылку. Проверить ротацию и посчитать урон он не
-может, поэтому откройте ссылку и посмотрите **Здоровье модели** и числа на
-сайте. Промпт намеренно английский: запись `.rot` и сайт устроены на
+Он работает в любом чате, включая Gemini и DeepSeek. Вставьте его первым
+сообщением чата, затем опишите свою ротацию. Ассистент запишет текст `.rot`
+и ссылку. Проверить ротацию и посчитать урон он не может, поэтому откройте
+ссылку и посмотрите **Здоровье модели** и числа на сайте. Промпт намеренно
+английский: запись `.rot` и сайт устроены на
 английском, а свою ротацию вы можете описывать ассистенту по-русски.
 
 ```
@@ -158,11 +230,15 @@ Chen Qianyu: CS
 Pogranichnik: CS~
 
 team: lists the four operators in squad order (write a dash for an empty slot). English
-names, short names such as Chen, and Russian names all work.
+names, short names such as Chen, and Russian names all work. Spell each name exactly
+(Endministrator, not Endminister) and write it the same way in team: and in the steps.
+If you are not sure of a name, ask me.
 A step is "Operator: ACTION". "A > B" means the same operator presses A, then B.
 Actions: BA basic attack chain (up to the Final Strike), FS Final Strike, FIN Finisher,
 DIVE dive attack, BS battle skill, CS combo skill, ULT ultimate, DODGE perfect dodge,
-WAIT 2.5s a pause.
+WAIT 2.5s a pause. WAIT is a step like the others and needs an operator:
+"Lifeng: WAIT 2.5s". A line with only WAIT is not a step. If I mention a pause without
+its length ("a couple of seconds"), ask me how long; do not pick a number.
 A number after BS or CS (BS2, CS1) is the stage of a skill with several presses, not a
 skill level.
 After an action: ~ optional, ? not sure, ! pressed with perfect timing (only if I said I
@@ -180,8 +256,9 @@ URL-encoded, with | between lines and + for spaces. For example:
 https://andresbench.moe/#track?text=team:+Lifeng,+Chen+Qianyu|Lifeng:+BS|Chen+Qianyu:+CS
 Write & as %26 and # as %23. Put the link on a line of its own, as plain text.
 
-Then tell me to open the link and read "Health of the model" on the site: that is where
-problems such as a combo without its trigger show up.
+Then tell me to open the link and read "Health of the model" on the site (in the Russian
+interface: «Здоровье модели»): that is where problems such as a combo without its trigger
+show up. Answer me in Russian.
 ```
 
 Если чат обрезает ссылку или превращает её во что-то другое, скопируйте

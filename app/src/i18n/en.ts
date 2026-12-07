@@ -88,7 +88,7 @@ export const en = {
     alpha: 'alpha',
     alphaTitle: 'An alpha build: numbers, the interface and saved formats may still change, and bugs are expected. If something looks wrong, tell us (About → issues on GitHub).',
     navLabel: 'Sections',
-    nav: { guides: 'Guides', roster: 'Operators', track: 'Rotation track', about: 'About' },
+    nav: { guides: 'Guides', agents: 'Connect AI', roster: 'Operators', track: 'Rotation track', about: 'About' },
   },
 
   footer: {

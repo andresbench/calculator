@@ -17,6 +17,9 @@ function alternation(pattern: RegExp): string[] {
   return match[1]!.split('|');
 }
 
+/** Parsed without aliases, so no name resolves: that is not what these tests are about. */
+const NAME_WARNINGS: ReadonlySet<string> = new Set(['rotUnknownOperator', 'rotUnknownTeamMember']);
+
 describe('notation reference', () => {
   it('lists the action keywords ACTION_RE and WAIT_RE accept, no more, no fewer', () => {
     const accepted = [...alternation(/const ACTION_RE = \/\^\(([A-Z|]+)\)/), ...alternation(/const WAIT_RE = \/\^([A-Z]+)\\s/)];
@@ -38,7 +41,7 @@ describe('notation reference', () => {
     for (const action of ACTIONS) {
       const token = action === 'WAIT' ? 'WAIT 2.5s' : action;
       const rotation = parseRot(`Chen Qianyu: ${token}`);
-      expect(rotation.warnings.filter((warning) => warning.code !== 'rotUnknownOperator')).toEqual([]);
+      expect(rotation.warnings.filter((warning) => !NAME_WARNINGS.has(warning.code))).toEqual([]);
       expect(rotation.steps[0]?.kind).toBe(action);
     }
   });
@@ -46,7 +49,7 @@ describe('notation reference', () => {
   it('the example in the reference parses without warnings about the notation', () => {
     const example = /```\n([\s\S]*?)```/.exec(NOTATION)![1]!;
     const rotation = parseRot(example);
-    expect(rotation.warnings.filter((warning) => warning.code !== 'rotUnknownOperator')).toEqual([]);
+    expect(rotation.warnings.filter((warning) => !NAME_WARNINGS.has(warning.code))).toEqual([]);
     expect(rotation.steps.length).toBeGreaterThan(5);
   });
 });

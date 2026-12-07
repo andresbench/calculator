@@ -88,6 +88,8 @@ const ACTION_RE = /^(BA|FS|FIN|DIVE|BS|CS|ULT|DODGE)(\d+)?([~?!]*)$/i;
 const WAIT_RE = /^WAIT\s*(\d+(?:\.\d+)?)\s*s?([~?]*)$/i;
 /** An empty team slot in the `team:` line. */
 export const EMPTY_SLOT = '-';
+/** Slots in a squad. */
+export const TEAM_SIZE = 4;
 
 /** Name normalisation: case, spaces, hyphens and apostrophes do not matter. */
 export function normalise(name: string): string {
@@ -125,19 +127,27 @@ export function parseRot(text: string, aliases: Map<string, string> = new Map())
     if (header) {
       const value = header[2]!.trim();
       const key = header[1]!.toLowerCase();
-      const names = (): string[] =>
+      // A name that resolves to nothing stays as written, and says so: the
+      // line is the only place the misspelling can be told from a real name.
+      const names = (list: 'team' | 'priority' | 'controlled'): string[] =>
         value
           .split(',')
           .map((name) => name.trim())
           .filter(Boolean)
-          .map((name) => aliases.get(normalise(name)) ?? name);
+          .map((name) => {
+            const known = aliases.get(normalise(name));
+            if (known === undefined && name !== EMPTY_SLOT) {
+              warnings.push({ code: 'rotUnknownTeamMember', line: lineNo + 1, list, name });
+            }
+            return known ?? name;
+          });
       if (key === 'title') title = value;
       // An empty slot stays a hole, so the slots after it keep their numbers.
-      else if (key === 'team') team = names().map((name) => (name === EMPTY_SLOT ? '' : name));
-      else if (key === 'priority') priority = names();
+      else if (key === 'team') team = names('team').map((name) => (name === EMPTY_SLOT ? '' : name));
+      else if (key === 'priority') priority = names('priority');
       else if (key === 'ultimates') ultimatesCharged = value.toLowerCase() === 'charged';
       else if (key === 'sp') unlimitedSp = value.toLowerCase() === 'unlimited';
-      else if (key === 'controlled') controlled = names()[0] ?? null;
+      else if (key === 'controlled') controlled = names('controlled')[0] ?? null;
       else {
         variant = value;
         variants.push(value);
@@ -217,6 +227,7 @@ export function parseRot(text: string, aliases: Map<string, string> = new Map())
       warnings.push({ code: 'rotUnknownOperator', step: step.index, actor: step.actorRaw });
     }
   }
+  warnings.push(...teamWarnings(team, steps));
 
   return {
     title,
@@ -229,6 +240,46 @@ export function parseRot(text: string, aliases: Map<string, string> = new Map())
     variants: [...new Set(variants)],
     warnings,
   };
+}
+
+/**
+ * Who acts against who the `team:` line names.
+ *
+ * Whoever acts but is not in the line still plays — the builder gives them
+ * the first free slot (`teamFromRoster`) — so nothing else would say that
+ * the file disagrees with itself. Two cases are reported: an operator
+ * missing from a `team:` line that exists (a file with no line has nothing
+ * to disagree with), and a squad over four, counted per variant as the
+ * variants are played one by one. An unresolved name in `team:` still takes
+ * its slot, as in the builder, so it counts.
+ */
+function teamWarnings(team: string[], steps: RotStep[]): Message[] {
+  const warnings: Message[] = [];
+  const named = new Set(team.filter(Boolean));
+  if (named.size > 0) {
+    const reported = new Set<string>();
+    for (const step of steps) {
+      if (!step.actor || named.has(step.actor) || reported.has(step.actor)) continue;
+      reported.add(step.actor);
+      warnings.push({ code: 'rotActorNotInTeam', step: step.index, actor: step.actor });
+    }
+  }
+  // Slots taken: the line as written, holes included, then whoever acts
+  // outside it fills the holes first and after that opens new slots.
+  const holes = team.filter((name) => !name).length;
+  const actors = new Map<string | null, Set<string>>();
+  for (const step of steps) {
+    if (!step.actor || named.has(step.actor)) continue;
+    const outside = actors.get(step.variant) ?? new Set<string>();
+    outside.add(step.actor);
+    actors.set(step.variant, outside);
+  }
+  const slots = Math.max(
+    team.length,
+    ...[...actors.values()].map((outside) => team.length + Math.max(0, outside.size - holes)),
+  );
+  if (slots > TEAM_SIZE) warnings.push({ code: 'rotTeamSize', count: slots });
+  return warnings;
 }
 
 /** Serialises back to `.rot`: a track from the app → a file in the repository. */
