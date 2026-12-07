@@ -11,7 +11,7 @@
 /** Action keywords `parseRot` accepts, in the order the reference lists them. */
 export const ACTIONS = ['BA', 'FS', 'FIN', 'DIVE', 'BS', 'CS', 'ULT', 'DODGE', 'WAIT'] as const;
 /** Header lines `parseRot` accepts. */
-export const HEADERS = ['title', 'team', 'priority', 'controlled', 'ultimates', 'sp', 'variant'] as const;
+export const HEADERS = ['title', 'team', 'priority', 'controlled', 'ultimates', 'sp', 'refused', 'variant'] as const;
 /** Step modifiers. */
 export const MODIFIERS = ['~', '?', '!'] as const;
 
@@ -25,6 +25,7 @@ priority: Endministrator, Chen Qianyu   # optional: in-game Combo Skill Priority
 controlled: Lifeng                      # optional: who is controlled before step 1
 ultimates: charged                      # optional: the fight starts with every ultimate charged
 sp: unlimited                           # optional: SP never runs short (sketching only)
+refused: skip                           # optional: strict, presses the game would refuse are not played
 
 variant: basic
 cycle 1:
@@ -39,7 +40,8 @@ Pogranichnik: CS~
 
 ## Lines
 * \`# ...\` is a comment, to the end of the line.
-* Headers: \`title:\`, \`team:\`, \`priority:\`, \`controlled:\`, \`ultimates: charged\`, \`sp: unlimited\`, \`variant:\`.
+* Headers: \`title:\`, \`team:\`, \`priority:\`, \`controlled:\`, \`ultimates: charged\`, \`sp: unlimited\`,
+  \`refused: skip\`, \`variant:\`.
 * \`team:\` is SQUAD ORDER, slot 01 first. The game reads it: default combo priority, and some effects
   aim at slot 01 (Si's ultimate cuts slot 01's combo cooldown; her battle skill applies Heat instead of
   Cryo Infliction if slot 01 is a Heat operator). An empty slot is \`-\`: \`team: Lifeng, -, -, Endministrator\`.
@@ -77,7 +79,9 @@ multi-press battle skill (Mi Fu), \`CS1 > CS2\` the two combo sequences (Rossi).
 row in speech ("battle, battle") usually means stages.
 
 Modifiers after an action: \`~\` optional step, \`?\` uncertain (check by hand), \`!\` pressed with perfect
-timing. \`!\` matters only where timing changes the outcome (Rossi's \`CS2!\` adds a Vulnerable stack); without
+timing. An optional step is pressed only if the game allows it when the sequence gets there (ultimate
+charged, combo lit and off cooldown, SP enough); otherwise it is SKIPPED: not played, no time, no waiting,
+reported as "skipped (optional)" and not counted as a problem. Use it for "ultimates whenever they are ready". \`!\` matters only where timing changes the outcome (Rossi's \`CS2!\` adds a Vulnerable stack); without
 \`!\` a press is NOT perfect. Put \`!\` only if the player says they hit the window; \`!\` where timing does
 not matter is reported as a notation error.
 
@@ -103,16 +107,29 @@ apply Vulnerable; any element's Infliction counts as Arts Infliction.
   reading the data does not settle; named next to the number), NOT COUNTED (listed next to the total).
   Always read the not-counted list before claiming one rotation beats another.
 * Builds matter. Operators without a given build or an Enka showcase use a STARTER BUILD (skills 9, a 4★
-  weapon, AIC Fieldwork set): a stand-in, not a fact about the player's account. Say so to the user.
+  weapon, AIC Fieldwork set): a stand-in, not a fact about the player's account. Say so to the user. A build
+  copied from the site is labelled "given (copied from the site)"; fields it lists under "site_defaults" were
+  never set by the player (the site's own defaults, e.g. an elite the showcase does not report): not facts.
 * The engine is tested against in-game measurements (published with protocol and tolerance at
   https://github.com/andresbench/calculator/blob/main/docs/measurements.md). Open questions live there too.
 
 ## Recommended loop
 1. Translate the user's words into \`.rot\` ("battle" BS, "combo" CS, "ult" ULT, "basic/attack" BA, "final
    strike" FS). Check names with \`search\` and kits/combo triggers with \`operator\`.
-2. Run \`simulate\`. Pass \`uid\` (the user's Enka showcase) or \`builds\` when the user has them.
+2. Run \`simulate\`. Builds go in \`builds\`, and there are three ways to get them, best first:
+   a. The user's own builds from the site: they press "Copy for AI" next to "copy link" on the track (or
+      "Copy build for AI" in the build editor) and paste the block into the chat. It holds the JSON for \`builds\`,
+      exact (weapon skill levels, gear tiers): pass it unchanged. Ask for this when they have set builds on the
+      site; a UID cannot give you those.
+   b. \`uid\`: their Enka showcase. It lists ONLY the operators on display, and not what they edited on the site.
+   c. In words ("Endministrator P2, skills 10, <weapon>, three pieces of <set>"): you fill \`builds\`.
+   Offer c when they have neither, or when an operator is missing from the block or the showcase.
 3. Read PROBLEMS first (a combo without its trigger, SP or energy short, a combo on cooldown, a combo
-   pressed after its window closed). Do not silence a problem by rewriting the rotation into something the
+   pressed after its window closed). A step written with \`~\` that could not be pressed is listed as
+   SKIPPED OPTIONAL instead: the user's intent, not a problem to fix. A written step the game would refuse
+   (not charged, no trigger, window closed) is still played, with its PROBLEM, and the Damage line says how
+   much came directly from such steps; \`strict: true\` (or the file's \`refused: skip\`) plays the rotation
+   without them (NOT PLAYED, adding nothing). Do not silence a problem by rewriting the rotation into something the
    user did not mean: a problem often means a step the user did not say out loud (a Final Strike, a battle
    skill that applies the needed status). Ask when the intent is unclear.
 4. Re-run until the problems are gone or explained. Then report: duration, damage and DPS with the builds'
@@ -120,4 +137,6 @@ apply Vulnerable; any element's Infliction counts as Arts Infliction.
 5. Give the user the link from \`simulate\`: it opens the rotation on https://andresbench.moe/ track. The
    site plays it with the builds stored in the user's own browser, so its numbers can differ from yours if
    the builds differ.
+6. Asked for the best weapon or gear: call \`optimize\` once with the rotation and the operator. Do not search
+   by calling \`damage\` or \`simulate\` in a loop.
 `;

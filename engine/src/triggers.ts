@@ -57,6 +57,12 @@ export interface ComboTrigger {
    */
   consumed?: boolean;
   /**
+   * «… is consumed **or absorbed**» (Camille, Si): Laevatain's talent
+   * absorbing the infliction opens it too. Absorbing is not consuming (the
+   * glossary's `Absorb`), so a trigger without the word does not see it.
+   */
+  absorbed?: boolean;
+  /**
    * Mixed wording: "suffers Electrification **or after** an enemy's
    * Electrification **is consumed**" (Arclight). Presence opens it, and the
    * consumption opens it too.
@@ -376,10 +382,18 @@ export function applySkill(
   return applied;
 }
 
+/** What closed one group of a trigger. */
+export interface TriggerHit {
+  term: string;
+  step: number;
+  /** The event was an absorption, not a consumption: the absorbing operator's key (`ComboTrigger.absorbed`). */
+  absorbedBy?: string;
+}
+
 export interface TriggerCheck {
   trigger: ComboTrigger | null;
   /** Which term closed each group, and at which step. */
-  satisfiedBy: Array<{ term: string; step: number }>;
+  satisfiedBy: TriggerHit[];
   /** Groups nobody provided. */
   missing: string[][];
   /** Forbidden terms (`absent`) standing on the target now. */
@@ -430,8 +444,17 @@ export function checkTrigger(
   const trigger = parsed && (parsed.on || parsed.groups.length > 0) ? parsed : null;
   if (!trigger) return { trigger: null, satisfiedBy: [], missing: [], present: [] };
 
-  const satisfiedBy: Array<{ term: string; step: number }> = [];
+  const satisfiedBy: TriggerHit[] = [];
   const missing: string[][] = [];
+
+  // «Consumed or absorbed»: an absorption after this combo's last cast, and
+  // later than the latest consumption, is the event that opened it.
+  const absorbedHit = (term: string): TriggerHit | null => {
+    if (!live?.absorbed || !trigger.consumed || !trigger.absorbed) return null;
+    const event = live.absorbed.get(term);
+    if (!event || event.step <= live.lastCast || event.step <= (live.consumedAt.get(term) ?? 0)) return null;
+    return { term, step: event.step, absorbedBy: event.by };
+  };
 
   const hitOf = (term: string): number | null => {
     if (live && isStackTerm(term)) {
@@ -511,11 +534,12 @@ export function checkTrigger(
   }
 
   for (const group of trigger.groups) {
-    let hit: { term: string; step: number } | null = null;
+    let hit: TriggerHit | null = null;
     for (const term of group) {
-      const step = hitOf(term);
-      if (step !== null) {
-        hit = { term, step };
+      const absorbed = absorbedHit(term);
+      const step = absorbed ? null : hitOf(term);
+      if (absorbed || step !== null) {
+        hit = absorbed ?? { term, step: step! };
         break;
       }
     }
@@ -551,6 +575,11 @@ export interface LiveTarget {
   inStance?: (stance: string) => boolean;
   /** Step at which the term's stacks were last consumed. */
   consumedAt: Provided;
+  /**
+   * The latest absorption of a term's stacks, and by whom: Laevatain's
+   * talent. Not a consumption; only `ComboTrigger.absorbed` reads it.
+   */
+  absorbed?: ReadonlyMap<string, { step: number; by: string }>;
   /** Step of the latest application of each term. */
   latest: Provided;
   /** Step at which this combo was last cast; 0 if never. */

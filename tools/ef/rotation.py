@@ -252,6 +252,10 @@ def parse(text: str) -> dict:
             # `sp: unlimited` — a rotation sketched in a vacuum; the engine reads it.
             rotation["unlimited_sp"] = line.split(":", 1)[1].strip().lower() == "unlimited"
             continue
+        if line.lower().startswith("refused:"):
+            # `refused: skip` — strict mode: presses the game would refuse are not played.
+            rotation["strict"] = line.split(":", 1)[1].strip().lower() == "skip"
+            continue
         if line.lower().startswith("title:"):
             rotation["title"] = line.split(":", 1)[1].strip()
             continue
@@ -341,6 +345,17 @@ def consumed_too(text: str) -> bool:
     """«suffers Electrification or after an enemy's Electrification is
     consumed»: presence opens it, and so does the consumption, later."""
     return bool(CONSUMED_RE.search(text)) and bool(PRESENCE_RE.search(text))
+
+
+# «When an enemy's Heat Infliction is consumed or absorbed» (Camille, Si).
+# Absorbing is not consuming (the glossary's `Absorb`: «Absorb is not the same
+# as consume»), so only a trigger that names absorption opens on Laevatain's
+# talent taking the infliction; «consumed» alone does not.
+ABSORBED_RE = re.compile(r"\babsorb\w*", re.I)
+
+
+def absorbed_trigger(text: str) -> bool:
+    return bool(ABSORBED_RE.search(text))
 
 
 # "When the controlled operator performs a Final Strike on an enemy with …":

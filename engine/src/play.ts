@@ -15,8 +15,8 @@ import type { Bundle } from './bundle.js';
 import { openedBy, type Message } from './messages.js';
 import { buildAliases, parseRot, type Rotation, type RotStep } from './rot.js';
 import { reactionBonusFor, rosterPotential, simModifiersFor, simulateVariant, targetFor, type VariantRun } from './run.js';
-import { splitVariants, teamFromRoster, type Frame, type Target, type TeamMember } from './simulate.js';
-import { trackDamage, type TrackDamage } from './trackDamage.js';
+import { spAt, splitVariants, teamFromRoster, type Frame, type Target, type TeamMember } from './simulate.js';
+import { refusedDamage, trackDamage, type TrackDamage } from './trackDamage.js';
 
 /** What a build overrides in a team member: the app's edited build, as the track reads it. */
 export type MemberBuild = Pick<Build, 'level' | 'elite' | 'skills'> & { potential?: number };
@@ -60,17 +60,28 @@ export interface PlayOptions {
    * Everyone else plays `showcaseBuild`: the roster's entry, or the starter.
    */
   builds?: Record<string, Build>;
+  /**
+   * Strict mode (`SimulateOptions.strict`): a written press the game would
+   * refuse is not played. Overrides the rotation's `refused: skip` line.
+   */
+  strict?: boolean;
 }
 
 /** One step of the timeline, with what the CLI and the server print next to it. */
 export interface TimelineRow {
-  frame: Frame;
+  /**
+   * `null` — the step was not played: an optional one skipped (`skipped`),
+   * or a written one the game refuses (its problem is `notPlayed`).
+   */
+  frame: Frame | null;
   step: RotStep;
-  /** World time the press came. */
+  /** World time the press came; for a skipped step, when it would have. */
   at: number;
-  /** SP right after the step resolved. */
+  /** SP right after the step resolved; for a skipped step, SP at that moment. */
   sp: number;
   problems: Message[];
+  /** An optional step the game would not let be pressed, and why: not played, and not a problem. */
+  skipped?: Message;
   /** The trigger verdict, when it names what opened the combo. */
   openedBy?: Message;
   /** What the step put on the target. */
@@ -89,7 +100,12 @@ export interface PlayedVariant {
   team: Map<string, TeamMember>;
   run: VariantRun;
   damage: TrackDamage;
+  /** Every step in order, skipped optional steps included. */
   timeline: TimelineRow[];
+  /** Optional steps that were skipped (`SimulationResult.skipped`), as `stepSkippedOptional` messages. */
+  skipped: Message[];
+  /** Damage directly from steps played with a problem the game would refuse (`refusedDamage`); 0 in strict mode. */
+  refused: { damage: number; steps: number };
   fragile: FragileVerdict[];
 }
 
@@ -119,6 +135,7 @@ export function playRotation(bundle: Bundle, source: string | Rotation, options:
       // The rotation's own `ultimates:` and `sp:` lines, as the app reads them.
       ultimatesCharged: rotation.ultimatesCharged ?? false,
       unlimitedSp: rotation.unlimitedSp ?? false,
+      strict: options.strict ?? rotation.strict ?? false,
       reactionBonus: reactionBonusFor(bundle, team, potential),
       modifiers: simModifiersFor(bundle, team, potential, buildOf),
     });
@@ -128,7 +145,7 @@ export function playRotation(bundle: Bundle, source: string | Rotation, options:
       buildOf,
       enemyKey,
     );
-    const timeline = run.result.frames.map((frame): TimelineRow => {
+    const played = run.result.frames.map((frame): TimelineRow => {
       const trigger = openedBy(frame.verdicts.get(`${frame.step.index}:trigger`));
       const applies = frame.verdicts.get(`${frame.step.index}:applies`);
       return {
@@ -141,11 +158,48 @@ export function playRotation(bundle: Bundle, source: string | Rotation, options:
         ...(applies ? { applies } : {}),
       };
     });
+    const skippedRows = run.result.skipped.map(
+      (item): TimelineRow => ({
+        frame: null,
+        step: item.step,
+        at: item.at,
+        sp: spAt(run.result.spTimeline, item.at, run.result.regen),
+        problems: [],
+        skipped: item.reason,
+      }),
+    );
+    // In the order of the file: a skipped step stands where it was written.
+    const position = new Map(part.steps.map((step, index) => [step.index, index]));
+    const refusedRows = run.result.notPlayed.map(
+      (item): TimelineRow => ({
+        frame: null,
+        step: item.step,
+        at: item.at,
+        sp: spAt(run.result.spTimeline, item.at, run.result.regen),
+        problems: [item.reason],
+      }),
+    );
+    const timeline = [...played, ...skippedRows, ...refusedRows].sort(
+      (a, b) => (position.get(a.step.index) ?? 0) - (position.get(b.step.index) ?? 0),
+    );
+    const skipped = run.result.skipped.map(
+      (item): Message => ({ code: 'stepSkippedOptional', step: item.step.index, reason: item.reason }),
+    );
     const fragile = run.fragile.map((key) => ({
       key,
       passes: run.passes.map((pass) => ({ scale: pass.scale, verdict: pass.verdicts.get(key) })),
     }));
-    return { variant: part.variant, steps: part.steps, team, run, damage, timeline, fragile };
+    return {
+      variant: part.variant,
+      steps: part.steps,
+      team,
+      run,
+      damage,
+      timeline,
+      skipped,
+      refused: refusedDamage(run.result.frames, damage),
+      fragile,
+    };
   });
 
   return { rotation, target, buildOf, variants };

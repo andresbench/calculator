@@ -55,6 +55,8 @@ export interface Draft {
   ultimatesCharged?: boolean;
   /** SP never runs short (`sp: unlimited`). */
   unlimitedSp?: boolean;
+  /** Strict mode (`refused: skip`): a press the game would refuse is not played. */
+  strict?: boolean;
   /** Who is controlled before the first step; missing — the engine picks. */
   controlled?: string;
   variant: string | null;
@@ -119,6 +121,7 @@ export function draftFromRotation(
     comboPriority: [...rotation.priority],
     ...(rotation.ultimatesCharged ? { ultimatesCharged: true } : {}),
     ...(rotation.unlimitedSp ? { unlimitedSp: true } : {}),
+    ...(rotation.strict ? { strict: true } : {}),
     ...(rotation.controlled ? { controlled: rotation.controlled } : {}),
     variant,
     steps: steps.map((step) => ({
@@ -172,6 +175,7 @@ export function draftToText(bundle: Bundle, draft: Draft): string {
     priority: draft.comboPriority ?? [],
     ...(draft.ultimatesCharged ? { ultimatesCharged: true } : {}),
     ...(draft.unlimitedSp ? { unlimitedSp: true } : {}),
+    ...(draft.strict ? { strict: true } : {}),
     ...(draft.controlled ? { controlled: draft.controlled } : {}),
     steps: draftSteps(draft),
     variants: draft.variant ? [draft.variant] : [],

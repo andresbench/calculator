@@ -10,6 +10,7 @@ from functools import lru_cache
 
 from tools.ef.rotation import (
     absent_terms,
+    absorbed_trigger,
     combo_trigger,
     consumed_too,
     consumed_trigger,
@@ -116,6 +117,17 @@ class Events(unittest.TestCase):
         for operator in ("Arclight", "Liino"):
             self.assertFalse(consumed_trigger(text(operator)), operator)
             self.assertTrue(consumed_too(text(operator)), operator)
+
+    def test_absorption(self):
+        # «When an enemy's Heat Infliction is consumed or absorbed»: Laevatain's
+        # talent absorbing it opens these two; «consumed» alone does not.
+        for operator in ("Camille", "Si"):
+            self.assertIn("consumed or absorbed", text(operator), operator)
+            self.assertTrue(consumed_trigger(text(operator)), operator)
+            self.assertTrue(absorbed_trigger(text(operator)), operator)
+        self.assertIn("is consumed", text("Alesh"))
+        for operator in ("Alesh", "Arclight", "Pogranichnik"):
+            self.assertFalse(absorbed_trigger(text(operator)), operator)
 
 
 class OwnState(unittest.TestCase):

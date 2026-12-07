@@ -33,7 +33,7 @@ import type { Bundle, Element, Skill, SkillType, StatRow } from './bundle.js';
 import { grantBuffs } from './grants.js';
 import { stepHits } from './hits.js';
 import type { Message } from './messages.js';
-import { skillTypeOf, statAt, warp, type Frame, type Target } from './simulate.js';
+import { skillTypeOf, statAt, UNPRESSABLE, warp, type Frame, type Target } from './simulate.js';
 import { statusDamage, statusDebuffs, statusHits } from './statusHits.js';
 
 export interface DamagePart {
@@ -85,6 +85,27 @@ export interface TrackDamage {
   byOperator: Array<{ key: string; damage: number }>;
   /** What the numbers leave out. Shown next to them, always. */
   notCounted: NotCounted[];
+}
+
+/**
+ * Damage dealt directly by steps the game would refuse — a problem in
+ * `UNPRESSABLE` — played as written: their own rows, by `steps` (aligned
+ * with `frames`). What such a step set off for later steps (a buff, a
+ * trigger, SP) is not separable and not in it; strict mode
+ * (`SimulateOptions.strict`) plays the rotation without them.
+ */
+export function refusedDamage(
+  frames: readonly Frame[],
+  damage: { steps: ReadonlyArray<{ total: number }> },
+): { damage: number; steps: number } {
+  let total = 0;
+  let steps = 0;
+  frames.forEach((frame, index) => {
+    if (!frame.problems.some((problem) => UNPRESSABLE.has(problem.code))) return;
+    steps += 1;
+    total += damage.steps[index]?.total ?? 0;
+  });
+  return { damage: total, steps };
 }
 
 /** A simulated variant, as much of it as the damage needs. */

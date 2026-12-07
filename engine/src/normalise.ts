@@ -157,7 +157,7 @@ export function normaliseDraft(raw: unknown, fallbackId?: string): Draft | null 
   if (!text(id)) return null;
   const base = emptyDraft();
 
-  const { comboPriority, ultimatesCharged, unlimitedSp, controlled, ...rest } = raw;
+  const { comboPriority, ultimatesCharged, unlimitedSp, strict, controlled, ...rest } = raw;
   const out: Draft = {
     ...rest,
     id,
@@ -173,6 +173,7 @@ export function normaliseDraft(raw: unknown, fallbackId?: string): Draft | null 
   if (priority) out.comboPriority = priority;
   if (typeof ultimatesCharged === 'boolean') out.ultimatesCharged = ultimatesCharged;
   if (typeof unlimitedSp === 'boolean') out.unlimitedSp = unlimitedSp;
+  if (typeof strict === 'boolean') out.strict = strict;
   if (text(controlled)) out.controlled = controlled;
   return out;
 }

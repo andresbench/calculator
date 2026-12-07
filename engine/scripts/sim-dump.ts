@@ -76,6 +76,8 @@ for (const file of readdirSync(dir).filter((name) => name.endsWith('.rot')).sort
           for (const problem of frame.problems) out.push(`  ! ${say(problem)}`);
           for (const [key, verdict] of frame.verdicts) out.push(`  v ${key} = ${say(verdict)}`);
         }
+        for (const item of run.skipped) out.push(`skipped ${item.step.index} at=${item.at.toFixed(6)} ${say(item.reason)}`);
+        for (const item of run.notPlayed) out.push(`notPlayed ${item.step.index} at=${item.at.toFixed(6)} ${say(item.reason)}`);
       }
     }
   }

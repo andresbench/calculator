@@ -12,18 +12,24 @@
  * * `/agents/` and `/ru/agents/` — how to use the calculator from an AI
  *   assistant (`docs/agents*.md`);
  * * `<page>/index.md` — the same text of each page as Markdown (`llms.txt` points to it);
+ * * `/agents/andresbench-skill.zip` and `/agents/andresbench-skill-claude.zip` —
+ *   the Agent Skill (`skills/andresbench/SKILL.md`) with its reference files
+ *   written from the bundle this build ships (`mcp/src/skill.ts`), so the
+ *   download follows every data update;
  * * `/sitemap.xml`.
  *
  * The guides stay written once, in `docs/`; GitHub shows the same files.
  */
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 
 import { Marked, type Tokens } from 'marked';
 import markedFootnote from 'marked-footnote';
 import type { Plugin } from 'vite';
 
+import { dataFrom } from '../mcp/src/data';
+import { skillArchives } from '../mcp/src/skill';
 import { ENDPOINT, SCRIPT } from './src/analytics';
 import { en } from './src/i18n/en';
 import { ru } from './src/i18n/ru';
@@ -31,6 +37,9 @@ import { ru } from './src/i18n/ru';
 const SITE = 'https://andresbench.moe';
 const REPO = 'https://github.com/andresbench/calculator';
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
+const SKILL_MD = fileURLToPath(new URL('../skills/andresbench/SKILL.md', import.meta.url));
+const BUNDLE = fileURLToPath(new URL('./public/data/bundle.json', import.meta.url));
+const BUNDLE_RU = fileURLToPath(new URL('./public/data/bundle.ru.json', import.meta.url));
 
 interface Guide {
   /** The same text in two languages shares an id: they are each other's translation. */
@@ -92,7 +101,7 @@ const GUIDES: Guide[] = [
     path: '/agents/',
     title: 'Use Andre’s Bench from your AI assistant — Arknights: Endfield rotations',
     description:
-      'How to write, check and share Arknights: Endfield rotations through ChatGPT, Claude, Cursor or another AI assistant: connect the Andre’s Bench MCP server, or paste a prompt, and get a link that opens the rotation on the track.',
+      'How to write, check and share Arknights: Endfield rotations through ChatGPT, Claude, Cursor or another AI assistant: connect the Andre’s Bench MCP server, install its skill in Gemini or Claude, or paste a prompt, and get a link that opens the rotation on the track.',
     footnotes: { title: 'Footnotes', back: 'Back to the text, reference {0}' },
   },
   {
@@ -102,7 +111,7 @@ const GUIDES: Guide[] = [
     path: '/ru/agents/',
     title: 'Andre’s Bench из вашего ИИ-ассистента — ротации Arknights: Endfield',
     description:
-      'Как записывать, проверять и показывать ротации Arknights: Endfield через ChatGPT, Claude, Cursor или другого ИИ-ассистента: подключите MCP-сервер Andre’s Bench или вставьте промпт и получите ссылку, которая открывает ротацию на треке.',
+      'Как записывать, проверять и показывать ротации Arknights: Endfield через ChatGPT, Claude, Cursor или другого ИИ-ассистента: подключите MCP-сервер Andre’s Bench, установите его скил в Gemini или Claude или вставьте промпт и получите ссылку, которая открывает ротацию на треке.',
     footnotes: { title: 'Сноски', back: 'Назад к тексту, ссылка {0}' },
   },
 ];
@@ -500,6 +509,19 @@ export function staticPages(): Plugin {
         this.emitFile({ type: 'asset', fileName: `guides/${name}`, source: readFileSync(`${DOCS}guides/${name}`) });
       }
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() });
+      // The skill's archives, from the bundle this build ships: the reference never lags a data update.
+      if (existsSync(BUNDLE)) {
+        const data = dataFrom({
+          bundle: readFileSync(BUNDLE, 'utf8'),
+          ru: existsSync(BUNDLE_RU) ? readFileSync(BUNDLE_RU, 'utf8') : null,
+          source: BUNDLE,
+        });
+        const { flat, folder } = skillArchives(data, readFileSync(SKILL_MD, 'utf8'));
+        this.emitFile({ type: 'asset', fileName: 'agents/andresbench-skill.zip', source: flat });
+        this.emitFile({ type: 'asset', fileName: 'agents/andresbench-skill-claude.zip', source: folder });
+      } else {
+        this.warn(`no ${BUNDLE}: the skill archives are not built (python3 tools/ef/export.py)`);
+      }
     },
   };
 }

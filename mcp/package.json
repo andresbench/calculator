@@ -13,7 +13,8 @@
     "start": "node dist/server.mjs",
     "dev": "tsx src/main.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "skill": "tsx scripts/skill.ts"
   },
   "engines": {
     "node": ">=22"

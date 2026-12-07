@@ -207,6 +207,11 @@ export const en = {
     newName: 'new name',
     nameLabel: 'Variant name',
     saveNew: '+ save as new',
+    forAi: 'copy build for AI',
+    forAiTitle:
+      'Copies this build for your AI assistant, exactly as set here (weapon skill levels, gear tiers). Paste it into the chat.',
+    forAiCopied: 'Build copied for your AI assistant. Paste it into the chat.',
+    forAiFailed: (error: string) => `Could not copy the build: ${error}`,
     // Names the app gives a variant it creates; saved ones keep the language they were made in.
     edited: 'Edited',
     imported: 'Imported',
@@ -310,6 +315,9 @@ export const en = {
     ultimatesChargedHint: 'Every operator starts with enough energy for one ultimate, as after a previous wave.',
     unlimitedSp: 'SP without limit',
     unlimitedSpHint: 'Battle skills never wait for SP: for sketching the order of a rotation in a vacuum. Ultimate energy still comes from the SP spent.',
+    strict: 'leave out presses the game would refuse',
+    strictHint:
+      'A step the game would not let you press (an ultimate not charged, a combo without its trigger) is not played: no damage, buffs, SP or time. It stays a problem. Without this it is played as written, with the problem shown. Saved in the file as «refused: skip».',
     optional: 'optional (~)',
     uncertain: 'uncertain (?)',
     perfect: 'perfect timing (!)',
@@ -337,6 +345,11 @@ export const en = {
     copyLink: 'copy link',
     linkCopied: 'Link copied.',
     linkFailed: (error: string) => `Could not copy the link: ${error}`,
+    forAi: 'copy for AI',
+    forAiTitle:
+      'Copies a block for your AI assistant: the rotation, the link and the builds this track plays, exactly as you set them here. Paste it into the chat.',
+    forAiCopied: 'Copied for your AI assistant: the rotation, the link and the builds. Paste it into the chat.',
+    forAiFailed: (error: string) => `Could not copy for AI: ${error}`,
     import: 'Import',
     importHint: 'Paste .rot text or load a file. Each variant becomes a draft in this browser.',
     importAgents: 'Slow to write by hand? Describe the rotation to your AI assistant:',
@@ -399,6 +412,8 @@ export const en = {
     expectedHint:
       'Expected damage: non-crit × (1 + crit rate × crit damage), against the selected enemy, each operator with the build their portrait shows.',
     notCounted: (count: number) => `Not counted (${count})`,
+    refusedDamage: (damage: string, share: number, steps: number) =>
+      `Of which ${damage} (${share.toFixed(0)} %) directly from ${steps} step(s) the game would refuse — see Health of the model.`,
     at: (t: number) => `At ${t.toFixed(1)} s`,
     stagger: 'stagger',
     staggered: 'staggered',
@@ -408,6 +423,15 @@ export const en = {
     emptyRotation: 'Nothing to check yet: the rotation is empty.',
     noProblems: 'No problems: every combo is opened, SP and energy hold.',
     problem: (step: number, text: string) => `step ${step}: ${text}`,
+    skippedHead: (count: number) => `Skipped optional steps (${count})`,
+    skippedTitle: (name: string, action: string) => `${name}: ${action} skipped`,
+    skippedKind: 'optional step, not pressed',
+    skippedText:
+      'Marked optional (~), and the game would not let it be pressed when the rotation got here. It is not played: no damage, no SP or energy, no time. Not a problem.',
+    notPlayedTitle: (name: string, action: string) => `${name}: ${action} not played`,
+    notPlayedKind: 'the game refuses this press',
+    notPlayedText:
+      'The game would not let this step be pressed when the rotation got here, so it is not played: no damage, no buffs, no SP or energy, no time. This is a problem: fix the rotation or mark the step optional (~).',
     robust: 'Every verdict here survives halving and doubling the action durations, so none of them rests on the placeholder second.',
     fragile: (count: number, keys: string) =>
       `${count} verdict(s) flip when action durations are scaled: ${keys}. Those are waiting on a measurement.`,

@@ -25,6 +25,7 @@ import {
   draftSteps,
   draftToText,
   dummyTarget,
+  forAiTeamText,
   isListed,
   parseRot,
   perfectEntryFor,
@@ -37,6 +38,7 @@ import {
   setTeam,
   skillTypeOf,
   spAt,
+  teamWithBuilds,
   TEAM_SIZE,
   priorityOrder,
   type ActionKind,
@@ -189,6 +191,10 @@ function StepList({
     if (list) list.push(text);
     else problemsByStep.set(problem.step, [text]);
   }
+  const skippedByStep = new Map(view.skipped.map((item) => [item.step.index, say(bundle, item.reason)]));
+  const refused = new Set(view.lanes.flatMap((lane) => lane.notPlayed.map((item) => item.step.index)));
+  // `damage.steps` runs along the frames, and a skipped optional step has none.
+  const framePosition = new Map(view.frames.map((frame, position) => [frame.step.index, position]));
 
   if (draft.steps.length === 0) {
     return (
@@ -201,6 +207,8 @@ function StepList({
       {draft.steps.map((step, index) => {
         const operator = bundle.operators[step.actor];
         const problems = problemsByStep.get(index + 1) ?? [];
+        const skipped = skippedByStep.get(index + 1);
+        const stepDamage = damage?.steps[framePosition.get(index + 1) ?? -1];
         const previous = draft.steps[index - 1];
         return (
           <li key={step.id}>
@@ -210,7 +218,8 @@ function StepList({
             <div
               className={`step${selected === step.id ? ' step--on' : ''}${
                 problems.length > 0 ? ' step--bad' : ''
-              }`}
+              }${skipped || refused.has(index + 1) ? ' step--skipped' : ''}`}
+              title={skipped ? `${tt.canvas.skippedKind}: ${skipped}` : undefined}
               draggable
               onDragStart={() => setDragging(step.id)}
               onDragEnd={() => setDragging(null)}
@@ -232,9 +241,7 @@ function StepList({
                 {step.perfect && '!'}
               </span>
               {step.note && <span className="step__note">{step.note}</span>}
-              {(damage?.steps[index]?.total ?? 0) > 0 && (
-                <span className="step__dmg">{compact(damage!.steps[index]!.total)}</span>
-              )}
+              {(stepDamage?.total ?? 0) > 0 && <span className="step__dmg">{compact(stepDamage!.total)}</span>}
               {problems.length > 0 && <span className="step__warn" title={problems.join('; ')}>!</span>}
               <span className="step__grip" aria-hidden="true">
                 ⠿
@@ -415,6 +422,7 @@ function ExportPanel({ bundle, draft }: { bundle: Bundle; draft: Draft }): JSX.E
   const text = draftToText(bundle, draft);
   const check = checkRoundTrip(bundle, draft, text);
   const [notice, setNotice] = useState<string | null>(null);
+  const buildFor = useApp((state) => state.buildFor);
 
   const download = (): void => {
     const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
@@ -426,21 +434,46 @@ function ExportPanel({ bundle, draft }: { bundle: Bundle; draft: Draft }): JSX.E
     countEvent('rotation-downloaded');
   };
 
+  /**
+   * Puts text on the clipboard that is built asynchronously (it holds the
+   * link). Safari keeps the user activation only when the clipboard write
+   * starts synchronously, so hand it the promise through a ClipboardItem
+   * where that exists.
+   */
+  const copyLater = async (later: Promise<string>): Promise<void> => {
+    if (typeof ClipboardItem !== 'undefined') {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': later.then((value) => new Blob([value], { type: 'text/plain' })) })]);
+    } else {
+      await navigator.clipboard.writeText(await later);
+    }
+  };
+
   const copyLink = async (): Promise<void> => {
     try {
-      // The link is built asynchronously; Safari keeps the user activation
-      // only when the clipboard write starts synchronously, so hand it the
-      // promise through a ClipboardItem where that exists.
-      const url = shareUrl(text);
-      if (typeof ClipboardItem !== 'undefined') {
-        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': url.then((link) => new Blob([link], { type: 'text/plain' })) })]);
-      } else {
-        await navigator.clipboard.writeText(await url);
-      }
+      await copyLater(shareUrl(text));
       setNotice(t.track.linkCopied);
       countEvent('rotation-link-copied');
     } catch (error) {
       setNotice(t.track.linkFailed(error instanceof Error ? error.message : String(error)));
+    }
+  };
+
+  /**
+   * The rotation, the link and the builds the track plays, for a chat with an
+   * assistant: it cannot see this browser's builds, and an Enka showcase has
+   * only the operators on display. The builds are the ones the track reads
+   * (`buildFor`: the active variant, else the showcase, else the starter), for
+   * the operators it plays (`teamWithBuilds`).
+   */
+  const copyForAi = async (): Promise<void> => {
+    try {
+      const members = [...teamWithBuilds(bundle, draft.team, draftSteps(draft), {}).keys()];
+      const builds = members.map((key) => buildFor(key, bundle));
+      await copyLater(shareUrl(text).then((link) => forAiTeamText({ rot: text, link, builds, bundle })));
+      setNotice(t.track.forAiCopied);
+      countEvent('for-ai-copied');
+    } catch (error) {
+      setNotice(t.track.forAiFailed(error instanceof Error ? error.message : String(error)));
     }
   };
 
@@ -458,6 +491,9 @@ function ExportPanel({ bundle, draft }: { bundle: Bundle; draft: Draft }): JSX.E
         </button>
         <button type="button" className="chip" onClick={() => void copyLink()} disabled={!check.ok}>
           {t.track.copyLink}
+        </button>
+        <button type="button" className="chip" onClick={() => void copyForAi()} disabled={!check.ok} title={t.track.forAiTitle}>
+          {t.track.forAi}
         </button>
         <span className={check.ok ? 'hint' : 'hint hint--warn'}>
           {notice ??
@@ -643,6 +679,7 @@ export default function Track({ bundle, onBack }: { bundle: Bundle; onBack: () =
             priority: draft.comboPriority ?? [],
             ultimatesCharged: draft.ultimatesCharged ?? false,
             unlimitedSp: draft.unlimitedSp ?? false,
+            strict: draft.strict ?? false,
             controlled: draft.controlled ?? null,
             dummyClass,
             builds: trackBuilds,
@@ -1149,6 +1186,14 @@ export default function Track({ bundle, onBack }: { bundle: Bundle; onBack: () =
                     onChange={(event) => change({ ...draft, unlimitedSp: event.target.checked })}
                   />
                   {t.unlimitedSp}
+                </label>
+                <label className="check check--small" title={t.strictHint}>
+                  <input
+                    type="checkbox"
+                    checked={draft.strict ?? false}
+                    onChange={(event) => change({ ...draft, strict: event.target.checked })}
+                  />
+                  {t.strict}
                 </label>
               </section>
               </div>

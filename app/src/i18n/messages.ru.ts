@@ -6,7 +6,7 @@
  * и остаются как в вики.
  */
 
-import { rowList, type Catalog, type SkillType } from '@engine/index.js';
+import { formatMessage, rowList, type Catalog, type SkillType } from '@engine/index.js';
 
 import { plural } from './ru.js';
 
@@ -44,6 +44,12 @@ export const RU_MESSAGES: Catalog = {
   perfectUnused: () => '«!» — нажатие в точное время, а у этого нажатия от времени ничего не зависит',
   finisherNotStaggered: (m) => `добиванию нужна ошеломлённая цель: ${m.stagger.toFixed(0)} из ${m.meter}`,
 
+  stepSkippedOptional: (m, c) => `шаг ${m.step} (необязательный) пропущен: ${formatMessage(m.reason, c, RU_MESSAGES)}`,
+  spShort: (m) => `не хватает SP: нужно ${m.needs}, есть ${Math.floor(m.has)}`,
+  comboNotReady: (m) => `комбо на откате ещё ${m.seconds.toFixed(1)} с`,
+  skippedWithCast: (m) => `продолжает нажатие шага ${m.step}, а оно не сыграно`,
+  notPlayed: (m, c) => `не сыгран: ${m.reasons.map((reason) => formatMessage(reason, c, RU_MESSAGES)).join('; ')}`,
+
   secondPhase: (m) => `${m.to}: вторая фаза, энергия не тратится`,
   inflictionExpired: (m) => `${m.element} Infliction истёк`,
   spEnough: () => 'хватает',
@@ -62,7 +68,14 @@ export const RU_MESSAGES: Catalog = {
   triggerNotOpen: () => 'не открыт',
   triggerUnread: (m) =>
     m.own ? `триггер не проверяется: движок не считает ${m.own}` : 'триггер не проверяется: трек не видит этого события',
-  triggerOpenedBy: (m) => m.by.map((hit) => `${hit.term} (шаг ${hit.step})`).join(', '),
+  triggerOpenedBy: (m, c) =>
+    m.by
+      .map((hit) =>
+        hit.absorbedBy
+          ? `${c.name(hit.absorbedBy)} поглощает ${hit.term} (шаг ${hit.step})`
+          : `${hit.term} (шаг ${hit.step})`,
+      )
+      .join(', '),
   priorityOutOfOrder: () => 'не по порядку',
   priorityInOrder: (m) => `по порядку после шага ${m.after}`,
   finalStrikeSp: (m) => `+${m.sp} SP`,

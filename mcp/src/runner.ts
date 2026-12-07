@@ -16,9 +16,10 @@ import type { ShowcasePayload } from '../../engine/src/index.js';
 import { readShowcaseFor } from './builds.js';
 import { dataFrom, type Data, type RawData } from './data.js';
 import { InputError } from './names.js';
+import { optimizeTool, type OptimizeArgs } from './optimize.js';
 import { contextFor, damageTool, notationTool, operatorTool, searchTool, simulateTool, type DamageArgs, type SimulateArgs } from './tools.js';
 
-export type ToolName = 'notation' | 'search' | 'operator' | 'simulate' | 'damage';
+export type ToolName = 'notation' | 'search' | 'operator' | 'simulate' | 'damage' | 'optimize';
 
 export interface Job {
   tool: ToolName;
@@ -45,6 +46,8 @@ export function execute(data: Data, job: Job): Outcome {
         return { ok: true, text: simulateTool(context, job.args as unknown as SimulateArgs, showcase) };
       case 'damage':
         return { ok: true, text: damageTool(context, job.args as unknown as DamageArgs, showcase) };
+      case 'optimize':
+        return { ok: true, text: optimizeTool(context, job.args as unknown as OptimizeArgs, showcase) };
     }
   } catch (error) {
     if (error instanceof InputError) return { ok: false, error: error.message, input: true };

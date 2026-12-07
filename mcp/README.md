@@ -9,9 +9,12 @@ the engine, reads the problems, damage and "not counted" list, fixes the
 rotation, and gives you a link that opens it on the site's track.
 
 The server uses the same engine code as the site: no second formula.
-It reads the bundle the site serves. It never sees your browser's builds.
-Builds come from what you give the agent, from your Enka showcase UID, or
-from a starter build that is marked as a stand-in.
+It reads the bundle the site serves. It never sees your browser's builds
+unless you hand them over: press **copy for AI** on the site's track (or
+**copy build for AI** in the build editor) and paste the block into the chat.
+Builds come from that block (exact), from your Enka showcase UID (only the
+operators on display), from what you say in words, or from a starter build
+that is marked as a stand-in.
 
 ## Tools
 
@@ -22,6 +25,7 @@ from a starter build that is marked as a stand-in.
 | `operator(name)` | An operator's kit for planning: per skill the SP cost, energy cost and gain, cooldown, hits, durations, what it applies or consumes, the combo trigger and who can provide it. Also talents and potentials. |
 | `simulate(rot, enemy?, dummy?, uid?, builds?)` | Plays the rotation. Per variant it returns the duration and waiting share, problems per step, damage, DPS and shares, the timeline, waits with reasons, verdicts that depend on unmeasured durations, and the full not-counted list. It also says which build each operator used and where it came from, and gives links to the track. |
 | `damage(operator, enemy?, uid?, build?, staggered?)` | Per-hit damage of one build, as the site's build editor shows it. |
+| `optimize(operator, rot?, enemy?, dummy?, uid?, build?, builds?, max_weapon_rarity?, max_gear_rarity?, keep_weapon?, keep_gear?, exclude?, weapon_rank?, distinct_kits?)` | The best weapon and gear for one operator in a rotation (the team's total damage), searched in the engine (`engine/src/optimize.ts`) in one call: the top 5 against the starting build, with the changes per slot, set bonuses, assumptions and a `builds` spec to check each with `simulate`. Over every item in the data, not an inventory. Without `rot`, a labelled proxy. |
 
 A build (`builds` in `simulate` is keyed by operator name) looks like this:
 
@@ -34,7 +38,32 @@ A build (`builds` in `simulate` is keyed by operator name) looks like this:
 `skills` takes one number for all four skills, or
 `{"basic", "battle", "combo", "ultimate"}`, each from 1 to 12.
 `weapon_rank` is the skill level of the weapon's components, the "n/9"
-shown in the game. A build is laid over the operator's showcase build when
+shown in the game.
+
+The site's **copy for AI** writes a whole build, every field the engine
+reads, so the assistant plays exactly what the track plays:
+
+```json
+{ "level": 80, "elite": 4, "potential": 2,
+  "skills": {"basic": 6, "battle": 12, "combo": 12, "ultimate": 12},
+  "weapon": "Forgeborn Scathe", "weapon_level": 90,
+  "weapon_columns": {"Intellect [L]": 9, "ATK [L]": 9, "Twilight: Blazing Wail": 7},
+  "gear": [{"name": "AIC Fieldwork CQB Gloves", "tier": 4}, {"name": "AIC Fieldwork CQB Armor", "tier": 2},
+           {"name": "AIC Fieldwork CQB Hacksaw", "tier": 4, "slot": 4}],
+  "talent_nodes": {"attribute": 4, "passive": [3]},
+  "site_defaults": ["elite"] }
+```
+
+`weapon_columns` is each component's skill level by name (`null` is not
+known, and the effect is not counted); it wins over `weapon_rank` for the
+components it lists. A `gear` item is a name (placed by type, top tier) or
+`{name, tier, slot}`: `tier` counts from 1 as the build editor shows it,
+`slot` (1-4: gloves, armor, kit, kit) is given only where the type alone would
+not place the piece. `"weapon": null` is no weapon; `talent_nodes: null` is
+every tier the elite allows. `site_defaults` names the fields the site itself
+had only from defaults (an elite the showcase does not report): the output
+keeps them as assumptions, and labels the rest `given (copied from the
+site)`. A build is laid over the operator's showcase build when
 a `uid` is given and the operator is on display. Otherwise it is laid over
 the starter build: skills 9, a 4★ weapon of the operator's type and the
 AIC Fieldwork set. An Enka showcase lists only the operators on display.
@@ -183,3 +212,14 @@ service with a CPU and memory limit.
   against the parser in `engine/src/rot.ts`.
 * `src/runner.ts` runs the jobs, inline or in workers, with the
   concurrency cap. `src/main.ts` handles the flags and the transports.
+* `src/kit.ts` reads the bundle's `synergy` for both the `operator` tool and
+  the skill: who applies a term, who can open a combo (the operator's own
+  skills included, as the engine checks them).
+* `src/skill.ts` writes the Agent Skill's reference files
+  (`skills/andresbench/reference/`) from the bundle and packs the two
+  archives the site serves at `/agents/andresbench-skill.zip` (`SKILL.md` at
+  the root, for the Gemini app) and `/agents/andresbench-skill-claude.zip`
+  (in an `andresbench/` folder, for claude.ai and Claude Code); `app/seo.ts`
+  calls it at build time. The reference is committed so a clone has it:
+  after a data update run `npm run skill`, or `test/skill.test.ts` fails
+  (`npm run skill -- --check` says the same without the tests).

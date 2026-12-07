@@ -700,7 +700,8 @@ def own_stacks(operator: dict) -> dict:
       (``own_stack_rows`` in ``export.py``);
     * ``absorbs`` — the talent: the term it absorbs, from whose strikes, and
       from which Elite. Absorbing is not consuming (`Absorb` in the glossary):
-      it does not open «when X is consumed» triggers.
+      it does not open «when X is consumed» triggers, only those that say
+      «consumed or absorbed» (``absorbed_trigger`` in ``rotation.py``).
     """
     gains: list[dict] = []
     spend = absorb = None

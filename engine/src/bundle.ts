@@ -11,7 +11,7 @@ import type { SpTable } from './simulate.js';
 import type { Timings } from './timing.js';
 import type { Synergy } from './triggers.js';
 
-export const SCHEMA = 46;
+export const SCHEMA = 47;
 
 /**
  * A number's unit. It exists because in the wiki's source data percentages

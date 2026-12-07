@@ -15,7 +15,7 @@
 
 import { Fragment, useMemo, useRef, useState } from 'react';
 
-import { openedBy, stepHitOffsets, type Bundle } from '@engine/index.js';
+import { openedBy, refusedDamage, stepHitOffsets, type Bundle } from '@engine/index.js';
 
 import { ELEMENT_COLOR, STACK_COLOR } from './colors.js';
 import { iconUrl } from './data.js';
@@ -506,6 +506,40 @@ export function TrackCanvas({
                       </div>
                     </Info>
                   ))}
+                {/* Steps not played: drawn under the played ones, which often start at the same moment. */}
+                {[
+                  ...lane.skipped.map((item) => ({ item, refused: false })),
+                  ...lane.notPlayed.map((item) => ({ item, refused: true })),
+                ].map(({ item, refused }) => (
+                  <Info
+                    key={`skipped-${item.step.index}`}
+                    content={
+                      <InfoBody
+                        title={(refused ? t.notPlayedTitle : t.skippedTitle)(
+                          n.operator(lane.key, lane.name),
+                          `${item.step.kind}${item.step.sequence ?? ''}${item.step.optional ? '~' : ''}`,
+                        )}
+                        kind={refused ? t.notPlayedKind : t.skippedKind}
+                      >
+                        <p className="infocard__text">{refused ? t.notPlayedText : t.skippedText}</p>
+                        <p className="infocard__text">{t.problem(item.step.index, say(bundle, item.reason))}</p>
+                      </InfoBody>
+                    }
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setCursor(item.at);
+                      onSelectStep?.(item.step.index);
+                    }}
+                  >
+                    <div
+                      className={`act act--ghost act--skipped${refused ? ' act--bad' : ''}${selected === item.step.index ? ' act--picked' : ''}`}
+                      style={{ left: LANE_HEAD + item.at * scale, width: 22, borderColor: ELEMENT_COLOR[lane.element] ?? '#888' }}
+                    >
+                      {item.step.kind}
+                      {item.step.sequence ?? ''}
+                    </div>
+                  </Info>
+                ))}
                 {lane.frames.map((frame) => {
                   const bad = frame.problems.length > 0;
                   const trigger = frame.verdicts.get(`${frame.step.index}:trigger`);
@@ -733,6 +767,7 @@ export function DamagePanel({ view, damage, cursor }: { view: TrackView; damage:
     (sum, frame, index) => (frame.world <= cursor + 1e-9 ? sum + (damage.steps[index]?.total ?? 0) : sum),
     0,
   );
+  const refused = refusedDamage(view.frames, damage);
   return (
     <section className="panel dmg">
       <h3>{t.damage}</h3>
@@ -763,6 +798,11 @@ export function DamagePanel({ view, damage, cursor }: { view: TrackView; damage:
           </li>
         ))}
       </ul>
+      {refused.steps > 0 && (
+        <p className="hint dmg__refused">
+          {t.refusedDamage(compact(refused.damage), damage.total > 0 ? (100 * refused.damage) / damage.total : 0, refused.steps)}
+        </p>
+      )}
       <p className="hint">{t.expectedHint}</p>
       <details className="dmg__missing">
         <summary>{t.notCounted(damage.notCounted.length)}</summary>
@@ -845,6 +885,17 @@ export function TrackPanels({ bundle, view, cursor }: { bundle: Bundle; view: Tr
               <li key={index}>{t.problem(problem.step, say(bundle, problem.message))}</li>
             ))}
           </ul>
+        )}
+
+        {view.skipped.length > 0 && (
+          <>
+            <h4 className="panel__sub">{t.skippedHead(view.skipped.length)}</h4>
+            <ul className="warnings warnings--skipped">
+              {view.skipped.slice(0, 8).map((item) => (
+                <li key={item.step.index}>{t.problem(item.step.index, say(bundle, item.reason))}</li>
+              ))}
+            </ul>
+          </>
         )}
 
         <p className="hint">

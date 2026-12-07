@@ -30,6 +30,7 @@ import {
 
 import { describeBuild, describeOrigin, onShowcase, resolveBuild, withShowcase, type BuildSpec, type ResolvedBuild, type Showcase } from './builds.js';
 import type { Data } from './data.js';
+import { implied, opens, SHORT, sourceLine, triggerNeeds, triggerSources } from './kit.js';
 import { InputError, NameIndex, operatorName, type Kind } from './names.js';
 import { NOTATION } from './notation.js';
 import { rotLink, textLink } from './share.js';
@@ -61,7 +62,6 @@ const fmt = (value: number): string => Math.round(value).toLocaleString('en-US')
 const pct = (value: number, digits = 0): string => `${(value * 100).toFixed(digits)} %`;
 /** A bonus fraction with its sign: "+0.0 %", "-12.5 %". */
 const signed = (value: number, digits = 0): string => `${value < 0 ? '-' : '+'}${Math.abs(value * 100).toFixed(digits)} %`;
-const SHORT: Record<SkillType, string> = { 'Basic Attack': 'BA', 'Battle Skill': 'BS', 'Combo Skill': 'CS', Ultimate: 'ULT' };
 
 function sayer(bundle: Bundle): (message: Message | undefined) => string {
   const context = { name: (key: string) => operatorName(bundle, key) };
@@ -130,38 +130,6 @@ function clip(text: string, length: number): string {
 }
 
 // ------------------------------------------------------------------ operator
-
-/** What the bundle says each term implies (Lift → Vulnerable), transitively. */
-function implied(bundle: Bundle, term: string): Set<string> {
-  const out = new Set([term]);
-  const queue = [term];
-  while (queue.length > 0) {
-    const next = queue.shift()!;
-    for (const follows of bundle.synergy?.implications?.[next] ?? []) {
-      if (!out.has(follows)) {
-        out.add(follows);
-        queue.push(follows);
-      }
-    }
-  }
-  return out;
-}
-
-/** Operators whose skills put `term` (or something implying it) on the target. */
-function providers(bundle: Bundle, term: string): string[] {
-  const out: string[] = [];
-  for (const [key, applies] of Object.entries(bundle.synergy?.applies ?? {})) {
-    if (Object.keys(applies).some((applied) => implied(bundle, applied).has(term))) out.push(key);
-  }
-  return out;
-}
-
-const EVENTS: Record<string, string> = {
-  FS: 'a Final Strike',
-  'FS|FIN': 'a Final Strike or Finisher',
-  CS: "another operator's combo skill dealing damage",
-  STG: 'the enemy becoming Staggered or hitting a Stagger Node',
-};
 
 /** A value at skill levels 9 and 12, one number when they agree. */
 function at9and12(skill: Skill, label: string, unit = '', sequence: number | null = null): string | null {
@@ -255,36 +223,11 @@ function damageRow(row: StatRow): string {
 
 function triggerLines(bundle: Bundle, key: string, trigger: NonNullable<Bundle['synergy']['comboTriggers'][string]>): string[] {
   const lines = [`COMBO TRIGGER: "${trigger.text}"`];
-  const needs: string[] = [];
-  if (trigger.on) needs.push(`event: ${EVENTS[trigger.on] ?? trigger.on}`);
-  trigger.groups.forEach((group) => {
-    const terms = group.map((term) => `${term}${trigger.min?.[term] ? ` ×${trigger.min[term]}+` : ''}`);
-    needs.push(group.length > 1 ? `one of ${terms.join(' / ')}` : terms[0]!);
-  });
-  if (trigger.consumed) needs.push('the moment those stacks are CONSUMED (presence alone does not open it)');
-  if (trigger.orConsumed) needs.push('presence, or the moment it is consumed');
-  if (trigger.absent?.length) needs.push(`target must NOT have ${trigger.absent.join(' or ')}`);
-  if (trigger.while) needs.push(`only while ${trigger.while} is active`);
-  if (trigger.own) needs.push(`own counter "${trigger.own}" (not tracked by the engine: the trigger is not checked)`);
+  const needs = triggerNeeds(trigger);
   if (needs.length > 0) lines.push(`trigger needs (all of): ${needs.join('; ')}`);
-  const sources = trigger.groups.flat().map((term) => {
-    const who = providers(bundle, term).filter((other) => other !== key).map((other) => operatorName(bundle, other));
-    return `${term} ← ${who.length > 0 ? [...new Set(who)].join(', ') : 'no operator in the data applies it directly'}`;
-  });
-  if (sources.length > 0) lines.push(`who can provide it: ${sources.join(' | ')}`);
+  const sources = triggerSources(bundle, key, trigger).map((source) => sourceLine(bundle, key, source));
+  if (sources.length > 0) lines.push(`who can provide it (the operator's own skills count): ${sources.join(' | ')}`);
   return lines;
-}
-
-/** Other operators' combos this operator's skills can open. */
-function opens(bundle: Bundle, key: string): string[] {
-  const mine = new Set(Object.keys(bundle.synergy?.applies?.[key] ?? {}).flatMap((term) => [...implied(bundle, term)]));
-  const out: string[] = [];
-  for (const [other, trigger] of Object.entries(bundle.synergy?.comboTriggers ?? {})) {
-    if (other === key || bundle.operators[other]?.upcoming) continue;
-    const helps = trigger.groups.flat().filter((term) => mine.has(term));
-    if (helps.length > 0) out.push(`${operatorName(bundle, other)} (${[...new Set(helps)].join(', ')})`);
-  }
-  return [...new Set(out)].sort();
 }
 
 export function operatorTool(context: Context, args: { name: string }): string {
@@ -379,6 +322,8 @@ export interface SimulateArgs extends BuildArgs {
   rot: string;
   enemy?: string | undefined;
   dummy?: string | undefined;
+  /** Strict mode: overrides the file's `refused: skip` line. */
+  strict?: boolean | undefined;
 }
 
 export function simulateTool(context: Context, args: SimulateArgs, showcase: Showcase | null): string {
@@ -412,7 +357,9 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
     enemyKey,
     dummyClass,
     builds: Object.fromEntries(Object.entries(given).map(([key, resolved]) => [key, resolved.build])),
+    ...(args.strict != null ? { strict: args.strict } : {}),
   });
+  const strict = args.strict ?? rotation.strict ?? false;
 
   const members = new Map<string, number>();
   for (const part of played.variants) for (const member of part.team.values()) if (!members.has(member.key)) members.set(member.key, member.slot ?? members.size + 1);
@@ -427,16 +374,23 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
   if (unreleased.length > 0) {
     out.push(`WARNING: not released yet: ${unreleased.map((key) => operatorName(bundle, key)).join(', ')}. Their data may change, and these numbers with it.`);
   }
-  const flags = [rotation.ultimatesCharged ? 'ultimates charged at the start' : null, rotation.unlimitedSp ? 'SP unlimited (a sketch: SP never runs short)' : null].filter(Boolean);
+  const flags = [
+    rotation.ultimatesCharged ? 'ultimates charged at the start' : null,
+    rotation.unlimitedSp ? 'SP unlimited (a sketch: SP never runs short)' : null,
+    strict ? 'strict: presses the game would refuse are not played' : null,
+  ].filter(Boolean);
   if (flags.length > 0) out.push(`Settings: ${flags.join('; ')}`);
   out.push('');
 
   out.push('## Builds used (damage depends on them)');
+  const starters: string[] = [];
   for (const [key, slot] of [...members].sort((a, b) => a[1] - b[1])) {
     const resolved = given[key] ?? resolveBuild(data, names, key, undefined, showcase);
+    if (resolved.origin === 'starter') starters.push(operatorName(bundle, key));
     const unreleasedTag = bundle.operators[key]?.upcoming ? ' (NOT RELEASED YET)' : '';
     out.push(`- slot ${String(slot).padStart(2, '0')} ${operatorName(bundle, key)}${unreleasedTag}: ${describeOrigin(resolved, showcase)}. ${describeBuild(bundle, resolved.build)}`);
   }
+  if (starters.length > 0) out.push(`- ${starters.join(', ')}: starter build. ${OWN_BUILDS}`);
   if (showcase) out.push(...showcaseNotes(bundle, showcase, [...members.keys()]));
   for (const note of notes) out.push(`- note: ${note}`);
   out.push('');
@@ -466,10 +420,20 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
         `(${((100 * result.waited) / Math.max(result.real, 0.001)).toFixed(0)} %) · ` +
         `controlled at start: ${result.controlled ? operatorName(bundle, result.controlled) : 'nobody'} · ` +
         `PROBLEMS: ${problems}` +
+        // A press the game refuses is not played: it adds nothing to the damage.
+        (result.notPlayed.length > 0 ? ` (${result.notPlayed.length} NOT PLAYED)` : '') +
+        // Skipped optional steps are not problems: `~` asked for exactly that.
+        (part.skipped.length > 0 ? ` · SKIPPED OPTIONAL: ${part.skipped.length}` : '') +
         // The count covers the timeline; a rotation that parsed with warnings is not clean, and must not read as such.
         (warnings.length > 0 ? ` · PARSE WARNINGS: ${warnings.length} (above)` : ''),
     );
     out.push(`Damage ${fmt(damage.total)} · DPS ${fmt(damage.dps)} (expected damage: crit averaged; DPS over the whole length, waits included)`);
+    if (part.refused.steps > 0) {
+      out.push(
+        `of which ${fmt(part.refused.damage)} (${((100 * part.refused.damage) / Math.max(damage.total, 1)).toFixed(0)} %) directly from ` +
+          `${part.refused.steps} step(s) with problems the game would refuse; strict: true plays the rotation without them`,
+      );
+    }
     const shares = damage.byOperator.map(
       (row) => `${operatorName(bundle, row.key)} ${fmt(row.damage)} (${((100 * row.damage) / Math.max(damage.total, 1)).toFixed(0)} %)`,
     );
@@ -480,7 +444,11 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
       const action = `${step.kind}${step.sequence ?? ''}${step.kind === 'WAIT' ? ` ${step.seconds ?? 0}s` : ''}${step.optional ? '~' : ''}${step.uncertain ? '?' : ''}${step.perfect ? '!' : ''}`;
       const who = step.actor ? operatorName(bundle, step.actor) : `${step.actorRaw} (unknown)`;
       let tail = '';
-      if (row.problems.length > 0) tail = ` — PROBLEM: ${row.problems.map(say).join('; ')}`;
+      if (row.skipped) tail = ` — skipped (optional): ${say(row.skipped)}`;
+      else if (!row.frame) {
+        const reasons = row.problems.flatMap((problem) => (problem.code === 'notPlayed' ? problem.reasons : [problem]));
+        tail = ` — NOT PLAYED — PROBLEM: ${reasons.map(say).join('; ')}`;
+      } else if (row.problems.length > 0) tail = ` — PROBLEM: ${row.problems.map(say).join('; ')}`;
       else if (row.openedBy) tail = ` — opened by: ${say(row.openedBy)}`;
       if (row.applies) tail += ` — applies: ${say(row.applies)}`;
       out.push(`${step.index}. ${row.at.toFixed(1)} s · ${who} · ${action} · SP ${Math.floor(row.sp)}${tail} (line ${step.line})`);
@@ -537,6 +505,12 @@ function verdictLabel(bundle: Bundle, steps: RotStep[], key: string): string {
   return `step ${index}${press}: ${words}${detail ? ` [${detail}]` : ''}`;
 }
 
+/** What to tell the player when an operator plays a stand-in: the site holds their real builds, and can hand them over exactly. */
+const OWN_BUILDS_ONE =
+  'If the player has set this build on the site, they can press "Copy build for AI" in the build editor and paste it (pass the operator\'s JSON as `build`).';
+const OWN_BUILDS =
+  'If the player has set builds on the site, ask them to press "Copy for AI" next to "copy link" on its track and paste the block (it is the `builds` argument); an Enka UID reads only the operators on display.';
+
 function showcaseNotes(bundle: Bundle, showcase: Showcase, keys: string[]): string[] {
   const lines = [
     `- showcase UID ${showcase.uid}${showcase.nickname ? ` (${showcase.nickname})` : ''}: an Enka showcase lists ONLY the operators on display ` +
@@ -575,6 +549,7 @@ export function damageTool(context: Context, args: DamageArgs, showcase: Showcas
   out.push(`# ${operator.name} — damage per hit of one build`);
   out.push(`Build: ${describeOrigin(resolved, showcase)}. ${describeBuild(bundle, resolved.build)}`);
   if (showcase && !onShowcase(showcase, key)) out.push(`Not on the showcase of UID ${showcase.uid} (a showcase lists only displayed operators): starter build used.`);
+  if (resolved.origin === 'starter') out.push(OWN_BUILDS_ONE);
   out.push(
     enemyKey
       ? targetLine(bundle, enemyKey, { name: enemyKey, staggerMeter: bundle.enemies[enemyKey]!.stagger.hp, finisherMultiplier: bundle.enemies[enemyKey]!.finisherMultiplier ?? 1, finisherSp: bundle.enemies[enemyKey]!.finisherSp ?? 0 })

@@ -264,6 +264,8 @@ export interface VariantOptions {
   ultimatesCharged?: boolean;
   /** The rotation's `sp: unlimited` line. */
   unlimitedSp?: boolean;
+  /** Strict mode, the rotation's `refused: skip` line (`SimulateOptions.strict`). */
+  strict?: boolean;
   /** The rotation's `controlled:` line. */
   controlled?: string | null;
 }
@@ -302,6 +304,7 @@ export function simulateVariant(
     modifiers: options.modifiers ?? {},
     ultimatesCharged: options.ultimatesCharged ?? false,
     unlimitedSp: options.unlimitedSp ?? false,
+    strict: options.strict ?? false,
     controlled: options.controlled ?? null,
   };
   const result = simulate(steps, team, timings, { ...shared, scale: 1 });
@@ -310,18 +313,37 @@ export function simulateVariant(
   const passes = scales.map((scale) => {
     const verdicts = new Map<string, Message>();
     // The ×1 pass is the run itself: not simulated twice.
-    const frames = scale === 1 ? result.frames : simulate(steps, team, timings, { ...shared, scale }).frames;
-    for (const frame of frames) {
+    const run = scale === 1 ? result : simulate(steps, team, timings, { ...shared, scale });
+    for (const frame of run.frames) {
       for (const [key, value] of frame.verdicts) verdicts.set(key, value);
     }
+    // A step left out is a verdict too: one skipped in some passes and
+    // pressed in others waits on a measurement like any other.
+    for (const skipped of run.skipped) {
+      verdicts.set(`${skipped.step.index}:skipped`, { code: 'stepSkippedOptional', step: skipped.step.index, reason: skipped.reason });
+    }
+    for (const refused of run.notPlayed) verdicts.set(`${refused.step.index}:skipped`, refused.reason);
     return { scale, verdicts };
   });
   const keys = new Set<string>();
   for (const pass of passes) for (const key of pass.verdicts.keys()) keys.add(key);
   // Compared as English text on purpose: the text rounds times to a tenth of
-  // a second, so passes that differ by a rounding error agree.
-  const said = (verdict: Message | undefined): string => (verdict ? formatMessage(verdict) : '—');
-  const fragile = [...keys].filter((key) => new Set(passes.map((pass) => said(pass.verdicts.get(key)))).size > 1);
+  // a second, so passes that differ by a rounding error agree. A step left
+  // out is compared only as left out or played: why — SP short by 25 or by
+  // 31, a combo on cooldown or without its trigger — is not another verdict.
+  const said = (verdict: Message | undefined): string =>
+    !verdict
+      ? '—'
+      : verdict.code === 'stepSkippedOptional'
+        ? 'skipped'
+        : verdict.code === 'notPlayed'
+          ? 'not played'
+          : formatMessage(verdict);
+  const flips = [...keys].filter((key) => new Set(passes.map((pass) => said(pass.verdicts.get(key)))).size > 1);
+  // A step played in one pass and left out in another has every other
+  // verdict flip with it: its own flip says it all.
+  const gone = new Set(flips.filter((key) => key.endsWith(':skipped')).map((key) => key.split(':')[0]));
+  const fragile = flips.filter((key) => key.endsWith(':skipped') || !gone.has(key.split(':')[0]));
 
   return { result, fragile, passes };
 }

@@ -39,7 +39,7 @@ DEFAULT_OUT = ROOT / "app" / "public" / "data" / "bundle.json"
 
 # The bundle contract version. The app refuses to work with another version
 # instead of silently reading fields wrong.
-SCHEMA = 46
+SCHEMA = 47
 
 WIKI = "https://endfield.wiki.gg"
 LICENSE = "CC BY-SA 4.0"
@@ -1811,6 +1811,7 @@ def export_synergy(operators: dict) -> dict:
     distinction the validator complains about perfectly working rotations.
     """
     from tools.ef.rotation import (
+        absorbed_trigger,
         combo_trigger,
         consumed_trigger,
         consumed_too,
@@ -1867,6 +1868,7 @@ def export_synergy(operators: dict) -> dict:
             **({"absent": absent} if (absent := absent_terms(text, vocabulary, term_aliases)) else {}),
             "consumed": consumed_trigger(text),
             **({"orConsumed": True} if consumed_too(text) else {}),
+            **({"absorbed": True} if absorbed_trigger(text) else {}),
             "min": trigger_thresholds(text, groups),
             **({"on": on} if (on := strike_trigger(text)) else {}),
         }

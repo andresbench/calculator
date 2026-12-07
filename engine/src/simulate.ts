@@ -547,6 +547,45 @@ export interface Wait {
 }
 
 /**
+ * A step the game would not let the player press when the sequence reached
+ * it, and so not played: no damage, no SP or energy, no effects, no time
+ * (`simulate`). An optional step (`~`) goes to `skipped`, a written one to
+ * `notPlayed`.
+ */
+export interface SkippedStep {
+  step: RotStep;
+  /** World time the press would have come. */
+  at: number;
+  /**
+   * Why it could not be pressed. Skipped: one of `UNPRESSABLE`, `spShort`,
+   * `comboNotReady` or `skippedWithCast`. Not played: `notPlayed` with those.
+   */
+  reason: Message;
+}
+
+/**
+ * Problems that mean the game does not allow the press at that moment: the
+ * button is not there to press. An optional step that runs into one is
+ * skipped (`simulate`); a written one is played with the problem, or, in
+ * strict mode, not played and still a problem (`notPlayed`).
+ *
+ * The rest are not of this kind; the step is played with the problem:
+ * `notInTeam`, `noSkill` and `perfectUnused` are slips in the file;
+ * `comboOutOfOrder` is a press the game takes, only in another order;
+ * `finisherNoMeter` is a target the engine cannot judge; `deferredExpired`
+ * is about an earlier step.
+ */
+export const UNPRESSABLE: ReadonlySet<Message['code']> = new Set([
+  'ultimateNotCharged',
+  'triggerMissing',
+  'triggerBlocked',
+  'triggerOutOfStance',
+  'comboExpired',
+  'comboTriggerOnCooldown',
+  'finisherNotStaggered',
+]);
+
+/**
  * SP over time: one point per change, so the track can draw it as a graph.
  *
  * The cap is 300, three skill bars of 100. The bar boundaries matter to a
@@ -581,6 +620,14 @@ export interface SimulationResult {
   controlled: string | null;
   /** Combo slowdowns (`Dilation`): a hit of a step comes later by those it is not exempt from (`warp`). */
   dilations: Dilation[];
+  /** Optional steps that could not be pressed, in step order: they have no frame. */
+  skipped: SkippedStep[];
+  /**
+   * In strict mode, written steps the game would refuse (`UNPRESSABLE`), in
+   * step order: not played either, and no frame, but problems — `reason` is
+   * `notPlayed`. Empty otherwise: such a step is played with its problem.
+   */
+  notPlayed: SkippedStep[];
 }
 
 /**
@@ -762,6 +809,14 @@ export interface SimulateOptions {
    * decides.
    */
   controlled?: string | null;
+  /**
+   * Leave out a written press the game would refuse (`UNPRESSABLE`) instead
+   * of playing it with its problem: it goes to `notPlayed`, and adds no
+   * damage, SP, energy, effects or time. The rotation's `refused: skip`
+   * line. Off by default: the step is played as written and the problem
+   * shown. Optional steps are skipped either way.
+   */
+  strict?: boolean;
 }
 
 /**
@@ -962,10 +1017,25 @@ export function priorityOrder(team: string[], custom: string[] = []): string[] {
  * Callers that start from a bundle should use `simulateVariant`, which also
  * runs the sensitivity passes.
  *
- * A step goes through the phases below in this order, and the order is the
- * model: resources are paid before the cast (a wait moves the clock first),
- * the trigger is checked at the moment of the cast, a skill eats what stands
- * on the target before it applies its own, and time passes last.
+ * An optional step (`~`) is pressed only if the game allows it when the
+ * sequence gets there: «ultimates whenever they are ready». One that runs
+ * into an `UNPRESSABLE` problem, or would wait for SP or for its combo
+ * cooldown, is skipped — it has no frame and goes to `skipped`. It does not
+ * wait: «press if ready» is not «press when ready», and a wait would move
+ * every step after it. A wait for a trigger's hit still in flight is not
+ * readiness but the button lighting up, and an optional combo waits for it
+ * like any other.
+ *
+ * A step without `~` that runs into an `UNPRESSABLE` problem is played as
+ * written, with the problem. In strict mode (`SimulateOptions.strict`, the
+ * rotation's `refused: skip`) it is not played either — no frame, nothing
+ * gained or spent — but stays a problem, in `notPlayed`. It still waits for
+ * SP and cooldowns, which only delay a press.
+ *
+ * Whether a press is allowed is only known by playing up to it, so the run
+ * is repeated: the earliest step that could not be pressed is left out, and
+ * the rotation is played again, until none is left. Later stages of the
+ * same cast go with it.
  */
 export function simulate(
   steps: RotStep[],
@@ -973,15 +1043,87 @@ export function simulate(
   timings: Timings,
   opts: SimulateOptions = {},
 ): SimulationResult {
+  const skip = new Map<number, Unplayed>();
+  for (;;) {
+    const { result, blocked } = playSteps(steps, team, timings, opts, skip);
+    const first = steps.find((step) => blocked.has(step.index) && !skip.has(step.index));
+    if (!first) return result;
+    const unplayed = blocked.get(first.index)!;
+    skip.set(first.index, unplayed);
+    // `CS1~ > CS2`, `ULT1 > ULT2`, Mi Fu's `BS1 > BS2 > BS3`: the later
+    // stages are presses of the same cast, and go with it.
+    let stage = first.sequence ?? 1;
+    if (!pressedInStages(team, first)) continue;
+    const carried = { code: 'skippedWithCast', step: first.index } as const;
+    for (const later of steps.slice(steps.indexOf(first) + 1)) {
+      if (later.actor !== first.actor) continue;
+      if (later.kind !== first.kind || later.sequence == null || later.sequence <= stage) break;
+      stage = later.sequence;
+      skip.set(later.index, {
+        optional: unplayed.optional,
+        reason: unplayed.optional ? carried : { code: 'notPlayed', reasons: [carried] },
+      });
+    }
+  }
+}
+
+/** A step left out of the run, and why: an optional one skipped, or one the game refuses (`notPlayed`). */
+interface Unplayed {
+  optional: boolean;
+  reason: Message;
+}
+
+/**
+ * Whether the step's stages are separate presses of one cast: a combo's
+ * sequences (Rossi), a battle skill's stages (Mi Fu), a two-phase ultimate
+ * (Arcane). Stages that are hits of one press (Lifeng's battle skill) are
+ * each the whole cast (`newStep`), and do not go together.
+ */
+function pressedInStages(team: Map<string, TeamMember>, step: RotStep): boolean {
+  if (step.kind === 'CS') return true;
+  if (step.kind !== 'BS' && step.kind !== 'ULT') return false;
+  const member = step.actor ? team.get(step.actor) : undefined;
+  const type = skillTypeOf(step.kind);
+  const skill = member && type ? findSkill(member.operator, type) : undefined;
+  return skill ? stagesArePresses(skill) : false;
+}
+
+/**
+ * One run of `simulate` with the steps in `skip` left out. Returns, besides
+ * the result, why each step it played could not have been pressed.
+ *
+ * A step goes through the phases below in this order, and the order is the
+ * model: resources are paid before the cast (a wait moves the clock first),
+ * the trigger is checked at the moment of the cast, a skill eats what stands
+ * on the target before it applies its own, and time passes last.
+ */
+function playSteps(
+  steps: RotStep[],
+  team: Map<string, TeamMember>,
+  timings: Timings,
+  opts: SimulateOptions,
+  skip: ReadonlyMap<number, Unplayed>,
+): { result: SimulationResult; blocked: Map<number, Unplayed> } {
   const s = newState(team, timings, opts);
-  s.controlled = controlledAtStart(steps, team, opts.controlled ?? null);
+  const played = skip.size > 0 ? steps.filter((step) => !skip.has(step.index)) : steps;
+  // Who starts controlled: a step that is not played attacks with nobody.
+  s.controlled = controlledAtStart(played, team, opts.controlled ?? null);
   const start = s.controlled;
   const frames: Frame[] = [];
+  const skipped: SkippedStep[] = [];
+  const notPlayed: SkippedStep[] = [];
   /** The last frame that ran a step and the step's context: what still lands after the end goes there. */
   let tail: { c: StepContext; frame: Frame } | null = null;
 
   for (const [stepIndex, step] of steps.entries()) {
-    s.next = steps[stepIndex + 1] ?? null;
+    const left = skip.get(step.index);
+    if (left) {
+      // Not pressed: nothing moves, not even the clock.
+      const at = step.actor && team.has(step.actor) ? pressGate(s, step) : s.world;
+      (left.optional ? skipped : notPlayed).push({ step, at, reason: left.reason });
+      continue;
+    }
+    s.next = skip.size > 0 ? (steps.slice(stepIndex + 1).find((later) => !skip.has(later.index)) ?? null) : (steps[stepIndex + 1] ?? null);
     const member = step.actor ? team.get(step.actor) : undefined;
     // A press waits for the input, its operator and the chain (§3.2).
     if (member) moveTo(s, pressGate(s, step));
@@ -1145,6 +1287,17 @@ export function simulate(
     frames.push(frame);
     tail = { c, frame };
     noteControlled(s, c.step);
+    // A press the game refuses: an optional one is skipped on the next run;
+    // a written one, in strict mode, is not played and stays a problem.
+    const refused = c.problems.filter((item) => UNPRESSABLE.has(item.code));
+    if (refused.length > 0 && !s.blocked.has(c.step.index) && (c.step.optional || opts.strict)) {
+      s.blocked.set(
+        c.step.index,
+        c.step.optional
+          ? { optional: true, reason: refused[0]! }
+          : { optional: false, reason: { code: 'notPlayed', reasons: refused } },
+      );
+    }
 
     // The clock moves at the next press.
   }
@@ -1156,15 +1309,20 @@ export function simulate(
   for (const frame of frames) frame.dilations = s.dilations;
 
   return {
-    frames,
-    spTimeline: s.spTimeline,
-    world: s.world,
-    real: s.real,
-    waited: s.waited,
-    waits: s.waits,
-    regen: s.regen,
-    controlled: start,
-    dilations: s.dilations,
+    result: {
+      frames,
+      spTimeline: s.spTimeline,
+      world: s.world,
+      real: s.real,
+      waited: s.waited,
+      waits: s.waits,
+      regen: s.regen,
+      controlled: start,
+      dilations: s.dilations,
+      skipped,
+      notPlayed,
+    },
+    blocked: s.blocked,
   };
 }
 
@@ -1232,6 +1390,8 @@ interface SimState {
   readonly comboHits: Map<number, { at: number; actor: string; from: number; after: number }>;
   /** Combo slowdowns so far, in time order (`Dilation`). */
   readonly dilations: Dilation[];
+  /** Why a step could not have been pressed, by step: `simulate` leaves it out of the next run. */
+  readonly blocked: Map<number, Unplayed>;
   /** World time of each step's press. */
   readonly pressedAt: Map<number, number>;
   /** World time each term was last put on the target: when a combo it opens lit up (#65). */
@@ -1256,6 +1416,12 @@ interface SimState {
   /** Step at which a term's stacks were last consumed, and how many. */
   readonly consumedAt: Provided;
   readonly consumedCount: Map<string, number>;
+  /**
+   * The latest absorption of a term's stacks (Laevatain's talent): when, how
+   * many, by whom. Not a consumption — only «consumed or absorbed» triggers
+   * read it (`ComboTrigger.absorbed`).
+   */
+  readonly absorbed: Map<string, { step: number; count: number; by: string }>;
   /** Terms ever put on the target as a timed debuff: their presence is known. */
   readonly debuffTerms: Set<string>;
   /** `operator:stance` → world time the stance ends. */
@@ -1363,6 +1529,7 @@ function newState(team: Map<string, TeamMember>, timings: Timings, opts: Simulat
     strikeHits: new Map(),
     comboHits: new Map(),
     dilations: [],
+    blocked: new Map(),
     pressedAt: new Map(),
     latestAt: new Map(),
     noteAt: null,
@@ -1375,6 +1542,7 @@ function newState(team: Map<string, TeamMember>, timings: Timings, opts: Simulat
     latest: new Map(),
     consumedAt: new Map(),
     consumedCount: new Map(),
+    absorbed: new Map(),
     debuffTerms: new Set(),
     stances: new Map(),
     charges: new Map(),
@@ -1918,6 +2086,15 @@ function waitSegment(s: SimState, c: StepContext, limit: number, forSp: boolean)
 }
 
 /**
+ * An optional step about to wait for what its press needs (SP, the combo's
+ * cooldown): it is not ready, and the next run skips it (`simulate`). The
+ * wait still happens in this run; only what came before it counts.
+ */
+function unready(s: SimState, c: StepContext, reason: Message): void {
+  if (c.step.optional && !s.blocked.has(c.step.index)) s.blocked.set(c.step.index, { optional: true, reason });
+}
+
+/**
  * Waits until SP reaches `cost`. How long that takes is read again after
  * every hit that lands on the way: a Breach that recovers SP shortens it.
  */
@@ -2131,6 +2308,7 @@ function payBattleSkill(s: SimState, c: StepContext): void {
   if (s.unlimitedSp) s.sp = SP_CAP;
   const ready = s.sp >= cost;
   c.verdicts.set(`${step.index}:sp`, { code: ready ? 'spEnough' : 'spWaiting' });
+  if (!ready) unready(s, c, { code: 'spShort', needs: cost, has: s.sp });
   if (!ready) waitForSp(s, c, cost);
   s.sp = Math.max(0, s.sp - cost);
   markSp(s);
@@ -2461,7 +2639,8 @@ function addOwnStacks(s: SimState, c: StepContext, key: string, entry: OwnStackE
  * of Melting Flame.» Every Final Strike and finisher on the track is the
  * controlled operator's. She takes the whole infliction while short of the
  * cap (the client checks her stacks first). Absorbing is not consuming (the
- * glossary's `Absorb`): no «consumed» trigger fires.
+ * glossary's `Absorb`): only a trigger that names it — «consumed or
+ * absorbed», Camille's and Si's — opens on it (`SimState.absorbed`).
  */
 function absorbIntoStacks(s: SimState, c: StepContext): void {
   if (c.step.kind !== 'FS' && c.step.kind !== 'FIN') return;
@@ -2477,6 +2656,7 @@ function absorbIntoStacks(s: SimState, c: StepContext): void {
     if (!element || stacks <= 0) continue;
     s.target.inflictions[element] = 0;
     delete s.inflictionUntil[element];
+    s.absorbed.set(absorbs.term, { step: c.step.index, count: stacks, by: member.key });
     c.verdicts.set(`${c.step.index}:absorbs:${member.key}`, {
       code: 'ownStacksAbsorbed',
       operator: member.key,
@@ -2727,6 +2907,7 @@ function liveFor(s: SimState, key: string): LiveTarget {
     active: (term) =>
       s.debuffTerms.has(term) ? target.debuffs.some((debuff) => debuff.term === term) : null,
     consumedAt: s.consumedAt,
+    absorbed: s.absorbed,
     latest: s.latest,
     lastCast: s.lastCast.get(key) ?? 0,
     strikes: s.strikes,
@@ -2764,8 +2945,11 @@ function castCombo(s: SimState, c: StepContext): void {
     ready ? { code: 'cooldownReady' } : { code: 'comboOnCooldown', seconds: availableAt - s.world },
   );
   // «Tangtang: CS > CS» with a 12 s cooldown means "cast, then again when it
-  // is back", and the wait is how the engine derives the cycle length.
-  if (!ready) wait(s, c, availableAt - s.world, 'combo cooldown');
+  // is back", and the wait is how the engine derives the cycle length. An
+  // optional combo does not wait for its cooldown, but its button may light
+  // up later than now — on a hit still in flight — and the cooldown is
+  // judged then, after the trigger's waits below.
+  if (!ready && !step.optional) wait(s, c, availableAt - s.world, 'combo cooldown');
 
   // What opens a combo is the whole point of the notation: combos are not
   // cast at will, someone earlier in the chain has to provide the trigger.
@@ -2781,8 +2965,11 @@ function castCombo(s: SimState, c: StepContext): void {
     check = checkTrigger(s.synergy, member.key, s.provided, liveFor(s, member.key));
   }
   // Opened by a Final Strike still swinging: the combo lights up on its hit.
-  if (check.trigger?.on && isOpen(check)) {
-    const strike = s.strikeHits.get(check.satisfiedBy[0]?.step ?? -1);
+  // So does one opened by what the strike's hit sets off — Laevatain's
+  // talent absorbs the infliction after it lands.
+  const struck = check.trigger?.on ? check.satisfiedBy[0] : check.satisfiedBy.find((hit) => hit.absorbedBy);
+  if (struck && isOpen(check)) {
+    const strike = s.strikeHits.get(struck.step);
     if (strike && strike.at > s.world + 1e-9) {
       const seconds = strike.at - s.world;
       wait(s, c, seconds, 'Final Strike hit');
@@ -2798,6 +2985,12 @@ function castCombo(s: SimState, c: StepContext): void {
       wait(s, c, seconds, 'combo hit');
       c.verdicts.set(`${step.index}:waitsForComboHit`, { code: 'waitsForComboHit', operator: hit.actor, seconds });
     }
+  }
+  // An optional combo still grey when its trigger lit is not ready: the next
+  // run skips it (`unready`). This run waits it out, as a written one would.
+  if (step.optional && s.world < availableAt - 1e-9) {
+    unready(s, c, { code: 'comboNotReady', seconds: availableAt - s.world });
+    wait(s, c, availableAt - s.world, 'combo cooldown');
   }
   const trigger = check.trigger;
   if (trigger) {
@@ -2838,7 +3031,8 @@ function castCombo(s: SimState, c: StepContext): void {
     // combo, opened by Rossi's combo consuming stacks, looks simultaneous
     // with it. An unknown moment is NaN, and order is not checked at all.
     const momentOf = (term: string): number | undefined =>
-      trigger.consumed && (isStackTerm(term) || s.consumedAt.has(term)) ? s.consumedAt.get(term) : s.latest.get(term);
+      check.satisfiedBy.find((hit) => hit.term === term && hit.absorbedBy)?.step ??
+      (trigger.consumed && (isStackTerm(term) || s.consumedAt.has(term)) ? s.consumedAt.get(term) : s.latest.get(term));
     // An action trigger's event counts too: without it Ardelia's «Final
     // Strike on a clean enemy» has no groups and no moment at all.
     const strike = trigger.on ? [check.satisfiedBy[0]?.step ?? NaN] : [];
@@ -2868,7 +3062,11 @@ function castCombo(s: SimState, c: StepContext): void {
   }
 
   if (trigger?.consumed && isOpen(check)) {
-    c.triggerStacks = Math.max(0, ...check.satisfiedBy.map((hit) => s.consumedCount.get(hit.term) ?? 0));
+    // «Highest stacks … consumed or absorbed» (Si): an absorption counts what it took.
+    c.triggerStacks = Math.max(
+      0,
+      ...check.satisfiedBy.map((hit) => (hit.absorbedBy ? s.absorbed.get(hit.term)?.count : s.consumedCount.get(hit.term)) ?? 0),
+    );
   }
   if (skill.moves?.by === 'stacks') {
     c.moves = Math.min(skill.moves.max, c.triggerStacks);
@@ -2999,6 +3197,7 @@ function triggerMoment(s: SimState, trigger: ComboTrigger, check: TriggerCheck):
   const moments = check.satisfiedBy.map((hit) => {
     const strike = s.strikeHits.get(hit.step) ?? s.comboHits.get(hit.step);
     if (strike) return strike.at;
+    if (hit.absorbedBy) return s.pressedAt.get(hit.step);
     if (trigger.consumed && (isStackTerm(hit.term) || s.consumedAt.has(hit.term))) return s.pressedAt.get(s.consumedAt.get(hit.term) ?? -1);
     // The term's latest application, if that is the step that closed the
     // group; otherwise the step itself (a consumption, Arclight's «again

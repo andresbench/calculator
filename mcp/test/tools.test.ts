@@ -71,8 +71,31 @@ describeWithData('simulate', ({ data, names }) => {
   it('flags a problem and suggests a name for a typo', () => {
     const text = simulateTool(context, { rot: 'team: Chen Qianyu, Lifeng\nChen Qianyu: CS\nLifng: BS\n' }, null);
     expect(text).toMatch(/PROBLEMS: [1-9]/);
-    expect(text).toContain('PROBLEM: trigger needs');
+    expect(text).toContain('— PROBLEM: trigger needs');
     expect(text).toMatch(/Lifng.*did you mean "Lifeng"/);
+  });
+
+  it('skips an optional step the game would not let be pressed, and does not count it as a problem', () => {
+    const rot = 'team: Chen Qianyu, Lifeng\nLifeng: BS\nChen Qianyu: ULT~\nChen Qianyu: CS\n';
+    const text = simulateTool(context, { rot }, null);
+    expect(text).toContain('PROBLEMS: 0 · SKIPPED OPTIONAL: 1');
+    expect(text).toMatch(/\n2\. [\d.]+ s · Chen Qianyu · ULT~ · SP \d+ — skipped \(optional\): ultimate not charged: needs \d+, has [\d.]+ \(line 3\)/);
+    // Without `~` the same ultimate is played with its problem, and its own damage is named.
+    const plain = simulateTool(context, { rot: rot.replace('ULT~', 'ULT') }, null);
+    expect(plain).toMatch(/PROBLEMS: 1$/m);
+    expect(plain).not.toContain('SKIPPED OPTIONAL');
+    expect(plain).not.toContain('NOT PLAYED');
+    expect(plain).toMatch(/\n2\. [\d.]+ s · Chen Qianyu · ULT · SP \d+ — PROBLEM: ultimate not charged: needs \d+, has [\d.]+/);
+    expect(plain).toMatch(/\nof which [\d,]+ \(\d+ %\) directly from 1 step\(s\) with problems the game would refuse; strict: true plays/);
+    // `strict`: not played, still a problem; the same as the file's `refused: skip`.
+    const strict = simulateTool(context, { rot: rot.replace('ULT~', 'ULT'), strict: true }, null);
+    expect(strict).toContain('PROBLEMS: 1 (1 NOT PLAYED)');
+    expect(strict).toContain('Settings: strict: presses the game would refuse are not played');
+    expect(strict).not.toContain('directly from');
+    expect(strict).toMatch(/\n2\. [\d.]+ s · Chen Qianyu · ULT · SP \d+ — NOT PLAYED — PROBLEM: ultimate not charged: needs \d+, has [\d.]+ \(line 3\)/);
+    const inFile = simulateTool(context, { rot: `refused: skip\n${rot.replace('ULT~', 'ULT')}` }, null);
+    expect(inFile).toContain('PROBLEMS: 1 (1 NOT PLAYED)');
+    expect(simulateTool(context, { rot: `refused: skip\n${rot.replace('ULT~', 'ULT')}`, strict: false }, null)).not.toContain('NOT PLAYED');
   });
 
   it('warns about a misspelled team member, and about the operator who takes the slot', () => {
@@ -322,12 +345,22 @@ describeWithData('search, operator, damage', ({ data, names }) => {
     expect(text).toContain('# Chen Qianyu');
     expect(text).toMatch(/### BS — Ascending Strike\nSP cost 100/);
     expect(text).toContain('COMBO TRIGGER: "When an enemy becomes Vulnerable."');
-    expect(text).toMatch(/who can provide it: Vulnerable ← .*Lifeng/);
+    expect(text).toMatch(/who can provide it \(the operator's own skills count\): Vulnerable ← .*Lifeng/);
     expect(text).toMatch(/applies: Lift \(→ .*Vulnerable/);
     expect(text).toMatch(/energy cost 70/);
     expect(text).toContain('## Talents');
     expect(text).toMatch(/- P5 .*cooldown -3s/);
     expect(() => operatorTool(context, { name: 'Chenn Qianyuu' })).toThrow(/Unknown operator "Chenn Qianyuu". Did you mean: "Chen Qianyu"/);
+  });
+
+  it("counts an operator's own skill among the providers of their combo trigger, as the engine does", () => {
+    // Pogranichnik's battle skill applies Breach, which consumes Vulnerable and opens his own combo.
+    const text = operatorTool(context, { name: 'Pogranichnik' });
+    expect(text).toMatch(/Breach ← Pogranichnik's own BS/);
+    expect(text).not.toContain('Breach ← no operator');
+    const played = simulateTool(context, { rot: 'team: Chen Qianyu, Pogranichnik, -, -\nChen Qianyu: BS\nPogranichnik: BS\nPogranichnik: CS\n' }, null);
+    expect(played).toContain('PROBLEMS: 0');
+    expect(played).toMatch(/Pogranichnik · CS · .*opened by: Breach \(step 2\)/);
   });
 
   it('damage tables one build with its provenance', () => {

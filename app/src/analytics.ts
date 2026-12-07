@@ -72,7 +72,7 @@ export function countView(path: string, title?: string): void {
 }
 
 /** Something done on the site; the name is the whole event. */
-export type CountedEvent = 'enka-import' | 'rotation-link-copied' | 'rotation-link-opened' | 'rotation-downloaded';
+export type CountedEvent = 'enka-import' | 'rotation-link-copied' | 'rotation-link-opened' | 'rotation-downloaded' | 'for-ai-copied';
 
 export function countEvent(name: CountedEvent): void {
   send({ path: name, title: name, event: true });

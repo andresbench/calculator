@@ -9,32 +9,26 @@
  */
 
 import {
+  applyBuildSpec,
+  BuildSpecError,
+  gearTierCount,
   readShowcase,
-  SLOT_TYPES,
   showcaseBuild,
   starterBuild,
   twinEntry,
+  type BuildSpec,
   type Build,
   type Bundle,
-  type GearPiece,
   type RosterEntry,
   type ShowcasePayload,
+  type SpecNames,
 } from '../../engine/src/index.js';
 
 import type { Data } from './data.js';
 import { InputError, type NameIndex } from './names.js';
 
-/** One operator's build as the tools accept it. */
-export interface BuildSpec {
-  potential?: number | undefined;
-  level?: number | undefined;
-  elite?: number | undefined;
-  skills?: number | { basic?: number | undefined; battle?: number | undefined; combo?: number | undefined; ultimate?: number | undefined } | undefined;
-  weapon?: string | undefined;
-  weapon_rank?: number | undefined;
-  weapon_level?: number | undefined;
-  gear?: string[] | undefined;
-}
+/** One operator's build as the tools accept it: the engine's spec (`buildSpec.ts`), which the site's "Copy for AI" writes. */
+export type { BuildSpec };
 
 export type BuildOrigin = 'given' | 'showcase' | 'starter';
 
@@ -45,6 +39,10 @@ export interface ResolvedBuild {
   base: 'showcase' | 'starter';
   /** Values the caller left unsaid and this call filled in, worded for the label. */
   assumed?: string[] | undefined;
+  /** What the given spec says it does not know (a weapon level the site had no Essence for). */
+  gaps?: string[] | undefined;
+  /** The spec was a whole build: copied from the site, not described in words. */
+  copied?: boolean | undefined;
 }
 
 /**
@@ -75,14 +73,16 @@ export function withShowcase(bundle: Bundle, showcase: Showcase | null): Bundle 
   return { ...bundle, roster: { operators: showcase.entries, defaults: {} } };
 }
 
-const SKILL_KEYS = ['basic', 'battle', 'combo', 'ultimate'] as const;
-/** Skill level of components the starter build uses, and of a given weapon without `weapon_rank`. */
-const DEFAULT_WEAPON_RANK = 9;
+/** Weapon and gear names through the fuzzy index: "did you mean" on a miss. */
+function specNames(names: NameIndex): SpecNames {
+  return { weapon: (name) => names.resolve('weapon', name), gear: (name) => names.resolve('gear', name) };
+}
 
 /**
  * The build an operator plays with in this call. Throws `NameError` on a
  * weapon or gear name the bundle does not know, and `InputError` on a value out
- * of range.
+ * of range. The spec is laid over the showcase build or the starter by the
+ * engine's `applyBuildSpec`, the one the site's "Copy for AI" is written for.
  */
 export function resolveBuild(
   data: Data,
@@ -100,94 +100,13 @@ export function resolveBuild(
   if (!spec || Object.values(spec).every((value) => value === undefined)) {
     return { build, origin: base, base };
   }
-  const operator = bundle.operators[operatorKey]!;
-  const who = operator.name;
-  const provenance = { ...build.provenance };
-  const assumed: string[] = [];
-  const range = (field: string, value: number, low: number, high: number): number => {
-    if (!Number.isInteger(value) || value < low || value > high) {
-      throw new InputError(`${who}: ${field} must be a whole number from ${low} to ${high}, got ${value}.`);
-    }
-    return value;
-  };
-
-  if (spec.level !== undefined) {
-    build.level = range('level', spec.level, 1, 90);
-    provenance.level = 'manual';
-    // Elite follows the level unless given: the highest the level allows, as `npm run calc` takes it.
-    if (spec.elite === undefined) {
-      build.elite = operator.breakpoints.filter((point) => point.level <= build.level).reduce((best, point) => Math.max(best, point.elite), 0);
-    }
+  try {
+    const applied = applyBuildSpec(build, spec, bundle, specNames(names));
+    return { build: applied.build, origin: 'given', base, assumed: applied.assumed, gaps: applied.gaps, copied: applied.whole };
+  } catch (error) {
+    if (error instanceof BuildSpecError) throw new InputError(error.message);
+    throw error;
   }
-  if (spec.elite !== undefined) {
-    build.elite = range('elite', spec.elite, 0, 4);
-    provenance.elite = 'manual';
-  }
-  if (spec.potential !== undefined) {
-    build.potential = range('potential', spec.potential, 0, 5);
-    provenance.potential = 'manual';
-  }
-  if (spec.skills !== undefined) {
-    const skills = { ...build.skills };
-    if (typeof spec.skills === 'number') {
-      const level = range('skills', spec.skills, 1, 12);
-      for (const key of SKILL_KEYS) skills[key] = level;
-    } else {
-      for (const key of SKILL_KEYS) {
-        const value = spec.skills[key];
-        if (value !== undefined) skills[key] = range(`skills.${key}`, value, 1, 12);
-      }
-    }
-    build.skills = skills;
-    provenance.skills = 'manual';
-  }
-  if (spec.weapon !== undefined || spec.weapon_rank !== undefined) {
-    const weaponKey = spec.weapon !== undefined ? names.resolve('weapon', spec.weapon) : build.weaponKey;
-    if (!weaponKey) throw new InputError(`${who}: weapon_rank needs a weapon; give "weapon" too.`);
-    const weapon = bundle.weapons[weaponKey]!;
-    if (weapon.type !== operator.weaponType) {
-      throw new InputError(`${who} uses a ${operator.weaponType}; "${weapon.name}" is a ${weapon.type}.`);
-    }
-    const changed = weaponKey !== build.weaponKey;
-    build.weaponKey = weaponKey;
-    if (spec.weapon_rank !== undefined || changed) {
-      const rank = spec.weapon_rank !== undefined ? range('weapon_rank', spec.weapon_rank, 1, 9) : DEFAULT_WEAPON_RANK;
-      if (spec.weapon_rank === undefined) assumed.push(`weapon_rank not given: the weapon's component skill levels are assumed ${DEFAULT_WEAPON_RANK}/9`);
-      build.weaponColumns = Object.fromEntries(
-        weapon.components
-          .filter((component) => component.valuesByRank[0]?.length)
-          .map((component) => [component.key, Math.min(rank, component.valuesByRank[0]!.length)]),
-      );
-    }
-    provenance.weapon = 'manual';
-  }
-  if (spec.weapon_level !== undefined) {
-    build.weaponLevel = range('weapon_level', spec.weapon_level, 1, 90);
-    provenance.weapon = 'manual';
-  }
-  if (spec.gear !== undefined) {
-    build.gear = gearSlots(bundle, names, who, spec.gear);
-    provenance.gear = 'manual';
-    assumed.push('gear upgrade tiers are not given: every piece is assumed at the top tier');
-  }
-  build.provenance = provenance;
-  return { build, origin: 'given', base, assumed };
-}
-
-/** Piece names → the four slots (gloves, armor, kit, kit), at the top tier like a showcase piece. */
-function gearSlots(bundle: Bundle, names: NameIndex, who: string, pieces: string[]): Build['gear'] {
-  if (pieces.length > 4) throw new InputError(`${who}: at most 4 gear pieces (gloves, armor, two kits), got ${pieces.length}.`);
-  const slots: Build['gear'] = [null, null, null, null];
-  for (const name of pieces) {
-    const key = names.resolve('gear', name);
-    const piece: GearPiece = bundle.gear.pieces[key]!;
-    const index = SLOT_TYPES.findIndex((type, slot) => type === piece.type && slots[slot] === null);
-    if (index < 0) {
-      throw new InputError(`${who}: no free ${piece.type} slot for "${piece.name}" (one gloves, one armor, two kits).`);
-    }
-    slots[index] = { key, tier: piece.stats[0] ? piece.stats[0].values.length - 1 : 0 };
-  }
-  return slots;
 }
 
 /** "lv 90 · E4 · P0 · skills 9/9/9/9 · Prominent Edge (skill lv 9) · gear: …". */
@@ -196,9 +115,14 @@ export function describeBuild(bundle: Bundle, build: Build): string {
   const weapon = build.weaponKey ? bundle.weapons[build.weaponKey] : null;
   const columns = Object.values(build.weaponColumns ?? {}).filter((value): value is number => value != null);
   const rank = columns.length > 0 ? ` (skill lv ${[...new Set(columns)].join('/')})` : '';
-  const gear = build.gear.filter((slot): slot is { key: string; tier: number } => slot !== null).map((slot) => slot.key);
+  const worn = build.gear.filter((slot): slot is { key: string; tier: number } => slot !== null);
+  // A piece below its top tier says so; the top tier is what a showcase piece and a bare name give.
+  const gear = worn.map((slot) => {
+    const piece = bundle.gear.pieces[slot.key];
+    return piece && slot.tier < gearTierCount(piece) - 1 ? `${slot.key} (tier ${slot.tier + 1}/${gearTierCount(piece)})` : slot.key;
+  });
   const sets = new Map<string, number>();
-  for (const key of gear) {
+  for (const { key } of worn) {
     const set = bundle.gear.pieces[key]?.set;
     if (set) sets.set(set, (sets.get(set) ?? 0) + 1);
   }
@@ -223,6 +147,18 @@ export function describeOrigin(resolved: ResolvedBuild, showcase: Showcase | nul
     return `from the Enka showcase of UID ${showcase?.uid ?? '?'}` + (assumed.length > 0 ? `; assumed, not in the showcase: ${assumed.join(', ')}` : '') + '; gear at top tier (the showcase does not report tiers)';
   }
   const given = by('manual');
+  if (resolved.copied) {
+    // A whole build copied from the site: nothing is left to the base, so nothing is "the rest". What the
+    // site itself only had from defaults (an elite the showcase does not report) stays named as such.
+    const defaults = by('default');
+    return (
+      (given.length > 0
+        ? `given (copied from the site): ${given.join(', ')}` + (defaults.length > 0 ? `; defaults on the site, not facts: ${defaults.join(', ')}` : '')
+        : `given (copied from the site): nothing the player set, only the site's own defaults (${defaults.join(', ')}): a stand-in, not a fact about the player's account`) +
+      (resolved.gaps?.length ? `; not known: ${resolved.gaps.join('; ')}` : '') +
+      (resolved.assumed?.length ? `; assumed: ${resolved.assumed.join('; ')}` : '')
+    );
+  }
   const rest = Object.keys(marks).filter((field) => !given.includes(field));
   // Over a showcase build only what the showcase reported is "from the showcase"; its defaults are assumptions.
   const facts = resolved.base === 'showcase' ? rest.filter((field) => marks[field] === 'profile') : rest;
@@ -232,6 +168,7 @@ export function describeOrigin(resolved: ResolvedBuild, showcase: Showcase | nul
     `given: ${given.join(', ') || 'nothing'}` +
     (facts.length > 0 ? `; the rest (${facts.join(', ')}) from ${base}` : '') +
     (guessed.length > 0 ? `; assumed, not in the showcase: ${guessed.join(', ')}` : '') +
+    (resolved.gaps?.length ? `; not known: ${resolved.gaps.join('; ')}` : '') +
     (resolved.assumed?.length ? `; assumed: ${resolved.assumed.join('; ')}` : '')
   );
 }

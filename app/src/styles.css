@@ -221,6 +221,9 @@ select { width: 100%; }
 .warnings, .unaccounted ul { list-style: none; margin: 8px 0 0; padding: 0;
   font-size: 11px; color: #d4a05a; }
 .warnings li, .unaccounted li { padding: 1px 0; }
+/* Skipped optional steps: what the rotation asked for, not a warning. */
+.panel__sub { margin: 10px 0 0; font-size: 11px; font-weight: 600; color: var(--dim); }
+.warnings--skipped { margin-top: 4px; color: var(--dim); }
 .unaccounted { margin-top: 12px; padding: 10px; border-radius: 8px;
   background: #221c12; font-size: 11px; }
 .unaccounted { border-color: #3d3020; }
@@ -453,6 +456,7 @@ select { width: 100%; }
 .step:hover { background: #0e1013; }
 .step--on { border-color: var(--accent); background: #0e1013; }
 .step--bad { border-left: 3px solid #d47a7a; }
+.step--skipped .step__kind { opacity: .5; text-decoration: line-through; }
 .step__no { width: 20px; color: var(--dim); font-variant-numeric: tabular-nums; text-align: right; }
 .step__actor { min-width: 108px; }
 .step__kind {
@@ -611,6 +615,8 @@ input[type=text] {
   color: var(--dim); opacity: .75; text-align: center; padding: 0;
 }
 .act--ghost:hover { opacity: 1; color: var(--text); background: #26303e; }
+/* An optional step (~) the game would not let be pressed: not played, takes no time. */
+.act--skipped { opacity: .45; text-decoration: line-through; }
 
 /* ------------------------------------------------------------ damage */
 

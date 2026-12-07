@@ -15,6 +15,7 @@
 export * from './actions.js';
 export * from './buffs.js';
 export * from './build.js';
+export * from './buildSpec.js';
 export * from './bundle.js';
 export * from './curve.js';
 export * from './damage.js';
@@ -30,6 +31,7 @@ export * from './rot.js';
 export * from './showcase.js';
 export * from './run.js';
 export * from './play.js';
+export * from './optimize.js';
 export * from './status.js';
 export * from './statusHits.js';
 export * from './trackDamage.js';

@@ -189,9 +189,11 @@ skills run alongside the controlled operator's chain. If a step has to wait
 (cooldown, SP), the track draws the wait and says how long it is.
 
 Click a step to select it. You can then mark it **optional (~)** or
-**uncertain (?)**, add a comment, or drag it by ⠿ to move it. A **!** next to
-a step means the engine has a problem with it. **Health of the model**
-explains the problem.
+**uncertain (?)**, add a comment, or drag it by ⠿ to move it. An optional
+step the game would not let you press at that point is skipped: it is drawn
+faded and dashed, takes no time and is listed under **Health of the model**
+as skipped, not as a problem. A **!** next to a step means the engine has a
+problem with it. **Health of the model** explains the problem.
 
 ### Reading the track
 
@@ -231,7 +233,15 @@ not model. Don't skip it.
 ![Health of the model](img/guide-08-health.png)
 
 * **Problems**: combos pressed without a trigger, SP or energy running
-  short, a combo pressed while it is still on cooldown.
+  short, a combo pressed while it is still on cooldown. A step the game
+  would refuse (an ultimate not charged, a combo without its trigger or
+  after its window closed) is still played as written, with its problem,
+  and the Damage panel says how much damage came directly from such steps.
+  In strict mode (see Rotation settings) it is **not played**: it is drawn
+  faded with the problem marker and adds nothing, no damage, buff, SP or
+  time. A battle skill short of SP or a combo on cooldown waits either way.
+* **Skipped optional steps**: steps marked `~` the game would not let you
+  press. They are not problems.
 * **Robustness**: some action durations are not in the client data, so a
   placeholder second stands in for them. The track replays the rotation with
   those durations halved and doubled. If a verdict changes, it is listed:
@@ -246,6 +256,10 @@ not model. Don't skip it.
 * **the fight starts with ultimates charged**: as after a previous wave.
 * **SP without limit**: battle skills never wait for SP. Use it to sketch
   the order before you worry about resources.
+* **leave out presses the game would refuse** (strict mode): a step the
+  game would not let you press is not played and adds nothing, instead of
+  being played with its problem. Use it to see what the rotation really
+  does. Saved in the file as `refused: skip`.
 
 ### Export and links
 
@@ -279,6 +293,7 @@ title: Endmin core
 team: Chen Qianyu, Endministrator, Ember, Pogranichnik
 priority: Endministrator, Chen Qianyu   # optional: combo priority
 controlled: Chen Qianyu                 # optional: who is controlled at the start
+refused: skip                           # optional: strict mode, refused presses are not played
 
 variant: basic
 cycle 1:
@@ -293,12 +308,17 @@ Chen Qianyu: DODGE
 ```
 
 `A > B` on one line means the same operator presses A, then B. `~` after
-an action marks it optional and `?` marks it uncertain. `!` marks a press
+an action marks it optional: it is pressed only if the game allows it when
+the rotation gets there (the ultimate is charged, the combo is lit and off
+cooldown, there is enough SP), otherwise it is skipped without waiting, so
+`ULT~` means "the ultimate whenever it is ready". `?` marks a step uncertain. `!` marks a press
 made with perfect timing: Rossi's `CS2!` adds his extra Vulnerability
 stack, and without `!` the press counts as not perfect. `WAIT 2.5s` is a
 pause and `DODGE` a perfect dodge. `BS2` and
 `CS1` are stages of a multi-press skill. Operator names can be short or in
 Russian, for example `Chen` or `Чэнь`. An empty team slot is written `-`.
+The header lines `ultimates: charged`, `sp: unlimited` and `refused: skip`
+are the rotation settings of the same names.
 
 ## What to trust
 

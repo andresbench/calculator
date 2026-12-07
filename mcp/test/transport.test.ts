@@ -79,9 +79,9 @@ describeWithData('transport', () => {
     running.push(server);
     const client = await connect(server.url);
     const { tools } = await client.listTools();
-    expect(tools.map((tool) => tool.name).sort()).toEqual(['damage', 'notation', 'operator', 'search', 'simulate']);
+    expect(tools.map((tool) => tool.name).sort()).toEqual(['damage', 'notation', 'operator', 'optimize', 'search', 'simulate']);
     const simulate = tools.find((tool) => tool.name === 'simulate')!;
-    expect(Object.keys(simulate.inputSchema.properties ?? {}).sort()).toEqual(['builds', 'dummy', 'enemy', 'rot', 'uid']);
+    expect(Object.keys(simulate.inputSchema.properties ?? {}).sort()).toEqual(['builds', 'dummy', 'enemy', 'rot', 'strict', 'uid']);
 
     const result = await client.callTool({ name: 'simulate', arguments: { rot: ENDMIN_CORE, uid: '987654321' } });
     expect(result.isError).toBeFalsy();

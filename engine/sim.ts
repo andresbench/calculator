@@ -6,7 +6,8 @@
  * damage and DPS the app's track shows, and the list of verdicts that depend
  * on unmeasured action durations. `--caveats` lists what the damage sum
  * leaves out; `--dummy Boss` plays the dummy with a typical boss's stagger
- * meter instead of none.
+ * meter instead of none; `--strict` leaves out written presses the game
+ * would refuse instead of playing them with their problem (`refused: skip`).
  *
  * The waits here are not a stub but derived time. The `.rot` notation
  * records the order of significant actions, not every button press, so
@@ -39,8 +40,9 @@ function main(): void {
   const caveats = args.includes('--caveats');
   const dummyIndex = args.indexOf('--dummy');
   const dummyClass = dummyIndex >= 0 ? (args[dummyIndex + 1] ?? null) : null;
+  const strict = args.includes('--strict');
   if (!file) {
-    console.error('Give a file: npm run sim -- rotations/breach-core.rot [--enemy "Name" | --dummy Boss] [--caveats]');
+    console.error('Give a file: npm run sim -- rotations/breach-core.rot [--enemy "Name" | --dummy Boss] [--caveats] [--strict]');
     process.exit(1);
   }
 
@@ -81,7 +83,7 @@ function main(): void {
   for (const warning of rotation.warnings) console.log(`  ! ${say(warning)}`);
 
   // The same walk the app's track and the MCP server take (`playRotation`).
-  const played = playRotation(bundle, rotation, { enemyKey: enemyName ?? null, dummyClass });
+  const played = playRotation(bundle, rotation, { enemyKey: enemyName ?? null, dummyClass, ...(strict ? { strict } : {}) });
   for (const part of played.variants) {
     const { result: base } = part.run;
     const damage = part.damage;
@@ -89,7 +91,9 @@ function main(): void {
     console.log(`\n-- variant: ${part.variant ?? 'none'} --`);
     console.log(
       `   ${part.steps.length} steps, ${base.real.toFixed(1)} s, ` +
-        `of which ${base.waited.toFixed(1)} s waiting (${share.toFixed(0)} %)`,
+        `of which ${base.waited.toFixed(1)} s waiting (${share.toFixed(0)} %)` +
+        (part.skipped.length > 0 ? `, ${part.skipped.length} optional skipped` : '') +
+        (base.notPlayed.length > 0 ? `, ${base.notPlayed.length} NOT PLAYED (problems)` : ''),
     );
     const shares = damage.byOperator
       .filter((row) => row.damage > 0)
@@ -100,6 +104,13 @@ function main(): void {
         `${bundle.roster ? 'builds from the roster' : 'no roster: starter builds — skills 9, a 4★ weapon, AIC Fieldwork'})`,
     );
     if (shares.length > 0) console.log(`   by operator: ${shares.join(', ')}`);
+    if (part.refused.steps > 0) {
+      console.log(
+        `   of which ${Math.round(part.refused.damage).toLocaleString('en-US')} ` +
+          `(${((100 * part.refused.damage) / Math.max(damage.total, 1)).toFixed(0)} %) directly from ` +
+          `${part.refused.steps} step(s) the game would refuse; --strict plays the rotation without them`,
+      );
+    }
     if (caveats) {
       console.log(`   not counted (${damage.notCounted.length}):`);
       for (const item of damage.notCounted) {
@@ -115,8 +126,9 @@ function main(): void {
       const line =
         `   ${row.at.toFixed(1).padStart(5)} s  ${actor.padEnd(16)} ${action.padEnd(5)}` +
         `  SP ${String(Math.floor(row.sp)).padStart(3)}`;
-      const tail =
-        row.problems.length > 0
+      const tail = row.skipped
+        ? `   skipped (optional): ${say(row.skipped)}`
+        : row.problems.length > 0
           ? `   ← ${row.problems.map(say).join('; ')}`
           : row.openedBy
             ? `   opened by: ${say(row.openedBy)}`

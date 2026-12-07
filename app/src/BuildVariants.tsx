@@ -18,6 +18,7 @@ import { useMemo, useState } from 'react';
 import {
   analyse,
   ATTRIBUTE_KEY,
+  forAiBuildText,
   rosterEntry,
   screenElementBonus,
   showcaseBuild,
@@ -27,6 +28,7 @@ import {
   type DummyState,
 } from '@engine/index.js';
 
+import { countEvent } from './analytics.js';
 import { currentT, useLang, useT } from './i18n/index.js';
 import { currentNames } from './i18n/names.js';
 import { useApp } from './store.js';
@@ -40,14 +42,31 @@ export function VariantBar({ bundle, operatorKey }: { bundle: Bundle; operatorKe
   const saveAs = useApp((state) => state.saveAs);
   const renameVariant = useApp((state) => state.renameVariant);
   const deleteVariant = useApp((state) => state.deleteVariant);
+  const buildFor = useApp((state) => state.buildFor);
   const [naming, setNaming] = useState<'new' | 'rename' | null>(null);
   const [name, setName] = useState('');
+  const [notice, setNotice] = useState<string | null>(null);
   const t = useT();
   const tv = t.variants;
 
   const variants = entry?.variants ?? [];
   const active = variants.find((item) => item.id === entry?.active) ?? null;
   const inRoster = Boolean(rosterEntry(bundle, operatorKey));
+
+  /**
+   * This operator's build for a chat with an assistant, as the editor shows
+   * it: the assistant cannot see this browser, and a showcase has only the
+   * operators on display.
+   */
+  const copyForAi = async (): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(forAiBuildText({ build: buildFor(operatorKey, bundle), bundle }));
+      setNotice(tv.forAiCopied);
+      countEvent('for-ai-copied');
+    } catch (error) {
+      setNotice(tv.forAiFailed(error instanceof Error ? error.message : String(error)));
+    }
+  };
 
   const submit = (): void => {
     if (naming === 'new') saveAs(operatorKey, name, bundle);
@@ -133,6 +152,10 @@ export function VariantBar({ bundle, operatorKey }: { bundle: Bundle; operatorKe
           )}
         </>
       )}
+      <button type="button" className="chip" onClick={() => void copyForAi()} title={tv.forAiTitle}>
+        {tv.forAi}
+      </button>
+      {notice && <span className="hint">{notice}</span>}
     </div>
   );
 }

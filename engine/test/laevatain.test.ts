@@ -19,6 +19,7 @@ import {
   buildAliases,
   emptyBuild,
   FALLBACK_SP,
+  formatMessage,
   FALLBACK_TIMINGS,
   parseRot,
   simModifiersFor,
@@ -28,6 +29,7 @@ import {
   trackDamage,
   type Build,
   type Bundle,
+  type Message,
 } from '../src/index.js';
 import { describeWithBundle, teamOf } from './support/bundle.js';
 
@@ -298,6 +300,76 @@ describeWithBundle('Laevatain: the enhanced basic attack of her ultimate', (bund
       expect(count(strike)).toBe(Math.min(entry.max, heat));
       // Absorbing is not consuming: nothing on the track says the infliction was consumed.
       expect(strike.status.some((event) => event.term === 'Heat Infliction')).toBe(false);
+    });
+
+    describe("«consumed or absorbed»: Camille's and Si's combos open on her absorbing", () => {
+      const absorbing = 'Wulfgard: BS\nWulfgard: FS\nCamille: CS\nSi: CS';
+
+      it('the export marks both triggers, and only these name absorption', () => {
+        const named = Object.entries(bundle.synergy.comboTriggers).filter(([, trigger]) => trigger.absorbed);
+        expect(named.map(([key]) => key).sort()).toEqual(['Camille', 'Si']);
+        for (const [, trigger] of named) {
+          expect(trigger.text).toContain('consumed or absorbed');
+          expect(trigger.consumed).toBe(true);
+        }
+      });
+
+      it('both open, opened by the absorption, and Si counts the absorbed stacks', () => {
+        const { sim } = squad('Laevatain, Wulfgard, Camille, Si', absorbing);
+        const heat = sim.frames[0]!.target.inflictions.Heat!;
+        expect(sim.frames[1]!.verdicts.get('2:absorbs:Laevatain')).toMatchObject({ absorbed: heat });
+        for (const frame of sim.frames.slice(2)) {
+          const index = frame.step.index;
+          expect(frame.problems).toEqual([]);
+          const opened = frame.verdicts.get(`${index}:trigger`) as Message;
+          expect(opened).toEqual({ code: 'triggerOpenedBy', by: [{ term: 'Heat Infliction', step: 2, absorbedBy: 'Laevatain' }] });
+          expect(formatMessage(opened)).toBe('Heat Infliction absorbed by Laevatain (step 2)');
+        }
+        // Si's combo: «based on the highest stacks of Arts Infliction consumed or absorbed».
+        expect(sim.frames[3]!.stacksForHit).toBe(heat);
+        // One absorption opens both: they fire in team order.
+        expect(sim.frames[3]!.verdicts.get('4:priority')).toEqual({ code: 'priorityInOrder', after: 3 });
+      });
+
+      it('the combo lights up on the Final Strike hit, not on its press', () => {
+        const { sim } = squad('Laevatain, Wulfgard, Camille', 'Wulfgard: BS\nWulfgard: FS\nCamille: CS');
+        const hit = sim.frames[1]!;
+        expect(hit.verdicts.get('2:absorbs:Laevatain')).toBeDefined();
+        const combo = sim.frames[2]!;
+        expect(combo.problems).toEqual([]);
+        expect(combo.verdicts.get('3:waitsForStrike')).toMatchObject({ code: 'waitsForStrike', operator: 'Wulfgard' });
+        expect(combo.world).toBeGreaterThan(hit.world);
+      });
+
+      it('control: Heat Infliction standing, nothing consumed or absorbed — still not open', () => {
+        const { sim } = squad('Laevatain, Wulfgard, Camille', 'Wulfgard: BS\nCamille: CS');
+        expect(sim.frames[0]!.target.inflictions.Heat).toBeGreaterThan(0);
+        expect(sim.frames[1]!.problems).toEqual([{ code: 'triggerMissing', terms: [{ term: 'Heat Infliction' }], consumed: true }]);
+      });
+
+      it('control: the same Final Strike without Laevatain in the team absorbs nothing', () => {
+        const { sim } = squad('Wulfgard, Camille', 'Wulfgard: BS\nWulfgard: FS\nCamille: CS');
+        expect(sim.frames[1]!.target.inflictions.Heat).toBeGreaterThan(0);
+        expect(sim.frames[2]!.problems).toEqual([{ code: 'triggerMissing', terms: [{ term: 'Heat Infliction' }], consumed: true }]);
+      });
+
+      it('a trigger that names only consumption does not open on it: absorbing is not consuming', () => {
+        const { absorbed: _named, ...consumedOnly } = bundle.synergy.comboTriggers.Camille!;
+        const synergy = { ...bundle.synergy, comboTriggers: { ...bundle.synergy.comboTriggers, Camille: consumedOnly } };
+        const rotation = parseRot('team: Laevatain, Wulfgard, Camille\nWulfgard: BS\nWulfgard: FS\nCamille: CS', buildAliases(bundle));
+        const sim = simulate(rotation.steps, teamOf(bundle, rotation.team, rotation.steps), FALLBACK_TIMINGS, {
+          synergy,
+          sp: { ...FALLBACK_SP, ...bundle.sp, passiveRegen: 1000 },
+          ultimatesCharged: true,
+        });
+        expect(sim.frames[1]!.verdicts.get('2:absorbs:Laevatain')).toBeDefined();
+        expect(sim.frames[2]!.problems).toEqual([{ code: 'triggerMissing', terms: [{ term: 'Heat Infliction' }], consumed: true }]);
+      });
+
+      it('an absorption opens a combo once: a second press after it is not open', () => {
+        const { sim } = squad('Laevatain, Wulfgard, Camille', 'Wulfgard: BS\nWulfgard: FS\nCamille: CS\nWAIT 25s\nCamille: CS');
+        expect(sim.frames.at(-1)!.problems).toContainEqual({ code: 'triggerMissing', terms: [{ term: 'Heat Infliction' }], consumed: true });
+      });
     });
   });
 

@@ -77,6 +77,7 @@ Ordered by how many of the calculator's numbers depend on the answer.
 | 76 | Eminent Repute: Brutality on the Crush that consumed the stacks | the Endministrator's signature | two battle skills in a row, each hit against itself |
 | 77 | Estella's P5: whose Solidification pays 5 energy | Estella's ultimate energy, rotations with Alesh and Yvonne | Estella's gauge, Alesh's battle skill after hers; her battle skill on Nature |
 | 90 | Perlica's Electrification and her Arts Intensity | Perlica: the Electrification debuff, kit choice | an ally's hit before and after her combo, geared and bare |
+| 91 | Combos that went through in game, which the engine calls unpressable | strict mode; the combo cooldown and trigger model | #47's sequence with a key log, the combo button's light |
 
 Leftovers of closed items — at the end of this part.
 
@@ -500,8 +501,10 @@ The engine gives a stack per hit of her battle skill (one per cast), per
 combo and — by the client, outside the wiki text — per her normal Final
 Strike. After a Final Strike or the controlled operator's finisher, the
 talent takes all Heat Infliction off the target, stack for stack, while
-she has fewer than 4. By the glossary this is absorption, not consumption,
-so "when … is consumed" triggers do not fire on it. A battle skill at 4
+she has fewer than 4. By the glossary this is absorption, not consumption:
+"when … is consumed" triggers do not fire on it, while "consumed or
+absorbed" ones — Camille's and Si's combos — do, on the Final Strike's hit,
+and Si's combo counts the absorbed stacks (from the text, not measured). A battle skill at 4
 stacks spends them all: an extra hit, 100 energy and a forced Combustion;
 afterwards she has 0. Without 4 stacks none of this happens. Stacks do not
 expire.
@@ -510,6 +513,10 @@ expire.
 many stacks after a battle skill at 4 — 0 or 1? With 3 Heat Infliction on
 the target and 2 stacks on her: how many will she have and how many stay
 on the target? Does the ultimate's enhanced Final Strike give a stack?
+With Laevatain below 4 stacks and Heat Infliction on the target, does
+another operator's Final Strike light up Camille's and Si's combos, and
+does Si's combo hit harder after 3 absorbed stacks than after 1? A control
+without Laevatain in the team must light up neither.
 
 ## 56. Laevatain's battle skill inside her ultimate — `open`
 
@@ -626,6 +633,37 @@ non-crit. Run A — Perlica geared (AI from the stats screen); run B — bare
 A ≈ 1.258 (AI 133.5; with `Wild Wanderer` AI ≈ 155.5 and A ≈ 1.269), B ≈ 1.160.
 If AI does not matter — A ≈ 1.160; if P4 does not
 apply (how the engine counts now) — A ≈ 1.194, B ≈ 1.120.
+
+## 91. Combos that went through in game, which the engine calls unpressable — `open`
+
+Strict mode (`refused: skip`) plays a rotation without the presses the
+engine considers impossible (`UNPRESSABLE`). Two golden tests built on real
+runs break in it. #47 (`golden/steel-oath`): Pogranichnik's ultimate, then
+Chen — battle skill, combo, battle skill, battle skill, combo, combo; all
+three combos went through in game. The engine (with the ultimate charged)
+refuses the second and third combo: `comboTriggerOnCooldown`, the trigger
+came 9.6 s before the cooldown ended (#72). The fixture presses as early as
+allowed: the second combo at 6.6 s, the cooldown ends near 16 s. #41
+(`golden/lifeng-link`): the fixture is a lone `Lifeng: CS`, with nothing
+that opens it. In the default mode both tests pass and the measured numbers
+reproduce.
+
+**Hypotheses.** (a) The fixture lacks the real waits: in game the player
+waited for the combo to light up, and its trigger was a later Lift. (b) A
+trigger that comes during the cooldown is not lost: the button lights up
+when the cooldown ends if the status is still on the target. (c) Chen's
+combo cooldown in the model is longer than in game.
+
+**How to settle it.** Rhodagn, fresh fight, a recording with a key log.
+Pogranichnik's ultimate, then Chen's sequence from #47, pressed as in that
+run. Record each press, the moment Chen's combo button lights up, and the
+cooldown it shows before each combo. Separately: Chen's battle skill (Lift)
+during her combo's cooldown, then nothing until the cooldown ends — does the
+button light up on its own (b)?
+
+**Prediction** (the engine now): at least a cooldown (~16 s) passed between
+the first and second combo in game, i.e. (a); under (b) the button lights up
+at the end of the cooldown without a new Lift.
 
 ## Leftovers of closed items
 

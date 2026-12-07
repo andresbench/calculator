@@ -11,6 +11,15 @@ the result on the track.
 > **Alpha.** The connector is new. If it gives a wrong answer or breaks,
 > [open an issue](https://github.com/andresbench/calculator/issues).
 
+**In short:**
+
+* **Claude or ChatGPT:** [connect the server](#connect-it). The assistant
+  runs the engine itself.
+* **Gemini or another chat:** [install the skill](#install-the-skill), or
+  [paste the prompt](#without-a-connector-paste-this-prompt).
+* **No AI at all:** the [user guide](guide.md) shows how to do it on the
+  site.
+
 ## What you get
 
 * **A rotation from your words.** "Lifeng battle skill, Endmin basic chain
@@ -25,18 +34,31 @@ the result on the track.
 * **Numbers.** Duration, damage, DPS, each operator's share, the waits, and
   the **not counted** list.
 * **A link** that opens the rotation on the track as a draft.
-* **Your builds.** Give it your Enka UID and it plays the operators on your
-  showcase with their real builds. Without one it uses starter builds, and
-  says so.
+* **Best gear.** Ask it to find the best weapon and gear for an operator
+  in your rotation. It searches every item in the game, not your
+  inventory, so tell it what you do not have.
+* **Your builds.** Three ways, best first. **Copy for AI** on the site:
+  press it next to "copy link" on the track (or "copy build for AI" in the
+  build editor) and paste the block into the chat. It carries the builds you
+  set on the site, exactly (weapon skill levels, gear tiers), so the
+  assistant's numbers match the track's. Or give your Enka UID: it plays the
+  operators on your showcase, but only those on display, and none of what you
+  edited on the site. Or describe a build in words ("Endministrator P2,
+  skills at 10, Grand Vision, three pieces of a set"). Without any of them
+  the assistant uses starter builds, and says so.
 
-There are two ways to do this:
+There are three ways to do this:
 
 * **With a connector.** The assistant calls the engine itself, so the
   numbers are the engine's. It takes a few minutes to set up. This is the
   one to use.
-* **Without one.** You paste a short prompt (below) into any chat. The
-  assistant writes the rotation and the link, but it cannot run the engine:
-  you open the link and read the numbers on the site.
+* **With the skill.** For chats that take no connector, such as the Gemini
+  app. You upload a small file once. It gives the assistant every
+  operator's kit and combo triggers, so its rotations make sense, but it
+  cannot run the engine: you open the link and read the numbers on the site.
+* **With a prompt.** You paste a short prompt (below) into any chat. The
+  assistant writes the rotation and the link, but it knows neither the
+  engine nor the kits: check its rotation on the site.
 
 ## Connect it
 
@@ -101,8 +123,9 @@ Older versions of ChatGPT asked you to turn on **Developer mode** first
 ### Other chats: Gemini, DeepSeek and the rest
 
 Most chat services outside Claude and ChatGPT either have no place for a
-connector or put it behind a country or a plan. For them the prompt in the
-next section is the way in: it works in any chat. What we found, service by
+connector or put it behind a country or a plan. For them the way in is the
+[skill](#install-the-skill) where the chat takes one, and the
+[prompt](#without-a-connector-paste-this-prompt) everywhere else. What we found, service by
 service:
 
 * **Gemini app (gemini.google.com).** It has custom apps, which take a
@@ -115,8 +138,10 @@ service:
   browser, go to **Settings → Connected Apps**, choose **Add a custom app**
   under **Custom apps**, paste the URL above and click **Next**. You can add
   it only on the website; afterwards it also works in the mobile app. If it
-  is not you, which is most players, paste the prompt below into the
-  ordinary Gemini chat.
+  is not you, which is most players, [install the
+  skill](#install-the-skill) in the ordinary Gemini app. That is better than
+  the bare prompt: Gemini then knows each operator's kit and combo triggers.
+  The prompt below still works if you cannot upload a skill.
 * **Gemini in a terminal.** For people at home in a command line; if that is
   not you, skip it. In 2026 Google split its terminal tools: free personal
   accounts moved from Gemini CLI to Antigravity CLI (`agy`), and Gemini CLI
@@ -200,18 +225,76 @@ You can run the server yourself from the repository, with Node 22:
 `node /path/to/mcp/dist/server.mjs`. Steps for Claude Code, Claude Desktop
 and Cursor are in [mcp/README.md](../mcp/README.md).
 
-### Agents that read skills
+## Install the skill
 
-If your agent reads Agent Skills (Claude Code and others), copy
-[skills/andresbench](../skills/andresbench/SKILL.md) into its skills
-folder. It teaches the agent the notation, the loop and the link, and
-tells it to use the connector when there is one.
+The skill is a small folder: instructions (`SKILL.md`) and reference files
+with every operator's kit, combo trigger, SP and energy, written from the
+same data as the site. With it, even a chat that cannot run the engine
+writes rotations that are valid and make sense. It tells an assistant that
+has the connector to use the connector instead.
+
+Download it, in one of two packings:
+
+* [andresbench-skill.zip](https://andresbench.moe/agents/andresbench-skill.zip):
+  `SKILL.md` at the top of the archive. For the Gemini app and most other
+  apps.
+* [andresbench-skill-claude.zip](https://andresbench.moe/agents/andresbench-skill-claude.zip):
+  the same files in an `andresbench` folder. For Claude and Claude Code.
+
+The site rebuilds both with every data update, so download again after a
+game patch. These steps were checked against the vendors' help pages in
+December 2026.
+
+### Gemini app
+
+You upload a skill on a computer, on gemini.google.com or in the Gemini app
+on Mac; after that it works in the mobile app too. Google's
+[help page](https://support.google.com/gemini/answer/17094296) asks for a
+signed-in account and an age of 18 or over.
+
+1. On gemini.google.com (or in the Mac app), click **Customize** in the
+   sidebar (if you do not see it, click **More** first).
+2. At the top, click **Skills**, then **Create** and **Upload**.
+3. Choose `andresbench-skill.zip` and click **Open**.
+4. Review the skill and click **Create**.
+5. In a chat, type `/` and pick the skill, or just ask for a rotation:
+   Gemini uses an active skill when it fits.
+
+To update it after a patch, open **Customize → Skills**, click the skill,
+then **More → Replace skill**, and upload the new archive.
+
+### Claude apps
+
+Skills are on every plan, Free included, and need code execution: on a
+personal plan, turn on **Settings → Capabilities → Code execution and file
+creation** (in newer versions **Create and edit files**). On Enterprise an
+owner has to allow skills first.
+
+1. Open **Customize → Skills**.
+2. Click **+**, then **+ Create skill**, then **Upload a skill**.
+3. Choose `andresbench-skill-claude.zip`. Claude wants the skill in its own
+   folder inside the archive; the other packing is not recognized.
+4. The skill appears in your list: switch it on.
+
+If you can, connect the server as well ([Claude](#claude-claudeai-and-claude-desktop)
+above): with both, Claude runs the engine and the skill only adds the
+kits.
+
+### Claude Code and other agents
+
+Unzip `andresbench-skill-claude.zip` into `~/.claude/skills/`, so the file
+ends up at `~/.claude/skills/andresbench/SKILL.md`. Other agents that read
+Agent Skills take the same folder in their own skills folder. If you have
+cloned the repository, the folder is
+[skills/andresbench](../skills/andresbench/SKILL.md).
 
 ## Without a connector: paste this prompt
 
-It works in any chat, Gemini and DeepSeek included. Paste it as the first
-message of a chat, then describe your rotation. The assistant will write the
-`.rot` text and a link. It cannot check the rotation or count damage, so
+It works in any chat, Gemini and DeepSeek included. Where your chat takes
+a skill, [the skill](#install-the-skill) is the better choice: the prompt
+does not tell the assistant what each operator's skills do. Paste the
+prompt as the first message of a chat, then describe your rotation. The
+assistant will write the `.rot` text and a link. It cannot check the rotation or count damage, so
 open the link and look at **Health of the model** and the numbers on the
 site.
 

@@ -30,6 +30,7 @@ import {
   type Rotation,
   type RotStep,
   type SimModifiers,
+  type SkippedStep,
   type StatusEvent,
   type Target,
   type TeamMember,
@@ -43,6 +44,10 @@ export interface TrackLane {
   icon: string | null;
   element: string;
   frames: Frame[];
+  /** The lane's optional steps that were skipped: drawn faded, they take no time. */
+  skipped: SkippedStep[];
+  /** The lane's written steps the game refuses: drawn like skipped ones, with the problem marker. */
+  notPlayed: SkippedStep[];
   /** Energy the ultimate costs, potentials included: the lane's charge bar fills to it. */
   ultCost: number;
   /** Energy at the start: the cost when the fight starts charged, else 0. */
@@ -119,6 +124,8 @@ export interface TrackView {
   length: number;
   waited: number;
   problems: Array<{ step: number; message: Message }>;
+  /** Optional steps the game would not let be pressed: not played, and not problems. */
+  skipped: SkippedStep[];
   /** Verdicts that flip when action durations are scaled: these need measuring. */
   fragile: string[];
   /** Skill levels each operator was played at: the step's explanation quotes the same ones. */
@@ -138,6 +145,8 @@ export interface TrackSetup {
   ultimatesCharged?: boolean;
   /** The rotation's `sp: unlimited` line. */
   unlimitedSp?: boolean;
+  /** Strict mode, the rotation's `refused: skip` line. */
+  strict?: boolean;
   /** The rotation's `controlled:` line. */
   controlled?: string | null;
   /** With no enemy picked: the dummy takes this class's typical stagger meter (`dummyTarget`). */
@@ -302,8 +311,9 @@ function stacksFrom(frames: Frame[]): StackSeries[] {
  * inside the window keeps it lit (#69). If the rotation casts it before it
  * closes, it is not a ghost.
  */
-function ghostsFrom(bundle: Bundle, frames: Frame[]): ComboGhost[] {
+function ghostsFrom(bundle: Bundle, frames: Frame[], steps: RotStep[]): ComboGhost[] {
   const ghosts: ComboGhost[] = [];
+  const stepOf = stepPosition(frames, steps);
   const pending = new Map<string, ComboGhost>();
   let open = new Set<string>();
   /** The latest trigger of each lit combo. */
@@ -331,7 +341,7 @@ function ghostsFrom(bundle: Bundle, frames: Frame[]): ComboGhost[] {
       // A background battle skill's hit landing inside this step opened it (#63).
       const byPosition = combo.by != null ? frames.findIndex((item) => item.step.index === combo.by) : -1;
       const opener = byPosition >= 0 ? frames[byPosition]! : frame;
-      const openerPosition = byPosition >= 0 ? byPosition : position;
+      const openerPosition = stepOf(byPosition >= 0 ? byPosition : position);
       pending.set(combo.key, {
         kind: 'CS',
         key: combo.key,
@@ -341,7 +351,7 @@ function ghostsFrom(bundle: Bundle, frames: Frame[]): ComboGhost[] {
         // Inserted where it is drawn: after the last step that starts before
         // it is ready. Right after the opening step it would sit earlier on
         // the track and wait out the cooldown there.
-        after: Math.max(position + 1, frames.filter((item) => item.world < combo.at - 1e-6).length),
+        after: Math.max(stepOf(position) + 1, stepOf(frames.filter((item) => item.world < combo.at - 1e-6).length - 1) + 1),
         openedBy: {
           actor: opener.step.actor ?? opener.step.actorRaw,
           action: `${opener.step.kind}${opener.step.sequence ?? ''}`,
@@ -367,8 +377,9 @@ function ghostsFrom(bundle: Bundle, frames: Frame[]): ComboGhost[] {
  * the Final Strike, so `BA` alone gives no Final Strike SP and opens no
  * Final Strike combo — the ghost says where one would go.
  */
-function strikeGhostsFrom(bundle: Bundle, frames: Frame[]): ComboGhost[] {
+function strikeGhostsFrom(bundle: Bundle, frames: Frame[], steps: RotStep[]): ComboGhost[] {
   const ghosts: ComboGhost[] = [];
+  const stepOf = stepPosition(frames, steps);
   frames.forEach((frame, position) => {
     const { step } = frame;
     if (step.kind !== 'BA' || step.sequence != null || !step.actor) return;
@@ -381,11 +392,21 @@ function strikeGhostsFrom(bundle: Bundle, frames: Frame[]): ComboGhost[] {
       key: step.actor,
       at: frame.world + frame.duration,
       seconds: basic?.finalStrikeSeconds ?? null,
-      after: position + 1,
-      openedBy: { actor: step.actor, action: 'BA', step: position + 1 },
+      after: stepOf(position) + 1,
+      openedBy: { actor: step.actor, action: 'BA', step: stepOf(position) + 1 },
     });
   });
   return ghosts;
+}
+
+/**
+ * A frame's position in the variant's step list (0-based; -1 for none): a
+ * skipped optional step has no frame, so the two lists part after it, and
+ * the editor inserts by the steps.
+ */
+function stepPosition(frames: Frame[], steps: RotStep[]): (position: number) => number {
+  const byIndex = new Map(steps.map((step, index) => [step.index, index]));
+  return (position) => (position < 0 ? -1 : (byIndex.get(frames[position]!.step.index) ?? position));
 }
 
 /**
@@ -412,6 +433,7 @@ export function viewFromSteps(
     modifiers: simModifiersFor(bundle, team, potentialFor(bundle, setup), setup.buildOf),
     ultimatesCharged: setup.ultimatesCharged ?? false,
     unlimitedSp: setup.unlimitedSp ?? false,
+    strict: setup.strict ?? false,
     controlled: setup.controlled ?? null,
   });
 }
@@ -424,11 +446,12 @@ interface SimContext {
   modifiers: Record<string, SimModifiers>;
   ultimatesCharged: boolean;
   unlimitedSp: boolean;
+  strict: boolean;
   controlled: string | null;
 }
 
 function viewFor(bundle: Bundle, part: { variant: string | null; steps: RotStep[] }, context: SimContext): TrackView {
-  const { team, target, priority, reactionBonus, modifiers, ultimatesCharged, unlimitedSp, controlled } = context;
+  const { team, target, priority, reactionBonus, modifiers, ultimatesCharged, unlimitedSp, strict, controlled } = context;
   // Fragility: the same track at shorter and longer action durations. A
   // verdict that survives every pass is true whatever the real timings turn
   // out to be; one that flips is waiting on a measurement.
@@ -439,6 +462,7 @@ function viewFor(bundle: Bundle, part: { variant: string | null; steps: RotStep[
     modifiers,
     ultimatesCharged,
     unlimitedSp,
+    strict,
     controlled,
   });
 
@@ -452,6 +476,8 @@ function viewFor(bundle: Bundle, part: { variant: string | null; steps: RotStep[
         icon: member.operator.icon,
         element: member.operator.element,
         frames: result.frames.filter((frame) => frame.step.actor === member.key),
+        skipped: result.skipped.filter((item) => item.step.actor === member.key),
+        notPlayed: result.notPlayed.filter((item) => item.step.actor === member.key),
         ultCost,
         startEnergy: ultimatesCharged ? ultCost : 0,
       };
@@ -463,7 +489,7 @@ function viewFor(bundle: Bundle, part: { variant: string | null; steps: RotStep[
     target,
     controlledAtStart: result.controlled,
     control: controlFrom(result.controlled, result.frames, result.real),
-    ghosts: [...ghostsFrom(bundle, result.frames), ...strikeGhostsFrom(bundle, result.frames)],
+    ghosts: [...ghostsFrom(bundle, result.frames, part.steps), ...strikeGhostsFrom(bundle, result.frames, part.steps)],
     frames: result.frames,
     lanes,
     spans: ribbonFrom(result.frames),
@@ -472,9 +498,12 @@ function viewFor(bundle: Bundle, part: { variant: string | null; steps: RotStep[
     spRegen: result.regen,
     length: result.real,
     waited: result.waited,
-    problems: result.frames.flatMap((frame) =>
-      frame.problems.map((message) => ({ step: frame.step.index, message })),
-    ),
+    // A step the game refuses has no frame: its problem is `notPlayed`.
+    problems: [
+      ...result.frames.flatMap((frame) => frame.problems.map((message) => ({ step: frame.step.index, message }))),
+      ...result.notPlayed.map((item) => ({ step: item.step.index, message: item.reason })),
+    ].sort((a, b) => a.step - b.step),
+    skipped: result.skipped,
     fragile,
     skills: Object.fromEntries([...team].map(([key, member]) => [key, member.skills])),
   };
@@ -494,6 +523,7 @@ export function buildTrack(
     priority: rotation.priority,
     ultimatesCharged: rotation.ultimatesCharged ?? false,
     unlimitedSp: rotation.unlimitedSp ?? false,
+    strict: rotation.strict ?? false,
     controlled: rotation.controlled ?? null,
     ...(builds ? { builds } : {}),
     ...(buildOf ? { buildOf } : {}),
@@ -509,6 +539,7 @@ export function buildTrack(
       modifiers: simModifiersFor(bundle, team, potentialFor(bundle, setup), setup.buildOf),
       ultimatesCharged: setup.ultimatesCharged ?? false,
       unlimitedSp: setup.unlimitedSp ?? false,
+      strict: setup.strict ?? false,
       controlled: setup.controlled ?? null,
     });
   });

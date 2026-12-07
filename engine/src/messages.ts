@@ -33,6 +33,17 @@ export type Message =
   /** `!` on a press that has no perfect-timing effect: nothing reads it. */
   | { code: 'perfectUnused' }
   | { code: 'finisherNotStaggered'; stagger: number; meter: number }
+  // --- an optional step (`~`) the game would not let be pressed: skipped, not a problem ---
+  /** The step, and why: an `UNPRESSABLE` problem or one of the three below. */
+  | { code: 'stepSkippedOptional'; step: number; reason: Message }
+  /** A battle skill short of SP: an optional one does not wait for it. */
+  | { code: 'spShort'; needs: number; has: number }
+  /** A combo still on cooldown for `seconds`: an optional one does not wait for it. */
+  | { code: 'comboNotReady'; seconds: number }
+  /** A later stage of a cast (`CS1~ > CS2`, `ULT1 > ULT2`) whose first stage was not played. */
+  | { code: 'skippedWithCast'; step: number }
+  /** A written step the game would not let be pressed (`UNPRESSABLE`): not played, and a problem. */
+  | { code: 'notPlayed'; reasons: Message[] }
   // --- verdicts: what the engine concluded about the step ---
   | { code: 'secondPhase'; to: string }
   | { code: 'inflictionExpired'; element: ArtsElement }
@@ -51,7 +62,8 @@ export type Message =
   | { code: 'comboWentDark'; seconds: number; ready: number }
   | { code: 'triggerNotOpen' }
   | { code: 'triggerUnread'; own?: string }
-  | { code: 'triggerOpenedBy'; by: Array<{ term: string; step: number }> }
+  /** `absorbedBy` — the operator whose absorption of the term opened a «consumed or absorbed» trigger. */
+  | { code: 'triggerOpenedBy'; by: Array<{ term: string; step: number; absorbedBy?: string }> }
   | { code: 'priorityOutOfOrder' }
   | { code: 'priorityInOrder'; after: number }
   | { code: 'finalStrikeSp'; sp: number }
@@ -239,6 +251,12 @@ export const EN_MESSAGES: Catalog = {
   perfectUnused: () => '«!» marks a perfectly timed press, and this one has nothing that depends on timing',
   finisherNotStaggered: (m) => `a finisher needs a staggered target: ${m.stagger.toFixed(0)} of ${m.meter}`,
 
+  stepSkippedOptional: (m, c) => `step ${m.step} (optional) skipped: ${formatMessage(m.reason, c)}`,
+  spShort: (m) => `not enough SP: needs ${m.needs}, has ${Math.floor(m.has)}`,
+  comboNotReady: (m) => `combo on cooldown for ${m.seconds.toFixed(1)} s more`,
+  skippedWithCast: (m) => `continues the cast of step ${m.step}, which was not played`,
+  notPlayed: (m, c) => `not played: ${m.reasons.map((reason) => formatMessage(reason, c)).join('; ')}`,
+
   secondPhase: (m) => `${m.to}: second phase, no energy cost`,
   inflictionExpired: (m) => `${m.element} Infliction expired`,
   spEnough: () => 'enough',
@@ -257,7 +275,14 @@ export const EN_MESSAGES: Catalog = {
   triggerNotOpen: () => 'not open',
   triggerUnread: (m) =>
     m.own ? `trigger not checked: the engine does not count ${m.own}s` : 'trigger not checked: the track does not see this event',
-  triggerOpenedBy: (m) => m.by.map((hit) => `${hit.term} (step ${hit.step})`).join(', '),
+  triggerOpenedBy: (m, ctx) =>
+    m.by
+      .map((hit) =>
+        hit.absorbedBy
+          ? `${hit.term} absorbed by ${ctx.name(hit.absorbedBy)} (step ${hit.step})`
+          : `${hit.term} (step ${hit.step})`,
+      )
+      .join(', '),
   priorityOutOfOrder: () => 'out of order',
   priorityInOrder: (m) => `in order after step ${m.after}`,
   finalStrikeSp: (m) => `+${m.sp} SP`,
