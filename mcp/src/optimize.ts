@@ -30,10 +30,11 @@ export const GEAR_SLOTS = ['gloves', 'armor', 'kit1', 'kit2'] as const;
  * The search's budget in one call. On the development machine endmin-core
  * ends by itself at ~400 evaluations in ~2 s; a 300-step rotation hits the
  * time cap, and with the replays (up to 1.4× the cap) took 6-7 s there. The
- * cap is measured where it runs, so a CPU twice as slow stays near 8 s,
- * inside the server's 15 s limit.
+ * cap is measured where it runs. On the VPS (one EPYC vCPU) endmin-core got
+ * 199 evaluations in 5 s, short of the full search, so the cap is 8 s: with
+ * replays up to 1.4× it stays near 11 s, inside the server's 15 s limit.
  */
-export const OPTIMIZE_BUDGET = { evaluations: 600, ms: 5000 };
+export const OPTIMIZE_BUDGET = { evaluations: 600, ms: 8000 };
 
 export interface OptimizeArgs {
   operator: string;
