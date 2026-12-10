@@ -19,7 +19,7 @@ import {
   proxyDamage,
   starterBuild,
   trackDamage,
-  weaponColumnsAt,
+  perfectEssenceColumns,
   type Build,
   type Bundle,
   type OptimizeOptions,
@@ -99,7 +99,8 @@ describeWithBundle('optimizeBuild', (bundle) => {
     let best = -Infinity;
     const kits = of('Kit');
     for (const weapon of weapons) {
-      const columns = weapon === base.weaponKey ? base.weaponColumns : weaponColumnsAt(bundle.weapons[weapon]!, 9);
+      // A weapon the base does not wield: a single copy with a perfect essence, as the optimizer takes it.
+      const columns = weapon === base.weaponKey ? base.weaponColumns : perfectEssenceColumns(bundle.weapons[weapon]!, 0);
       for (const gloves of of('Gloves')) {
         for (const armor of of('Armor')) {
           for (const [i, first] of kits.entries()) {
@@ -129,6 +130,23 @@ describeWithBundle('optimizeBuild', (bundle) => {
     let clock = 0;
     const timed = optimizeBuild(bundle, options({ budget: { evaluations: 1000, ms: 10, now: () => (clock += 5) } }));
     expect(timed.stoppedAtBudget).toBe('time');
+  });
+
+  it('never suggests an empty slot, however early the budget stops it, and says where it stopped (issue #1)', () => {
+    // A rotation short enough that piece values are taken on all its frames: there the
+    // single-piece probes once landed among the candidates ("gloves → nothing").
+    const short = parseRot(ROT.split('\n').slice(0, ROT.split('\n').findIndex((line) => /^cycle 2/i.test(line))).join('\n'), buildAliases(bundle));
+    const stages = new Set<string | null>();
+    for (const evaluations of [3, 12, 20, 30, 45, 60, 90, 1000]) {
+      const result = optimizeBuild(bundle, options({ rotation: short, budget: { evaluations } }));
+      stages.add(result.stoppedIn);
+      expect(result.stoppedIn === null, `${evaluations}`).toBe(result.stoppedAtBudget === false);
+      for (const candidate of result.candidates) {
+        expect(candidate.build.gear.every((slot) => slot !== null), `${evaluations}: ${candidate.build.gear.map((slot) => slot?.key ?? '-').join(', ')}`).toBe(true);
+      }
+    }
+    // The budgets above stop it in each long step (the crossing is short, mostly cached), and the last one lets it finish.
+    for (const stage of ['weapons', 'pieces', 'layouts', 'descent', null]) expect(stages.has(stage), String(stage)).toBe(true);
   });
 
   it('without a rotation scores the labelled proxy', () => {

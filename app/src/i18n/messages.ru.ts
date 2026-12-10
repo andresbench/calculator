@@ -37,6 +37,10 @@ export const RU_MESSAGES: Catalog = {
     'нажимать уже нечего',
   comboTriggerOnCooldown: (m) =>
     `триггер пришёл за ${m.seconds.toFixed(1)} с до конца отката — пока кнопка серая, комбо не загорается`,
+  comboNoNewTrigger: (m) =>
+    `нового «${m.term}» с конца отката (${m.readyAt.toFixed(1)} с) не было — последний ` +
+    `(шаг ${m.step}, ${m.at.toFixed(1)} с) ` +
+    (m.step === m.usedBy ? 'пришёл с предыдущим нажатием самого комбо' : `уже использовало комбо в шаге ${m.usedBy}`),
   comboOutOfOrder: (m, c) =>
     `сработал одновременно с комбонавыком ${c.name(m.other)} (шаг ${m.otherStep}), но у ${c.name(m.operator)} ` +
     'приоритет выше, и игра нажмёт его первым — поменяйте шаги местами или приоритет',

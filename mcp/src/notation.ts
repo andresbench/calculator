@@ -81,7 +81,7 @@ row in speech ("battle, battle") usually means stages.
 Modifiers after an action: \`~\` optional step, \`?\` uncertain (check by hand), \`!\` pressed with perfect
 timing. An optional step is pressed only if the game allows it when the sequence gets there (ultimate
 charged, combo lit and off cooldown, SP enough); otherwise it is SKIPPED: not played, no time, no waiting,
-reported as "skipped (optional)" and not counted as a problem. Use it for "ultimates whenever they are ready". \`!\` matters only where timing changes the outcome (Rossi's \`CS2!\` adds a Vulnerable stack); without
+reported as "skipped (optional)" (a dash instead of its time, the moment it would have come in its note) and not counted as a problem. Use it for "ultimates whenever they are ready". \`!\` matters only where timing changes the outcome (Rossi's \`CS2!\` adds a Vulnerable stack); without
 \`!\` a press is NOT perfect. Put \`!\` only if the player says they hit the window; \`!\` where timing does
 not matter is reported as a notation error.
 
@@ -105,7 +105,10 @@ apply Vulnerable; any element's Infliction counts as Arts Infliction.
   dummy with a class's meter (\`dummy: "Boss"\`) gets staggered.
 * Every number is one of three kinds: FACT (game data: wiki, client, or measured in game), ASSUMPTION (a
   reading the data does not settle; named next to the number), NOT COUNTED (listed next to the total).
-  Always read the not-counted list before claiming one rotation beats another.
+  Always read the not-counted list before claiming one rotation beats another. A weapon skill, a set bonus or
+  an operator's talents with no effect layout written are left out of the numbers whole: simulate says so in a
+  NOTE line under the headline, and optimize marks such a weapon or set "Not modeled" (compared on stats only:
+  its place in the list is not a verdict on it). Pass that on to the user.
 * Builds matter. Operators without a given build or an Enka showcase use a STARTER BUILD (skills 9, a 4★
   weapon, AIC Fieldwork set): a stand-in, not a fact about the player's account. Say so to the user. A build
   copied from the site is labelled "given (copied from the site)"; fields it lists under "site_defaults" were
@@ -128,9 +131,10 @@ apply Vulnerable; any element's Infliction counts as Arts Infliction.
    pressed after its window closed). A step written with \`~\` that could not be pressed is listed as
    SKIPPED OPTIONAL instead: the user's intent, not a problem to fix. A written step the game would refuse
    (not charged, no trigger, window closed) is still played, with its PROBLEM, and the Damage line says how
-   much came directly from such steps; \`strict: true\` (or the file's \`refused: skip\`) plays the rotation
-   without them (NOT PLAYED, adding nothing). Do not silence a problem by rewriting the rotation into something the
-   user did not mean: a problem often means a step the user did not say out loud (a Final Strike, a battle
+   much came directly from such steps; the "Playable only" line under it gives the damage and DPS with
+   those presses not played, and that is the number to report as what the game allows. \`strict: true\` (or the
+   file's \`refused: skip\`) makes it the main result (NOT PLAYED, adding nothing). Do not silence a problem by
+   rewriting the rotation into something the user did not mean: a problem often means a step the user did not say out loud (a Final Strike, a battle
    skill that applies the needed status). Ask when the intent is unclear.
 4. Re-run until the problems are gone or explained. Then report: duration, damage and DPS with the builds'
    origin, waits, verdicts depending on unmeasured durations, and the not-counted caveats.

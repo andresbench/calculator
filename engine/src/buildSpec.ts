@@ -21,6 +21,7 @@
 
 import { SLOT_TYPES, weaponColumns, type Build } from './build.js';
 import type { Bundle, GearPiece, TalentNodes } from './bundle.js';
+import { isStatComponent, perfectEssenceColumns } from './showcase.js';
 
 /** Fields a build marks with provenance: the ones `site_defaults` can name. */
 export const SPEC_FIELDS = ['level', 'elite', 'potential', 'skills', 'weapon', 'gear'] as const;
@@ -37,8 +38,14 @@ export interface BuildSpec {
   skills?: number | { basic?: number | undefined; battle?: number | undefined; combo?: number | undefined; ultimate?: number | undefined } | undefined;
   /** A weapon name; `null` — no weapon. */
   weapon?: string | null | undefined;
-  /** Skill level of every weapon component at once. */
+  /** Skill level of every weapon component at once, the named skill included (1-9). */
   weapon_rank?: number | undefined;
+  /**
+   * Weapon potential (duplicates), 0-5, with a perfect essence assumed: stat
+   * components 9/9, the named skill 4 + potential. Without it, and without
+   * `weapon_rank`, a given weapon is taken at 0: a single copy.
+   */
+  weapon_potential?: number | undefined;
   weapon_level?: number | undefined;
   /** Skill level of each component, by name; `null` — not known, and the effect is not counted. */
   weapon_columns?: Record<string, number | null> | undefined;
@@ -77,9 +84,6 @@ export function gearTierCount(piece: GearPiece): number {
 }
 
 const SKILL_KEYS = ['basic', 'battle', 'combo', 'ultimate'] as const;
-
-/** Skill level of weapon components, and of a given weapon without `weapon_rank`. */
-const DEFAULT_WEAPON_RANK = 9;
 
 /** The weapon components a level can be set for: those with a value table. */
 function leveledComponents(weapon: Bundle['weapons'][string]): string[] {
@@ -259,17 +263,19 @@ export function applyBuildSpec(base: Build, spec: BuildSpec, bundle: Bundle, nam
     provenance.skills = 'manual';
   }
 
+  const levelField =
+    spec.weapon_rank !== undefined ? 'weapon_rank' : spec.weapon_potential !== undefined ? 'weapon_potential' : spec.weapon_columns !== undefined ? 'weapon_columns' : null;
   if (spec.weapon === null) {
-    if (spec.weapon_rank !== undefined || spec.weapon_columns !== undefined) {
-      throw new BuildSpecError(`${who}: weapon_rank and weapon_columns need a weapon, and "weapon" is null.`);
+    if (levelField) {
+      throw new BuildSpecError(`${who}: ${levelField} needs a weapon, and "weapon" is null.`);
     }
     build.weaponKey = null;
     delete build.weaponColumns;
     provenance.weapon = 'manual';
-  } else if (spec.weapon !== undefined || spec.weapon_rank !== undefined || spec.weapon_columns !== undefined) {
+  } else if (spec.weapon !== undefined || levelField) {
     const weaponKey = spec.weapon !== undefined ? names.weapon(spec.weapon) : build.weaponKey;
     if (!weaponKey) {
-      throw new BuildSpecError(`${who}: ${spec.weapon_rank !== undefined ? 'weapon_rank' : 'weapon_columns'} needs a weapon; give "weapon" too.`);
+      throw new BuildSpecError(`${who}: ${levelField} needs a weapon; give "weapon" too.`);
     }
     const weapon = bundle.weapons[weaponKey]!;
     if (weapon.type !== operator.weaponType) {
@@ -285,11 +291,29 @@ export function applyBuildSpec(base: Build, spec: BuildSpec, bundle: Bundle, nam
           .map((component) => [component.key, Math.min(rank, component.valuesByRank[0]!.length)]),
       );
     let columns: Record<string, number | null> | undefined;
+    // A weapon's named skill tops out at the essence's 3 plus its rank: 4/9 for a single
+    // copy, 9/9 only at potential 5. Assuming 9 everywhere was a fully duplicated weapon (issue #4).
+    const named = (levels: Record<string, number>): string =>
+      Object.entries(levels)
+        .filter(([key]) => !isStatComponent(key))
+        .map(([key, level]) => `${key} ${level}/9`)
+        .join(', ');
     if (spec.weapon_rank !== undefined) {
       columns = byRank(range('weapon_rank', spec.weapon_rank, 1, 9));
+    } else if (spec.weapon_potential !== undefined) {
+      const potential = range('weapon_potential', spec.weapon_potential, 0, 5);
+      const levels = perfectEssenceColumns(weapon, potential);
+      columns = levels;
+      if (spec.weapon_columns === undefined) {
+        assumed.push(`weapon potential ${potential} with a perfect essence: stat components at 9/9, the weapon skill ${named(levels)}`);
+      }
     } else if (changed && spec.weapon_columns === undefined) {
-      assumed.push(`weapon_rank not given: the weapon's component skill levels are assumed ${DEFAULT_WEAPON_RANK}/9`);
-      columns = byRank(DEFAULT_WEAPON_RANK);
+      const levels = perfectEssenceColumns(weapon, 0);
+      assumed.push(
+        `weapon_potential not given: a single copy (potential 0) with a perfect essence is assumed — stat components 9/9, ` +
+          `the weapon skill ${named(levels)}; duplicates raise it by 1 each, to 9/9 at potential 5`,
+      );
+      columns = levels;
     }
     if (spec.weapon_columns !== undefined) {
       columns = { ...(columns ?? {}) };

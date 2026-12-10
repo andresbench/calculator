@@ -353,13 +353,17 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
     given[key] = resolveBuild(data, names, key, spec, showcase);
   }
 
-  const played = playRotation(bundle, rotation, {
+  const playOptions = {
     enemyKey,
     dummyClass,
     builds: Object.fromEntries(Object.entries(given).map(([key, resolved]) => [key, resolved.build])),
-    ...(args.strict != null ? { strict: args.strict } : {}),
-  });
+  };
+  const played = playRotation(bundle, rotation, { ...playOptions, ...(args.strict != null ? { strict: args.strict } : {}) });
   const strict = args.strict ?? rotation.strict ?? false;
+  // Played as written, a refused press still counts: the headline then overstates what the game lets happen.
+  // Strict stays off by default (measurement 91), so the playable number is given beside it: the same rotation
+  // played once more, and only when something was refused.
+  const playable = !strict && played.variants.some((part) => part.refused.steps > 0) ? playRotation(bundle, rotation, { ...playOptions, strict: true }) : null;
 
   const members = new Map<string, number>();
   for (const part of played.variants) for (const member of part.team.values()) if (!members.has(member.key)) members.set(member.key, member.slot ?? members.size + 1);
@@ -410,7 +414,7 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
     out.push('');
   }
 
-  for (const part of played.variants) {
+  for (const [variantIndex, part] of played.variants.entries()) {
     const { result } = part.run;
     const { damage } = part;
     const problems = part.timeline.reduce((sum, row) => sum + row.problems.length, 0);
@@ -431,27 +435,41 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
     if (part.refused.steps > 0) {
       out.push(
         `of which ${fmt(part.refused.damage)} (${((100 * part.refused.damage) / Math.max(damage.total, 1)).toFixed(0)} %) directly from ` +
-          `${part.refused.steps} step(s) with problems the game would refuse; strict: true plays the rotation without them`,
+          `${part.refused.steps} step(s) with problems the game would refuse`,
       );
+      const strictPart = playable?.variants[variantIndex];
+      if (strictPart) {
+        const refused = strictPart.run.result.notPlayed.length;
+        out.push(
+          `Playable only (strict: ${refused === 1 ? '1 press the game would refuse is' : `${refused} presses the game would refuse are`} not played; ` +
+            `pass strict: true for this as the main result): Damage ${fmt(strictPart.damage.total)} · DPS ${fmt(strictPart.damage.dps)} over ${strictPart.run.result.real.toFixed(1)} s`,
+        );
+      }
     }
+    const modeled = notModeledNote(damage.notCounted.map((item) => item.message));
+    if (modeled) out.push(modeled);
     const shares = damage.byOperator.map(
       (row) => `${operatorName(bundle, row.key)} ${fmt(row.damage)} (${((100 * row.damage) / Math.max(damage.total, 1)).toFixed(0)} %)`,
     );
     if (shares.length > 0) out.push(`By operator: ${shares.join(', ')}`);
-    out.push('', '### Timeline (t = when the press comes; SP after the step)');
+    out.push('', '### Timeline (t = when the press comes; "—" = not played, the note says when it would have come; SP after the step)');
     for (const row of part.timeline) {
       const step = row.step;
       const action = `${step.kind}${step.sequence ?? ''}${step.kind === 'WAIT' ? ` ${step.seconds ?? 0}s` : ''}${step.optional ? '~' : ''}${step.uncertain ? '?' : ''}${step.perfect ? '!' : ''}`;
       const who = step.actor ? operatorName(bundle, step.actor) : `${step.actorRaw} (unknown)`;
+      // A row with no frame was not played: the engine keeps the moment its press would have come (the
+      // app's track draws the ghost there), and that can be later than the rows below it. In the time
+      // column it would read out of order, so the column shows a dash and the note names the moment.
+      const wouldBe = `it would come at ${row.at.toFixed(1)} s`;
       let tail = '';
-      if (row.skipped) tail = ` — skipped (optional): ${say(row.skipped)}`;
+      if (row.skipped) tail = ` — skipped (optional, ${wouldBe}): ${say(row.skipped)}`;
       else if (!row.frame) {
         const reasons = row.problems.flatMap((problem) => (problem.code === 'notPlayed' ? problem.reasons : [problem]));
-        tail = ` — NOT PLAYED — PROBLEM: ${reasons.map(say).join('; ')}`;
+        tail = ` — NOT PLAYED (${wouldBe}) — PROBLEM: ${reasons.map(say).join('; ')}`;
       } else if (row.problems.length > 0) tail = ` — PROBLEM: ${row.problems.map(say).join('; ')}`;
       else if (row.openedBy) tail = ` — opened by: ${say(row.openedBy)}`;
       if (row.applies) tail += ` — applies: ${say(row.applies)}`;
-      out.push(`${step.index}. ${row.at.toFixed(1)} s · ${who} · ${action} · SP ${Math.floor(row.sp)}${tail} (line ${step.line})`);
+      out.push(`${step.index}. ${row.frame ? `${row.at.toFixed(1)} s` : '—'} · ${who} · ${action} · SP ${Math.floor(row.sp)}${tail} (line ${step.line})`);
     }
     out.push('');
     if (result.waits.length > 0) {
@@ -491,6 +509,35 @@ export function simulateTool(context: Context, args: SimulateArgs, showcase: Sho
       'or edits, else starter builds), so its numbers match these only for the same builds.',
   );
   return out.join('\n') + '\n';
+}
+
+/**
+ * The headline's warning that part of the builds is left out of the numbers.
+ * Of everything in the "not counted" list, only an effect with NO layout
+ * written at all counts here: a weapon's named skill (`weaponNoLayout`), a
+ * set's bonus (`setNoLayout`), an operator's talents and potentials
+ * (`noLayout`, once per operator: the twin `trackNoLayout` is the same fact).
+ * The rest of the list is a different kind of caveat: an effect with a layout
+ * where one clause cannot happen on the dummy (`unmodeled`), a measurement
+ * rule (`track*`), a stale layout (`staleLayout`). Those have their reason
+ * in the list; these are silent in the numbers.
+ */
+export function notModeledNote(notCounted: Message[]): string | null {
+  const count = (code: Message['code']): number => notCounted.filter((message) => message.code === code).length;
+  const weapons = count('weaponNoLayout');
+  const sets = count('setNoLayout');
+  const operators = count('noLayout');
+  const total = weapons + sets + operators;
+  if (total === 0) return null;
+  const parts = [
+    weapons > 0 ? `${weapons} weapon skill${weapons === 1 ? '' : 's'}` : null,
+    sets > 0 ? `${sets} set bonus${sets === 1 ? '' : 'es'}` : null,
+    operators > 0 ? `talents and potentials of ${operators} operator${operators === 1 ? '' : 's'}` : null,
+  ].filter(Boolean);
+  return (
+    `NOTE: ${total} effect${total === 1 ? '' : 's'} in these builds ${total === 1 ? 'is' : 'are'} not modeled (${parts.join(', ')}) — ` +
+    'no effect layout is written for them, so the numbers leave them out; see "Not counted" below'
+  );
 }
 
 const VERDICT_WORDS: Record<string, string> = { trigger: 'combo trigger', sp: 'SP', ownStacks: 'own stacks' };

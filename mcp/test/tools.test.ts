@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
   buildAliases,
+  type Message,
   parseRot,
   reactionBonusFor,
   rosterPotential,
@@ -19,7 +20,8 @@ import { en } from '../../app/src/i18n/en.js';
 import { readShowcaseFor } from '../src/builds.js';
 import { Enka } from '../src/enka.js';
 import { execute } from '../src/runner.js';
-import { buildFor, contextFor, damageTool, operatorTool, searchTool, simulateTool } from '../src/tools.js';
+import type { Data } from '../src/data.js';
+import { buildFor, contextFor, damageTool, notModeledNote, operatorTool, searchTool, simulateTool } from '../src/tools.js';
 import { InputError } from '../src/names.js';
 
 import { describeWithData, ENDMIN_CORE, showcasePayload } from './support.js';
@@ -79,23 +81,142 @@ describeWithData('simulate', ({ data, names }) => {
     const rot = 'team: Chen Qianyu, Lifeng\nLifeng: BS\nChen Qianyu: ULT~\nChen Qianyu: CS\n';
     const text = simulateTool(context, { rot }, null);
     expect(text).toContain('PROBLEMS: 0 · SKIPPED OPTIONAL: 1');
-    expect(text).toMatch(/\n2\. [\d.]+ s · Chen Qianyu · ULT~ · SP \d+ — skipped \(optional\): ultimate not charged: needs \d+, has [\d.]+ \(line 3\)/);
+    expect(text).toMatch(/\n2\. — · Chen Qianyu · ULT~ · SP \d+ — skipped \(optional, it would come at [\d.]+ s\): ultimate not charged: needs \d+, has [\d.]+ \(line 3\)/);
     // Without `~` the same ultimate is played with its problem, and its own damage is named.
     const plain = simulateTool(context, { rot: rot.replace('ULT~', 'ULT') }, null);
     expect(plain).toMatch(/PROBLEMS: 1$/m);
     expect(plain).not.toContain('SKIPPED OPTIONAL');
     expect(plain).not.toContain('NOT PLAYED');
     expect(plain).toMatch(/\n2\. [\d.]+ s · Chen Qianyu · ULT · SP \d+ — PROBLEM: ultimate not charged: needs \d+, has [\d.]+/);
-    expect(plain).toMatch(/\nof which [\d,]+ \(\d+ %\) directly from 1 step\(s\) with problems the game would refuse; strict: true plays/);
+    expect(plain).toMatch(/\nof which [\d,]+ \(\d+ %\) directly from 1 step\(s\) with problems the game would refuse\n/);
     // `strict`: not played, still a problem; the same as the file's `refused: skip`.
     const strict = simulateTool(context, { rot: rot.replace('ULT~', 'ULT'), strict: true }, null);
     expect(strict).toContain('PROBLEMS: 1 (1 NOT PLAYED)');
     expect(strict).toContain('Settings: strict: presses the game would refuse are not played');
     expect(strict).not.toContain('directly from');
-    expect(strict).toMatch(/\n2\. [\d.]+ s · Chen Qianyu · ULT · SP \d+ — NOT PLAYED — PROBLEM: ultimate not charged: needs \d+, has [\d.]+ \(line 3\)/);
+    expect(strict).toMatch(/\n2\. — · Chen Qianyu · ULT · SP \d+ — NOT PLAYED \(it would come at [\d.]+ s\) — PROBLEM: ultimate not charged: needs \d+, has [\d.]+ \(line 3\)/);
     const inFile = simulateTool(context, { rot: `refused: skip\n${rot.replace('ULT~', 'ULT')}` }, null);
     expect(inFile).toContain('PROBLEMS: 1 (1 NOT PLAYED)');
     expect(simulateTool(context, { rot: `refused: skip\n${rot.replace('ULT~', 'ULT')}`, strict: false }, null)).not.toContain('NOT PLAYED');
+  });
+
+  it('gives the playable numbers (strict) under the headline when a written step is refused, and only then', () => {
+    const refused = 'team: Chen Qianyu, Lifeng\nLifeng: BS\nChen Qianyu: ULT\nChen Qianyu: CS\n';
+    const text = simulateTool(context, { rot: refused }, null);
+    const strict = simulateTool(context, { rot: refused, strict: true }, null);
+    const headline = /^Damage ([\d,]+) · DPS ([\d,]+) /m.exec(text)!;
+    const playable = /^Playable only \(strict: 1 press the game would refuse is not played; pass strict: true for this as the main result\): Damage ([\d,]+) · DPS ([\d,]+) over ([\d.]+) s$/m.exec(text);
+    expect(playable).not.toBeNull();
+    // The line carries exactly what the strict call reports as its own headline.
+    const strictHeadline = /^Damage ([\d,]+) · DPS ([\d,]+) /m.exec(strict)!;
+    expect(playable![1]).toBe(strictHeadline[1]);
+    expect(playable![2]).toBe(strictHeadline[2]);
+    expect(strict).toMatch(new RegExp(`${playable![3]!.replace('.', '\\.')} s · waiting`));
+    // The as-written number is the larger one: that is the overstatement the line is for.
+    expect(Number(headline[1]!.replace(/,/g, ''))).toBeGreaterThan(Number(playable![1]!.replace(/,/g, '')));
+    // The strict call has nothing refused left to compare with; neither has a clean rotation, nor `refused: skip` in the file.
+    expect(strict).not.toContain('Playable only');
+    expect(simulateTool(context, { rot: `refused: skip\n${refused}` }, null)).not.toContain('Playable only');
+    expect(simulateTool(context, { rot: ENDMIN_CORE }, null)).not.toContain('Playable only');
+    // Each variant gets its own line, from its own strict run.
+    const twice = `team: Chen Qianyu, Lifeng\nvariant: refused\nLifeng: BS\nChen Qianyu: ULT\nChen Qianyu: CS\nvariant: clean\nLifeng: BS\nChen Qianyu: CS\n`;
+    const variants = simulateTool(context, { rot: twice }, null).split('## Variant: ').slice(1);
+    expect(variants).toHaveLength(2);
+    expect(variants[0]).toContain('Playable only');
+    expect(variants[1]).not.toContain('Playable only');
+  });
+
+  it('says under the headline how many effects have no layout, counted from the not-counted list', () => {
+    // A bundle with no layout for any operator, weapon or set, so every kind of entry is there to count.
+    const { effects } = data.bundle;
+    const bare: Data = {
+      ...data,
+      bundle: { ...data.bundle, effects: { ...effects, covered: [], entries: effects.entries.filter((entry) => entry.source.kind !== 'weapon' && entry.source.kind !== 'gear-set') } },
+    };
+    const countListed = (text: string) => {
+      const lines = text.slice(text.indexOf('### Not counted')).split('\n');
+      return {
+        weapons: lines.filter((line) => /\) — no effect layout written yet$/.test(line)).length,
+        sets: lines.filter((line) => /^- .+?: set bonus .+ — no effect layout written yet$/.test(line)).length,
+        operators: lines.filter((line) => /talents and potentials \(\d+ talents\) — no effect layout written for .+ yet$/.test(line)).length,
+      };
+    };
+
+    const text = simulateTool(contextFor(bare), { rot: ENDMIN_CORE }, null);
+    const listed = countListed(text);
+    expect(listed.weapons).toBeGreaterThan(0);
+    expect(listed.sets).toBeGreaterThan(0);
+    expect(listed.operators).toBeGreaterThan(0);
+    const total = listed.weapons + listed.sets + listed.operators;
+    const parts = `${listed.weapons} weapon skill${listed.weapons === 1 ? '' : 's'}, ${listed.sets} set bonus${listed.sets === 1 ? '' : 'es'}, ` +
+      `talents and potentials of ${listed.operators} operator${listed.operators === 1 ? '' : 's'}`;
+    const note = `NOTE: ${total} effects in these builds are not modeled (${parts}) — no effect layout is written for them, so the numbers leave them out; see "Not counted" below`;
+    // Right under the headline, before the shares and the timeline, and once per variant.
+    const lines = text.split('\n');
+    const headline = lines.findIndex((line) => line.startsWith('Damage '));
+    expect(lines[headline + 1]).toBe(note);
+    expect(lines.filter((line) => line.startsWith('NOTE: ')).length).toBe(1);
+
+    // The real bundle: whatever is still without a layout, the note counts exactly what the list holds, and is absent at zero.
+    const real = simulateTool(context, { rot: ENDMIN_CORE }, null);
+    const realListed = countListed(real);
+    const realTotal = realListed.weapons + realListed.sets + realListed.operators;
+    const realNote = real.split('\n').filter((line) => line.startsWith('NOTE: '));
+    if (realTotal === 0) expect(realNote).toEqual([]);
+    else expect(realNote[0]).toMatch(new RegExp(`^NOTE: ${realTotal} effects? in these builds `));
+  });
+
+  it('counts only effects with no layout at all: the other not-counted entries are another kind of caveat', () => {
+    const other: Message[] = [
+      { code: 'unmodeled', where: 'Re-Ignition (Elite 3)', text: 'the dummy does not attack' },
+      { code: 'staleLayout', effect: 'Some effect' },
+      { code: 'trackNoLayout', operator: 'Lifeng' },
+      { code: 'trackNextStep' },
+    ];
+    expect(notModeledNote(other)).toBeNull();
+    expect(notModeledNote([])).toBeNull();
+    // `noLayout` and its twin `trackNoLayout` are one fact, counted once, by `noLayout`.
+    expect(notModeledNote([...other, { code: 'noLayout', operator: 'Lifeng', talents: 3 }, { code: 'weaponNoLayout', weapon: 'W', component: 'C' }])).toBe(
+      'NOTE: 2 effects in these builds are not modeled (1 weapon skill, talents and potentials of 1 operator) — ' +
+        'no effect layout is written for them, so the numbers leave them out; see "Not counted" below',
+    );
+    expect(notModeledNote([{ code: 'setNoLayout', set: 'S' }])).toMatch(/^NOTE: 1 effect in these builds is not modeled \(1 set bonus\) — /);
+  });
+
+  it('reads the timeline in order: a row that was not played shows a dash, and names when it would have come', () => {
+    // Step 8 (Laevatain CS~) is skipped, but its press would come at ~8.8 s, later than the ULT~ presses
+    // of the other operators written below it, which come at ~5-7 s (issue #3).
+    const rot = [
+      'team: Laevatain, Camille, Si, Ember',
+      'controlled: Laevatain',
+      'ultimates: charged',
+      'Si: BS',
+      'Camille: BS',
+      'Laevatain: BA > FS',
+      'Camille: CS~',
+      'Si: CS~',
+      'Laevatain: BS',
+      'Laevatain: CS~',
+      'Si: ULT~',
+      'Ember: ULT~',
+      'Camille: ULT~',
+      '',
+    ].join('\n');
+    const rows = simulateTool(context, { rot }, null)
+      .split('\n')
+      .map((line) => /^(\d+)\. (—|[\d.]+ s) · (.+?) · SP \d+(.*) \(line \d+\)$/.exec(line))
+      .filter((match): match is RegExpExecArray => match !== null);
+    expect(rows.length).toBeGreaterThan(8);
+    const played = rows.filter((row) => row[2] !== '—').map((row) => parseFloat(row[2]!));
+    expect(played.length).toBeGreaterThan(5);
+    for (let i = 1; i < played.length; i++) expect(played[i]!).toBeGreaterThanOrEqual(played[i - 1]!);
+    const skipped = rows.filter((row) => row[2] === '—');
+    expect(skipped.length).toBeGreaterThan(0);
+    for (const row of skipped) expect(row[4]).toMatch(/^ — skipped \(optional, it would come at [\d.]+ s\): /);
+    // The scenario of the issue: the would-be moment lies after a played row printed below it.
+    const wouldBe = parseFloat(/it would come at ([\d.]+) s/.exec(skipped[0]![4]!)![1]!);
+    const below = rows.filter((row) => Number(row[1]) > Number(skipped[0]![1]) && row[2] !== '—');
+    expect(below.some((row) => parseFloat(row[2]!) < wouldBe)).toBe(true);
   });
 
   it('warns about a misspelled team member, and about the operator who takes the slot', () => {
@@ -162,10 +283,10 @@ describeWithData('simulate', ({ data, names }) => {
 
   it('says what it assumed for a given weapon and given gear', () => {
     const guess = simulateTool(context, { rot: ENDMIN_CORE, builds: { Chen: { weapon: 'Forgeborn Scathe', gear: ['AIC Fieldwork CQB Gloves'] } } }, null);
-    expect(guess).toContain("weapon_rank not given: the weapon's component skill levels are assumed 9/9");
+    expect(guess).toContain('weapon_potential not given: a single copy (potential 0) with a perfect essence is assumed — stat components 9/9, the weapon skill Twilight: Blazing Wail 4/9');
     expect(guess).toContain('gear upgrade tiers are not given: every piece is assumed at the top tier');
     const said = simulateTool(context, { rot: ENDMIN_CORE, builds: { Chen: { weapon: 'Forgeborn Scathe', weapon_rank: 5 } } }, null);
-    expect(said).not.toContain('weapon_rank not given');
+    expect(said).not.toContain('weapon_potential not given');
     expect(said).not.toContain('top tier');
   });
 

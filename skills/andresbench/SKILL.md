@@ -17,8 +17,10 @@ kits and combo triggers with `operator`, play the rotation with `simulate`,
 fix its PROBLEMS without changing what the user meant, and report the
 numbers and the link `simulate` returns. A step the game would refuse (an
 ultimate not charged, a combo without its trigger) is played with its
-problem; the Damage line says how much came directly from such steps, and
-`strict: true` plays the rotation without them. Builds go in `builds`: the JSON
+problem; the Damage line says how much came directly from such steps, the
+"Playable only" line under it gives the numbers with those presses not played
+(report that one as what the game allows), and `strict: true` makes it the
+main result. Builds go in `builds`: the JSON
 from the block the user gets with **Copy for AI** on the site's track (their
 own builds, exact), or what they say in words ("Endministrator P2, skills
 10, <weapon>"); a `uid` (an Enka showcase) reads only the operators on
@@ -162,6 +164,9 @@ them on the site."
 Damage is expected damage (crit averaged); DPS is over the whole length,
 waits included. Every number is a fact (game data or a measurement), a named
 assumption, or listed as not counted: read the not-counted list before
-saying one rotation beats another. Operators without the user's build play
-a starter build (skills 9, a 4★ weapon, AIC Fieldwork set). Unreleased
-operators are marked in the reference and may change.
+saying one rotation beats another. A weapon skill, set bonus or operator's
+talents with no effect layout are left out whole: `simulate` flags them in a
+NOTE line under the headline, `optimize` marks them "Not modeled" (compared
+on stats only, so their place in its list is no verdict). Operators without
+the user's build play a starter build (skills 9, a 4★ weapon, AIC Fieldwork
+set). Unreleased operators are marked in the reference and may change.

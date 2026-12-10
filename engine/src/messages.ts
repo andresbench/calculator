@@ -29,6 +29,12 @@ export type Message =
   | { code: 'comboExpired'; seconds: number; ready: number }
   /** Its trigger came `seconds` before the cooldown ended: nothing lit it (#72). */
   | { code: 'comboTriggerOnCooldown'; seconds: number }
+  /**
+   * Nothing lit it: no new `term` since the cooldown ended at `readyAt` s. The
+   * last one (`step`, at `at` s) was already used by the combo's previous cast,
+   * `usedBy`; the same step when that cast brought it itself (issue #6).
+   */
+  | { code: 'comboNoNewTrigger'; term: string; readyAt: number; step: number; at: number; usedBy: number }
   | { code: 'finisherNoMeter' }
   /** `!` on a press that has no perfect-timing effect: nothing reads it. */
   | { code: 'perfectUnused' }
@@ -247,6 +253,11 @@ export const EN_MESSAGES: Catalog = {
     'it is not there to press',
   comboTriggerOnCooldown: (m) =>
     `its trigger came ${m.seconds.toFixed(1)} s before the cooldown ended — while the button is grey, nothing lights it`,
+  comboNoNewTrigger: (m) =>
+    `no new ${m.term} since the cooldown ended at ${m.readyAt.toFixed(1)} s — the last one ` +
+    `(step ${m.step}, ${m.at.toFixed(1)} s) ` +
+    // The combo's own cast brought it (Gilberta's reaction): «used by itself» reads wrong.
+    (m.step === m.usedBy ? "came with the combo's own previous cast" : `was used by the combo at step ${m.usedBy}`),
   finisherNoMeter: () => 'a finisher needs a staggered target, and no stagger meter is set — pick an enemy',
   perfectUnused: () => '«!» marks a perfectly timed press, and this one has nothing that depends on timing',
   finisherNotStaggered: (m) => `a finisher needs a staggered target: ${m.stagger.toFixed(0)} of ${m.meter}`,

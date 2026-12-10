@@ -25,20 +25,23 @@ that is marked as a stand-in.
 | `operator(name)` | An operator's kit for planning: per skill the SP cost, energy cost and gain, cooldown, hits, durations, what it applies or consumes, the combo trigger and who can provide it. Also talents and potentials. |
 | `simulate(rot, enemy?, dummy?, uid?, builds?)` | Plays the rotation. Per variant it returns the duration and waiting share, problems per step, damage, DPS and shares, the timeline, waits with reasons, verdicts that depend on unmeasured durations, and the full not-counted list. It also says which build each operator used and where it came from, and gives links to the track. |
 | `damage(operator, enemy?, uid?, build?, staggered?)` | Per-hit damage of one build, as the site's build editor shows it. |
-| `optimize(operator, rot?, enemy?, dummy?, uid?, build?, builds?, max_weapon_rarity?, max_gear_rarity?, keep_weapon?, keep_gear?, exclude?, weapon_rank?, distinct_kits?)` | The best weapon and gear for one operator in a rotation (the team's total damage), searched in the engine (`engine/src/optimize.ts`) in one call: the top 5 against the starting build, with the changes per slot, set bonuses, assumptions and a `builds` spec to check each with `simulate`. Over every item in the data, not an inventory. Without `rot`, a labelled proxy. |
+| `optimize(operator, rot?, enemy?, dummy?, uid?, build?, builds?, max_weapon_rarity?, max_gear_rarity?, keep_weapon?, keep_gear?, exclude?, weapon_potential?, weapon_rank?, distinct_kits?)` | The best weapon and gear for one operator in a rotation (the team's total damage), searched in the engine (`engine/src/optimize.ts`) in one call: the top 5 against the starting build, with the changes per slot, set bonuses, assumptions and a `builds` spec to check each with `simulate`. Over every item in the data, not an inventory. Without `rot`, a labelled proxy. |
 
 A build (`builds` in `simulate` is keyed by operator name) looks like this:
 
 ```json
 { "potential": 2, "level": 90, "elite": 4, "skills": 10,
-  "weapon": "Forgeborn Scathe", "weapon_rank": 9, "weapon_level": 90,
+  "weapon": "Forgeborn Scathe", "weapon_potential": 0, "weapon_level": 90,
   "gear": ["AIC Fieldwork CQB Gloves", "AIC Fieldwork CQB Armor", "AIC Fieldwork CQB Hacksaw", "AIC Fieldwork Ember"] }
 ```
 
 `skills` takes one number for all four skills, or
 `{"basic", "battle", "combo", "ultimate"}`, each from 1 to 12.
-`weapon_rank` is the skill level of the weapon's components, the "n/9"
-shown in the game.
+`weapon_potential` (0-5) is the weapon's potential from duplicates, with a
+perfect essence assumed: stat components at 9/9, the named weapon skill at
+4/9 for a single copy and one more per duplicate, 9/9 only at 5. It is the
+default for a given weapon: 0, a single copy. `weapon_rank` sets one skill
+level, the "n/9" shown in the game, for every component at once.
 
 The site's **copy for AI** writes a whole build, every field the engine
 reads, so the assistant plays exactly what the track plays:

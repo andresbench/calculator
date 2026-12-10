@@ -20,9 +20,11 @@
  * The search, each step on the fixed timeline:
  *
  * 1. every allowed weapon with the base gear;
- * 2. every allowed piece alone on the bare operator with the best weapon:
- *    its marginal value, the additive model the next steps pick pieces by
- *    (on a long rotation, measured on its first frames only);
+ * 2. the marginal value of each piece alone on the bare operator with the
+ *    best weapon, the additive model the next steps pick pieces by. A piece
+ *    alone completes no set, so its value is its stat lines': each kind of
+ *    stat is measured once with a probe piece and a piece is the sum of its
+ *    lines (on a long rotation, measured on its first frames only);
  * 3. for each set, its best 3- or 4-piece layout by that model (the free
  *    slot takes the best piece of any set), and the best set-less layout;
  * 4. the best weapons crossed with the best layouts;
@@ -39,6 +41,7 @@ import type { Bundle, GearPiece, Weapon } from './bundle.js';
 import { playRotation, type PlayedRotation } from './play.js';
 import { buildAliases, parseRot, type Rotation } from './rot.js';
 import type { Target } from './simulate.js';
+import { perfectEssenceColumns } from './showcase.js';
 import { trackDamage } from './trackDamage.js';
 
 export interface OptimizeFilters {
@@ -82,8 +85,13 @@ export interface OptimizeOptions {
   /** Builds of the rest of the team, as `playRotation` takes them. */
   builds?: Record<string, Build>;
   filters?: OptimizeFilters;
-  /** Skill level of every component of a weapon the base build does not wield (1-9). Default 9. */
+  /** Skill level of every component of a weapon the base build does not wield (1-9), the named skill included. Wins over `weaponPotential`. */
   weaponRank?: number;
+  /**
+   * Potential (duplicates, 0-5) of a weapon the base build does not wield, with a perfect essence:
+   * stat components 9/9, the named skill 4 + potential (`perfectEssenceColumns`). Default 0, a single copy.
+   */
+  weaponPotential?: number;
   /** Level of a weapon the base build does not wield. Default 90. */
   weaponLevel?: number;
   budget?: OptimizeBudget;
@@ -123,10 +131,18 @@ export interface OptimizedBuild {
   isBaseline: boolean;
 }
 
+/**
+ * The search's steps in order (see the header): `weapons` 1, `pieces` 2,
+ * `layouts` 3, `crossed` 4, `descent` 5; `replays` — the search finished,
+ * and only the whole replays of its best were cut short.
+ */
+export type OptimizeStage = 'weapons' | 'pieces' | 'layouts' | 'crossed' | 'descent' | 'replays';
+
 /** What the numbers rest on beyond the data: each is shown with the result. */
 export type OptimizeAssumption =
   | { kind: 'proxy' }
   | { kind: 'weaponRank'; rank: number }
+  | { kind: 'weaponPotential'; potential: number }
   | { kind: 'weaponLevel'; level: number }
   | { kind: 'gearTopTier' }
   | { kind: 'variantsSummed'; count: number }
@@ -144,6 +160,8 @@ export interface OptimizeResult {
   verified: number;
   /** Why the search ended early, if it did. */
   stoppedAtBudget: false | 'evaluations' | 'time';
+  /** The step the budget ran out in; `null` when it did not. Before `layouts`, no gear layout was scored at all. */
+  stoppedIn: OptimizeStage | null;
   /** How many items the search could pick from. */
   space: { weapons: number; gloves: number; armor: number; kits: number };
   assumptions: OptimizeAssumption[];
@@ -159,6 +177,8 @@ const POOL_FREE = 6;
 const POOL_SET = 2;
 /** Piece values are taken on at most this many frames of the rotation. */
 const SAMPLE_FRAMES = 60;
+/** The probe piece's key: no piece in the data has it. */
+const PROBE = '\u0000probe';
 
 type Slots = Array<string | null>;
 
@@ -239,7 +259,8 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
   const filters = options.filters ?? {};
   const teamBuilds = options.builds ?? {};
   const base: Build = options.base ?? teamBuilds[key] ?? showcaseBuild(key, bundle);
-  const rank = options.weaponRank ?? 9;
+  const rank = options.weaponRank ?? null;
+  const weaponPotential = options.weaponPotential ?? 0;
   const weaponLevel = options.weaponLevel ?? 90;
   const enemyKey = options.enemyKey && bundle.enemies[options.enemyKey] ? options.enemyKey : null;
   const exclude = new Set(filters.exclude ?? []);
@@ -299,7 +320,7 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
     if (sameWeapon) {
       if (base.weaponColumns) build.weaponColumns = { ...base.weaponColumns };
     } else if (weapon) {
-      build.weaponColumns = weaponColumnsAt(weapon, rank);
+      build.weaponColumns = rank != null ? weaponColumnsAt(weapon, rank) : perfectEssenceColumns(weapon, weaponPotential);
     } else {
       delete build.weaponColumns;
     }
@@ -347,16 +368,16 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
       return { ...run, frames };
     })
     .filter((run) => run.frames.length > 0);
-  const sampled = fixed.reduce((sum, run) => sum + run.frames.length, 0) > SAMPLE_FRAMES;
-  const objective = (build: Build, runs = fixed): { total: number; own: number } => {
+  /** `data` — the bundle with a probe piece added (step 2); the build may wear it. */
+  const objective = (build: Build, runs = fixed, data: Bundle = bundle): { total: number; own: number } => {
     if (!rotation) {
-      const value = proxyDamage(bundle, build, enemyKey);
+      const value = proxyDamage(data, build, enemyKey);
       return { total: value, own: value };
     }
     let total = 0;
     let own = 0;
     for (const run of runs) {
-      const damage = trackDamage(bundle, run, (member) => (member === key ? build : teammate(member)), enemyKey);
+      const damage = trackDamage(data, run, (member) => (member === key ? build : teammate(member)), enemyKey);
       total += damage.total;
       own += damage.byOperator.find((row) => row.key === key)?.damage ?? 0;
     }
@@ -365,31 +386,32 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
 
   // ---------------------------------------------------------------- evaluation and budget
   const cache = new Map<string, Scored>();
-  const sampleCache = new Map<string, Scored>();
   let evaluated = 0;
   let stopped: OptimizeResult['stoppedAtBudget'] = false;
+  let stage: OptimizeStage = 'weapons';
+  let stoppedIn: OptimizeStage | null = null;
   const spent = (): boolean => {
     if (stopped) return true;
     if (evaluated >= maxEvaluations) stopped = 'evaluations';
     else if (budget.ms != null && now() - started > budget.ms) stopped = 'time';
+    if (stopped) stoppedIn = stage;
     return stopped !== false;
   };
   /**
    * The score of a layout; null once the budget is spent and it was never
-   * scored. `onSample` — on the rotation's first frames only (`SAMPLE_FRAMES`).
+   * scored. Only real layouts come here: whatever is scored is a candidate.
    */
-  const score = (weaponKey: string | null, slots: Slots, onSample = false): Scored | null => {
+  const score = (weaponKey: string | null, slots: Slots): Scored | null => {
     const layout = normal(slots);
     const sig = signature(weaponKey, layout);
-    const store = onSample && sampled ? sampleCache : cache;
-    const known = store.get(sig);
+    const known = cache.get(sig);
     if (known) return known;
     if (spent()) return null;
     evaluated += 1;
     const build = make(weaponKey, layout);
-    const value = objective(build, store === sampleCache ? sample : fixed);
+    const value = objective(build);
     const scored = { build, sig, total: value.total, own: value.own };
-    store.set(sig, scored);
+    cache.set(sig, scored);
     return scored;
   };
   const baseScored: Scored = (() => {
@@ -412,25 +434,74 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
   const bestWeapon = topWeapons[0] ?? null;
 
   // ---------------------------------------------------------------- 2. piece values
-  /** The marginal value of a piece alone on the operator with `bestWeapon`. */
+  /**
+   * The marginal value of a piece alone on the operator with `bestWeapon`.
+   * A piece alone completes no set, so what it gives is its stat lines, and
+   * each kind of stat is measured once: a probe piece carrying only that
+   * line, at the median amount the allowed pieces have of it, on the bare
+   * operator. A piece is the sum of its lines. That is some 27 probes where
+   * scoring every piece alone took 291; for five operators on two real
+   * rotations each slot's top six came out the same, the top twelve differed
+   * by one piece at most (2026-12-10, issue #1: on the server the
+   * piece-by-piece pass ate the whole time budget). What the linear model
+   * misses — the crossing of ATK and crit inside one piece — the layouts
+   * and the descent score in full. Probes are never candidates: a build
+   * with empty slots is not a suggestion.
+   */
+  stage = 'pieces';
   const value = new Map<string, number>();
   const empty: Slots = [null, null, null, null];
-  const bare = score(bestWeapon, empty, true);
-  const slotOf: Record<GearPiece['type'], number> = { Gloves: 0, Armor: 1, Kit: 2 };
-  // Rarer first, so a short budget scores the pieces most likely to matter.
-  const order = (['Gloves', 'Armor', 'Kit'] as const).flatMap((type) => pieces[type]).sort((a, b) => {
-    const x = bundle.gear.pieces[a]!;
-    const y = bundle.gear.pieces[b]!;
-    return y.rarity - x.rarity || y.level - x.level || (a < b ? -1 : a > b ? 1 : 0);
-  });
-  if (bare) {
-    for (const piece of order) {
-      const slots = [...empty];
-      slots[slotOf[bundle.gear.pieces[piece]!.type]] = piece;
-      const scored = score(bestWeapon, slots, true);
-      if (!scored) break;
-      value.set(piece, scored.total - bare.total);
+  const lineKey = (stat: GearPiece['stats'][number]): string => `${stat.stat}|${stat.unit}`;
+  const lineValue = (piece: GearPiece, stat: GearPiece['stats'][number]): number =>
+    stat.values[Math.min(topTier(piece), stat.values.length - 1)] ?? 0;
+  const allowedPieces = (['Gloves', 'Armor', 'Kit'] as const).flatMap((type) => pieces[type]).map((piece) => bundle.gear.pieces[piece]!);
+  const amounts = new Map<string, { line: GearPiece['stats'][number]; values: number[] }>();
+  for (const piece of allowedPieces) {
+    for (const line of piece.stats) {
+      const entry = amounts.get(lineKey(line)) ?? { line, values: [] };
+      entry.values.push(lineValue(piece, line));
+      amounts.set(lineKey(line), entry);
     }
+  }
+  const proto = allowedPieces.find((piece) => piece.type === 'Gloves') ?? allowedPieces[0];
+  /** One probe: the bare operator wearing a piece with this one line in the gloves slot. */
+  const probe = (line: GearPiece['stats'][number], amount: number): number | null => {
+    if (!proto || spent()) return null;
+    evaluated += 1;
+    const piece: GearPiece = { ...proto, key: PROBE, name: PROBE, set: null, artifice: false, stats: [{ ...line, values: [amount] }] };
+    const data: Bundle = { ...bundle, gear: { ...bundle.gear, pieces: { ...bundle.gear.pieces, [PROBE]: piece } } };
+    const build: Build = { ...make(bestWeapon, empty), gear: [{ key: PROBE, tier: 0 }, null, null, null] };
+    return objective(build, sample, data).total;
+  };
+  let bareTotal: number | null = null;
+  if (!spent()) {
+    evaluated += 1;
+    bareTotal = objective(make(bestWeapon, empty), sample).total;
+  }
+  /** What one unit of each kind of line adds; a kind the budget did not reach is missing. */
+  const perUnit = new Map<string, number>();
+  if (bareTotal != null) {
+    for (const [kind, { line, values }] of [...amounts].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+      const sorted = [...values].sort((a, b) => a - b);
+      const amount = sorted[Math.floor(sorted.length / 2)]!;
+      if (amount === 0) {
+        perUnit.set(kind, 0);
+        continue;
+      }
+      const total = probe(line, amount);
+      if (total == null) break;
+      perUnit.set(kind, (total - bareTotal) / amount);
+    }
+  }
+  for (const piece of allowedPieces) {
+    let sum = 0;
+    let known = true;
+    for (const line of piece.stats) {
+      const unit = perUnit.get(lineKey(line));
+      if (unit === undefined) known = false;
+      else sum += unit * lineValue(piece, line);
+    }
+    if (known) value.set(piece.key, sum);
   }
   const worth = (piece: string): number => value.get(piece) ?? -Infinity;
   const byWorth = (a: string, b: string): number => {
@@ -443,6 +514,7 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
     kept.has(slot) ? [baseSlots[slot] ?? null] : [...from].sort(byWorth);
 
   // ---------------------------------------------------------------- 3. layouts
+  stage = 'layouts';
   /** The best layout by the additive model where `allowed[slot]` lists each slot's options, best first. */
   const pick = (allowed: Array<Array<string | null>>): Slots | null => {
     const slots: Slots = [null, null, null, null];
@@ -490,6 +562,7 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
   byLayout.sort(better);
 
   // ---------------------------------------------------------------- 4. weapons × layouts
+  stage = 'crossed';
   const joint: Scored[] = [...byWeapon, ...byLayout];
   for (const layout of byLayout.slice(0, TOP_LAYOUTS)) {
     for (const weaponKey of topWeapons) {
@@ -500,6 +573,7 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
   joint.push(baseScored);
 
   // ---------------------------------------------------------------- 5. coordinate descent
+  stage = 'descent';
   /** Options for a slot: its best pieces, and the best of each set worn twice or more. */
   const pool = (slot: number, slots: Slots): Array<string | null> => {
     if (kept.has(slot)) return choices(slot);
@@ -627,7 +701,10 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
       continue;
     }
     if (verified >= 2 && budget.ms != null && now() - started > budget.ms * 1.4) {
-      stopped ||= 'time';
+      if (!stopped) {
+        stopped = 'time';
+        stoppedIn = 'replays';
+      }
       break;
     }
     verified += 1;
@@ -647,7 +724,9 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
 
   const assumptions: OptimizeAssumption[] = [];
   if (!rotation) assumptions.push({ kind: 'proxy' });
-  if (!filters.keepWeapon) assumptions.push({ kind: 'weaponRank', rank }, { kind: 'weaponLevel', level: weaponLevel });
+  if (!filters.keepWeapon) {
+    assumptions.push(rank != null ? { kind: 'weaponRank', rank } : { kind: 'weaponPotential', potential: weaponPotential }, { kind: 'weaponLevel', level: weaponLevel });
+  }
   assumptions.push({ kind: 'gearTopTier' });
   if (basePlayed && basePlayed.variants.length > 1) assumptions.push({ kind: 'variantsSummed', count: basePlayed.variants.length });
   if (rotation) assumptions.push({ kind: 'fixedTimeline', verified });
@@ -660,6 +739,7 @@ export function optimizeBuild(bundle: Bundle, options: OptimizeOptions): Optimiz
     evaluated,
     verified,
     stoppedAtBudget: stopped,
+    stoppedIn,
     space: { weapons: weapons.length, gloves: pieces.Gloves.length, armor: pieces.Armor.length, kits: pieces.Kit.length },
     assumptions,
   };

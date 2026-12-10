@@ -15,7 +15,7 @@
  * they drift, one of the two is wrong, and the test says so.
  */
 
-import type { Bundle, RosterEntry, RosterWeapon, ShowcaseTables, WeaponColumn } from './bundle.js';
+import type { Bundle, RosterEntry, RosterWeapon, ShowcaseTables, Weapon, WeaponColumn } from './bundle.js';
 
 /** The fields of an Enka `charData` entry that are read. Everything is optional: it is someone else's JSON. */
 export interface ShowcaseCharacter {
@@ -101,6 +101,35 @@ function identify(char: ShowcaseCharacter, byId: ReadonlyMap<string, string>): s
 
 const STATIC = /^.+ \[[LMS]\]$/;
 
+/** A weapon's stat component (`Agility [L]`), not its named skill (`Efficacy: Dabbles of Ink`). */
+export function isStatComponent(key: string): boolean {
+  return STATIC.test(key);
+}
+
+/**
+ * The most an essence gives a weapon's named skill. The game draws its
+ * ceiling as this plus the weapon's rank (measurements, section 6: «/7» on a
+ * rank 4 Sundering Steel); a stat component tops out at its last column.
+ */
+export const ESSENCE_SKILL_MAX = 3;
+
+/**
+ * A weapon's component levels with a perfect essence at weapon `potential`
+ * (duplicates, 0-5), by `essenceColumns`' rule: stat components at their top
+ * (9/9), the named skill at the essence's 3 plus the rank, potential + 1 —
+ * 4/9 for a single copy, 9/9 only at P5 (issue #4).
+ */
+export function perfectEssenceColumns(weapon: Weapon, potential = 0): Record<string, number> {
+  return Object.fromEntries(
+    weapon.components
+      .filter((component) => component.valuesByRank[0]?.length)
+      .map((component) => {
+        const columns = component.valuesByRank[0]!.length;
+        return [component.key, isStatComponent(component.key) ? columns : Math.min(columns, ESSENCE_SKILL_MAX + potential + 1)];
+      }),
+  );
+}
+
 /** Each weapon component's column from the essence (`weapon.py: essence_columns`, via `export.py: weapon_columns`). */
 function essenceColumns(
   bundle: Bundle,
@@ -116,7 +145,7 @@ function essenceColumns(
   const out: Record<string, WeaponColumn> = {};
   components.forEach((component, index) => {
     const family = component.tag || component.key.replace(/ \[[LMS]\]$/, '');
-    const isStatic = STATIC.test(component.key);
+    const isStatic = isStatComponent(component.key);
     const columns = component.valuesByRank[0]!.length;
     let match: { at: number; confidence: WeaponColumn['confidence']; via: string } | null = null;
     for (let at = 0; at < terms.length; at += 1) {

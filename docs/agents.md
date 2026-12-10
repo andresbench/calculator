@@ -32,7 +32,8 @@ the result on the track.
   model** shows. It fixes the rotation, or tells you which step you did not
   say out loud.
 * **Numbers.** Duration, damage, DPS, each operator's share, the waits, and
-  the **not counted** list.
+  the **not counted** list. When a written step is one the game would
+  refuse, a "Playable only" line gives the damage without those presses.
 * **A link** that opens the rotation on the track as a draft.
 * **Best gear.** Ask it to find the best weapon and gear for an operator
   in your rotation. It searches every item in the game, not your
@@ -380,8 +381,12 @@ end in the same draft.
   numbers on the site match the assistant's only if the builds match.
 * **Read "not counted".** It lists what the rotation depends on but the
   engine does not model. Read it before you decide one rotation beats
-  another. [What to trust](guide.md#what-to-trust) explains the three kinds
-  of number.
+  another. A weapon skill, a set bonus or an operator's talents with no
+  effect layout written yet are left out of the numbers whole: a `NOTE`
+  line under the headline says how many, and the best-gear search marks
+  such a weapon or set "Not modeled", so it is compared on stats only.
+  [What to trust](guide.md#what-to-trust) explains the three kinds of
+  number.
 * **Steps are an order, not times.** The engine places each press at the
   earliest moment the game allows. A problem it reports is a signal: a
   step you left out, or a combo that cannot fire yet. An assistant should

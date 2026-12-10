@@ -51,6 +51,7 @@ import {
   type MarkEntry,
   type ComboTrigger,
   type TriggerCheck,
+  type TriggerHit,
 } from './triggers.js';
 import {
   ARTS_REACTIONS,
@@ -582,6 +583,7 @@ export const UNPRESSABLE: ReadonlySet<Message['code']> = new Set([
   'triggerOutOfStance',
   'comboExpired',
   'comboTriggerOnCooldown',
+  'comboNoNewTrigger',
   'finisherNotStaggered',
 ]);
 
@@ -1398,6 +1400,14 @@ interface SimState {
   readonly latestAt: Map<string, { at: number; step: number }>;
   /** While a cast delivers at its press: the moment its hit lands, for `latestAt`. */
   noteAt: number | null;
+  /**
+   * The step whose cast put a term on the target, by `term|step` of the
+   * step it was noted in. They differ for a hit in flight: Lifeng's Knock
+   * Down lands inside the next press, and is still his (issue #7).
+   */
+  readonly sources: Map<string, number>;
+  /** While a hit in flight delivers: the step that cast it, for `sources`. */
+  noteFrom: number | null;
   /** World time until which natural SP regen is paused (a perfect dodge). */
   regenPausedUntil: number;
   /** SP a hit recovers when it lands, still ahead of the clock (`recoverOnLanding`); `advance` credits it. */
@@ -1532,6 +1542,8 @@ function newState(team: Map<string, TeamMember>, timings: Timings, opts: Simulat
     blocked: new Map(),
     pressedAt: new Map(),
     latestAt: new Map(),
+    sources: new Map(),
+    noteFrom: null,
     noteAt: null,
     regenPausedUntil: 0,
     spLater: [],
@@ -2263,8 +2275,10 @@ function landInFlight(s: SimState, c: StepContext, horizon = s.world): { at: num
   for (const item of landed) {
     // Delivery reads the clock only to stamp what it puts on the target.
     s.world = item.landsAt!;
+    s.noteFrom = item.step;
     const first = c.status.length;
     deliver(s, c, item.member, item.skill, item.exclude, item.repeat ?? true);
+    s.noteFrom = null;
     s.world = now;
     for (let index = first; index < c.status.length; index += 1) c.status[index]!.at = item.landsAt!;
     recoverOnLanding(s, c, item, first);
@@ -3009,7 +3023,10 @@ function castCombo(s: SimState, c: StepContext): void {
       }
       c.verdicts.set(`${step.index}:trigger`, { code: 'triggerNotOpen' });
     } else {
-      c.verdicts.set(`${step.index}:trigger`, { code: 'triggerOpenedBy', by: check.satisfiedBy });
+      c.verdicts.set(`${step.index}:trigger`, {
+        code: 'triggerOpenedBy',
+        by: check.satisfiedBy.map((hit) => ({ ...hit, step: sourceStep(s, hit) })),
+      });
       stillLit(s, c, trigger, check, availableAt);
     }
   } else {
@@ -3026,29 +3043,21 @@ function castCombo(s: SimState, c: StepContext): void {
   // position without one. A combo opened by the previous combo's hit is a
   // chain, not simultaneity, and priority does not touch it.
   if (trigger && isOpen(check) && ready) {
-    // What opened the combo just now. For a «stacks consumed» trigger that
-    // is the moment of consumption, not of application — otherwise Camille's
-    // combo, opened by Rossi's combo consuming stacks, looks simultaneous
-    // with it. An unknown moment is NaN, and order is not checked at all.
-    const momentOf = (term: string): number | undefined =>
-      check.satisfiedBy.find((hit) => hit.term === term && hit.absorbedBy)?.step ??
-      (trigger.consumed && (isStackTerm(term) || s.consumedAt.has(term)) ? s.consumedAt.get(term) : s.latest.get(term));
-    // An action trigger's event counts too: without it Ardelia's «Final
-    // Strike on a clean enemy» has no groups and no moment at all.
-    const strike = trigger.on ? [check.satisfiedBy[0]?.step ?? NaN] : [];
-    const openedAt = Math.max(
-      ...strike,
-      ...trigger.groups.map((group) => {
-        const moments = group.flatMap((term) => {
-          const at = momentOf(term);
-          return at === undefined ? [] : [at];
-        });
-        return moments.length > 0 ? Math.max(...moments) : NaN;
-      }),
-    );
+    // What opened the combo just now, as a moment in world time
+    // (`triggerMoment`): for a «stacks consumed» trigger the consumption, not
+    // the application — otherwise Camille's combo, opened by Rossi's combo
+    // consuming stacks, looks simultaneous with it. Step numbers do not do:
+    // a hit in flight lands inside the next press and shares its number
+    // (issue #7). An unknown moment is NaN, and order is not checked at all.
+    const openedAt = triggerMoment(s, trigger, check) ?? NaN;
+    // The casts whose doing opened it: a combo opened by what the combo
+    // before it did — its hit, a term it put on, stacks it ate — is a
+    // chain, and priority does not touch it (Endministrator's «another
+    // operator's combo skill deals damage» after Chen's combo).
+    const sources = new Set(check.satisfiedBy.map((hit) => sourceStep(s, hit)));
     const mine = s.priority.indexOf(member.key);
     for (const earlier of s.comboBlock) {
-      if (earlier.openedAt !== openedAt) continue;
+      if (sources.has(earlier.index) || !(Math.abs(earlier.openedAt - openedAt) < 1e-6)) continue;
       if (mine < s.priority.indexOf(earlier.key)) {
         c.problems.push({ code: 'comboOutOfOrder', operator: member.key, other: earlier.key, otherStep: earlier.index });
         c.verdicts.set(`${step.index}:priority`, { code: 'priorityOutOfOrder' });
@@ -3170,7 +3179,7 @@ function stillLit(s: SimState, c: StepContext, trigger: ComboTrigger, check: Tri
   const moment = triggerMoment(s, trigger, check);
   if (ready == null || moment == null) return;
   if (moment < readyAt - 1e-6) {
-    c.problems.push({ code: 'comboTriggerOnCooldown', seconds: readyAt - moment });
+    c.problems.push(spentTrigger(s, c, trigger, check, moment, readyAt) ?? { code: 'comboTriggerOnCooldown', seconds: readyAt - moment });
     return;
   }
   const late = s.world - moment;
@@ -3178,6 +3187,37 @@ function stillLit(s: SimState, c: StepContext, trigger: ComboTrigger, check: Tri
     c.problems.push({ code: 'comboExpired', seconds: late, ready });
     c.verdicts.set(`${c.step.index}:lit`, { code: 'comboWentDark', seconds: late, ready });
   }
+}
+
+/**
+ * Why a combo whose trigger came before its cooldown ended did not light: the
+ * trigger is not new. The hit that fixed the moment is not after this combo's
+ * previous cast, so that cast has used it, and nothing was applied since
+ * (`checkTrigger` keeps such a hit open: «was it ever provided»). The latest
+ * application is named, not the fight's first (issue #6). `null` — the hit is
+ * fresh, a trigger that came during the cooldown (`comboTriggerOnCooldown`).
+ */
+function spentTrigger(
+  s: SimState,
+  c: StepContext,
+  trigger: ComboTrigger,
+  check: TriggerCheck,
+  moment: number,
+  readyAt: number,
+): Message | null {
+  const usedBy = s.lastCast.get(c.member.key);
+  if (usedBy === undefined || trigger.on) return null;
+  const hit = check.satisfiedBy.find((item) => hitMoment(s, trigger, item) === moment);
+  const latest = hit && !hit.absorbedBy ? s.latestAt.get(hit.term) : undefined;
+  if (!hit || !latest || hit.step > usedBy || latest.step > usedBy) return null;
+  return {
+    code: 'comboNoNewTrigger',
+    term: hit.term,
+    readyAt,
+    step: sourceStep(s, { term: hit.term, step: latest.step }),
+    at: latest.at,
+    usedBy,
+  };
 }
 
 /**
@@ -3194,18 +3234,31 @@ function triggerMoment(s: SimState, trigger: ComboTrigger, check: TriggerCheck):
     const action = check.satisfiedBy[0]!.step;
     return (s.strikeHits.get(action) ?? s.comboHits.get(action))?.at ?? s.pressedAt.get(action) ?? null;
   }
-  const moments = check.satisfiedBy.map((hit) => {
-    const strike = s.strikeHits.get(hit.step) ?? s.comboHits.get(hit.step);
-    if (strike) return strike.at;
-    if (hit.absorbedBy) return s.pressedAt.get(hit.step);
-    if (trigger.consumed && (isStackTerm(hit.term) || s.consumedAt.has(hit.term))) return s.pressedAt.get(s.consumedAt.get(hit.term) ?? -1);
-    // The term's latest application, if that is the step that closed the
-    // group; otherwise the step itself (a consumption, Arclight's «again
-    // when it is consumed»).
-    const latest = s.latestAt.get(hit.term);
-    return latest && latest.step === hit.step ? latest.at : s.pressedAt.get(hit.step);
-  });
+  const moments = check.satisfiedBy.map((hit) => hitMoment(s, trigger, hit));
   return moments.some((moment) => moment == null) ? null : Math.max(...(moments as number[]));
+}
+
+/** The moment one hit of a (non-action) trigger closed its group, `triggerMoment`'s per-hit part. */
+function hitMoment(s: SimState, trigger: ComboTrigger, hit: TriggerHit): number | null | undefined {
+  const strike = s.strikeHits.get(hit.step) ?? s.comboHits.get(hit.step);
+  if (strike) return strike.at;
+  if (hit.absorbedBy) return s.pressedAt.get(hit.step);
+  if (trigger.consumed && (isStackTerm(hit.term) || s.consumedAt.has(hit.term))) return s.pressedAt.get(s.consumedAt.get(hit.term) ?? -1);
+  // The term's latest application, if that is the step that closed the
+  // group; otherwise the step itself (a consumption, Arclight's «again
+  // when it is consumed»).
+  const latest = s.latestAt.get(hit.term);
+  return latest && latest.step === hit.step ? latest.at : s.pressedAt.get(hit.step);
+}
+
+/**
+ * The step whose cast brought a trigger's event: for a term, the cast that
+ * put it on the target, though a hit in flight may land inside a later step
+ * (`SimState.sources`); an action, an absorption or a consumption is its own
+ * step's.
+ */
+function sourceStep(s: SimState, hit: TriggerHit): number {
+  return hit.absorbedBy ? hit.step : (s.sources.get(`${hit.term}|${hit.step}`) ?? hit.step);
 }
 
 // ------------------------------------------------------------- stagger
@@ -3384,6 +3437,7 @@ function note(s: SimState, c: StepContext, term: string, without: ReadonlySet<st
   for (const [name, at] of fresh) {
     s.latest.set(name, at);
     s.latestAt.set(name, { at: s.noteAt ?? s.world, step: c.step.index });
+    if (s.noteFrom != null && s.noteFrom !== c.step.index) s.sources.set(`${name}|${c.step.index}`, s.noteFrom);
   }
 }
 

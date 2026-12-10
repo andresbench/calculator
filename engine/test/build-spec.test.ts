@@ -199,10 +199,29 @@ describeWithBundle('a build as a spec', (bundle) => {
     expect(() => apply({ gear: [{ name: armor.name, slot: 2 }, { name: armor.name, slot: 2 }] })).toThrow(/given twice/);
     expect(() => apply({ gear: [glove.name, glove.name] })).toThrow(/no free Gloves slot/);
     expect(() => apply({ weapon_columns: { 'No Such Component': 3 } })).toThrow(/no component "No Such Component"/);
-    expect(() => apply({ weapon: null, weapon_rank: 5 })).toThrow(/need a weapon/);
+    expect(() => apply({ weapon: null, weapon_rank: 5 })).toThrow(/weapon_rank needs a weapon/);
+    expect(() => apply({ weapon: null, weapon_potential: 2 })).toThrow(/weapon_potential needs a weapon/);
+    expect(() => apply({ weapon: 'Forgeborn Scathe', weapon_potential: 6 })).toThrow(/weapon_potential must be a whole number from 0 to 5/);
     expect(() => apply({ talent_nodes: { attribute: 99, passive: [] } })).toThrow(/talent_nodes.attribute/);
     // An unknown name is the names' to refuse.
     expect(() => apply({ weapon: 'No Such Blade' })).toThrow(/Unknown weapon/);
+  });
+
+  it('a weapon given in words is a single copy with a perfect essence: stats 9/9, its named skill 4/9 (issue #4)', () => {
+    const base = starterBuild('Chen Qianyu', bundle);
+    const lay = (spec: BuildSpec) => applyBuildSpec(base, spec, bundle, names);
+    const weapon = 'Forgeborn Scathe';
+    const named = 'Twilight: Blazing Wail';
+    expect(bundle.weapons[weapon]!.components.map((component) => component.key)).toEqual(['Intellect [L]', 'ATK [L]', named]);
+    const single = lay({ weapon });
+    expect(single.build.weaponColumns).toEqual({ 'Intellect [L]': 9, 'ATK [L]': 9, [named]: 4 });
+    expect(single.assumed.join('\n')).toContain(`a single copy (potential 0) with a perfect essence is assumed — stat components 9/9, the weapon skill ${named} 4/9`);
+    // Each duplicate raises the named skill by one, to 9/9 at potential 5.
+    expect(lay({ weapon, weapon_potential: 3 }).build.weaponColumns).toEqual({ 'Intellect [L]': 9, 'ATK [L]': 9, [named]: 7 });
+    expect(lay({ weapon, weapon_potential: 5 }).build.weaponColumns![named]).toBe(9);
+    // weapon_rank still sets every component at once, and weapon_columns wins over both.
+    expect(lay({ weapon, weapon_rank: 9, weapon_potential: 0 }).build.weaponColumns).toEqual({ 'Intellect [L]': 9, 'ATK [L]': 9, [named]: 9 });
+    expect(lay({ weapon, weapon_potential: 0, weapon_columns: { [named]: 6 } }).build.weaponColumns).toEqual({ 'Intellect [L]': 9, 'ATK [L]': 9, [named]: 6 });
   });
 
   it('does not touch the base build', () => {

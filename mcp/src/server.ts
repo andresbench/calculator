@@ -55,7 +55,12 @@ export const buildSpec = z
       .describe('Skill levels 1-12 (9 = level 9, 10-12 = mastery M1-M3): one number for all, or per skill')
       .optional(),
     weapon: z.string().max(80).nullable().describe('Weapon name (EN/RU); must match the operator\'s weapon type; null — no weapon').optional(),
-    weapon_rank: level(1, 9, 'Skill level of every weapon component, the "n/9" the game shows (1-9); default 9').optional(),
+    weapon_rank: level(1, 9, 'Skill level of EVERY weapon component at once, the named skill included, the "n/9" the game shows (1-9). Usually give weapon_potential instead').optional(),
+    weapon_potential: level(
+      0,
+      5,
+      'Weapon potential (duplicates) 0-5 with a perfect essence: stat components 9/9, the named weapon skill 4/9 + 1 per potential. Default for a given weapon: 0, a single copy',
+    ).optional(),
     weapon_level: level(1, 90, 'Weapon level 1-90').optional(),
     weapon_columns: z
       .record(z.string().max(80), level(1, 9, 'Skill level 1-9').nullable())
@@ -199,8 +204,10 @@ export function createServer(deps: ServerDeps): McpServer {
       title: 'Simulate a rotation',
       description:
         'Play a .rot rotation in the engine the site uses. Returns per variant: duration and waiting share; PROBLEMS per step (combo ' +
-        'without its trigger, short of SP or energy, on cooldown, expired; a press the game would refuse is NOT PLAYED and adds nothing); optional steps (`~`) the game would not let be pressed, as ' +
-        'SKIPPED OPTIONAL (not played, not problems); damage, DPS and per-operator shares (expected, crit averaged); ' +
+        'without its trigger, short of SP or energy, on cooldown, expired; a press the game would refuse is played with its PROBLEM by default, and NOT PLAYED in strict mode); optional steps (`~`) the game would not let be pressed, as ' +
+        'SKIPPED OPTIONAL (not played, not problems); damage, DPS and per-operator shares (expected, crit averaged), and, when a written step ' +
+        'is one the game would refuse, a "Playable only" line with the numbers without those presses, and, when a weapon skill, set bonus ' +
+        'or operator\'s talents have no effect layout, a NOTE line that the numbers leave them out; ' +
         'the timeline with what opened each combo and what each step applied; waits with reasons; verdicts that depend on unmeasured ' +
         'durations; the full not-counted list; which build each operator used and whether it is a fact (showcase, given) or a starter ' +
         'stand-in; and a link that opens the rotation on https://andresbench.moe/ track. ' +
@@ -273,7 +280,8 @@ export function createServer(deps: ServerDeps): McpServer {
         'damage delta, the operator\'s own share, active set bonuses, the assumptions, a ready `builds` spec to check each with simulate, ' +
         'and the rotation\'s link. The starting build is the uid showcase or `build` (else the starter stand-in); the search is over ALL ' +
         'items, not the player\'s inventory (Enka shows only equipped items): ask what they own and pass the rest in `exclude`, or cap ' +
-        'rarity. Without `rot` it optimizes a labelled proxy (one cast of each skill alone), not rotation damage.',
+        'rarity. A weapon\'s named skill or a set bonus with no effect layout written is marked "Not modeled": its effect is NOT in the ' +
+        'number, so it is compared on stats only. Without `rot` it optimizes a labelled proxy (one cast of each skill alone), not rotation damage.',
       inputSchema: {
         operator: z.string().max(120).describe('The operator to optimize (EN/RU/alias); must play in `rot`'),
         rot: z.string().max(LIMITS.rotBytes).describe('The rotation in .rot notation; omit for the proxy objective').optional(),
@@ -295,7 +303,8 @@ export function createServer(deps: ServerDeps): McpServer {
           .max(200)
           .describe('Weapons, gear pieces or whole gear sets (by name) never to suggest: e.g. what the player does not own')
           .optional(),
-        weapon_rank: level(1, 9, 'Component skill level assumed for a weapon the starting build does not wield (default 9)').optional(),
+        weapon_potential: level(0, 5, 'Potential assumed for a weapon the starting build does not wield, with a perfect essence: the named skill at 4/9 + 1 per potential (default 0, a single copy)').optional(),
+        weapon_rank: level(1, 9, 'Instead of weapon_potential: one skill level for every component of a suggested weapon (1-9)').optional(),
         distinct_kits: z.boolean().describe('Forbid the same kit in both kit slots (the game allows it; default false)').optional(),
       },
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },

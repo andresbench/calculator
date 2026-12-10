@@ -9,6 +9,7 @@
  */
 
 import {
+  analyse,
   optimizeBuild,
   parseRot,
   type Build,
@@ -49,7 +50,14 @@ export interface OptimizeArgs {
   keep_gear?: Array<(typeof GEAR_SLOTS)[number]> | undefined;
   exclude?: string[] | undefined;
   weapon_rank?: number | undefined;
+  weapon_potential?: number | undefined;
   distinct_kits?: boolean | undefined;
+}
+
+/** How a suggested weapon's component levels are taken: one level for all (`weapon_rank`), or a potential with a perfect essence. */
+interface WeaponLevel {
+  rank: number | null;
+  potential: number;
 }
 
 const fmt = (value: number): string => Math.round(value).toLocaleString('en-US');
@@ -79,6 +87,11 @@ function assumptionLine(item: OptimizeAssumption, keepWeapon: boolean): string {
       );
     case 'weaponRank':
       return keepWeapon ? '' : `a weapon the starting build does not wield is taken with every component at skill level ${item.rank}/9 (\`weapon_rank\`)`;
+    case 'weaponPotential':
+      return keepWeapon
+        ? ''
+        : `a weapon the starting build does not wield is taken at potential ${item.potential} (${item.potential === 0 ? 'a single copy' : `${item.potential + 1} copies`}) ` +
+            `with a perfect essence: stat components 9/9, the named weapon skill ${4 + item.potential}/9 (\`weapon_potential\` 0-5)`;
     case 'weaponLevel':
       return keepWeapon ? '' : `a weapon the starting build does not wield is taken at level ${item.level}`;
     case 'gearTopTier':
@@ -93,15 +106,65 @@ function assumptionLine(item: OptimizeAssumption, keepWeapon: boolean): string {
   }
 }
 
+/**
+ * Where the budget cut the search, in words: what it did not reach is what
+ * the reader must not take the list for (issue #1: a cut before any gear
+ * layout read like "no gear beats the starter set").
+ */
+function stopNote(result: OptimizeResult): string {
+  const budget = result.stoppedAtBudget === 'time' ? 'TIME' : 'EVALUATION';
+  switch (result.stoppedIn) {
+    case 'replays':
+      return `The search finished; the ${budget} BUDGET cut only the full replays, so fewer candidates are listed than usual.`;
+    case 'descent':
+      return `SEARCH STOPPED AT THE ${budget} BUDGET in its last step: every set was tried, the slot-by-slot polish of the best was cut short.`;
+    case 'crossed':
+      return `SEARCH STOPPED AT THE ${budget} BUDGET after trying every set: the best weapons were not all crossed with the best layouts, and nothing was polished slot by slot.`;
+    case 'layouts':
+      return `SEARCH STOPPED AT THE ${budget} BUDGET while trying the sets: some sets were never tried, so a missing set is NOT a verdict on it.`;
+    case 'weapons':
+    case 'pieces':
+    default:
+      return `SEARCH STOPPED AT THE ${budget} BUDGET BEFORE ANY GEAR LAYOUT WAS TRIED: only weapon changes are judged here, and "no better gear" is NOT a finding. Narrow the search (\`keep_weapon\`, \`max_gear_rarity\`, \`exclude\`) and call again.`;
+  }
+}
+
 /** The build as the `simulate`/`damage` tools take it, to check the suggestion in full. */
-function specFor(bundle: Bundle, build: Build, rank: number, base: Build, given: BuildSpec | undefined): BuildSpec {
+function specFor(bundle: Bundle, build: Build, level: WeaponLevel, base: Build, given: BuildSpec | undefined): BuildSpec {
   const spec: BuildSpec = { ...given };
   if (build.weaponKey && build.weaponKey !== base.weaponKey) {
     spec.weapon = bundle.weapons[build.weaponKey]?.name ?? build.weaponKey;
-    spec.weapon_rank = rank;
+    if (level.rank != null) spec.weapon_rank = level.rank;
+    else spec.weapon_potential = level.potential;
   }
   spec.gear = build.gear.filter((slot): slot is { key: string; tier: number } => slot !== null).map((slot) => bundle.gear.pieces[slot.key]?.name ?? slot.key);
   return spec;
+}
+
+/**
+ * What a build wields that the effects layer has no layout for: the weapon's
+ * named skill and the sets whose bonus is on. The numbers leave these out
+ * whole, so two weapons (or two sets) are then compared on their stats alone.
+ * `analyse` already lists them (`weaponNoLayout`, `setNoLayout`); the same
+ * entries head the "not counted" list of `simulate`.
+ */
+export function notModeled(bundle: Bundle, build: Build): { weapon: { name: string; skill: string } | null; sets: string[] } {
+  const unaccounted = analyse(build, bundle, { enemyKey: null, tier: 0, staggered: false, crit: false, assume: {} })?.unaccounted ?? [];
+  let weapon: { name: string; skill: string } | null = null;
+  const sets: string[] = [];
+  for (const message of unaccounted) {
+    if (message.code === 'weaponNoLayout') weapon = { name: message.weapon, skill: message.component };
+    else if (message.code === 'setNoLayout') sets.push(message.set);
+  }
+  return { weapon, sets };
+}
+
+function notModeledLines(bundle: Bundle, build: Build, indent: string): string[] {
+  const { weapon, sets } = notModeled(bundle, build);
+  return [
+    ...(weapon ? [`${indent}Not modeled: ${weapon.name} skill (${weapon.skill}) — its effect is NOT in this number, so this weapon is compared on stats only`] : []),
+    ...sets.map((set) => `${indent}Not modeled: ${set} set bonus — its effect is NOT in this number, so this set is compared on its pieces' stats only`),
+  ];
 }
 
 function candidateBlock(
@@ -110,7 +173,7 @@ function candidateBlock(
   item: OptimizedBuild,
   index: number,
   result: OptimizeResult,
-  start: { build: Build; spec: BuildSpec | undefined; rank: number },
+  start: { build: Build; spec: BuildSpec | undefined; level: WeaponLevel },
 ): string[] {
   const { mode, baseline } = result;
   const lines: string[] = [];
@@ -128,13 +191,14 @@ function candidateBlock(
   const active = item.sets.filter((set) => set.active);
   lines.push(`   Set bonus: ${active.length > 0 ? active.map((set) => `${set.name} (${set.count} pieces)`).join(', ') : 'none (no set has 3 pieces)'}`);
   lines.push(`   Build: ${describeBuild(bundle, item.build)}`);
+  lines.push(...notModeledLines(bundle, item.build, '   '));
   if (mode === 'rotation') {
     const notes: string[] = [];
     if (item.timelineChanged) notes.push('this build changes the timing of some steps (energy or stagger); the numbers are from the full replay');
     if (item.problemsChanged) notes.push(`its PROBLEMS differ from the starting build's: ${item.problems} (was ${baseline.problems}); check with simulate`);
     if (notes.length > 0) lines.push(`   Note: ${notes.join('; ')}`);
   }
-  if (!item.isBaseline) lines.push(`   To check it in full: \`builds\` → ${JSON.stringify({ [operatorName(bundle, key)]: specFor(bundle, item.build, start.rank, start.build, start.spec) })}`);
+  if (!item.isBaseline) lines.push(`   To check it in full: \`builds\` → ${JSON.stringify({ [operatorName(bundle, key)]: specFor(bundle, item.build, start.level, start.build, start.spec) })}`);
   return lines;
 }
 
@@ -168,7 +232,7 @@ export function optimizeTool(context: Context, args: OptimizeArgs, showcase: Sho
   }
   const exclude = [...new Set((args.exclude ?? []).map((name) => excluded(context, name)))];
   const keepGear = [...new Set((args.keep_gear ?? []).map((slot) => GEAR_SLOTS.indexOf(slot)))].filter((slot) => slot >= 0);
-  const rank = args.weapon_rank ?? 9;
+  const level: WeaponLevel = { rank: args.weapon_rank ?? null, potential: args.weapon_potential ?? 0 };
 
   const result = optimizeBuild(bundle, {
     operator: key,
@@ -185,7 +249,7 @@ export function optimizeTool(context: Context, args: OptimizeArgs, showcase: Sho
       exclude,
       distinctKits: args.distinct_kits ?? false,
     },
-    weaponRank: rank,
+    ...(level.rank != null ? { weaponRank: level.rank } : { weaponPotential: level.potential }),
     budget: { ...OPTIMIZE_BUDGET, now: () => performance.now() },
   });
 
@@ -206,12 +270,13 @@ export function optimizeTool(context: Context, args: OptimizeArgs, showcase: Sho
   );
   out.push(
     `Evaluated ${result.evaluated} builds${result.mode === 'rotation' ? `, replayed the best ${result.verified} with the full engine` : ''}.` +
-      (result.stoppedAtBudget ? ` SEARCH STOPPED AT THE ${result.stoppedAtBudget === 'time' ? 'TIME' : 'EVALUATION'} BUDGET: this is the best found so far, not necessarily the best there is.` : ''),
+      (result.stoppedAtBudget ? ` ${stopNote(result)}` : ''),
   );
   out.push('');
   out.push('## Starting build (what the deltas compare with)');
   out.push(`${describeOrigin(start, showcase)}${showcase && !onShowcase(showcase, key) ? ` (not on the showcase of UID ${showcase.uid})` : ''}.`);
   out.push(describeBuild(bundle, start.build));
+  out.push(...notModeledLines(bundle, start.build, ''));
   out.push(
     result.mode === 'rotation'
       ? `Team damage ${fmt(result.baseline.damage)} (${operator.name} ${fmt(result.baseline.operatorDamage)}) · PROBLEMS: ${result.baseline.problems}`
@@ -222,12 +287,22 @@ export function optimizeTool(context: Context, args: OptimizeArgs, showcase: Sho
   }
   out.push('');
   out.push(`## Best found (${result.candidates.length})`);
-  result.candidates.forEach((item, index) => out.push(...candidateBlock(bundle, key, item, index + 1, result, { build: start.build, spec: args.build, rank })));
+  result.candidates.forEach((item, index) => out.push(...candidateBlock(bundle, key, item, index + 1, result, { build: start.build, spec: args.build, level })));
   out.push('');
   out.push('## Assumptions');
   for (const item of result.assumptions) {
     const line = assumptionLine(item, args.keep_weapon ?? false);
     if (line) out.push(`- ${line}`);
+  }
+  const flagged = [start.build, ...result.candidates.map((item) => item.build)].some((build) => {
+    const missing = notModeled(bundle, build);
+    return missing.weapon != null || missing.sets.length > 0;
+  });
+  if (flagged) {
+    out.push(
+      '- a weapon or set marked "Not modeled" has no effect layout yet: it is compared on its stats only, so its place in the list is NOT a verdict on it, ' +
+        'and its named effect may add more than the number shows',
+    );
   }
   if (Object.keys(teamBuilds).length === 0 && rotation) out.push('- teammates play their showcase builds when a uid is given, else STARTER BUILDS (stand-ins)');
   out.push('- weapon potential (duplicates) is not part of a build and is not searched');
