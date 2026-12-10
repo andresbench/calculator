@@ -665,6 +665,13 @@ button light up on its own (b)?
 the first and second combo in game, i.e. (a); under (b) the button lights up
 at the end of the cooldown without a new Lift.
 
+Two more engine decisions hang on (b): a combo after its cooldown with no new
+application counts as dark even while Vulnerable stacks from the previous one
+stand; and when the new application is still in flight (Lifeng's battle
+skill right before Chen's combo), the engine waits for the hit and presses
+then. Under (b) the button would be lit at once — worth watching in the same
+run.
+
 ## Leftovers of closed items
 
 The main question has an answer, these remain. Measure when a clean frame

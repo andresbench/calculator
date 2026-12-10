@@ -2970,9 +2970,12 @@ function castCombo(s: SimState, c: StepContext): void {
   // Checked at the moment of the cast, i.e. after the wait.
   let check = checkTrigger(s.synergy, member.key, s.provided, liveFor(s, member.key));
   // A battle skill's hit still on its way may be what opens it: the player
-  // presses the combo when it lights up (#63).
+  // presses the combo when it lights up (#63). So may one that opens it
+  // again: a trigger the previous cast has used still reads as open
+  // (`usedUp`), but the button is dark until the new application lands.
   for (const item of [...s.pending].sort((a, b) => (a.landsAt ?? Infinity) - (b.landsAt ?? Infinity))) {
-    if (!check.trigger || isOpen(check) || item.landsAt == null || item.landsAt <= s.world) continue;
+    if (!check.trigger || (isOpen(check) && !usedUp(s, member.key, check))) continue;
+    if (item.landsAt == null || item.landsAt <= s.world) continue;
     const before = s.world;
     wait(s, c, item.landsAt - s.world, 'battle skill hit in flight');
     c.verdicts.set(`${step.index}:waitsForHit:${item.member.key}`, { code: 'waitsForHit', operator: item.member.key, seconds: s.world - before });
@@ -3164,6 +3167,24 @@ function gainComboEnergy(s: SimState, c: StepContext): void {
     }
   }
   gainEnergy(s, member.key, gain);
+}
+
+/**
+ * Open only through what this combo's previous cast has already used: no
+ * hit that closed a group is after that cast. `checkTrigger` keeps such a
+ * term open («was it ever provided») and `stillLit` refuses the press
+ * (`comboNoNewTrigger`), so a new application still in flight is worth
+ * waiting for. Everything that is an event in `checkTrigger` — consumed
+ * stacks, an absorption, a Final Strike or a combo for an action trigger —
+ * is after the cast by construction and never reads as used up.
+ */
+function usedUp(s: SimState, key: string, check: TriggerCheck): boolean {
+  const usedBy = s.lastCast.get(key);
+  return (
+    usedBy !== undefined &&
+    check.satisfiedBy.length > 0 &&
+    check.satisfiedBy.every((hit) => !hit.absorbedBy && hit.step <= usedBy)
+  );
 }
 
 /**
