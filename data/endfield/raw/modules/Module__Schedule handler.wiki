@@ -3,7 +3,8 @@ local p = {}
 local getArgs = require('Module:Arguments').getArgs
 local util_vars = require('Module:VarsUtil')
 local lang = mw.getContentLanguage()
-local OFFSETS = {asia = ' +08:00', ameu = ' -05:00'}
+local OFFSETS = {asia = '+08:00', ameu = '-05:00'}
+local HOURS = {asia = '+8 hours', ameu = '-5 hours'}
 local PHASES = {'start', 'end'}
 
 function p.main(frame)
@@ -11,14 +12,24 @@ function p.main(frame)
 	for server, default_offset in pairs(OFFSETS) do
 		for i, phase in ipairs(PHASES) do
 			local key = server .. ' ' .. phase
+			local ts_fmt = args['timestamp format'] or 'Y-m-d H:i'
 			local timestamp = args[key] or args[phase]
+			local unix_ts = args['unix ' .. key]
+			local formatted_ts
 
 			if timestamp then
 				local synced = args[phase .. ' synced'] and not args[key]
 				local offset = synced and OFFSETS.asia or default_offset
-				timestamp = lang:formatDate('c', timestamp .. offset)
+				unix_ts = lang:formatDate('c', timestamp .. ' ' .. offset)
 			end
-			util_vars.setVar(key, timestamp)
+
+			if unix_ts then
+				local hours = HOURS[server]
+				formatted_ts = lang:formatDate(ts_fmt, unix_ts .. ' ' .. hours)
+			end
+			util_vars.setVar(key, unix_ts) -- deprecated. variable name too ambiguous
+			util_vars.setVar('unix ' .. key, unix_ts)
+			util_vars.setVar('formatted ' .. key, formatted_ts)
 		end
 	end
 end

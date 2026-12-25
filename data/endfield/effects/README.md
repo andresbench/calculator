@@ -293,7 +293,8 @@ edits that one, so the duration and the condition stay the skill's:
 `add` — percent, as in the text; `multiplier` — «increased to 1.1 times»;
 `durationDelta` — seconds; `atMost` — «has no Vulnerability stacks» becomes
 «no more than N»; `variant` — only one of Arcane's arrays. `seen` is
-required, as with `apply`.
+required, as with `apply`. A talent tier may carry `grants` too: Mimino's
+Expertise Honing keeps her zone's Amp 1 s longer (`durationDelta`).
 
 ## `target`
 

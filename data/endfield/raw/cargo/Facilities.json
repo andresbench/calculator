@@ -1,5 +1,25 @@
 [
  {
+  "_pageName": "\"Eukaryotic Prince\"",
+  "Facility": "\"Eukaryotic Prince\"",
+  "Id": "item_port_mushman_1",
+  "Icon": "\"Eukaryotic_Prince\"_icon.png",
+  "Image": "&#34;Eukaryotic Prince&#34;.png",
+  "Type": "Ornamental",
+  "Rarity": "5",
+  "Power": ""
+ },
+ {
+  "_pageName": "\"Forge of Sweetness\"",
+  "Facility": "\"Forge of Sweetness\"",
+  "Id": "item_port_dg017oven_1",
+  "Icon": "\"Forge_of_Sweetness\"_icon.png",
+  "Image": "&#34;Forge of Sweetness&#34;.png",
+  "Type": "Ornamental",
+  "Rarity": "5",
+  "Power": ""
+ },
+ {
   "_pageName": "\"Idol Pose\" Ad Stand",
   "Facility": "\"Idol Pose\" Ad Stand",
   "Id": "item_port_display_stand_1",
@@ -123,9 +143,9 @@
   "_pageName": "Bipolar Forge of Luminance",
   "Facility": "Bipolar Forge of Luminance",
   "Id": "item_port_magic_spawner_2",
-  "Icon": "Bipolar_Forge_of_Luminance.png",
+  "Icon": "Bipolar_Forge_of_Luminance_icon.png",
   "Image": "Bipolar Forge of Luminance.png",
-  "Type": "Facilities",
+  "Type": "Production I",
   "Rarity": "4",
   "Power": ""
  },
@@ -155,7 +175,7 @@
   "Id": "item_port_soil_corp_cabbage_2",
   "Icon": "Cabbage_Plot_(A).png",
   "Image": "Cabbage Plot (A).png",
-  "Type": "Facilities",
+  "Type": "Planting",
   "Rarity": "3",
   "Power": ""
  },
@@ -423,19 +443,19 @@
   "_pageName": "Forge of Equilibrium",
   "Facility": "Forge of Equilibrium",
   "Id": "item_port_magic_balancer_1",
-  "Icon": "Forge_of_Equilibrium.png",
+  "Icon": "Forge_of_Equilibrium_icon.png",
   "Image": "Forge of Equilibrium.png",
-  "Type": "Facilities",
+  "Type": "Production II",
   "Rarity": "4",
-  "Power": ""
+  "Power": "50"
  },
  {
   "_pageName": "Forge of Luminance",
   "Facility": "Forge of Luminance",
   "Id": "item_port_magic_spawner_1",
-  "Icon": "Forge_of_Luminance.png",
+  "Icon": "Forge_of_Luminance_icon.png",
   "Image": "Forge of Luminance.png",
-  "Type": "Facilities",
+  "Type": "Production I",
   "Rarity": "4",
   "Power": ""
  },
@@ -853,9 +873,9 @@
   "_pageName": "Rebuilding Supply Port",
   "Facility": "Rebuilding Supply Port",
   "Id": "item_port_wonder_supply_port_1",
-  "Icon": "Rebuilding_Supply_Port.png",
+  "Icon": "Rebuilding_Supply_Port_icon.png",
   "Image": "Rebuilding Supply Port.png",
-  "Type": "Facilities",
+  "Type": "Depot Access",
   "Rarity": "4",
   "Power": ""
  },
@@ -925,7 +945,7 @@
   "Id": "item_port_soil_corp_mushroom_2",
   "Icon": "Relishroom_Plot_(A).png",
   "Image": "Relishroom Plot (A).png",
-  "Type": "Facilities",
+  "Type": "Planting",
   "Rarity": "3",
   "Power": ""
  },
@@ -1045,7 +1065,7 @@
   "Id": "item_port_soil_corp_strawberry_2",
   "Icon": "Sourberry_Plot_(A).png",
   "Image": "Sourberry Plot (A).png",
-  "Type": "Facilities",
+  "Type": "Planting",
   "Rarity": "3",
   "Power": ""
  },
@@ -1078,6 +1098,16 @@
   "Type": "Combat & Support",
   "Rarity": "4",
   "Power": "20"
+ },
+ {
+  "_pageName": "Sweet Prayer",
+  "Facility": "Sweet Prayer",
+  "Id": "item_port_biscuitmountain_1",
+  "Icon": "Sweet_Prayer_icon.png",
+  "Image": "Sweet Prayer.png",
+  "Type": "Ornamental",
+  "Rarity": "5",
+  "Power": ""
  },
  {
   "_pageName": "Tartpepper Plot",
@@ -1130,11 +1160,11 @@
   "Power": ""
  },
  {
-  "_pageName": "Water Treatment Unit",
-  "Facility": "Water Treatment Unit",
+  "_pageName": "Waste Treatment Unit",
+  "Facility": "Waste Treatment Unit",
   "Id": "item_port_liquid_cleaner_1",
   "Icon": "Water_Treatment_Unit icon.png",
-  "Image": "Water Treatment Unit.png",
+  "Image": "Waste Treatment Unit.png",
   "Type": "Production I",
   "Rarity": "3",
   "Power": ""

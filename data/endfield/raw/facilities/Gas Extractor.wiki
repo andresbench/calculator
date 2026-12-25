@@ -26,6 +26,11 @@ A facility that can extract [[Inergen]] and other gases, such as [[Xiragen]].
 ==Trivia==
 *In the version preview for [[Sketches of Lost Heirlooms]], the Gas Extractor was first shown with the name "Assimilator" printed on the case.
 
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** Gas Extractor introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

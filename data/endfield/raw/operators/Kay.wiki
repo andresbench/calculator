@@ -23,7 +23,7 @@ Kay Splash Art.png
 |fullname = 
 |realname = Cerube
 |fileno = 
-|theme = 
+|theme = JUST THE START
 |illustrator = 
 |jpcv = Asami Seto
 |cncv = Zi Mao
@@ -54,7 +54,7 @@ The undefeated champ of multiple Bigeater contests still seeks to compete. Who's
 |matskill = Sweet Deal, Raid Comet
 |matstats = Chimeric Justice
 }}
-'''Kay''' is an upcoming [[Rhodes Island]] operator and a [[reconvener]] of [[arknightsgg:Ceobe|Ceobe]]. She is the only known [[Cerberus]], an Elder subgroup of [[Perro]] race. Kay is a Nature element vanguard who can frequently recover Skill Points (SP). She can throw her Weapon to apply Nature Burst, recover SP, then salvage her Weapon by touching it or using her battle skill.
+'''Kay''' is a 6★ [[Rhodes Island]] [[Vanguard]] [[Operator]] and a [[reconvener]] of [[arknightsgg:Ceobe|Ceobe]]. She is the only known [[Cerberus]], an Elder subgroup of [[Perro]] race. Kay is a Nature element vanguard who can frequently recover Skill Points (SP). She can throw her Weapon to apply Nature Burst, recover SP, then salvage her Weapon by touching it or using her battle skill.
 
 ==Profile==
 "All the way from there to here... Whoa, I've come so far and taken down so many bad guys!"

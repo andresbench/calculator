@@ -79,9 +79,11 @@ export function stagesArePresses(skill: Skill): boolean {
  */
 export function moveNames(skill: Skill, count: number): string[] | null {
   if (count < 2) return null;
+  if (skill.stageNames?.length === count) return skill.stageNames;
   const names: string[] = [];
   for (const row of skill.stats) {
-    if (row.label.startsWith('BATK')) continue;
+    // A row of another move (`move`) is not a stage of this skill.
+    if (row.label.startsWith('BATK') || row.move != null) continue;
     const match = MOVE_LABEL.exec(row.label);
     if (!match) continue;
     const name = match[1]!.trim();
@@ -153,7 +155,7 @@ export function actionsFor(operator: Operator): ActionOption[] {
         token: `${kind}${index}`,
         name: move ? `${skill.name}: ${move}` : `${skill.name}, stage ${index}`,
         skillType: type,
-        ...(move ? { instanceLabel: `${move} DMG Multiplier` } : {}),
+        ...(move && !skill.stageNames ? { instanceLabel: `${move} DMG Multiplier` } : {}),
       });
     }
   }

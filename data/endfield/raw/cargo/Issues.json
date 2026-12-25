@@ -34,7 +34,7 @@
  {
   "_pageName": "Arsenal Exchange/Issues/2026",
   "Issue": "Casual Roamer",
-  "Image": "",
+  "Image": "Casual Roamer issue.png",
   "RateUpWeapon": "Sweet Deal",
   "Weapons": "Sweet Deal;Rapid Ascent;Valiant;JET;Detonation Unit;Wedge;Former Finery",
   "IsPermanent": "0",
@@ -153,7 +153,7 @@
   "AsiaStartTime": "2026-11-25 04:00:00",
   "AsiaEndTime": "2026-12-16 03:59:59",
   "AmeuStartTime": "2026-11-25 17:00:00",
-  "AmeuEndTime": "2026-12-16 03:59:59",
+  "AmeuEndTime": "2026-12-16 16:59:59",
   "AsiaStartTime__precision": "0",
   "AsiaEndTime__precision": "0",
   "AmeuStartTime__precision": "0",

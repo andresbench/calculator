@@ -1,0 +1,24 @@
+{{Facility infobox
+|name = "Eukaryotic Prince"
+|filename = item_port_mushman_1
+|images = "Eukaryotic_Prince"_icon.png:Icon;
+"Eukaryotic_Prince".png:Full
+|cnname = “真核之子”
+|tcname = 「真核之子」
+|jpname = 「真核の子」
+|krname = '진핵의 아이'
+|spname = “Príncipe eucariota”
+|runame = Эукариотический принц
+|type = Ornamental
+|rarity = 5}}
+'''"Eukaryotic Prince"''' is an [[Ornamental|Ornamental]] [[item]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List.|Comes with a confounding backstory, yet gazes upon the world with clarity.}}
+==Usage==
+
+==Acquisition==
+Talosite Exchange
+
+==Navigation==
+{{Items}}
+[[Category:Ornamental]]

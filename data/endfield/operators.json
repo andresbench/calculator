@@ -13970,7 +13970,7 @@
   ],
   "source": {
    "page": "Kay",
-   "revid": 80670
+   "revid": 81000
   },
   "sub_attribute": "Agility",
   "tags": [
@@ -18285,32 +18285,849 @@
   "weapon_type": "Great Sword"
  },
  "Mimino": {
-  "base_skills": [],
+  "attack_range": "10 Meters",
+  "attack_speed": 100.0,
+  "attributes": {
+   "AGL": {
+    "base": 9.278,
+    "elite1_lv20": 26.907,
+    "elite2_lv40": 45.463,
+    "elite3_lv60": 64.02,
+    "elite4_lv80": 82.577,
+    "elite4_lv90": 91.855
+   },
+   "ATK": {
+    "base": 30.0,
+    "elite1_lv20": 86.0,
+    "elite2_lv40": 146.0,
+    "elite3_lv60": 205.0,
+    "elite4_lv80": 264.0,
+    "elite4_lv90": 294.0
+   },
+   "HP": {
+    "base": 500.0,
+    "elite1_lv20": 1566.0,
+    "elite2_lv40": 2689.0,
+    "elite3_lv60": 3811.0,
+    "elite4_lv80": 4934.0,
+    "elite4_lv90": 5495.0
+   },
+   "INT": {
+    "base": 9.278,
+    "elite1_lv20": 26.907,
+    "elite2_lv40": 45.463,
+    "elite3_lv60": 64.02,
+    "elite4_lv80": 82.577,
+    "elite4_lv90": 91.855
+   },
+   "STR": {
+    "base": 20.876,
+    "elite1_lv20": 53.093,
+    "elite2_lv40": 87.007,
+    "elite3_lv60": 120.92,
+    "elite4_lv80": 154.833,
+    "elite4_lv90": 171.79
+   },
+   "WIL": {
+    "base": 13.608,
+    "elite1_lv20": 34.714,
+    "elite2_lv40": 56.932,
+    "elite3_lv60": 79.15,
+    "elite4_lv80": 101.367,
+    "elite4_lv90": 112.476
+   }
+  },
+  "base_skills": [
+   {
+    "facility": "Growth Chamber",
+    "levels": [
+     {
+      "condition": "Elite 1",
+      "postfix": "α",
+      "terms": [],
+      "text": "Assign to Growth Chamber to slow Mood Drop of all operators in it by 10%"
+     },
+     {
+      "condition": "Elite 3",
+      "postfix": "β",
+      "terms": [],
+      "text": "Assign to Growth Chamber to slow Mood Drop of all operators in it by 14%"
+     }
+    ],
+    "name": "Glorious is the Laborer"
+   },
+   {
+    "facility": "Control Nexus",
+    "levels": [
+     {
+      "condition": "Elite 2",
+      "postfix": "β",
+      "terms": [],
+      "text": "Assign to Control Nexus to grant all operators' Mood Regen +12%"
+     },
+     {
+      "condition": "Elite 4",
+      "postfix": "γ",
+      "terms": [],
+      "text": "Assign to Control Nexus to grant all operators' Mood Regen +16%"
+     }
+    ],
+    "name": "Victory Through Unity"
+   }
+  ],
+  "breakpoints": [
+   "base",
+   "elite1_lv20",
+   "elite2_lv40",
+   "elite3_lv60",
+   "elite4_lv80",
+   "elite4_lv90"
+  ],
   "class": "Supporter",
+  "crit_rate": 0.05,
   "element": "Physical",
+  "elite_costs": {
+   "elite1": "Protodisk x8, Pink Bolete x3, T-Creds x1600",
+   "elite2": "Protodisk x25, Red Bolete x5, T-Creds x6500",
+   "elite3": "Protoset x24, Ruby Bolete x5, T-Creds x18000",
+   "elite4": "Protoset x36, Warp Plasma-Coated Slide x20, Talos Cap x8, T-Creds x100000"
+  },
   "faction": "United Workers' Syndicates of Talos II",
   "gender": "Female",
   "headhunting": "welfare",
-  "id": null,
+  "id": "chr_0039_mimino",
   "key": "Mimino",
-  "main_attribute": null,
+  "main_attribute": "Strength",
   "name": "Mimino",
   "page": "Mimino",
+  "potentials": [
+   {
+    "rank": 1,
+    "terms": [],
+    "text": "Talent Pre-Ops Mobilization improved: Stamina Regeneration is further increased by+5%.",
+    "title": "Armament Prep"
+   },
+   {
+    "rank": 2,
+    "terms": [],
+    "text": "Strength +15, Physical DMG Dealt +8%.",
+    "title": "Military Training"
+   },
+   {
+    "rank": 3,
+    "terms": [
+     "Protect"
+    ],
+    "text": "Combo skill Concentrating Fusillade improved: Length of cooldown -2s. Enhanced Portable Defender DMG Multiplier and Armed DEF-Zone Protection effects are increased to 1.25 times the original.",
+    "title": "Parametric Correction"
+   },
+   {
+    "rank": 4,
+    "terms": [],
+    "text": "Ultimate Direct LoS Firing improved: Ultimate Energy Cost -10%.",
+    "title": "Artillery Scheduling"
+   },
+   {
+    "rank": 5,
+    "terms": [
+     "Physical Susceptibility"
+    ],
+    "text": "Ultimate Direct LoS Firing improved: DMG Multiplier and Physical Susceptibility effects applied are increased to 1.1 times the original.",
+    "title": "Continuous Suppression"
+   }
+  ],
   "race": "Feline",
   "rarity": 5,
-  "skills": [],
+  "skills": [
+   {
+    "icon": "Attack-Handcannon",
+    "name": "CQB Tactics",
+    "slot": 1,
+    "stats": [
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 1 Multiplier",
+      "values": [
+       0.13,
+       0.15,
+       0.16,
+       0.17,
+       0.19,
+       0.2,
+       0.21,
+       0.23,
+       0.24,
+       0.26,
+       0.28,
+       0.3
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 2 Multiplier",
+      "values": [
+       0.2,
+       0.22,
+       0.24,
+       0.26,
+       0.28,
+       0.3,
+       0.32,
+       0.34,
+       0.36,
+       0.38,
+       0.4,
+       0.44
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 3 Multiplier",
+      "values": [
+       0.23,
+       0.25,
+       0.27,
+       0.29,
+       0.32,
+       0.34,
+       0.36,
+       0.39,
+       0.41,
+       0.44,
+       0.47,
+       0.51
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 4 Multiplier",
+      "values": [
+       0.42,
+       0.48,
+       0.51,
+       0.54,
+       0.6,
+       0.63,
+       0.69,
+       0.72,
+       0.78,
+       0.81,
+       0.9,
+       0.96
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "BATK SEQ 5 Multiplier",
+      "values": [
+       0.47,
+       0.52,
+       0.57,
+       0.61,
+       0.66,
+       0.71,
+       0.75,
+       0.8,
+       0.85,
+       0.91,
+       0.98,
+       1.06
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Finisher ATK Multiplier",
+      "values": [
+       4.0,
+       4.4,
+       4.8,
+       5.2,
+       5.6,
+       6.0,
+       6.4,
+       6.8,
+       7.2,
+       7.7,
+       8.3,
+       9.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Dive ATK Multiplier",
+      "values": [
+       0.8,
+       0.88,
+       0.96,
+       1.04,
+       1.12,
+       1.2,
+       1.28,
+       1.36,
+       1.44,
+       1.54,
+       1.66,
+       1.8
+      ]
+     }
+    ],
+    "terms": [
+     "Final Strike"
+    ],
+    "text": "BASIC ATTACK: \nAn attack with up to 5 sequences that deals Physical DMG. As the controlled operator, Final Strike also deals 16 Stagger. \nDIVE ATTACK: \nBasic attack performed in mid-air becomes a dive attack that deals Physical DMG to nearby enemies. \nFINISHER: \nBasic attack performed near a Staggered enemy becomes a finisher attack that deals massive Physical DMG and recovers some SP.",
+    "type": "Basic Attack",
+    "variant": null
+   },
+   {
+    "icon": "Skill-Mimino",
+    "name": "Counter-Assault Tactic",
+    "slot": 2,
+    "stats": [
+     {
+      "is_percent": false,
+      "label": "SP Cost",
+      "sequences": [
+       [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+       ],
+       [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+       ]
+      ],
+      "values": [
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Portable Defender DMG Multiplier",
+      "values": [
+       0.44,
+       0.49,
+       0.53,
+       0.58,
+       0.62,
+       0.67,
+       0.71,
+       0.76,
+       0.8,
+       0.86,
+       0.92,
+       1.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Portable Defender Stagger",
+      "values": [
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Base Protection",
+      "values": [
+       0.05,
+       0.05,
+       0.05,
+       0.06,
+       0.06,
+       0.06,
+       0.07,
+       0.07,
+       0.07,
+       0.075,
+       0.075,
+       0.08
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Base Physical Amp",
+      "values": [
+       0.05,
+       0.05,
+       0.05,
+       0.055,
+       0.055,
+       0.055,
+       0.06,
+       0.06,
+       0.06,
+       0.065,
+       0.065,
+       0.07
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Enhanced Portable Defender DMG Multiplier",
+      "values": [
+       0.89,
+       0.98,
+       1.07,
+       1.16,
+       1.24,
+       1.33,
+       1.42,
+       1.51,
+       1.6,
+       1.71,
+       1.84,
+       2.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Enhanced Portable Defender Protection",
+      "values": [
+       0.12,
+       0.13,
+       0.14,
+       0.15,
+       0.16,
+       0.17,
+       0.18,
+       0.19,
+       0.2,
+       0.21,
+       0.22,
+       0.24
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Enhanced Portable Defender Physical Amp",
+      "values": [
+       0.075,
+       0.075,
+       0.075,
+       0.08,
+       0.08,
+       0.08,
+       0.085,
+       0.085,
+       0.085,
+       0.09,
+       0.095,
+       0.1
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "TEMP DEF-Zone Duration (s)",
+      "values": [
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Armed DEF-Zone Duration (s)",
+      "values": [
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0
+      ]
+     }
+    ],
+    "terms": [
+     "SP Return",
+     "Vulnerable",
+     "Protect",
+     "Physical Amp"
+    ],
+    "text": "SKILL DESCRIPTION: The battle skill has 2 different moves when cast consecutively. Battle Skill MOVE 1 is Zone Marking.\nMOVE 1 - Zone Marking: Costs 100 SP. Mimino throws a Portable Defender that temporarily sticks to the target. Casting this skill returns 50 SP and temporarily changes the battle skill to MOVE 2 - Zone Purging.\nWhen the Portable Defender sticks to a target, casting the combo skill Concentrating Fusillade can enhance and set off the Portable Defender. The enhanced Portable Defender then explodes after a 1.5s delay to create an Armed DEF-Zone and deals massive Physical DMG and applies 1 stack of Vulnerability on enemies in a large area of effect (AOE).\nMOVE 2 - Zone Purging: Costs 50 SP. Mimino detonates the Portable Defender to create a Temp DEF-Zone, and deals Physical DMG and applies 1 stack of Vulnerability on enemies in a small AOE.\nOperators entering a Temp DEF-Zone or Armed DEF-Zone gain Protection and Physical Amp.\nIf the Portable Defender fails to hit an enemy, it will detonate quickly to deal Physical DMG and apply 1 stack of Vulnerability on enemies in a small AOE, and create a Temp DEF-Zone.",
+    "type": "Battle Skill",
+    "variant": null
+   },
+   {
+    "icon": "Combo-Mimino",
+    "name": "Concentrating Fusillade",
+    "slot": 3,
+    "stats": [
+     {
+      "is_percent": false,
+      "label": "Cooldown",
+      "values": [
+       23.0,
+       23.0,
+       23.0,
+       23.0,
+       23.0,
+       23.0,
+       23.0,
+       23.0,
+       23.0,
+       22.0,
+       22.0,
+       21.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "DMG Multiplier",
+      "values": [
+       1.422,
+       1.564,
+       1.7069999999999999,
+       1.849,
+       1.9909999999999999,
+       2.133,
+       2.276,
+       2.418,
+       2.56,
+       2.738,
+       2.951,
+       3.2
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Stagger",
+      "values": [
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Ultimate Energy Gain",
+      "values": [
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0
+      ]
+     }
+    ],
+    "terms": [
+     "Lift",
+     "Knock Down",
+     "Solidification",
+     "Immobilization"
+    ],
+    "text": "COMBO TRIGGER: When applying Lift, Knock Down, Solidification, or Immobilization on an enemy with a Portable Defender sticking on them.\nSKILL DESCRIPTION: Mimino lays down a continuous barrage with her \"Peacekeeper\" Rotary Guns to deal Physical DMG, then enhances and shoots down the Portable Defender sticking to the enemy.",
+    "type": "Combo Skill",
+    "variant": null
+   },
+   {
+    "icon": "Ult-Mimino",
+    "name": "Direct LoS Firing",
+    "slot": 4,
+    "stats": [
+     {
+      "is_percent": false,
+      "label": "Ultimate Energy Cost",
+      "values": [
+       130.0,
+       130.0,
+       130.0,
+       130.0,
+       130.0,
+       130.0,
+       130.0,
+       130.0,
+       130.0,
+       130.0,
+       130.0,
+       130.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "DMG Multiplier",
+      "values": [
+       5.867000000000001,
+       6.452999999999999,
+       7.04,
+       7.627000000000001,
+       8.213,
+       8.8,
+       9.387,
+       9.972999999999999,
+       10.56,
+       11.293,
+       12.173,
+       13.2
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Stagger",
+      "values": [
+       15.0,
+       15.0,
+       15.0,
+       15.0,
+       15.0,
+       15.0,
+       15.0,
+       15.0,
+       15.0,
+       15.0,
+       15.0,
+       15.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Base Physical Susceptibility",
+      "values": [
+       0.07,
+       0.07,
+       0.07,
+       0.08,
+       0.08,
+       0.08,
+       0.09,
+       0.09,
+       0.09,
+       0.095,
+       0.095,
+       0.1
+      ]
+     },
+     {
+      "is_percent": false,
+      "label": "Duration (s)",
+      "values": [
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0,
+       12.0
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Susceptibility Increase per Will",
+      "values": [
+       0.0002,
+       0.0002,
+       0.0002,
+       0.0002,
+       0.0002,
+       0.0002,
+       0.0002,
+       0.0002,
+       0.0002,
+       0.0002,
+       0.0002,
+       0.0002
+      ]
+     },
+     {
+      "is_percent": true,
+      "label": "Max Susceptibility from Will",
+      "values": [
+       0.12,
+       0.12,
+       0.12,
+       0.12,
+       0.12,
+       0.12,
+       0.12,
+       0.12,
+       0.12,
+       0.12,
+       0.12,
+       0.12
+      ]
+     }
+    ],
+    "terms": [
+     "Lift",
+     "Physical Susceptibility"
+    ],
+    "text": "SKILL DESCRIPTION: Mimino charges forward and applies Force Lift and temporary Physical Susceptibility to targets in front of her. She then lays down a continuous barrage with her \"Peacekeeper\" Rotary Guns to deal Physical DMG. The attribute of Will increases the effect of the said Physical Susceptibility.",
+    "type": "Ultimate",
+    "variant": null
+   }
+  ],
   "source": {
    "page": "Mimino",
-   "revid": 80129
+   "revid": 83942
   },
-  "sub_attribute": null,
+  "sub_attribute": "Will",
   "tags": [
    "Protect",
    "Vulnerable",
    "Amp"
   ],
-  "talents": [],
-  "upcoming": true,
+  "talents": [
+   {
+    "icon": "Strength",
+    "levels": [
+     {
+      "condition": "Elite 1",
+      "terms": [],
+      "text": "Operator Strength +10."
+     },
+     {
+      "condition": "Elite 2",
+      "terms": [],
+      "text": "Operator Strength +15."
+     },
+     {
+      "condition": "Elite 3",
+      "terms": [],
+      "text": "Operator Strength +15."
+     },
+     {
+      "condition": "Elite 4",
+      "terms": [],
+      "text": "Operator Strength +20."
+     }
+    ],
+    "name": "Forged"
+   },
+   {
+    "icon": "Mimino Talent 1 icon",
+    "levels": [
+     {
+      "condition": "Elite 1",
+      "terms": [],
+      "text": "Entering the Temp DEF-Zone and Armed DEF-Zone grants the controlled operator an additional Stamina Regeneration +10%."
+     },
+     {
+      "condition": "Elite 2",
+      "terms": [],
+      "text": "Entering the Temp DEF-Zone and Armed DEF-Zone grants the controlled operator an additional Stamina Regeneration +25%."
+     }
+    ],
+    "name": "Pre-Ops Mobilization"
+   },
+   {
+    "icon": "Mimino Talent 2 icon",
+    "levels": [
+     {
+      "condition": "Elite 2",
+      "terms": [
+       "Protect"
+      ],
+      "text": "Temp DEF-Zone and Armed DEF-Zone grant Protection with +5% bonus. After an operator leaves the Temp DEF-Zone or Armed DEF-Zone, DEF-Zone effects will persist for 0.5s."
+     },
+     {
+      "condition": "Elite 3",
+      "terms": [
+       "Protect"
+      ],
+      "text": "Temp DEF-Zone and Armed DEF-Zone grant Protection with +8% bonus. After an operator leaves the Temp DEF-Zone or Armed DEF-Zone, DEF-Zone effects will persist for 1.0s."
+     }
+    ],
+    "name": "Expertise Honing"
+   },
+   {
+    "icon": "Gear icon",
+    "levels": [
+     {
+      "condition": "Elite 1",
+      "terms": [],
+      "text": "Activate this to let the operator equip blue quality gear"
+     },
+     {
+      "condition": "Elite 2",
+      "terms": [],
+      "text": "Activate this to let the operator equip purple quality gear"
+     },
+     {
+      "condition": "Elite 3",
+      "terms": [],
+      "text": "Activate this to let the operator equip gold quality gear"
+     }
+    ],
+    "name": "Outfitting"
+   }
+  ],
   "weapon_type": "Handcannon"
  },
  "Perlica": {

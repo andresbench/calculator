@@ -1,0 +1,39 @@
+{{Amp nav}}
+{{Status infobox
+|Physical Amp
+|Physical Amped targets temporarily deal more {{Color|Physical DMG|1}}. The number represents the degree of increase. Effects of the same type can stack.
+|image = [[File: Physical Amp icon.png]]
+|type = Buff
+|source = Operator
+}}
+{{Icon|Physical Amp icon|'''Physical Amp'''}} is a type of buff applied to operators in ''[[Arknights: Endfield]]''.
+
+When operators are affected by '''Physical Amp''', they temporarily deal more {{Color|Physical DMG|1}}. The number represents the degree of increase.
+
+Multiple sources of Physical Amp, including any other {{G|Amp}} buffs if applicable, stack additively to form the '''Amp Multiplier''' for that damage instance. The resulting Amp Mulitplier stacks multiplicatively with other damage multipliers to get the final value. For more information on calculating damage, see [[Damage calculation]].
+{{Clr}}
+== Sources ==
+{{Patch-dependent}}
+{{Operator table
+| header = Source
+| content =
+{{Operator table row
+| name = Mimino
+| content = 
+{{Operator table row/Combat skill
+| icon = Skill-Mimino
+| name = Counter-Assault Tactic
+| type = Battle
+| content = 
+<b>SKILL DESCRIPTION:</b> The battle skill has 2 different moves when cast consecutively. Battle Skill MOVE 1 is {{Color|Zone Marking|7}}.<br />{{Color|MOVE 1 - Zone Marking|7}}: Costs {{Color|100|1d}} SP. Mimino throws a {{Color|Portable Defender|7}} that temporarily sticks to the target. Casting this skill {{G|SP Return|returns}} {{Color|50|1d}} SP and temporarily changes the battle skill to {{Color|MOVE 2 - Zone Purging|7}}.<br />When the {{Color|Portable Defender|7}} sticks to a target, casting the combo skill {{Color|Concentrating Fusillade|7}} can enhance and set off the {{Color|Portable Defender|7}}. The enhanced {{Color|Portable Defender|7}} then explodes after a 1.5s delay to create an {{Color|Armed DEF-Zone|7}} and deals massive {{Color|Physical DMG|1}} and applies 1 stack of {{G|Vulnerable|Vulnerability}} on enemies in a large area of effect (AOE).<br />{{Color|MOVE 2 - Zone Purging|7}}: Costs {{Color|50|1d}} SP. Mimino detonates the {{Color|Portable Defender|7}} to create a {{Color|Temp DEF-Zone|7}}, and deals {{Color|Physical DMG|1}} and applies 1 stack of {{G|Vulnerable|Vulnerability}} on enemies in a small AOE.<br />Operators entering a {{Color|Temp DEF-Zone|7}} or {{Color|Armed DEF-Zone|7}} gain {{G|Protect|Protection}} and {{G|Physical Amp|Physical Amp}}.<br />{{Color|If the Portable Defender fails to hit an enemy, it will detonate quickly to deal Physical DMG and apply 1 stack of Vulnerability on enemies in a small AOE, and create a Temp DEF-Zone.|9}}
+}}
+}}
+}}
+
+== Changelog ==
+{{Changelog|
+* '''[[Meeting You in the World o'Shrooms]]'''
+** {{G|Physical Amp}} keyword added with [[Mimino]].
+}}
+{{Combat mechanics nav}}
+[[Category: Combat Mechanics]]

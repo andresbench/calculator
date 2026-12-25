@@ -3,7 +3,7 @@
   "source": "client datamine: Json/SkillData (frames), TableCfg/SkillPatchTable (atb)",
   "upstream": {
    "url": "https://github.com/rmxlinux/EndfieldData.git",
-   "sha": "887923b9e56e132f2570a25e8c2cf5e971508736"
+   "sha": "54b0ea00fc2f4b005b2017b95047385deb9a9755"
   },
   "fps": 30,
   "generator": "tools/ef/frames.py --export"
@@ -1889,6 +1889,77 @@
      },
      {
       "at": 3.67
+     }
+    ]
+   }
+  },
+  "Mimino": {
+   "id": "chr_0039_mimino",
+   "finalStrikeSp": 16.0,
+   "sequenceSeconds": 3.6333,
+   "finalStrikeSeconds": 1.1333,
+   "chain": "closed",
+   "battleSkillDevice": {
+    "seconds": 20.0,
+    "purge": {
+     "seconds": 0.5667,
+     "lands": 0.5
+    }
+   },
+   "skillWindows": {
+    "BS": {
+     "seconds": 0.3667,
+     "from": "allowNext",
+     "other": 0.2667
+    },
+    "CS": {
+     "seconds": 1.2333,
+     "from": "allowNext",
+     "dilation": 0.633
+    },
+    "ULT": {
+     "seconds": 2.0333,
+     "from": "ultimateTime",
+     "cutscene": 2.0333
+    }
+   },
+   "dive": {
+    "seconds": 0.6533,
+    "hit": 0.52
+   },
+   "finisher": {
+    "seconds": 1.8667,
+    "hits": [
+     0.6667
+    ],
+    "fitted": true
+   },
+   "chainHits": [
+    [
+     0.1333
+    ],
+    [
+     0.5667,
+     0.7333
+    ],
+    [
+     1.3
+    ],
+    [
+     1.6667,
+     1.9667,
+     2.2
+    ],
+    [
+     3.0333
+    ]
+   ],
+   "finalStrikeHit": 3.0333,
+   "skillHits": {
+    "ULT": [
+     {
+      "at": 2.0667,
+      "status": true
      }
     ]
    }

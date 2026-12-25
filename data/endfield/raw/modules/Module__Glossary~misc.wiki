@@ -44,6 +44,7 @@ local data={
 	["Electric Amp"]={icon="<ielecticamp>", name="Electric Amp", color=7, desc="Electric Amped targets temporarily deal more <electric>Electric DMG</span>. The number represents the degree of increase. Effects of the same type can stack.", link="Electric Amp"},
 	["Cryo Amp"]={icon="<icryoamp>", name="Cryo Amp", color=5, desc="Cryo Amped targets temporarily deal more <cryo>Cryo DMG</span>. The number represents the degree of increase. Effects of the same type can stack.", link="Cryo Amp"},
 	["Nature Amp"]={icon="<inatureamp>", name="Nature Amp", color=6, desc="Nature Amped targets temporarily deal more <nature>Nature DMG</span>. The number represents the degree of increase. Effects of the same type can stack.", link="Nature Amp"},
+	["Physical Amp"]={icon="<iphysicalamp>", name="Physical Amp", color=1, desc="Physical Amped targets temporarily deal more <phys>Physical DMG</span>. The number represents the degree of increase. Effects of the same type can stack.", link="Physical Amp"},
 	--Susceptibility
 	["Susceptible"]={icon="<isus>", name="Susceptible", title=" Susceptible", color=9, desc="Susceptible targets temporarily take more DMG of the element it is Susceptible to. The number represents the degree of increase. Effects of the same type can stack.", link="Susceptibility"},
 	["Physical Susceptibility"]={icon="<iphysicalsus>", name="Physical Susceptibility", title="Physical Susceptibility", color=1, desc="Physical Susceptible targets temporarily take more <phys>Physical DMG</span>. The number represents the degree of increase. Effects of the same type can stack.", link="Physical Susceptibility"},
@@ -77,7 +78,7 @@ local function tag_substitution(text)
 	if not text then
 		return text end
 	--test only
-	text = text:gsub("<test>", "[[File:Heat.png|15px|link=]] <span style='color:#FF8E59'>")
+	text = text:gsub("<test>", "[[File:Heat.png|x15px|link=]] <span style='color:#FF8E59'>")
 	--start of text color tags substitution
 	text = text:gsub("<stagger>", "<span style='color:#FFAE6B'>")
 	text = text:gsub("<phys>", "<span style='color:#D3B591'>")
@@ -88,43 +89,44 @@ local function tag_substitution(text)
 	text = text:gsub("<nature>", "<span style='color:#B4D945'>")
 	text = text:gsub("<aether>", "<span style='color:#C59EFF'>")
 	--start of icon tags substitution
-	text = text:gsub("<ivulnerable>", "[[File:Vulnerable icon.png|15px|link=]]")
-	text = text:gsub("<ilift>", "[[File:Lift icon.png|15px|link=]]")
-	text = text:gsub("<iknockdown>", "[[File:Knock Down icon.png|15px|link=]]")
-	text = text:gsub("<icrush>", "[[File:Crush icon.png|15px|link=]]")
-	text = text:gsub("<ibreach>", "[[File:Breach icon.png|15px|link=]]")
+	text = text:gsub("<ivulnerable>", "[[File:Vulnerable icon.png|x15px|link=]]")
+	text = text:gsub("<ilift>", "[[File:Lift icon.png|x15px|link=]]")
+	text = text:gsub("<iknockdown>", "[[File:Knock Down icon.png|x15px|link=]]")
+	text = text:gsub("<icrush>", "[[File:Crush icon.png|x15px|link=]]")
+	text = text:gsub("<ibreach>", "[[File:Breach icon.png|x15px|link=]]")
 	
-	text = text:gsub("<iheat>", "[[File:Heat Infliction icon.png|15px|link=]]")
-	text = text:gsub("<ielectric>", "[[File:Electric Infliction icon.png|15px|link=]]")
-	text = text:gsub("<icryo>", "[[File:Cryo Infliction icon.png|15px|link=]]")
-	text = text:gsub("<inature>", "[[File:Nature Infliction icon.png|15px|link=]]")
+	text = text:gsub("<iheat>", "[[File:Heat Infliction icon.png|x15px|link=]]")
+	text = text:gsub("<ielectric>", "[[File:Electric Infliction icon.png|x15px|link=]]")
+	text = text:gsub("<icryo>", "[[File:Cryo Infliction icon.png|x15px|link=]]")
+	text = text:gsub("<inature>", "[[File:Nature Infliction icon.png|x15px|link=]]")
 	
-	text = text:gsub("<icombust>", "[[File:Combustion icon.png|15px|link=]]")
-	text = text:gsub("<ielectrify>", "[[File:Electrification icon.png|15px|link=]]")
-	text = text:gsub("<isolidify>", "[[File:Solidification icon.png|15px|link=]]")
-	text = text:gsub("<icorrosion>", "[[File:Corrosion icon.png|15px|link=]]")
+	text = text:gsub("<icombust>", "[[File:Combustion icon.png|x15px|link=]]")
+	text = text:gsub("<ielectrify>", "[[File:Electrification icon.png|x15px|link=]]")
+	text = text:gsub("<isolidify>", "[[File:Solidification icon.png|x15px|link=]]")
+	text = text:gsub("<icorrosion>", "[[File:Corrosion icon.png|x15px|link=]]")
 	
-	text = text:gsub("<iamp>", "[[File:Amp icon.png|15px|link=]]")
-	text = text:gsub("<iartsamp>", "[[File:Arts Amp icon.png|15px|link=]]")
-	text = text:gsub("<iheatamp>", "[[File:Heat Amp icon.png|15px|link=]]")
-	text = text:gsub("<ielecticamp>", "[[File:Electric Amp icon.png|15px|link=]]")
-	text = text:gsub("<icryoamp>", "[[File:Cryo Amp icon.png|15px|link=]]")
-	text = text:gsub("<inatureamp>", "[[File:Nature Amp icon.png|15px|link=]]")
+	text = text:gsub("<iamp>", "[[File:Amp icon.png|x15px|link=]]")
+	text = text:gsub("<iartsamp>", "[[File:Arts Amp icon.png|x15px|link=]]")
+	text = text:gsub("<iheatamp>", "[[File:Heat Amp icon.png|x15px|link=]]")
+	text = text:gsub("<ielecticamp>", "[[File:Electric Amp icon.png|x15px|link=]]")
+	text = text:gsub("<icryoamp>", "[[File:Cryo Amp icon.png|x15px|link=]]")
+	text = text:gsub("<inatureamp>", "[[File:Nature Amp icon.png|x15px|link=]]")
+	text = text:gsub("<iphysicalamp>", "[[File:Physical Amp icon.png|x15px|link=]]")
 	
-	text = text:gsub("<isus>", "[[File:Susceptibility icon.png|15px|link=]]")
-	text = text:gsub("<iphysicalsus>", "[[File:Physical Susceptibility icon.png|15px|link=]]")
-	text = text:gsub("<iartssus>", "[[File:Arts Susceptibility icon.png|15px|link=]]")
-	text = text:gsub("<iheatsus>", "[[File:Heat Susceptibility icon.png|15px|link=]]")
-	text = text:gsub("<ielectricsus>", "[[File:Electric Susceptibility icon.png|15px|link=]]")
-	text = text:gsub("<icryosus>", "[[File:Cryo Susceptibility icon.png|15px|link=]]")
-	text = text:gsub("<inaturesus>", "[[File:Nature Susceptibility icon.png|15px|link=]]")
+	text = text:gsub("<isus>", "[[File:Susceptibility icon.png|x15px|link=]]")
+	text = text:gsub("<iphysicalsus>", "[[File:Physical Susceptibility icon.png|x15px|link=]]")
+	text = text:gsub("<iartssus>", "[[File:Arts Susceptibility icon.png|x15px|link=]]")
+	text = text:gsub("<iheatsus>", "[[File:Heat Susceptibility icon.png|x15px|link=]]")
+	text = text:gsub("<ielectricsus>", "[[File:Electric Susceptibility icon.png|x15px|link=]]")
+	text = text:gsub("<icryosus>", "[[File:Cryo Susceptibility icon.png|x15px|link=]]")
+	text = text:gsub("<inaturesus>", "[[File:Nature Susceptibility icon.png|x15px|link=]]")
 	
-	text = text:gsub("<ilink>", "[[File:Link icon.png|15px|link=]]")
-	text = text:gsub("<iprotect>", "[[File:Protect icon.png|15px|link=]]")
-	text = text:gsub("<ihaste>", "[[File:Haste icon.png|15px|link=]]")
-	text = text:gsub("<islow>", "[[File:Slow icon.png|15px|link=]]")
-	text = text:gsub("<iweaken>", "[[File:Weaken icon.png|15px|link=]]")
-	text = text:gsub("<ishatter>", "[[File:Shatter icon.png|15px|link=]]")
+	text = text:gsub("<ilink>", "[[File:Link icon.png|x15px|link=]]")
+	text = text:gsub("<iprotect>", "[[File:Protect icon.png|x15px|link=]]")
+	text = text:gsub("<ihaste>", "[[File:Haste icon.png|x15px|link=]]")
+	text = text:gsub("<islow>", "[[File:Slow icon.png|x15px|link=]]")
+	text = text:gsub("<iweaken>", "[[File:Weaken icon.png|x15px|link=]]")
+	text = text:gsub("<ishatter>", "[[File:Shatter icon.png|x15px|link=]]")
 	
 	return text
 end

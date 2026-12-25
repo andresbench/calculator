@@ -18,10 +18,14 @@ Gas_Reactor_Globe.png:Full
 ==Usage==
 {{RecipeTable|facility=Gas Reactor Globe|showFacility=false}}
 
-
 ==Acquisition==
 Construction: Requires Specified Wuling AIC Plan Tech
 {{RecipeTable|product=Gas Reactor Globe}}
+
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** Gas Reactor Globe introduced.}}
 
 ==Navigation==
 {{Facilities}}

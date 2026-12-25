@@ -1,9 +1,9 @@
 # Arknights: Endfield operators — kits for writing `.rot`
 
 Generated from the Andre's Bench data bundle by `mcp/src/skill.ts` (`cd mcp && npm run skill`). Do not edit by hand.
-Game data: Endfield Talos Wiki (https://endfield.wiki.gg), CC BY-SA 4.0, modified (parsed and annotated), wiki revisions up to 80824; frame and timing data from the game client.
+Game data: Endfield Talos Wiki (https://endfield.wiki.gg), CC BY-SA 4.0, modified (parsed and annotated), wiki revisions up to 84098; frame and timing data from the game client.
 
-35 released operators, A to Z, then 1 not released yet (data may change): Akekuri, Alesh, Antal, Arcane, Arclight, Ardelia, Argent Flow, Avywenna, Camille, Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Fluorite, Gilberta, Kay, Laevatain, Last Rite, Lifeng, Liino, Mi Fu, Perlica, Pogranichnik, Purrchena, Rossi, Si, Snowshine, Tangtang, Typhoeus, Wulfgard, Xaihi, Yvonne, Zhuang Fangyi; not released: Mimino.
+36 released operators, A to Z: Akekuri, Alesh, Antal, Arcane, Arclight, Ardelia, Argent Flow, Avywenna, Camille, Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Fluorite, Gilberta, Kay, Laevatain, Last Rite, Lifeng, Liino, Mi Fu, Mimino, Perlica, Pogranichnik, Purrchena, Rossi, Si, Snowshine, Tangtang, Typhoeus, Wulfgard, Xaihi, Yvonne, Zhuang Fangyi.
 
 How to read an entry:
 - `Write` — the name to put in `.rot`; the names after "also" are accepted too. `Actions` — the tokens this operator has;
@@ -46,7 +46,7 @@ Write `Antal` (also: Антал). Actions: BA FS FIN DIVE BS CS ULT
 - **BS** Specified Research Subject: SP 100; applies Heat Susceptibility, Electric Susceptibility, Focus. Applies Focus with a long duration on the enemy and deals Electric DMG.
 - **CS** EMP Test Site: CD 25/24 s, +10 energy; applies Arts Infliction, Physical Status, Cryo Infliction, Electric Infliction, Heat Infliction, Nature Infliction. Triggers 1 energy explosion on the enemy that deals Electric DMG and applies another stack of the same…
   - Trigger: When an enemy with active Focus suffers a Physical Status or Arts Infliction.
-  - From: Focus ← Antal's own BS | Physical Status ← Argent Flow, Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Pogranichnik, Rossi | Arts Infliction ← 23 other operators (see "applies" in their entries)
+  - From: Focus ← Antal's own BS | Physical Status ← 13 other operators (see "applies" in their entries) | Arts Infliction ← 23 other operators (see "applies" in their entries)
 - **ULT** Overclocked Moment: energy 100, Duration 12 s; applies Amp, Arts Amp, Heat Amp, Electric Amp. Applies temporary Electric Amp and Heat Amp to the entire team.
 
 ## Arcane — 6★ Caster · Nature · Arts Unit
@@ -92,7 +92,7 @@ Write `Argent Flow` (also: Серебристый Поток). Actions: BA FS FI
 - **BS** Darkness Cowed: SP 100; applies Lift (→ Vulnerable), Vulnerable. Argent Flow sweeps his lance and deals Physical DMG to nearby enemies and applies Lift to target(s) in…
 - **CS** Stars Shifted: CD 19/18 s, +10 energy; applies Electric Infliction. Argent Flow wields his blade with lightning speed to unleash a multi-sequence attack that deals Electric…
   - Trigger: When an enemy becomes Vulnerable.
-  - From: Vulnerable ← Argent Flow's own BS/Bolt Rush/ULT/P1 Wildswept Storm/talent Zenith of Voltmancy; Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Pogranichnik, Rossi
+  - From: Vulnerable ← Argent Flow's own BS/Bolt Rush/ULT/talent Zenith of Voltmancy; Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Mimino, Pogranichnik, Rossi
 - **ULT** Heavens Sundered: energy 80; applies Electric Infliction, Crush (→ Vulnerable). Argent Flow mounts Nuli and charges with his lance, dealing continuous Electric DMG to targets in front…
 - Bolt Rush adds 1 Vulnerable after consuming Electric Infliction.
 - After CS, `BS` becomes Bolt Rush for a while.
@@ -135,7 +135,7 @@ Write `Chen Qianyu` (also: Чень, Чен, Чэнь, Chen). Actions: BA FS FIN
 - **BS** Ascending Strike: SP 100; applies Lift (→ Vulnerable). Performs an uppercut slash at the target enemy, dealing Physical DMG and Lift.
 - **CS** Soar to the Stars: CD 16/15 s, +10 energy; applies Lift (→ Vulnerable). A slashing dash that passes through the target enemy and deals Physical DMG and Lift to all enemies…
   - Trigger: When an enemy becomes Vulnerable.
-  - From: Vulnerable ← Chen Qianyu's own BS; Argent Flow, Catcher, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Pogranichnik, Rossi
+  - From: Vulnerable ← Chen Qianyu's own BS; Argent Flow, Catcher, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Mimino, Pogranichnik, Rossi
 - **ULT** Blade Gale: energy 70. A 7-sequence slash attack that deals Physical DMG with each sequence to the target enemy.
 - Talent Slashing Edge (Elite 2): After hitting an enemy with skills, Chen gains ATK +8% for 10s. This effect can reach 5 stacks.
 - Talent Momentum Breaker (Elite 3): Interrupting the enemy's charge up deals another 10 Stagger.
@@ -146,7 +146,7 @@ Write `Da Pan` (also: Да Пан, ДаПан, Пан). Actions: BA FS FIN DIVE 
 - **BS** FLIP DA WOK!: SP 100; applies Lift (→ Vulnerable). Takes out a wok, quickly charges it up, and performs a powerful wok flip that deals Physical DMG and…
 - **CS** MORE SPICE!: CD 20/19 s, +10 energy; applies Crush (→ Vulnerable). Swings the wok at the enemy to deal massive Physical DMG and Crush. This Crush also deals more DMG.
   - Trigger: When an enemy reaches 4 stacks of Vulnerability.
-  - From: Vulnerable ← Da Pan's own ULT/BS/FLIP DA WORK!/P5 Fire it Up/HOP 'N DUNK!; Argent Flow, Catcher, Chen Qianyu, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Pogranichnik, Rossi
+  - From: Vulnerable ← Da Pan's own ULT/BS/FLIP DA WORK!/P5 Fire it Up/HOP 'N DUNK!; Argent Flow, Catcher, Chen Qianyu, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Mimino, Pogranichnik, Rossi
 - **ULT** CHOP 'N DUNK!: energy 90; applies Lift (→ Vulnerable). Da Pan slams the chopping board to forcibly Lift all enemies in the area of effect in front of him.
 - Talent Reduce and Thicken (Elite 2): After consuming 1 Vulnerability stack, Da Pan gains Physical DMG Dealt +6% for 10s. This effect can reach 4 stacks.
 - Talent Salty or Mild (Elite 3): Ultimate CHOP 'N DUNK! improved: For every enemy hit by the final sequence of the ultimate, gains 1 stack of Prep…
@@ -242,7 +242,7 @@ Write `Lifeng` (also: Лифэн, Лифен, Ли Фэн). Actions: BA FS FIN D
 - **BS** Turbid Avatar: SP 100; applies Knock Down (→ Vulnerable), Susceptible, Physical Susceptibility. Swings the polearm multiple times to deal 2 hits of Physical DMG, then slams the ground to deal Physical…
 - **CS** Aspect of Wrath: CD 16/15 s, +10 energy; applies Link. Unleashes an aspect that performs a spear thrust to deal Physical DMG and grants Link.
   - Trigger: When the controlled operator performs a Final Strike on an enemy with Physical Susceptibility or Breach.
-  - From: Physical Susceptibility ← Lifeng's own P1 Breaking the Obsession/BS; Ardelia, Estella, Mi Fu | Breach ← Pogranichnik
+  - From: Physical Susceptibility ← Lifeng's own P1 Breaking the Obsession/BS; Ardelia, Estella, Mi Fu, Mimino | Breach ← Pogranichnik
 - **ULT** Heart of the Unmoving: energy 90; applies Knock Down ×2 (→ Vulnerable). Unleashes an aspect that performs an Immovable Vajra Slam.
 - Talent Subduer of Evil (Elite 3): Applying Knock Down also deals 100% ATK of Physical DMG.
 
@@ -265,9 +265,20 @@ Write `Mi Fu` (also: Ми Фу, Мифу, MiFu, Mifu). Actions: BA FS FIN DIVE B
 - **BS** Qingbo Triplex: SP 100 / 50 / 50 by stage, SP Return 50; applies Crush (→ Vulnerable); consumes Vulnerable. Keep casting Mi Fu's battle skill to unleash 3 different moves.
 - **CS** Fists of No Regrets: CD 20/19 s, +10 energy; applies Susceptible, Physical Susceptibility. Mi Fu unleashes a devastating uppercut at the enemy, dealing Physical DMG and applying temporary…
   - Trigger: When an enemy has 3 or more Vulnerability stacks.
-  - From: Vulnerable ← Mi Fu's own BS/ULT; Argent Flow, Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Pogranichnik, Rossi
+  - From: Vulnerable ← Mi Fu's own BS/ULT; Argent Flow, Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mimino, Pogranichnik, Rossi
 - **ULT** Pile of No Mercy: energy 80; applies Lift (→ Vulnerable). After a short power up, Mi Fu dashes forward to forcibly Lift a target into mid-air, then slams the said…
 - Talent Vigilant Fury (Elite 3): Combo skill improved: Casting the combo creates a shield with 30% Max HP and a duration of 10s.
+
+## Mimino — 5★ Supporter · Physical · Handcannon
+Write `Mimino` (also: Мимино). Actions: BA FS FIN DIVE BS1 BS2 CS ULT
+- **BA** CQB Tactics: 5-sequence chain 3.63 s, FS +16 SP, FS 16 Stagger.
+- **BS** Counter-Assault Tactic: SP 100 / 50 by stage, SP Return 50; applies Vulnerable, Amp, Protect, Physical Amp. The battle skill has 2 different moves when cast consecutively. Battle Skill MOVE 1 is Zone Marking.
+- **CS** Concentrating Fusillade: CD 23/21 s, +10 energy. Mimino lays down a continuous barrage with her "Peacekeeper" Rotary Guns to deal Physical DMG, then…
+  - Trigger: When applying Lift, Knock Down, Solidification, or Immobilization on an enemy with a Portable Defender sticking on them.
+  - From: Lift ← Mimino's own ULT; Argent Flow, Chen Qianyu, Da Pan, Estella, Gilberta, Mi Fu, Rossi | Knock Down ← Catcher, Da Pan, Ember, Lifeng | Solidification ← Alesh, Estella, Snowshine, Xaihi, Yvonne | Immobilization ← Si, Tangtang
+- **ULT** Direct LoS Firing: energy 130, Duration 12 s; applies Lift (→ Vulnerable), Susceptible, Physical Susceptibility. Mimino charges forward and applies Force Lift and temporary Physical Susceptibility to targets in front…
+- `BS1` sticks the Portable Defender on the enemy. While it is on (20 s), either `BS2` sets it off, or the combo does, opened by Lift/Knock Down/Solidification/Immobilization applied AFTER it was stuck: the enhanced explosion lands 1.5 s later and no `BS2` is needed. The engine reads `BS` without a number as `BS1` or `BS2`.
+- Talent Pre-Ops Mobilization (Elite 2): Entering the Temp DEF-Zone and Armed DEF-Zone grants the controlled operator an additional Stamina Regeneration +25%.
 
 ## Perlica — 5★ Caster · Electric · Arts Unit
 Write `Perlica` (also: Перлика). Actions: BA FS FIN DIVE BS CS ULT
@@ -285,7 +296,7 @@ Write `Pogranichnik` (also: Пограничник, Погран, Pogr). Actions
 - **CS** Full Moon Slash: CD 18/17 s, +10 energy, SP back 5–23 at lv 12 (most: Enhanced SEQ 3 SP Recovery); consumes Vulnerable. Performs a number of slash sequences (up to 3) based on the max number of Vulnerability stacks consumed…
   - Trigger: When Crush or Breach consumes the enemy's Vulnerability stack(s).
   - Opens at the moment those stacks are CONSUMED: their presence alone does not open it.
-  - From: Crush ← Argent Flow, Da Pan, Endministrator, Mi Fu | Breach ← Pogranichnik's own BS | Vulnerable ← Pogranichnik's own BS; Argent Flow, Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Rossi
+  - From: Crush ← Argent Flow, Da Pan, Endministrator, Mi Fu | Breach ← Pogranichnik's own BS | Vulnerable ← Pogranichnik's own BS; Argent Flow, Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Mimino, Rossi
 - **ULT** Shieldguard Banner, Forward: energy 90, Harass SP Recovery 7.5/10, Decisive Assault SP Recovery 30/40, Steel Oath Duration 30 s. Summons 4 Shieldguards to advance and push all enemies along the way towards the target, dealing…
 - ULT gives 5 Steel Oath; each Physical Status on the enemy or hit of the own combo spends one (Harass); the last one triggers Decisive Assault.
 - CS is one press; the Vulnerable stacks it consumes decide how many slashes (up to 3). Do not write stages for it.
@@ -306,7 +317,7 @@ Write `Rossi` (also: Росси, Рosси, Ros). Actions: BA FS FIN DIVE BS CS1 
 - **BS** Crimson Shadow: SP 100; applies Lift (→ Vulnerable). Charges to the target to deal Physical DMG and apply Lift.
 - **CS** Moment of Blazing Shadow: CD 15/14 s, +10 energy (SEQ 1 Ultimate Energy Gain), +10 energy (SEQ 2 Ultimate Energy Gain); applies Lift (→ Vulnerable), Vulnerable; consumes Arts Infliction. Rossi's combo skill has 2 consecutive sequences. COMBO SEQUENCE 1 deals Physical DMG to the target.
   - Trigger: When an enemy has both Vulnerability and Arts Infliction stacks.
-  - From: Vulnerable ← Rossi's own BS; Argent Flow, Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Pogranichnik | Arts Infliction ← Rossi's own ULT; 23 other operators (see "applies" in their entries)
+  - From: Vulnerable ← Rossi's own BS; Argent Flow, Catcher, Chen Qianyu, Da Pan, Ember, Endministrator, Estella, Gilberta, Lifeng, Mi Fu, Mimino, Pogranichnik | Arts Infliction ← Rossi's own ULT; 23 other operators (see "applies" in their entries)
 - **ULT** "Razorclaw" Ambuscade: energy 110; applies Heat Infliction. Rossi flutters her cape and unleashes a flurry of stabs that quickly deals multiple sequences of Heat…
 - `CS2!` (pressed with perfect timing) adds 1 more Vulnerable stack. Write `!` only if the player says they hit it.
 - Talent Nicks and Scratches (Elite 2): Battle skill improved: After Wolven Ambrage deals DMG, Rossi applies Razor Clawmark to the target for 25s.
@@ -338,7 +349,7 @@ Write `Snowshine` (also: Сноушайн, Светоснежка). Actions: BA 
 Write `Tangtang` (also: Тангтанг, Тантан, Тан). Actions: BA FS FIN DIVE BS CS ULT
 - **BA** I'LL BLOW YOUR MIND!: 5-sequence chain 3.87 s, FS +18 SP, FS 18 Stagger.
 - **BS** IMA WAVERIDAAH!: SP 100, SP Return per Whirlpool 20; applies Cryo Infliction, Susceptible, Arts Susceptibility. Tangtang jumps out from the water and fires a point-blank shot that deals Cryo DMG to the enemy and…
-- **CS** RIVER, TO ME!: CD 13/12 s, +10 energy; applies Cryo Infliction, Arts Burst. Tangtang unleashes a powerful jet stream that penetrates all enemies in its path, deals Cryo DMG to…
+- **CS** RIVER, TO ME!: CD 13/12 s, +10 energy; applies Arts Burst. Tangtang unleashes a powerful jet stream that penetrates all enemies in its path, deals Cryo DMG to…
   - Trigger: When applying Cryo Infliction or dealing Arts Burst DMG to an enemy.
   - From: Cryo Infliction ← Tangtang's own BS; Alesh, Antal, Estella, Fluorite, Last Rite, Si, Snowshine, Xaihi | Arts Burst ← Kay, Typhoeus
 - **ULT** DA CHIEF SEES YOU!: energy 90, OLDEN STARE Duration 4 s; applies Immobilization. Tangtang opens her eyepatch and unleashes an OLDEN STARE from her eye that applies temporary…
@@ -396,6 +407,3 @@ Write `Zhuang Fangyi` (also: Чжуан Фанъи). Actions: BA FS FIN DIVE BS1
   - Trigger: When the controlled operator's Final Strike or Finisher hits an enemy with Electric Infliction.
   - From: Electric Infliction ← Zhuang Fangyi's own ULT; Antal, Arclight, Argent Flow, Avywenna, Perlica
 - **ULT** Smiting Tempest: energy 240, Duration 25 s; applies Electric Infliction; consumes Electrification. Transforms into the Empyrean of Truth that grants these enhancements: Zhuang Fangyi's basic attacks are…
-
-## Mimino — 5★ Supporter · Physical · Handcannon · NOT RELEASED YET
-Write `Mimino` (also: Мимино). No skills in the data yet: do not write steps for this operator.

@@ -20,6 +20,11 @@
 Explore the world to unlock its [[Crafting]] formula.
 {{RecipeTable|product=Whitemelon Plot}}
 
+==Changelog==
+{{Changelog|
+*'''[[Sanctuary of Ink]]'''
+** Whitemelon Plot introduced.}}
+
 ==Navigation==
 {{Facilities nav}}
 [[Category:Facilities]]

@@ -22,6 +22,11 @@ A facility for storing up to 500 unit of a type of gas.
 Construction: Requires Specified Wuling AIC Plan Tech
 {{RecipeTable|product=Gas Tank}}
 
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** Gas Tank introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

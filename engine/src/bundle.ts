@@ -11,7 +11,7 @@ import type { SpTable } from './simulate.js';
 import type { Timings } from './timing.js';
 import type { Synergy } from './triggers.js';
 
-export const SCHEMA = 47;
+export const SCHEMA = 48;
 
 /**
  * A number's unit. It exists because in the wiki's source data percentages
@@ -165,6 +165,8 @@ export interface Skill {
    * `sequence` 1 and 2.
    */
   switch?: { to: string; window: number | null };
+  /** Names of the separate presses, where the text gives them: Mimino's «Zone Marking», «Zone Purging». */
+  stageNames?: string[];
   /**
    * One press, and the stacks decide how many sequences it performs
    * (`export.py`, `skill_conditions`): Pogranichnik's combo slashes as many
@@ -294,6 +296,8 @@ export interface SkillGrant {
   duration?: string;
   /** «If the target has Corrosion»: not applied without it. */
   requires?: { has?: string; lacks?: string };
+  /** Granted by this move, not by the skill's own cast: Mimino's enhanced Portable Defender (`Synergy.devices`). */
+  move?: string;
   /** Applied, but not counted: `chance` — left to a roll; `single` — reaches one operator on a condition. */
   uncounted?: 'chance' | 'single';
 }

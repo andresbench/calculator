@@ -85,6 +85,9 @@
   "5114": "Jade Vessel",
   "5115": "Complexed Industry",
   "5116": "Lunar Calling",
+  "5172": "Raid Comet",
+  "5173": "Sweet Deal",
+  "5174": "Star of Tomorrow",
   "5358": "Grand Vision"
  },
  "gear": {
@@ -1191,6 +1194,66 @@
   "5295": {
    "name": "Type 50 Yinglung Hands PPE",
    "set": "suit_atk02"
+  },
+  "5369": {
+   "name": "Rift Trekker HVY Gauntlets",
+   "set": ""
+  },
+  "5371": {
+   "name": "Rift Trekker Rock Pick",
+   "set": ""
+  },
+  "5372": {
+   "name": "Rift Trekker HVY Plate",
+   "set": ""
+  },
+  "5374": {
+   "name": "Rift Trekker LITE Wraps",
+   "set": ""
+  },
+  "5377": {
+   "name": "Rift Trekker LITE Armor",
+   "set": ""
+  },
+  "5379": {
+   "name": "AIC Fieldwork Mecha-Slab",
+   "set": "suit_generaltype"
+  },
+  "5381": {
+   "name": "AIC Fieldwork Mecha-Armor",
+   "set": "suit_generaltype"
+  },
+  "5382": {
+   "name": "AIC Fieldwork Mecha-Gloves",
+   "set": "suit_generaltype"
+  },
+  "5430": {
+   "name": "Frontiers LITE Armor",
+   "set": "suit_atb01"
+  },
+  "5431": {
+   "name": "Frontiers LITE Gloves",
+   "set": "suit_atb01"
+  },
+  "5433": {
+   "name": "Frontiers HVY Gauntlets",
+   "set": "suit_atb01"
+  },
+  "5435": {
+   "name": "Frontiers Compressed Slab",
+   "set": "suit_atb01"
+  },
+  "5437": {
+   "name": "Eternal Xiranite HVY Gauntlets",
+   "set": "suit_usp02"
+  },
+  "5439": {
+   "name": "Frontiers HVY Steel Plate",
+   "set": "suit_atb01"
+  },
+  "5442": {
+   "name": "Frontiers Composite RHA",
+   "set": "suit_atb01"
   }
  },
  "skillKinds": {

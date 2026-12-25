@@ -1,0 +1,43 @@
+local data = {
+{
+    time = 2,
+    mode = "Fluid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "Sewage", count = 1 } },
+    products = "Treatment Complete",
+    facility = "Waste Treatment Unit",
+    enviroment = "",
+},
+{
+    time = 2,
+    mode = "Fluid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "Xircon Effluent", count = 1 } },
+    products = "Treatment Complete",
+    facility = "Waste Treatment Unit",
+    enviroment = "",
+},
+{
+    time = 2,
+    mode = "Fluid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "Inert Xircon Effluent", count = 1 } },
+    products = "Treatment Complete",
+    facility = "Waste Treatment Unit",
+    enviroment = "",
+},
+{
+    time = 2,
+    mode = "Gas",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "Turbid Lucidolite Gas", count = 1 } },
+    products = "Treatment Complete",
+    facility = "Waste Treatment Unit",
+    enviroment = "",
+},
+}
+return data

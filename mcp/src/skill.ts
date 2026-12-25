@@ -182,6 +182,15 @@ function operatorNotes(bundle: Bundle, operator: Operator): string[] {
   for (const [skill, entry] of Object.entries(synergy?.detonates?.[key] ?? {})) {
     notes.push(`${short(skill)} cast while the ${entry.name} of ${short(entry.skill)} is stuck sets it off at once.`);
   }
+  const device = synergy?.devices?.[key];
+  if (device) {
+    const skill = short(device.skill);
+    const holds = device.seconds === null ? '' : ` (${num(device.seconds)} s)`;
+    const on = synergy?.comboTriggers?.[key]?.groups.flat().join('/');
+    notes.push(
+      `\`${skill}1\` sticks the ${device.name} on the enemy. While it is on${holds}, either \`${skill}2\` sets it off, or the combo does, opened by ${on} applied AFTER it was stuck: the enhanced explosion lands ${num(device.delay)} s later and no \`${skill}2\` is needed. The engine reads \`${skill}\` without a number as \`${skill}1\` or \`${skill}2\`.`,
+    );
+  }
   for (const [skill, entry] of Object.entries(synergy?.echoes?.[key] ?? {})) {
     notes.push(`${short(skill)} adds one stack of whichever of ${entry.elements.join('/')} Infliction already stands (${entry.min}+ stacks).`);
   }

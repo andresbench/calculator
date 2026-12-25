@@ -21,7 +21,7 @@ local data={
 	["Flawless Essence: Efficacy"]={name="Flawless Essence: Efficacy", image="Flawless Essence Efficacy", tier=5, use="Infuse this into a weapon to improve its skill level.", desc="A reactive material dropped by dangerous enemies. Can be used for weapon activation and performance boosting. This sample is rated as flawless.", obtain="Severe Energy Alluvium, Enemy Drops"},
 	
 	-----Essence Engraving Kits-----
-	["Valley Multi-Line Engraving Kit"]={name="Valley Multi-Line Engraving Kit", tier=5, use="Open this to get an essence containing 3 customizable stats.", desc="An engraving kit for customizing essence properties. Thanks to advancements in Techno-Protocol and its widespread use in precision machineries, multi-line engraving kits are now available.", obtain="Exploring and Gathering"},
-
+	["Valley Multi-Line Engraving Kit"]={name="Valley Multi-Line Engraving Kit", tier=5, use="Open this to get an essence containing 3 customizable stats.", desc="An engraving kit for customizing essences. \nTechno-Protocol has made overall improvements that have broadened its applications in precision machinery. This led to the successful development of the multi-line engraving kit.", obtain="Exploring and Gathering"},
+	["Wuling Multi-Line Engraving Kit"]={name="Wuling Multi-Line Engraving Kit", tier=5, use="Open this to get an essence containing 3 customizable stats.", desc="An engraving kit for customizing essences. \nTechno-Protocol has made overall improvements that have broadened its applications in precision machinery. This led to the successful development of the multi-line engraving kit.", obtain="Exploring and Gathering"},
 }
 return data

@@ -29,6 +29,18 @@ local data = {
     ingredients = { { item = "LC Wuling Battery", count = 1 } },
     products = { { item = "Power", count = 1600 } },
 },
+{
+    time = 40,
+    mode = "Power",
+    ingredients = { { item = "SC Wuling Battery", count = 1 } },
+    products = { { item = "Power", count = 3200 } },
+},
+{
+    time = 40,
+    mode = "Power",
+    ingredients = { { item = "HC Wuling Battery", count = 1 } },
+    products = { { item = "Power", count = 6400 } },
+},
 }
 
 for _, v in ipairs(data) do

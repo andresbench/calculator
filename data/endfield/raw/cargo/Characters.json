@@ -22,7 +22,7 @@
   "Chara": "\"Speed Dasher\"",
   "Id": "",
   "Image": "",
-  "Gender": "",
+  "Gender": "Male",
   "Race": "?",
   "Faction": "[[Hongshan]]"
  },
@@ -211,7 +211,7 @@
   "Chara": "Ye Minghe",
   "Id": "",
   "Image": "Argent Flow Splash Art.png",
-  "Gender": "",
+  "Gender": "Male",
   "Race": "[[Lung]]",
   "Faction": "* [[Hongshan]]\n** [[Imperial Guards of Yan]]"
  },
@@ -337,7 +337,7 @@
   "Chara": "Char Arno",
   "Id": "",
   "Image": "Char Arno.jpg",
-  "Gender": "",
+  "Gender": "Male",
   "Race": "[[Sarkaz]] ([[Vampire]])",
   "Faction": "*[[Seš'qa]] (Former)\n*[[Landbreaker]]"
  },
@@ -412,6 +412,15 @@
   "Gender": "Female",
   "Race": "",
   "Faction": "[[UWST]]"
+ },
+ {
+  "_pageName": "Character/NPC-Minor",
+  "Chara": "Lady Boss",
+  "Id": "",
+  "Image": "Lady Boss.png",
+  "Gender": "Female",
+  "Race": "possibly [[Vulpo]]",
+  "Faction": "*[[HAS]]\n*[[Wuling Travel Service]]"
  },
  {
   "_pageName": "Character/NPC-Minor",
@@ -846,6 +855,15 @@
   "Faction": "[[Qingbo Stockade]]"
  },
  {
+  "_pageName": "Hong Qixia",
+  "Chara": "Hong Qixia",
+  "Id": "",
+  "Image": "",
+  "Gender": "Female",
+  "Race": "",
+  "Faction": "[[HAS]]"
+ },
+ {
   "_pageName": "Huang Di",
   "Chara": "Huang Di",
   "Id": "",
@@ -972,6 +990,15 @@
   "Faction": "Valley IV Refugees"
  },
  {
+  "_pageName": "Kay/Story",
+  "Chara": "Cerube",
+  "Id": "",
+  "Image": "Kay Splash Art.png",
+  "Gender": "Female",
+  "Race": "[[Perro]] ([[Cerberus]])",
+  "Faction": "[[Rhodes Island]]"
+ },
+ {
   "_pageName": "Kitt",
   "Chara": "Kitt",
   "Id": "",
@@ -1015,15 +1042,6 @@
   "Gender": "Female",
   "Race": "possibly [[Vulpo]]",
   "Faction": "[[UWST]]"
- },
- {
-  "_pageName": "Lady Boss",
-  "Chara": "Lady Boss",
-  "Id": "",
-  "Image": "Lady Boss.png",
-  "Gender": "Female",
-  "Race": "possibly [[Vulpo]]",
-  "Faction": "*[[HAS]]\n*[[Wuling Travel Service]]"
  },
  {
   "_pageName": "Lan Shan",
@@ -1212,6 +1230,15 @@
   "Image": "Liu.png",
   "Gender": "Male",
   "Race": "[[Forte]] (?)",
+  "Faction": "[[HAS]]"
+ },
+ {
+  "_pageName": "Liu Qinglan",
+  "Chara": "Liu Qinglan",
+  "Id": "",
+  "Image": "",
+  "Gender": "Male",
+  "Race": "",
   "Faction": "[[HAS]]"
  },
  {
@@ -1725,6 +1752,15 @@
   "Image": "Riska.png",
   "Gender": "Male",
   "Race": "possibly [[Feline]]",
+  "Faction": "[[UWST]]"
+ },
+ {
+  "_pageName": "Roger",
+  "Chara": "Roger",
+  "Id": "",
+  "Image": "",
+  "Gender": "Male",
+  "Race": "?",
   "Faction": "[[UWST]]"
  },
  {

@@ -20,6 +20,11 @@
 Explore the world to unlock its [[Crafting]] formula.
 {{RecipeTable|product=Crunchcane Plot}}
 
+==Changelog==
+{{Changelog|
+*'''[[Sanctuary of Ink]]'''
+** Crunchcane Plot introduced.}}
+
 ==Navigation==
 {{Facilities nav}}
 [[Category:Facilities]]

@@ -177,6 +177,52 @@
    "type": "Datetime"
   }
  ],
+ "Banners_BETA": [
+  {
+   "name": "Name",
+   "type": "String"
+  },
+  {
+   "name": "Type",
+   "type": "String"
+  },
+  {
+   "name": "Image",
+   "type": "String"
+  },
+  {
+   "name": "Operators",
+   "type": "List (,) of String"
+  },
+  {
+   "name": "OperatorBondQuota",
+   "type": "String"
+  },
+  {
+   "name": "Version",
+   "type": "String"
+  },
+  {
+   "name": "Items",
+   "type": "List (,) of String"
+  },
+  {
+   "name": "AsiaStartTime",
+   "type": "Datetime"
+  },
+  {
+   "name": "AsiaEndTime",
+   "type": "Datetime"
+  },
+  {
+   "name": "AmeuStartTime",
+   "type": "Datetime"
+  },
+  {
+   "name": "AmeuEndTime",
+   "type": "Datetime"
+  }
+ ],
  "BaseFacilities": [
   {
    "name": "Id",
@@ -225,7 +271,7 @@
    "type": "String"
   }
  ],
- "CameraPose": [
+ "CameraPoses": [
   {
    "name": "Item",
    "type": "String"
@@ -233,6 +279,16 @@
   {
    "name": "PoseChar",
    "type": "String (size=50)"
+  }
+ ],
+ "Chapters": [
+  {
+   "name": "Name",
+   "type": "String"
+  },
+  {
+   "name": "Chapter",
+   "type": "Integer"
   }
  ],
  "Characters": [
@@ -250,7 +306,7 @@
   },
   {
    "name": "Gender",
-   "type": "String (size=6)"
+   "type": "String"
   },
   {
    "name": "Race",
@@ -280,11 +336,11 @@
   },
   {
    "name": "Type",
-   "type": "String"
+   "type": "String (size=50)"
   },
   {
    "name": "Class",
-   "type": "String"
+   "type": "String (size=8)"
   },
   {
    "name": "SortId",
@@ -522,15 +578,15 @@
   },
   {
    "name": "Hobby1",
-   "type": "String"
+   "type": "String (size=11)"
   },
   {
    "name": "Hobby2",
-   "type": "String"
+   "type": "String (size=11)"
   },
   {
    "name": "Prefer",
-   "type": "String"
+   "type": "String (size=50)"
   }
  ],
  "Ingredients": [
@@ -549,6 +605,78 @@
   {
    "name": "position",
    "type": "Integer"
+  }
+ ],
+ "IntelArchives": [
+  {
+   "name": "Page",
+   "type": "String"
+  },
+  {
+   "name": "InternalId",
+   "type": "String"
+  },
+  {
+   "name": "Title",
+   "type": "String"
+  },
+  {
+   "name": "Category",
+   "type": "String (size=50)"
+  },
+  {
+   "name": "Type",
+   "type": "String (size=50)"
+  },
+  {
+   "name": "ContainList",
+   "type": "List (,) of String"
+  },
+  {
+   "name": "Area",
+   "type": "String (size=100)"
+  },
+  {
+   "name": "Region",
+   "type": "String (size=50)"
+  },
+  {
+   "name": "Mission",
+   "type": "String"
+  },
+  {
+   "name": "Icon",
+   "type": "String"
+  },
+  {
+   "name": "Unarchived",
+   "type": "Boolean"
+  }
+ ],
+ "Investigations": [
+  {
+   "name": "Page",
+   "type": "String"
+  },
+  {
+   "name": "InternalId",
+   "type": "String"
+  },
+  {
+   "name": "Title",
+   "type": "String"
+  },
+  {
+   "name": "Icon",
+   "type": "String"
+  },
+  {
+   "name": "Area",
+   "type": "String (size=100)"
+  },
+  {
+   "name": "Region",
+   "type": "String (size=50)"
   }
  ],
  "Issues": [
@@ -591,19 +719,19 @@
  ],
  "ItemDescriptions": [
   {
-   "name": "item",
+   "name": "Item",
    "type": "String"
   },
   {
-   "name": "lang",
+   "name": "Lang",
    "type": "String"
   },
   {
-   "name": "itemUse",
-   "type": "Text"
+   "name": "ItemUse",
+   "type": "Text <!-- because \"use\" is an SQL keyword. -->"
   },
   {
-   "name": "description",
+   "name": "Description",
    "type": "Text"
   }
  ],
@@ -783,6 +911,10 @@
    "type": "String"
   },
   {
+   "name": "Race",
+   "type": "String (size=50)"
+  },
+  {
    "name": "Tags",
    "type": "List (,) of String"
   },
@@ -829,6 +961,20 @@
   {
    "name": "Prefer",
    "type": "String"
+  }
+ ],
+ "Processes": [
+  {
+   "name": "Name",
+   "type": "String"
+  },
+  {
+   "name": "Chapter",
+   "type": "Integer"
+  },
+  {
+   "name": "Process",
+   "type": "Integer"
   }
  ],
  "Products": [
@@ -965,7 +1111,7 @@
    "type": "Datetime"
   }
  ],
- "Vinyl": [
+ "Vinyls": [
   {
    "name": "Item",
    "type": "String"
@@ -1020,7 +1166,7 @@
   },
   {
    "name": "Type",
-   "type": "String"
+   "type": "String (size=11)"
   },
   {
    "name": "Rarity",

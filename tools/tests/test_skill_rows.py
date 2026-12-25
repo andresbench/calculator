@@ -5,10 +5,13 @@ engine and the golden tests rely on (hit counts, two-phase ultimates;
 measurements #23 for Pogranichnik).
 """
 
+import io
 import unittest
+from contextlib import redirect_stdout
+from functools import lru_cache
 
-from tools.ef.export import energy_roles, hit_counts, hit_roles, skill_stats, sp_roles, ultimate_phases
-from tools.tests.support import row, skill
+from tools.ef.export import energy_roles, export_operators, hit_counts, hit_roles, skill_stats, sp_roles, ultimate_phases
+from tools.tests.support import operators, row, skill
 
 
 def rows(*labels: str, unit: str = "frac") -> list[dict]:
@@ -454,6 +457,88 @@ class SkillGrants(unittest.TestCase):
         self.assertEqual(crystal["on"], {"strike": "Final Strike", "times": 2, "window": "Auxiliary Crystal Duration (s)"})
         self.assertEqual(crystal["duration"], "Arts Amp Duration (s)")
         self.assertNotIn("uncounted", crystal)
+
+
+    def test_a_will_cap_written_in_lower_case(self):
+        # Mimino: «Max Susceptibility from Will», where other rows say «MAX».
+        rows = self.grants("Mimino", "Ultimate")["Physical Susceptibility"]["rows"]
+        self.assertEqual(
+            rows,
+            [
+                {"row": "Base Physical Susceptibility"},
+                {"row": "Susceptibility Increase per Will", "per": "WIL", "max": "Max Susceptibility from Will"},
+            ],
+        )
+
+
+class NoIcons:
+    def path(self, kind: str, name: str | None) -> None:
+        return None
+
+
+@lru_cache(maxsize=None)
+def exported(operator: str, skill_type: str) -> dict:
+    """A skill as `export.py` writes it into the bundle, without the icons."""
+    with redirect_stdout(io.StringIO()):
+        record = export_operators({operator: operators()[operator]}, NoIcons())[operator]
+    return next(s for s in record["skills"] if s["type"] == skill_type)
+
+
+class DeviceRows(unittest.TestCase):
+    """Mimino's battle skill: the first press plants the device, the second sets it off, or her combo does."""
+
+    def setUp(self):
+        self.battle = exported("Mimino", "Battle Skill")
+        self.stats = self.battle["stats"]
+
+    def test_the_plain_explosion_belongs_to_the_second_press(self):
+        damage = row(self.stats, "Portable Defender DMG Multiplier")
+        self.assertEqual(damage["hit"], {"role": "hit", "sequence": 2, "part": None, "at": [0.5]})
+        self.assertNotIn("move", damage)
+
+    def test_the_enhanced_explosion_is_a_move_of_its_own(self):
+        damage = row(self.stats, "Enhanced Portable Defender DMG Multiplier")
+        self.assertEqual(damage["hit"], {"role": "hit", "sequence": None, "part": None})
+        self.assertEqual(damage["move"], "Enhanced Portable Defender")
+        moved = {r["label"] for r in self.stats if r.get("move") == "Enhanced Portable Defender"}
+        self.assertEqual(moved, {r["label"] for r in self.stats if r["label"].startswith("Enhanced Portable Defender ")})
+
+    def test_both_explosions_stagger_the_same(self):
+        plain = row(self.stats, "Portable Defender Stagger")
+        enhanced = row(self.stats, "Enhanced Portable Defender Stagger")
+        self.assertEqual(plain["stagger"], {"sequence": 2})
+        self.assertEqual((enhanced["stagger"], enhanced["move"]), ({}, "Enhanced Portable Defender"))
+        self.assertEqual(enhanced["values"], plain["values"])
+
+    def test_sp_of_the_two_presses(self):
+        # «Costs 100 SP … Casting this skill returns 50 SP»; «Costs 50 SP», nothing back.
+        self.assertEqual([values[-1] for values in row(self.stats, "SP Cost")["sequences"]], [100, 50])
+        returned = row(self.stats, "SP Return")
+        self.assertEqual([values[-1] for values in returned["sequences"]], [50, 0])
+
+    def test_each_explosion_leaves_its_zone(self):
+        self.assertEqual(
+            self.battle["grants"],
+            [
+                {
+                    "term": "Physical Amp",
+                    "stat": "amp",
+                    "element": "Physical",
+                    "target": "team",
+                    "rows": [{"row": "Base Physical Amp"}],
+                    "duration": "TEMP DEF-Zone Duration (s)",
+                },
+                {
+                    "term": "Physical Amp",
+                    "stat": "amp",
+                    "element": "Physical",
+                    "target": "team",
+                    "rows": [{"row": "Enhanced Portable Defender Physical Amp"}],
+                    "duration": "Armed DEF-Zone Duration (s)",
+                    "move": "Enhanced Portable Defender",
+                },
+            ],
+        )
 
 
 class SkillBoosts(unittest.TestCase):

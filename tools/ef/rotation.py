@@ -469,14 +469,26 @@ def requirement_groups(
     if not filtered:
         return []
 
+    # «Lift, Knock Down, Solidification, or Immobilization» (Mimino): bare
+    # commas belong to the list the closing «or» ends, so they are "or" too.
+    gaps = [trigger[previous[1] : current[0]] for previous, current in zip(filtered, filtered[1:])]
+    listed = [False] * len(gaps)
+    ends_in_or = False
+    for index in range(len(gaps) - 1, -1, -1):
+        if re.fullmatch(r",?\s*or\s*", gaps[index], re.I):
+            ends_in_or = True
+        elif re.fullmatch(r"\s*,\s*", gaps[index]):
+            listed[index] = ends_in_or
+        else:
+            ends_in_or = False
+
     groups: list[list[str]] = [[filtered[0][2]]]
-    for previous, current in zip(filtered, filtered[1:]):
-        between = trigger[previous[1] : current[0]]
+    for between, in_list, current in zip(gaps, listed, filtered[1:]):
         # Alternatives are not always adjacent: "Physical Susceptibility,
         # is Staggered, or has attached Originium Crystals" is an "or" too.
         # So a few words between terms are allowed if there is an "or" there.
         joined_by_or = bool(re.search(r"\bor\b|\bили\b", between, re.I)) and len(between) < 45
-        if re.fullmatch(r"[\s,]*(?:or|или)[\s,]*", between, re.I) or joined_by_or:
+        if re.fullmatch(r"[\s,]*(?:or|или)[\s,]*", between, re.I) or joined_by_or or in_list:
             # "Electrification or after … Electrification is consumed" names it twice.
             if current[2] not in groups[-1]:
                 groups[-1].append(current[2])

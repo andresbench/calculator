@@ -84,7 +84,7 @@
   "Enemy": "Bolete Prince",
   "Id": "eny_0159_mushman",
   "Name": "Bolete Prince",
-  "Image": "",
+  "Image": "Bolete_Prince_sprite.png",
   "Type": "Wildlife",
   "Class": "Elite",
   "SortId": ""
@@ -714,7 +714,7 @@
   "Enemy": "Shroomkrusher Nidwyrm",
   "Id": "eny_0158_mushbug",
   "Name": "Shroomkrusher Nidwyrm",
-  "Image": "",
+  "Image": "Shroomkrusher_Nidwyrm_sprite.png",
   "Type": "Wildlife",
   "Class": "Advanced",
   "SortId": ""
@@ -724,7 +724,7 @@
   "Enemy": "Shroomkrusher Sporeguard",
   "Id": "eny_0161_mushshd",
   "Name": "Shroomkrusher Sporeguard",
-  "Image": "",
+  "Image": "Shroomkrusher_Sporeguard_sprite.png",
   "Type": "Landbreakers",
   "Class": "Common",
   "SortId": ""
@@ -734,7 +734,7 @@
   "Enemy": "Shroomkrusher Sporeknuckles",
   "Id": "eny_0160_mushro",
   "Name": "Shroomkrusher Sporeknuckles",
-  "Image": "",
+  "Image": "Shroomkrusher_Sporeknuckles_sprite.png",
   "Type": "Landbreakers",
   "Class": "Elite",
   "SortId": ""

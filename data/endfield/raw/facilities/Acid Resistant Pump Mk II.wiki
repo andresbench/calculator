@@ -22,6 +22,11 @@ Requires power. A facility for pumping fluids. It is also capable of pumping cor
 Requirement : [[AIC Factory Plan#Wuling AIC Plan|Wuling AIC Plan - Wuling AIC III - Acid Resistance]]
 {{RecipeTable|product=Acid Resistant Pump Mk II}}
 
+==Changelog==
+{{Changelog|
+*'''[[At the Wake of Spring]]'''
+** Acid Resistant Pump Mk II introduced}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

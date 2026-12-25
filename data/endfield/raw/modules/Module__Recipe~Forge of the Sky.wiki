@@ -1,16 +1,6 @@
 local data = {
 {
     time = 2,
-    mode = "Fluid",
-    event = false,
-    eventName = "",
-    ingredients = { { item = "Stabilized Carbon", count = 2 }, { item = "Clean Water", count = 1 } },
-    products = { { item = "Xiranite", count = 1 } },
-    facility = "Forge of the Sky",
-    enviroment = "",
-},
-{
-    time = 2,
     mode = "Gas & Fluid",
     event = false,
     eventName = "",
@@ -18,6 +8,16 @@ local data = {
     products = { { item = "Xiranite", count = 1 } },
     facility = "Forge of the Sky",
     enviroment = "Stable ENV",
+},
+{
+    time = 2,
+    mode = "Fluid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "Stabilized Carbon", count = 2 }, { item = "Clean Water", count = 1 } },
+    products = { { item = "Xiranite", count = 1 } },
+    facility = "Forge of the Sky",
+    enviroment = "",
 },
 {
     time = 10,

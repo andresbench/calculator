@@ -475,6 +475,34 @@ export function trackDamage(
       }
     }
 
+    // The device this combo set off (Mimino's Portable Defender): the battle
+    // skill's `move` rows, under what stands when the explosion lands. What
+    // it puts up itself — its zone's Amp, a buff on her Vulnerability — and
+    // what lands later comes after it; the hit that fills the meter goes
+    // without the +30 % (measurements, #45).
+    if (frame.device?.landed) {
+      const { move: exploded, skill: hostName, landed } = frame.device;
+      const host = operator!.skills.find((item) => item.name === hostName);
+      let at = index;
+      while (at + 1 < frames.length && frames[at + 1]!.world < landed.at - 1e-6) at += 1;
+      // The simulation may deliver it on an earlier step than the last press before it (`landBeforeOwnHit`).
+      const delivered = frames.findIndex((item) => item.step.index === landed.step);
+      const known = new Set((buffs.frames[delivered < 0 ? at : delivered] ?? []).map(identity));
+      const ownSwitch = (buff: ActiveBuff) =>
+        buff.source === key && (buff.apply.trigger ?? '').split('|').some((trigger) => trigger.trim().startsWith('applies:'));
+      const list = standingAfter(at).list.filter(
+        (buff) =>
+          (buff.since == null || buff.since < landed.at - 1e-6) &&
+          (buff.until == null || buff.until > landed.at + 1e-9) &&
+          (!ownSwitch(buff) || known.has(identity(buff))),
+      );
+      const then = under(key, list, landed.staggered, targetTermsOf(frames[at]!.target));
+      for (const hit of host && then ? stepHits(host, { kind: 'BS', sequence: null }, { move: exploded }) : []) {
+        const id = rowId(host!, hit.row.label);
+        push({ label: `${hit.row.label} (${landed.at.toFixed(1)} s)`, nonCrit: (then!.byId.get(id) ?? 0) * (hit.count ?? 1), by: key }, then!.critOf(id));
+      }
+    }
+
     // Shards of somebody's crystals, broken at this step: the owner's hit, at
     // the owner's buffs before the break — the ATK talent comes after it
     // (measurements, #2, #8).

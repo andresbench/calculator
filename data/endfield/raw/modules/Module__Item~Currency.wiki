@@ -28,8 +28,9 @@ local data={
 	["Valley Engraving Permit"]={name="Valley Engraving Permit", tier=5, use="Use this at Severe Energy Alluvium sites of Valley IV. It can pre-engrave the stats of weapon essences acquired.", desc="A permit for expanded engraving produced in Valley IV. Engraving must be done in a strictly sealed environment to prevent uncontrollable corruption between different essences.", obtain="Purchase: Valley IV Stock Redistribution, Stock Redistribution Terminal Upgrade"},
 	["Wuling Engraving Permit"]={name="Wuling Engraving Permit", tier=5, use="Use this at Severe Energy Alluvium sites of Wuling. It can pre-engrave the stats of weapon essences acquired.", desc="A permit for expanded engraving produced in Wuling. Engraving must be done in a strictly sealed environment to prevent uncontrollable corruption between different essences.", obtain="Purchase: Wuling Stock Redistribution, Stock Redistribution Terminal Upgrade"},
 
-	-----Coolant Gel-----
+	-----Artificing-----
 	["Coolant Gel"]={name="Coolant Gel", tier=5, use="A rare material that upgrades essence skills.", desc="A special coolant gel used in the essence etching process. Results of etching are extremely sensitive to temperature changes. This process thus requires the use of coolant gels, which can be extremely expensive to make.", obtain="Essence Etching"},
+	["Origo-Artificing Fluid Mk Ⅰ"]={name="Origo-Artificing Fluid Mk Ⅰ", tier=5, use="A rare material for gear artificing Guarantees the success of 1 artificing attempt of Wuling gear without using any Gear Artificing Catalyst.", desc="An extremely rare Mk I artificing fluid that uses very scarce and barely replaceable materials. The fluid guarantees the success of an artificing attempt. Huge amounts of Originium-primed metals were consumed during the Aggeloi War. Fortunately, people now have a chance to witness their shimmering gleam once more.", obtain="Exclusion Zone Rebuilding"},
 
 	-----Sanity Usage Permit-----
 	["Sanity Usage Permit"]={name="Sanity Usage Permit", tier=4, use="Use this to consume double Sanity and claim double rewards from Sanity-consuming game modes. 1 permit must be used for every 10 Sanity consumed.", desc="A permit that instantly consumes massive Sanity. Excessive Sanity depletion is extremely harmful to the human physique. Before you proceed, you'll need to go through a full medical examination from the Medical Division.", obtain="Reward: Protocol Pass"},
@@ -46,4 +47,7 @@ local data={
 	["Spirit Money"]={name="Spirit Money", tier=4, use="Can be used for Innkeeping and purchasing Inn renovations.", desc="The spirit of daily life lingers in every bustle and taste.", obtain="Yuanyuan Manor Inn"},
 
 }
+
+	data["Origo-Artificing Fluid Mk I"]=data["Origo-Artificing Fluid Mk Ⅰ"]
+
 return data

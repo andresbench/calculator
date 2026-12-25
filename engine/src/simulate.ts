@@ -23,7 +23,7 @@
  */
 
 import type { Bundle, Operator, Skill, SkillEnhancedBasic, SkillGrant, SkillType } from './bundle.js';
-import { grantModifiers, type EffectModifiers, type GrantModifier } from './effects.js';
+import { grantModifiers, grantOf, type EffectModifiers, type GrantModifier } from './effects.js';
 import { stagesArePresses } from './actions.js';
 import {
   durationOf,
@@ -41,6 +41,7 @@ import {
   perfectEntryFor,
   provide,
   type ChargeEntry,
+  type DeviceEntry,
   type OwnStackEntry,
   type StockEntry,
   type TransformEntry,
@@ -491,6 +492,13 @@ export interface Frame {
    * increase. Its hit lands here instead of at that step.
    */
   detonated: { skill: string; step: number; boost: string } | null;
+  /**
+   * The device this combo set off (`Synergy.devices`): the battle skill
+   * whose `move` rows explode. `landed` — filled in when they do: the step
+   * running then, the world time, and whether the target was staggered
+   * before the explosion's own Stagger. Absent — no device.
+   */
+  device?: { skill: string; move: string; landed?: { step: number; at: number; staggered: boolean } };
   /** Points spent at this step (`Synergy.charges`): their rows land here, as the owner's. */
   charges: Array<{ owner: string; skill: string; name: string; last: boolean; sp: number }>;
   /**
@@ -585,6 +593,8 @@ export const UNPRESSABLE: ReadonlySet<Message['code']> = new Set([
   'comboTriggerOnCooldown',
   'comboNoNewTrigger',
   'finisherNotStaggered',
+  'deviceMissing',
+  'deviceStanding',
 ]);
 
 /**
@@ -1056,6 +1066,9 @@ export function simulate(
     // stages are presses of the same cast, and go with it.
     let stage = first.sequence ?? 1;
     if (!pressedInStages(team, first)) continue;
+    // A throw left out because the device already stands takes nothing with it: the second press is still there.
+    const why = unplayed.reason.code === 'notPlayed' ? unplayed.reason.reasons : [unplayed.reason];
+    if (why.some((item) => item.code === 'deviceStanding')) continue;
     const carried = { code: 'skippedWithCast', step: first.index } as const;
     for (const later of steps.slice(steps.indexOf(first) + 1)) {
       if (later.actor !== first.actor) continue;
@@ -1196,6 +1209,7 @@ function playSteps(
     gainStock(s, c);
     plantFuse(s, c);
     detonate(s, c);
+    pressDevice(s, c);
     spendLink(s, c);
     cutComboCooldown(s, c);
     castCombo(s, c);
@@ -1212,6 +1226,7 @@ function playSteps(
     const holds = holdsFor(s, c, duration);
     hold(s, member.key, holds, c.step.kind);
     s.pressedAt.set(c.step.index, s.world);
+    setOffDevice(s, c);
     landBeforeOwnHit(s, c);
     c.before = cloneTarget(s.target);
     consumeOwn(s, c);
@@ -1266,6 +1281,7 @@ function playSteps(
       duringUltimate: c.duringUltimate?.move ?? null,
       stock: c.stock,
       detonated: c.detonated,
+      ...(c.deviceSetOff ? { device: c.deviceSetOff } : {}),
       // What this cast itself ate: a hit in flight from another operator
       // landing in this step eats for its own caster, not for this one.
       stacksForHit:
@@ -1348,6 +1364,10 @@ interface Pending {
   landsAfter?: number;
   /** `false` — this hit delivers only its own share; the cast's repeats ride their own hits (`ultimateHits`). */
   repeat?: boolean;
+  /** Stagger the hit itself deals as it lands: a device's explosion (`setOffDevice`). */
+  stagger?: number;
+  /** The `Frame.device` of the combo that set this explosion off: told when it lands. */
+  explosion?: NonNullable<Frame['device']>;
 }
 
 /** Everything that carries over from one step to the next. */
@@ -1442,6 +1462,8 @@ interface SimState {
   readonly strikeReady: Set<string>;
   /** A charge stuck on the target, by operator (`Synergy.detonates`): until its own explosion. */
   readonly fuses: Map<string, { skill: string; until: number; step: number }>;
+  /** A device stuck on the target, by operator (`Synergy.devices`): when it was stuck and until when it holds. */
+  readonly devices: Map<string, { at: number; until: number; step: number }>;
   /** A battle skill turned into another move, by operator, until when (`Synergy.transforms`). */
   readonly transformed: Map<string, { entry: TransformEntry; until: number | null }>;
   /** An operator's own stacks (`Synergy.ownStacks`): Laevatain's Melting Flame. */
@@ -1564,6 +1586,7 @@ function newState(team: Map<string, TeamMember>, timings: Timings, opts: Simulat
     ownStacks: new Map(),
     stocks: new Map(),
     fuses: new Map(),
+    devices: new Map(),
     strikeReady: new Set(),
     switchedUntil: new Map(),
     lastCast: new Map(),
@@ -1645,7 +1668,7 @@ function holdsFor(s: SimState, c: StepContext, duration: number): Holds {
   if (CHAIN_KINDS.has(kind)) return { input: 0, own: duration, chain: duration };
   if (kind === 'BS') {
     // Another operator may act 8 client frames in (#35, Chen → Pogranichnik).
-    const window = c.transformed ? undefined : windowsOf(s, c.member)?.BS;
+    const window = battleWindow(s, c);
     const other = window?.other != null ? Math.min(window.other, duration) : duration;
     // The chain does not wait for it at all: one running goes on (#68b: the
     // Endministrator's chain to the Final Strike took 3.383 s with Lifeng's
@@ -1744,6 +1767,7 @@ function retime(s: SimState, map: (end: number) => number, span: { from: number;
   for (const window of s.transformed.values()) if (window.until != null) window.until = live(window.until);
   for (const charge of s.charges.values()) if (charge.until != null) charge.until = live(charge.until);
   for (const fuse of s.fuses.values()) fuse.until = live(fuse.until);
+  for (const device of s.devices.values()) device.until = live(device.until);
   for (const [key, ends] of s.stocks) s.stocks.set(key, ends.map(live));
   for (const item of s.pending) item.expiresAt = live(item.expiresAt);
   for (const item of s.armed) item.until = live(item.until);
@@ -1810,6 +1834,14 @@ function windowsOf(s: SimState, member: TeamMember): Partial<Record<'BS' | 'CS' 
   return (s.spTable.basicAttack?.[member.key] ?? s.spTable.basicAttack?.[member.operator.name])?.skillWindows;
 }
 
+/** The battle skill's window for this press: a device's second press has its own (`DeviceEntry.purge`). */
+function battleWindow(s: SimState, c: StepContext): SkillWindow | undefined {
+  if (c.transformed) return undefined;
+  const window = windowsOf(s, c.member)?.BS;
+  const purge = c.device && c.step.sequence !== 1 ? c.device.purge : undefined;
+  return window && purge ? { ...window, ...purge } : window;
+}
+
 /** What one step knows about itself while it runs. */
 interface StepContext {
   step: RotStep;
@@ -1850,6 +1882,11 @@ interface StepContext {
   readonly duringUltimate: (NonNullable<Skill['duringUltimate']> & { ultimateSkill: Skill }) | null;
   stock: Frame['stock'];
   detonated: Frame['detonated'];
+  /** The operator's device entry, when this step is the battle skill that plants or sets it off. */
+  readonly device: DeviceEntry | null;
+  /** The rotation wrote the stage itself (`BS2`), rather than leaving it to the state of the device. */
+  readonly numbered: boolean;
+  deviceSetOff: Frame['device'];
   /** Terms the team slot rules this skill out of applying (Si's Heat or Cryo). */
   readonly exclude: Set<string>;
   /** The target as the cast lands, before it consumes anything: «If the target has Corrosion» reads it. */
@@ -1886,6 +1923,16 @@ function newStep(s: SimState, given: RotStep, member: TeamMember): StepContext {
     } else if (skill.switch.window != null) {
       s.switchedUntil.set(member.key, tEnd(s, skill.switch.window));
     }
+  }
+  // A device's battle skill: with the device on the target the press sets it
+  // off, without one it throws it — whatever number was written.
+  const planted = skill && step.kind === 'BS' ? s.synergy.devices?.[member.key] : undefined;
+  const device = planted?.skill === skill?.name ? (planted ?? null) : null;
+  if (device) {
+    const stuck = standingDevice(s, member.key) != null;
+    if (step.sequence == null) step = { ...step, sequence: stuck ? 2 : 1 };
+    else if (step.sequence >= 2 && !stuck) problems.push({ code: 'deviceMissing', name: device.name });
+    else if (step.sequence === 1 && stuck) problems.push({ code: 'deviceStanding', name: device.name });
   }
   if (!skill && !filler) problems.push({ code: 'noSkill', operator: member.key, skill: skillType });
   // `!` marks a perfectly timed press; a press with nothing timed is a slip in the file.
@@ -1944,6 +1991,9 @@ function newStep(s: SimState, given: RotStep, member: TeamMember): StepContext {
     duringUltimate,
     stock: null,
     detonated: null,
+    device,
+    numbered: given.sequence != null,
+    deviceSetOff: undefined,
     exclude: new Set(),
     before: null,
     clientTimed: false,
@@ -2180,7 +2230,7 @@ function durationFor(s: SimState, c: StepContext): number {
   // and Chen; for the rest it is the same reading.
   const own = s.spTable.basicAttack?.[member.key] ?? s.spTable.basicAttack?.[member.operator.name];
   const kind = step.kind === 'CS' || step.kind === 'ULT' || step.kind === 'BS' ? step.kind : null;
-  const window = kind && !c.transformed ? own?.skillWindows?.[kind] : undefined;
+  const window = kind === 'BS' ? battleWindow(s, c) : kind && !c.transformed ? own?.skillWindows?.[kind] : undefined;
   if (kind && window && !(kind === 'ULT' && c.skill?.barrage)) {
     // A battle skill holds only its own operator: another one may act
     // almost at once (#35, Chen → Pogranichnik). That is `Holds.input`; the
@@ -2225,8 +2275,7 @@ function durationFor(s: SimState, c: StepContext): number {
  */
 function landsAfterStep(s: SimState, c: StepContext): number | null {
   if (c.step.kind !== 'BS' || c.transformed || c.secondPhase) return null;
-  const own = s.spTable.basicAttack?.[c.member.key] ?? s.spTable.basicAttack?.[c.member.operator.name];
-  const window = own?.skillWindows?.BS;
+  const window = battleWindow(s, c);
   if (window?.lands == null || window.other == null) return null;
   const lands = landsIn(window);
   // In flight when the next press comes before the hit. Otherwise nothing
@@ -2242,8 +2291,7 @@ function landsAfterStep(s: SimState, c: StepContext): number | null {
  */
 function landBeforeOwnHit(s: SimState, c: StepContext): void {
   if (c.step.kind !== 'BS' || c.transformed) return;
-  const own = s.spTable.basicAttack?.[c.member.key] ?? s.spTable.basicAttack?.[c.member.operator.name];
-  const window = own?.skillWindows?.BS;
+  const window = battleWindow(s, c);
   if (window?.lands == null) return;
   landInFlight(s, c, s.world + landsIn(window));
 }
@@ -2277,10 +2325,12 @@ function landInFlight(s: SimState, c: StepContext, horizon = s.world): { at: num
     s.world = item.landsAt!;
     s.noteFrom = item.step;
     const first = c.status.length;
+    if (item.explosion) item.explosion.landed = { step: c.step.index, at: s.world, staggered: s.target.staggered };
     deliver(s, c, item.member, item.skill, item.exclude, item.repeat ?? true);
     s.noteFrom = null;
     s.world = now;
     for (let index = first; index < c.status.length; index += 1) c.status[index]!.at = item.landsAt!;
+    if (item.stagger) addStagger(s, c, item.member.key, item.stagger);
     recoverOnLanding(s, c, item, first);
     c.verdicts.set(`${c.step.index}:landsHere:${item.member.key}`, {
       code: 'landsHere',
@@ -2323,7 +2373,18 @@ function payBattleSkill(s: SimState, c: StepContext): void {
   const ready = s.sp >= cost;
   c.verdicts.set(`${step.index}:sp`, { code: ready ? 'spEnough' : 'spWaiting' });
   if (!ready) unready(s, c, { code: 'spShort', needs: cost, has: s.sp });
+  const stuck = c.device != null && step.sequence !== 1 && standingDevice(s, c.member.key) != null;
   if (!ready) waitForSp(s, c, cost);
+  if (stuck && !standingDevice(s, c.member.key)) {
+    // The device fell off while the press waited for SP: a plain `BS` is a
+    // new throw now, at its own cost; a written `BS2` has nothing to set off.
+    if (c.numbered) c.problems.push({ code: 'deviceMissing', name: c.device!.name });
+    else {
+      c.step = { ...step, sequence: 1 };
+      payBattleSkill(s, c);
+      return;
+    }
+  }
   s.sp = Math.max(0, s.sp - cost);
   markSp(s);
   // Only a return the cast always gives: Tangtang's «SP Return per Whirlpool» waits on whirlpools.
@@ -2530,6 +2591,57 @@ function detonate(s: SimState, c: StepContext): void {
   if (s.world >= fuse.until) return;
   c.detonated = { skill: fuse.skill, step: fuse.step, boost: entry.boost };
   c.verdicts.set(`${step.index}:detonates`, { code: 'detonated', name: entry.name, step: fuse.step });
+}
+
+/** The operator's device on the target now (`Synergy.devices`), or `null`. */
+function standingDevice(s: SimState, key: string): { at: number; until: number; step: number } | null {
+  const held = s.devices.get(key);
+  return held && held.until > s.world + 1e-9 ? held : null;
+}
+
+/**
+ * A device's battle skill: the first press sticks it on the target, the
+ * second takes it off with its explosion. The throw's flight is not in the
+ * client's frames, so the device stands from the press.
+ */
+function pressDevice(s: SimState, c: StepContext): void {
+  const { device, member, step } = c;
+  if (!device) return;
+  if (step.sequence !== 1) {
+    s.devices.delete(member.key);
+    return;
+  }
+  const until = device.seconds == null ? Infinity : tEnd(s, device.seconds);
+  s.devices.set(member.key, { at: s.world, until, step: step.index });
+  c.verdicts.set(`${step.index}:device`, { code: 'devicePlanted', name: device.name, until: Number.isFinite(until) ? until : null });
+}
+
+/**
+ * The combo that sets the device off (Mimino's): the explosion is the battle
+ * skill's `enhanced` move, `delay` seconds later — its damage, its Stagger,
+ * the Vulnerable stack and the zone all land then, like a background battle
+ * skill's hit (#63). The battle skill is back to its first press at once.
+ */
+function setOffDevice(s: SimState, c: StepContext): void {
+  const entry = c.step.kind === 'CS' ? s.synergy.devices?.[c.member.key] : undefined;
+  const held = entry ? standingDevice(s, c.member.key) : null;
+  const host = entry ? c.member.operator.skills.find((item) => item.name === entry.skill) : undefined;
+  if (!entry || !held || !host) return;
+  s.devices.delete(c.member.key);
+  c.deviceSetOff = { skill: host.name, move: entry.enhanced };
+  s.pending.push({
+    member: c.member,
+    skill: { ...host, name: entry.enhanced },
+    exclude: new Set(),
+    step: c.step.index,
+    expiresAt: Infinity,
+    landsAt: warp(s.dilations, s.world, entry.delay, c.member.key),
+    landsFrom: s.world,
+    landsAfter: entry.delay,
+    stagger: staggerOf(host, c.member.skills[SKILL_FIELD[host.type]] ?? 1, null, entry.enhanced),
+    explosion: c.deviceSetOff,
+  });
+  c.verdicts.set(`${c.step.index}:device`, { code: 'deviceSetOff', name: entry.name, step: held.step, seconds: entry.delay });
 }
 
 /** The skill whose rows a step plays, at its level: the host of a transformed move, or the step's own. */
@@ -2925,6 +3037,8 @@ function liveFor(s: SimState, key: string): LiveTarget {
     latest: s.latest,
     lastCast: s.lastCast.get(key) ?? 0,
     strikes: s.strikes,
+    device: () => standingDevice(s, key),
+    appliedAt: (term) => s.latestAt.get(term)?.at,
     inStance: (stance) => (s.stances.get(`${key}:${stance}`) ?? -1) > s.world,
   };
 }
@@ -3014,7 +3128,8 @@ function castCombo(s: SimState, c: StepContext): void {
     if (!isOpen(check)) {
       if (check.present.length > 0) c.problems.push({ code: 'triggerBlocked', terms: check.present });
       if (check.outOfStance) c.problems.push({ code: 'triggerOutOfStance', operator: member.key, stance: check.outOfStance });
-      for (const group of check.missing) {
+      if (check.noDevice) c.problems.push({ code: 'deviceMissing', name: check.noDevice });
+      for (const group of check.noDevice ? [] : check.missing) {
         c.problems.push({
           code: 'triggerMissing',
           terms: group.map((term) => {
@@ -3544,11 +3659,29 @@ function grantsMet(s: SimState, c: StepContext, by: string, skill: Skill, terms:
 
 /** A grant's duration row at the applier's level (`SkillGrant.duration`), with what potentials add. */
 function grantSeconds(s: SimState, by: string, skill: Skill, term: string, level: number): number | null {
-  const row = skill.grants?.find((grant) => grant.term === term)?.duration;
-  const seconds = row ? statAt(skill, row, level) : null;
-  if (seconds == null) return null;
-  const mods = grantModifiers(s.modifiers[by]?.grants ?? [], skill, term);
+  // What a device's zone gives beside its Amp (Mimino's Protection) stands as long as the Amp.
+  const device = s.synergy.devices?.[by];
+  const zone = device?.skill === skill.name || device?.enhanced === skill.name;
+  const grant = grantOf(skill, skill.name, term) ?? (zone ? skill.grants?.map((item) => grantOf(skill, skill.name, item.term)).find(Boolean) : undefined);
+  const seconds = grant?.duration ? statAt(skill, grant.duration, level) : null;
+  if (!grant || seconds == null) return null;
+  const mods = grantModifiers(s.modifiers[by]?.grants ?? [], skill, grant.term);
   return seconds + mods.reduce((sum, mod) => sum + (mod.durationDelta ?? 0), 0);
+}
+
+/**
+ * A device's plain zone laid while its enhanced one still stands: the two are
+ * one aura in the client (`mimino_bomb_aura`), so they do not add up. Which
+ * one wins is not read there; the engine keeps the enhanced zone if it
+ * outlasts the new one.
+ */
+function underStrongerZone(s: SimState, by: string, skill: Skill, term: string, seconds: number | null): boolean {
+  const entry = s.synergy.devices?.[by];
+  if (!entry || skill.name !== entry.skill) return false;
+  const until = seconds == null ? Infinity : tEnd(s, seconds);
+  return s.target.debuffs.some(
+    (debuff) => debuff.term === term && debuff.source === by && debuff.skill === entry.enhanced && (debuff.expiresAt ?? Infinity) >= until,
+  );
 }
 
 /** A cast whose grant waits for a strike arms it: Xaihi's Auxiliary Crystal. */
@@ -3687,6 +3820,8 @@ function applyOwn(s: SimState, c: StepContext): void {
     c.verdicts.set(`${step.index}:perfect`, { code: 'notPerfect', count: timed.count });
   }
   if (!sequenceDelivers(s, c)) return;
+  // The throw applies nothing: the explosion does, on the second press or after the combo.
+  if (c.device && step.sequence === 1) return;
   // A transformed move applies what its own paragraph says (`Bolt Rush: …`),
   // read under the move's name; Hunter Pursuit's says nothing.
   if (c.transformed) {
@@ -3783,7 +3918,7 @@ function ultimateHits(s: SimState, c: StepContext): boolean {
 function ownHitAt(s: SimState, c: StepContext): number | null {
   if (c.transformed) return null;
   if (c.step.kind === 'BS') {
-    const lands = windowsOf(s, c.member)?.BS?.lands;
+    const lands = battleWindow(s, c)?.lands;
     return lands == null ? null : warp(s.dilations, s.world, lands, c.member.key);
   }
   if (c.step.kind === 'CS') return s.comboHits.get(c.step.index)?.at ?? null;
@@ -3966,8 +4101,18 @@ function deliverRepeats(s: SimState, c: StepContext, by: TeamMember, bySkill: Sk
   }
 }
 
-/** «After consuming the target's Electric Infliction, … also applies 1 stack of Vulnerability». */
+/**
+ * Vulnerable stacks added directly, not through a Physical Status: «After
+ * consuming the target's Electric Infliction, … also applies 1 stack of
+ * Vulnerability» (Bolt Rush), and a device's explosion (Mimino).
+ */
 function addVulnerable(s: SimState, c: StepContext, by: TeamMember, bySkill: Skill): void {
+  const device = s.synergy.devices?.[by.key];
+  if (device && (bySkill.name === device.skill || bySkill.name === device.enhanced)) {
+    s.target.vulnerable = Math.min(MAX_STACKS, s.target.vulnerable + device.vulnerable);
+    c.verdicts.set(`${c.step.index}:vulnerableAdded`, { code: 'vulnerableAdded', count: device.vulnerable, stacks: s.target.vulnerable });
+    return;
+  }
   const entry = s.synergy.vulnerableStacks?.[by.key]?.[bySkill.name];
   if (!entry || s.consumedAt.get(entry.after) !== c.step.index) return;
   s.target.vulnerable = Math.min(MAX_STACKS, s.target.vulnerable + entry.count);
@@ -4141,7 +4286,7 @@ function deliverTerms(s: SimState, c: StepContext, by: TeamMember, bySkill: Skil
       default: {
         // A plain debuff: lasts as long as the skill's stats say.
         const seconds = grantSeconds(s, by.key, bySkill, term, byLevel) ?? durationForTerm(bySkill.stats, term, bySkill.terms, byLevel);
-        addDebuff(s, term, by.key, seconds, undefined, bySkill.name);
+        if (!underStrongerZone(s, by.key, bySkill, term, seconds)) addDebuff(s, term, by.key, seconds, undefined, bySkill.name);
         status.push({ term, kind: kind.kind });
       }
     }

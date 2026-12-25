@@ -19,6 +19,11 @@ An ornamental that can be placed. It is stored in the Ornamental panel of the Fa
 ==Acquisition==
 At [[Talosite Exchange]], 4 pieces, each for {{Currency|Talosite|1}}
 
+==Changelog==
+{{Changelog|
+*'''[[Sanctuary of Ink]]'''
+** Rocking Nuli introduced.}}
+
 ==Navigation==
 {{Facilities nav}}
 [[Category:Ornamental Facilities]]

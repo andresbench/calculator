@@ -45,8 +45,12 @@ The Thermal Bank is a facility that converts Originium Ore or batteries into ele
 |<div style='display: inline-block;'>{{I|SC Wuling Battery}}<br>1.5/min </div>⁩
 |40s
 |3200
+|-
+|<div style='display: inline-block;'>{{I|HC Wuling Battery}}<br>1.5/min </div>⁩
+|40s
+|6400
 |}
-
+<!--{{RecipeTable|facility=Thermal Bank|showFacility=false}}-->
 ==Acquisition==
 *Requirement : [[AIC Plan#Basic AIC Plan|Basic AIC Plan - Basic AIC I - Power I]]
 {{RecipeTable|product=Thermal Bank}}

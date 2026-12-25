@@ -1,4 +1,3 @@
-{{Upcoming}}
 {{Operator infobox
 |name = Mimino
 |rarity = 5
@@ -7,21 +6,23 @@
 |element = Physical
 |faction = United Workers' Syndicates of Talos II
 |tags = Protect, Vulnerable, Amp
-|main = 
-|sub = 
+|main = Strength
+|sub = Will
 |starting = 
 |headhunting = welfare
 |welfare = [[Workers' Guards: Roll Call]] (Login Reward)
-|quote = 
-|image = Mimino Splash Art.png
-|filename = 
-|cnname = 
-|tcname = 
-|jpname = 
-|krname =
-|spname =
-|runame = 
+|quote = Mimino from the United Workers' Syndicates of Talos II officially reporting to duty, Comrade Endministrator. As per the letters of recommendation, I look forward to the combat assignment you have prepared for... What? You haven't received the letters? What the... Ugh. Just show me the nastiest enemy and leave it to me!
+|image = 
+Mimino Splash Art.png
+|filename = chr_0039_mimino
+|cnname = 米米诺
+|tcname = 米米諾
+|jpname = ミミノ
+|krname = 미미노
+|spname = Mimino
+|runame = Мимино
 |fullname = 
+|realname = Magdaline Kryukova
 |fileno = 
 |theme = 
 |illustrator = 
@@ -31,27 +32,30 @@
 |krcv = Kim Ye-ryeong
 |gender = Female
 |authentication = United Workers' Syndicates of Talos II
-|birthdate = 
+|birthdate = March 29
 |race = Feline
-|infection = 
-|strength = 
-|tactical = 
-|skill = 
-|originium = 
-|exp1 = 
-|exp1d = 
-|exp2 = 
-|exp2d =
-|hb1 = 
-|hb1d = 
-|hb2 = 
-|hb2d = 
-|prefer = 
+|infection = Oripathy negative, based on medical examination reports.
+|strength = Normal
+|tactical = Excellent
+|skill = Excellent
+|originium = Normal
+|exp1 = Combat Technique
+|exp1d = Combat Technique: Workers' Soldier
+"Take up your arms, fellow workers! Together we shall make every Aggelos and Landbreaker from the south to the north tremble!"
+|exp2 = Constitution
+|exp2d = Constitution: Beyond Tomorrow
+"My life shall become one with the earth beneath our feet! Plow it! Build upon it! Let it give birth to the tomorrow of our vision."
+|hb1 = Sports
+|hb1d = Sports: For Mat' Gorodov
+To secure victory within her grasp, she chose to push her body to the extremes. "Persistence is victory."
+|hb2 = Technology
+|hb2d = Technology: Guiding Star
+Whenever she feels lost, she'd always look to the skies — for she always believed that the technology lifting humanity to the skies shall also lead to the future.
+|prefer = Wuling Sightseeker's Choice
 |matskill = Star of Tomorrow
-|matstats = 
+|matstats = OBJ Velocitous, Wedge
 }}
-
-'''Mimino''' is a Physical supporter. She can throw a portable device and detonate it with her battle skill or combo skill. Detonating the device applies Vulnerability and creates a buff zone on the ground.
+'''Mimino''' is a 5★ Physical supporter. She can throw a portable device and detonate it with her battle skill or combo skill. Detonating the device applies Vulnerability and creates a buff zone on the ground.
 
 ==Profile==
 "Did someone call for heavy artillery?! Ah... Okay. Maybe I misheard it."
@@ -65,12 +69,191 @@ Though she's still young and has yet to accomplish anything truly great, she kno
 "Mat' Gorodov, I have taken another step to completing your grand enterprise!"
 
 ==Stats==
+{{Operator data
+|main = Strength
+|sub = Will
+|HP = 500, 1566, 2689, 3811, 4934, 5495
+|ATK = 30, 86, 146, 205, 264, 294
+|STR = 20.876, 53.093, 87.007, 120.92, 154.833, 171.79
+|AGL = 9.278, 26.907, 45.463, 64.02, 82.577, 91.855
+|INT = 9.278, 26.907, 45.463, 64.02, 82.577, 91.855
+|WIL = 13.608, 34.714, 56.932, 79.15, 101.367, 112.476
+|CR = 0.05
+|AS = 100
+|AR = 10 Meters
+|e1 = Protodisk x8, Pink Bolete x3, T-Creds x1600
+|e2 = Protodisk x25, Red Bolete x5, T-Creds x6500
+|e3 = Protoset x24, Ruby Bolete x5, T-Creds x18000
+|e4 = Protoset x36, Warp Plasma-Coated Slide x20, Talos Cap x8, T-Creds x100000
+|pot1 = Talent {{Color|Pre-Ops Mobilization|7}} improved: Stamina Regeneration is further increased by{{Color| +5%|1d}}.
+|pot1t = Armament Prep
+|pot2 = Strength {{Color|+15|1d}}, Physical DMG Dealt {{Color|+8%|1d}}.
+|pot2t = Military Training
+|pot3 = Combo skill {{Color|Concentrating Fusillade|7}} improved: Length of cooldown {{Color|-2|1d}}s. Enhanced {{Color|Portable Defender|7}} DMG Multiplier and {{Color|Armed DEF-Zone|7}} {{G|Protect|Protection}} effects are increased to {{Color|1.25|1d}} times the original.
+|pot3t = Parametric Correction
+|pot4 = Ultimate {{Color|Direct LoS Firing|7}} improved: Ultimate Energy Cost {{Color|-10%|1d}}.
+|pot4t = Artillery Scheduling
+|pot5 = Ultimate {{Color|Direct LoS Firing|7}} improved: DMG Multiplier and {{G|Physical Susceptibility|Physical Susceptibility}} effects applied are increased to {{Color|1.1|1d}} times the original.
+|pot5t = Continuous Suppression
+}}
 
 ==Combat Skills==
+{{Combat skill
+|name= CQB Tactics
+|icon= Attack-Handcannon
+|type= {{SB|1}}
+|info= 
+|desc= <b>BASIC ATTACK:</b> <br />An attack with up to 5 sequences that deals {{Color|Physical DMG|1}}. As the controlled operator, {{G|Final Strike|Final Strike}} also deals {{Color|16|2}} Stagger. <br /><b>DIVE ATTACK:</b> <br />Basic attack performed in mid-air becomes a dive attack that deals {{Color|Physical DMG|1}} to nearby enemies. <br /><b>FINISHER:</b> <br />Basic attack performed near a Staggered enemy becomes a finisher attack that deals massive {{Color|Physical DMG|1}} and recovers some SP.
+|stat1= BATK SEQ 1 Multiplier, 13%, 15%, 16%, 17%, 19%, 20%, 21%, 23%, 24%, 26%, 28%, 30%
+|stat2= BATK SEQ 2 Multiplier, 20%, 22%, 24%, 26%, 28%, 30%, 32%, 34%, 36%, 38%, 40%, 44%
+|stat3= BATK SEQ 3 Multiplier, 23%, 25%, 27%, 29%, 32%, 34%, 36%, 39%, 41%, 44%, 47%, 51%
+|stat4= BATK SEQ 4 Multiplier, 42%, 48%, 51%, 54%, 60%, 63%, 69%, 72%, 78%, 81%, 90%, 96%
+|stat5= BATK SEQ 5 Multiplier, 47%, 52%, 57%, 61%, 66%, 71%, 75%, 80%, 85%, 91%, 98%, 106%
+|stat6= Finisher ATK Multiplier, 400%, 440%, 480%, 520%, 560%, 600%, 640%, 680%, 720%, 770%, 830%, 900%
+|stat7= Dive ATK Multiplier, 80%, 88%, 96%, 104%, 112%, 120%, 128%, 136%, 144%, 154%, 166%, 180%
+}}
+{{Combat skill
+|name= Counter-Assault Tactic
+|icon= Skill-Mimino
+|type= {{SB|2}}
+|info= 
+|desc= <b>SKILL DESCRIPTION:</b> The battle skill has 2 different moves when cast consecutively. Battle Skill MOVE 1 is {{Color|Zone Marking|7}}.<br />{{Color|MOVE 1 - Zone Marking|7}}: Costs {{Color|100|1d}} SP. Mimino throws a {{Color|Portable Defender|7}} that temporarily sticks to the target. Casting this skill {{G|SP Return|returns}} {{Color|50|1d}} SP and temporarily changes the battle skill to {{Color|MOVE 2 - Zone Purging|7}}.<br />When the {{Color|Portable Defender|7}} sticks to a target, casting the combo skill {{Color|Concentrating Fusillade|7}} can enhance and set off the {{Color|Portable Defender|7}}. The enhanced {{Color|Portable Defender|7}} then explodes after a 1.5s delay to create an {{Color|Armed DEF-Zone|7}} and deals massive {{Color|Physical DMG|1}} and applies 1 stack of {{G|Vulnerable|Vulnerability}} on enemies in a large area of effect (AOE).<br />{{Color|MOVE 2 - Zone Purging|7}}: Costs {{Color|50|1d}} SP. Mimino detonates the {{Color|Portable Defender|7}} to create a {{Color|Temp DEF-Zone|7}}, and deals {{Color|Physical DMG|1}} and applies 1 stack of {{G|Vulnerable|Vulnerability}} on enemies in a small AOE.<br />Operators entering a {{Color|Temp DEF-Zone|7}} or {{Color|Armed DEF-Zone|7}} gain {{G|Protect|Protection}} and {{G|Physical Amp|Physical Amp}}.<br />{{Color|If the Portable Defender fails to hit an enemy, it will detonate quickly to deal Physical DMG and apply 1 stack of Vulnerability on enemies in a small AOE, and create a Temp DEF-Zone.|9}}
+|stat1= SP Cost, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50
+|stat2= Portable Defender DMG Multiplier, 44%, 49%, 53%, 58%, 62%, 67%, 71%, 76%, 80%, 86%, 92%, 100%
+|stat3= Portable Defender Stagger, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
+|stat4= Base Protection, 5%, 5%, 5%, 6%, 6%, 6%, 7%, 7%, 7%, 7.5%, 7.5%, 8%
+|stat5= Base Physical Amp, 5%, 5%, 5%, 5.5%, 5.5%, 5.5%, 6%, 6%, 6%, 6.5%, 6.5%, 7%
+|stat6= Enhanced Portable Defender DMG Multiplier, 89%, 98%, 107%, 116%, 124%, 133%, 142%, 151%, 160%, 171%, 184%, 200%
+|stat7= Enhanced Portable Defender Protection, 12%, 13%, 14%, 15%, 16%, 17%, 18%, 19%, 20%, 21%, 22%, 24%
+|stat8= Enhanced Portable Defender Physical Amp, 7.5%, 7.5%, 7.5%, 8%, 8%, 8%, 8.5%, 8.5%, 8.5%, 9%, 9.5%, 10%
+|stat9= TEMP DEF-Zone Duration (s), 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
+|stat10= Armed DEF-Zone Duration (s), 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
+}}
+{{Combat skill
+|name= Concentrating Fusillade
+|icon= Combo-Mimino
+|type= {{SB|3}}
+|info= 
+|desc= <b>COMBO TRIGGER:</b> When applying {{G|Lift|Lift}}, {{G|Knock Down|Knock Down}}, {{G|Solidification|Solidification}}, or {{G|Immobilization|Immobilization}} on an enemy with a {{Color|Portable Defender|7}} sticking on them.<br /><b>SKILL DESCRIPTION:</b> Mimino lays down a continuous barrage with her {{Color|"Peacekeeper" Rotary Guns|7}} to deal {{Color|Physical DMG|1}}, then enhances and shoots down the {{Color|Portable Defender|7}} sticking to the enemy.
+|stat1= Cooldown, 23, 23, 23, 23, 23, 23, 23, 23, 23, 22, 22, 21
+|stat2= DMG Multiplier, 142.2%, 156.4%, 170.7%, 184.9%, 199.1%, 213.3%, 227.6%, 241.8%, 256%, 273.8%, 295.1%, 320%
+|stat3= Stagger, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+|stat4= Ultimate Energy Gain, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
+}}
+{{Combat skill
+|name= Direct LoS Firing
+|icon= Ult-Mimino
+|type= {{SB|4}}
+|info= 
+|desc= <b>SKILL DESCRIPTION:</b> Mimino charges forward and applies Force {{G|Lift|Lift}} and temporary {{G|Physical Susceptibility|Physical Susceptibility}} to targets in front of her. She then lays down a continuous barrage with her {{Color|"Peacekeeper" Rotary Guns|7}} to deal {{Color|Physical DMG|1}}. The attribute of Will increases the effect of the said {{G|Physical Susceptibility|Physical Susceptibility}}.
+|stat1= Ultimate Energy Cost, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130
+|stat2= DMG Multiplier, 586.7%, 645.3%, 704%, 762.7%, 821.3%, 880%, 938.7%, 997.3%, 1056%, 1129.3%, 1217.3%, 1320%
+|stat3= Stagger, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15
+|stat4= Base Physical Susceptibility, 7%, 7%, 7%, 8%, 8%, 8%, 9%, 9%, 9%, 9.5%, 9.5%, 10%
+|stat5= Duration (s), 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12
+|stat6= Susceptibility Increase per Will, 0.02%, 0.02%, 0.02%, 0.02%, 0.02%, 0.02%, 0.02%, 0.02%, 0.02%, 0.02%, 0.02%, 0.02%
+|stat7= Max Susceptibility from Will, 12%, 12%, 12%, 12%, 12%, 12%, 12%, 12%, 12%, 12%, 12%, 12%
+}}
+{{Skill upgrade head}}
+{{Skill upgrade cell|level=2|m1=Protoprism,6|m2=Kalkodendra,1|m3=T-Creds,1000}}
+{{Skill upgrade cell|level=3|m1=Protoprism,12|m2=Kalkodendra,2|m3=T-Creds,2700}}
+{{Skill upgrade cell|level=4|m1=Protoprism,16|m2=Chrysodendra,1|m3=T-Creds,3200}}
+{{Skill upgrade cell|level=5|m1=Protoprism,21|m2=Chrysodendra,1|m3=T-Creds,4200}}
+{{Skill upgrade cell|level=6|m1=Protoprism,27|m2=Chrysodendra,2|m3=T-Creds,5400}}
+{{Skill upgrade cell|level=7|m1=Protohedron,6|m2=Vitrodendra,1|m3=T-Creds,8200}}
+{{Skill upgrade cell|level=8|m1=Protohedron,8|m2=Vitrodendra,1|m3=T-Creds,10500}}
+{{Skill upgrade cell|level=9|m1=Protohedron,15|m2=Vitrodendra,2|m3=T-Creds,18000}}
+{{Skill upgrade cell|level=10|skill1=CQB Tactics|skill2=Counter-Assault Tactic|skill3=Concentrating Fusillade|skill4=Direct LoS Firing|m11=Mark of Perseverance,1|m12=Protohedron,15|m13=Tachyon Screening Lattice,6|m14=Crimson Spearleaf,3|m15=T-Creds,24000|m21=Mark of Perseverance,1|m22=Protohedron,15|m23=Quadrant Fitting Fluid,6|m24=Crimson Spearleaf,3|m25=T-Creds,24000|m31=Mark of Perseverance,1|m32=Protohedron,15|m33=Tachyon Screening Lattice,6|m34=Crimson Spearleaf,3|m35=T-Creds,24000|m41=Mark of Perseverance,1|m42=Protohedron,15|m43=Quadrant Fitting Fluid,6|m44=Crimson Spearleaf,3|m45=T-Creds,24000}}
+{{Skill upgrade cell|level=11|skill1=CQB Tactics|skill2=Counter-Assault Tactic|skill3=Concentrating Fusillade|skill4=Direct LoS Firing|m11=Mark of Perseverance,2|m12=Protohedron,24|m13=Tachyon Screening Lattice,16|m14=Crimson Spearleaf,6|m15=T-Creds,30000|m21=Mark of Perseverance,2|m22=Protohedron,24|m23=Quadrant Fitting Fluid,16|m24=Crimson Spearleaf,6|m25=T-Creds,30000|m31=Mark of Perseverance,2|m32=Protohedron,24|m33=Tachyon Screening Lattice,16|m34=Crimson Spearleaf,6|m35=T-Creds,30000|m41=Mark of Perseverance,2|m42=Protohedron,24|m43=Quadrant Fitting Fluid,16|m44=Crimson Spearleaf,6|m45=T-Creds,30000}}
+{{Skill upgrade cell|level=12|skill1=CQB Tactics|skill2=Counter-Assault Tactic|skill3=Concentrating Fusillade|skill4=Direct LoS Firing|m11=Mark of Perseverance,3|m12=Protohedron,50|m13=Tachyon Screening Lattice,36|m14=Crimson Spearleaf,12|m15=T-Creds,65000|m21=Mark of Perseverance,3|m22=Protohedron,50|m23=Quadrant Fitting Fluid,36|m24=Crimson Spearleaf,12|m25=T-Creds,65000|m31=Mark of Perseverance,3|m32=Protohedron,50|m33=Tachyon Screening Lattice,36|m34=Crimson Spearleaf,12|m35=T-Creds,65000|m41=Mark of Perseverance,3|m42=Protohedron,50|m43=Quadrant Fitting Fluid,36|m44=Crimson Spearleaf,12|m45=T-Creds,65000}}
+{{Skill upgrade end}}
 
 ==Talents==
+{{Operator talent
+|name = Forged
+|icon = Strength
+|info = 
+|cond1 = Elite 1
+|desc1 = Operator Strength +10.
+|cond2 = Elite 2
+|desc2 = Operator Strength +15.
+|cond3 = Elite 3
+|desc3 = Operator Strength +15.
+|cond4 = Elite 4
+|desc4 = Operator Strength +20.
+}}
+{{Operator talent
+|name = Pre-Ops Mobilization
+|icon = Mimino Talent 1 icon
+|info = 
+|cond1 = Elite 1
+|desc1 = Entering the {{Color|Temp DEF-Zone|7}} and {{Color|Armed DEF-Zone|7}} grants the controlled operator an additional Stamina Regeneration {{Color|+10%|1d}}.
+|cond2 = Elite 2
+|desc2 = Entering the {{Color|Temp DEF-Zone|7}} and {{Color|Armed DEF-Zone|7}} grants the controlled operator an additional Stamina Regeneration {{Color|+25%|1d}}.
+|cond3 = 
+|desc3 = 
+}}
+{{Operator talent
+|name = Expertise Honing
+|icon = Mimino Talent 2 icon
+|info = 
+|cond1 = Elite 2
+|desc1 = {{Color|Temp DEF-Zone|7}} and {{Color|Armed DEF-Zone|7}} grant {{G|Protect|Protection}} with {{Color|+5%|1d}} bonus. After an operator leaves the {{Color|Temp DEF-Zone|7}} or {{Color|Armed DEF-Zone|7}}, DEF-Zone effects will persist for {{Color|0.5|1d}}s.
+|cond2 = Elite 3
+|desc2 = {{Color|Temp DEF-Zone|7}} and {{Color|Armed DEF-Zone|7}} grant {{G|Protect|Protection}} with {{Color|+8%|1d}} bonus. After an operator leaves the {{Color|Temp DEF-Zone|7}} or {{Color|Armed DEF-Zone|7}}, DEF-Zone effects will persist for {{Color|1.0|1d}}s.
+|cond3 = 
+|desc3 = 
+}}
+{{Operator talent
+|name = Outfitting
+|icon = Gear icon
+|info = 
+|cond1 = Elite 1
+|desc1 = Activate this to let the operator equip blue quality gear
+|cond2 = Elite 2
+|desc2 = Activate this to let the operator equip purple quality gear
+|cond3 = Elite 3
+|desc3 = Activate this to let the operator equip gold quality gear
+}}
+{{Operator talent cost
+|type = Talent
+|attr = Strength
+|acost = Protoprism x5, T-Creds x1000; Protoprism x10, T-Creds x1800; Protohedron x10, T-Creds x6000; Protohedron x20, T-Creds x12000;
+|tcost1 = Protoprism x12, T-Creds x2400; Protoprism x40, T-Creds x8600; -; -;
+|tcost2 = -; Protoprism x48, T-Creds x10000; Protohedron x28, T-Creds x24000; -;
+|gcost = T-Creds x1600; T-Creds x6500; T-Creds x18000; -;
+}}
 
 ==Base Skills==
+{{Operator base skill
+|name = Glorious is the Laborer
+|icon = GC-plant_power_consume
+|facility = Growth Chamber
+|postfix1 = α
+|cond1 = Elite 1
+|desc1 = Assign to Growth Chamber to slow Mood Drop of all operators in it by 10%
+|postfix2 = β
+|cond2 = Elite 3
+|desc2 = Assign to Growth Chamber to slow Mood Drop of all operators in it by 14%
+}}
+{{Operator base skill
+|name = Victory Through Unity
+|icon = CN-physical_power
+|facility = Control Nexus
+|postfix1 = β
+|cond1 = Elite 2
+|desc1 = Assign to Control Nexus to grant all operators' Mood Regen +12%
+|postfix2 = γ
+|cond2 = Elite 4
+|desc2 = Assign to Control Nexus to grant all operators' Mood Regen +16%
+}}
+{{Operator talent cost
+|type = Base Skill
+|bs1icon = GC-plant_power_consume
+|bscost1 = Protoprism x6, T-Creds x1600; -; Protohedron x12, T-Creds x8000; -;
+|bs2icon = CN-physical_power
+|bscost2 = -; Protoprism x12, T-Creds x3000; -; Protohedron x20, T-Creds x20000;
+}}
 
 ==Changelog==
 {{Changelog|

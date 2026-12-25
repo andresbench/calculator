@@ -1,0 +1,84 @@
+# Mimino. A guard: DEF-Zones give Protection and Physical Amp. The Amp is the
+# skill's own grant (`export.py`, `device_rows`), not a row of this file.
+operator: Mimino
+
+talents:
+  - name: Forged
+    stacking: cumulative
+    confidence: confirmed
+    evidence: >-
+      Attribute talents add up, as Lifeng's Skirmisher (measurements, #22);
+      the client gives the same values (datamine, chr_0039_mimino).
+    levels:
+      - {condition: Elite 1, seen: "Operator Strength +10.", apply: [{stat: attr, attribute: STR, value: 10}]}
+      - {condition: Elite 2, seen: "Operator Strength +15.", apply: [{stat: attr, attribute: STR, value: 15}]}
+      - {condition: Elite 3, seen: "Operator Strength +15.", apply: [{stat: attr, attribute: STR, value: 15}]}
+      - {condition: Elite 4, seen: "Operator Strength +20.", apply: [{stat: attr, attribute: STR, value: 20}]}
+
+  - name: Pre-Ops Mobilization
+    stacking: replaces
+    levels:
+      - condition: Elite 1
+        unmodeled: "Stamina Regeneration of the controlled operator in a DEF-Zone; stamina does not enter damage"
+      - condition: Elite 2
+        unmodeled: "Stamina Regeneration of the controlled operator in a DEF-Zone; stamina does not enter damage"
+
+  - name: Expertise Honing
+    stacking: replaces
+    confidence: inferred
+    evidence: >-
+      Datamine: buff_chr_0039_mimino_normal_skill_Aura, buffEvent 2 creates
+      the zone's buffs for `delaytime`, so the effects also outlast the zone
+      itself, not only leaving it — recorded as a longer Physical Amp.
+    levels:
+      - condition: Elite 2
+        seen: "Temp DEF-Zone and Armed DEF-Zone grant Protection with +5% bonus. After an operator leaves the Temp DEF-Zone or Armed DEF-Zone, DEF-Zone effects will persist for 0.5s."
+        grants:
+          - {term: Physical Amp, skillType: Battle Skill, durationDelta: 0.5}
+        unmodeled: >-
+          Protection +5 % (damage taken only). Assumption: the DEF-Zone's Physical Amp
+          counts for the whole squad as long as the zone stands (4.5 m, 8 m enhanced,
+          around the enemy); an operator outside the zone does not get it. The
+          ultimate is understated: the wiki gives one damage row, the client a 240 % hit
+          and then about 36 shots of 30 % (level 12) under the ultimate's own Physical
+          Susceptibility; counted as one hit without it
+      - condition: Elite 3
+        seen: "Temp DEF-Zone and Armed DEF-Zone grant Protection with +8% bonus. After an operator leaves the Temp DEF-Zone or Armed DEF-Zone, DEF-Zone effects will persist for 1.0s."
+        grants:
+          - {term: Physical Amp, skillType: Battle Skill, durationDelta: 1.0}
+        unmodeled: >-
+          Protection +8 % (damage taken only). Assumption: the DEF-Zone's Physical Amp
+          counts for the whole squad as long as the zone stands (4.5 m, 8 m enhanced,
+          around the enemy); an operator outside the zone does not get it. The
+          ultimate is understated: the wiki gives one damage row, the client a 240 % hit
+          and then about 36 shots of 30 % (level 12) under the ultimate's own Physical
+          Susceptibility; counted as one hit without it
+
+potentials:
+  - rank: 1
+    unmodeled: "Stamina Regeneration +5 %; stamina does not enter damage"
+  - rank: 2
+    confidence: confirmed
+    seen: "Strength +15, Physical DMG Dealt +8%."
+    apply:
+      - {stat: attr, attribute: STR, value: 15}
+      - {stat: dmg_bonus, element: Physical, value: 8}
+  - rank: 3
+    confidence: inferred
+    seen: "Combo skill Concentrating Fusillade improved: Length of cooldown -2s. Enhanced Portable Defender DMG Multiplier and Armed DEF-Zone Protection effects are increased to 1.25 times the original."
+    apply:
+      - {stat: cooldown_flat, skillType: Combo Skill, value: -2}
+      - {stat: skill_multiplier, skill: Enhanced Portable Defender, value: 1.25}
+    unmodeled: "Armed DEF-Zone Protection ×1.25 (damage taken only)"
+  - rank: 4
+    confidence: confirmed
+    seen: "Ultimate Direct LoS Firing improved: Ultimate Energy Cost -10%."
+    apply: [{stat: ult_cost_pct, value: -10}]
+  - rank: 5
+    confidence: inferred
+    seen: "Ultimate Direct LoS Firing improved: DMG Multiplier and Physical Susceptibility effects applied are increased to 1.1 times the original."
+    apply:
+      - {stat: skill_multiplier, skill: Direct LoS Firing, value: 1.1}
+    grants:
+      - {term: Physical Susceptibility, skillType: Ultimate, multiplier: 1.1}
+    unmodeled: "the ultimate's shots under its own Physical Susceptibility: the whole ultimate is one hit without it"

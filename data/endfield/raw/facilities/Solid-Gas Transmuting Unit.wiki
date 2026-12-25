@@ -24,8 +24,13 @@ The Solid-Gas Transmuting Unit requires a minimum input of 6/min {{I|Xiragen|g=0
 {{RecipeTable|facility=Solid-Gas Transmuting Unit|showFacility=false|mode=Gasify}}
 
 ==Acquisition==
-Construction: Requires Specified Wuling AIC Plan Tech
+Construction: Requires Specified [[Wuling AIC Plan]] Tech
 {{RecipeTable|product=Solid-Gas Transmuting Unit}}
+
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** Solid-Gas Transmuting Unit introduced.}}
 
 ==Navigation==
 {{Facilities}}

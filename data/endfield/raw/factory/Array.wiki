@@ -1,0 +1,49 @@
+'''Arrays''' in ''[[Arknights: Endfield]]'' are square-shaped fields that transmute items on [[Transport Belt|Transport Belts]] within their bounds. 
+
+Arrays are projected by the {{I|Forge of Luminance|gridview=false}} and {{I|Bipolar Forge of Luminance|gridview=false}}. Every 10 seconds, each supported item on a Transport Belt within the array's bounds has a chance to be transmuted. The resulting item, and chance of transmutation occurring, depends on which array is in use, and its tier, respectively.
+
+==Types==
+There are three types of Arrays that can be projected by the Forge of Luminance.
+
+===T-Array===
+The '''T-Array''' is a black colored array representing '''Huì (晦)''' which represents darkness. The T-Array infuses items with turbid (T) properties. The T-Array can transform {{I|Xiranite|gridview=false}} and {{I|Cuprium|gridview=false}} into {{I|Turbidarite|gridview=false}} and {{I|T-Cuprium|gridview=false}} respectively.
+
+===L-Array===
+The '''L-Array''' is a white colored array representing '''Ming (明)''' which represents light. The L-Array infuses items with luminous (L) properties. The L-Array can transform {{I|Xiranite|gridview=false}} and {{I|Cuprium|gridview=false}} into {{I|Luminarite|gridview=false}} and {{I|L-Cuprium|gridview=false}} respectively.
+
+For T-Arrays and L-Arrays, there are four tiers of arrays:
+* '''T1''' Arrays have a '''20%''' chance to transmute items.
+* '''T2''' Arrays have a '''40%''' chance to transmute items.
+* '''T3''' Arrays have a '''60%''' chance to transmute items.
+* '''T4''' Arrays have a '''100%''' chance to transmute items.
+
+===E-Array===
+The '''E-Array''' is a green colored array representing '''Heng (衡)''' which represents balance, created as a result of combining T-Array and L-Array into one array area. The E-Array infuses items with equilibrated (E) properties. The E-Array can transform {{I|Xiranite|gridview=false}} and {{I|Cuprium|gridview=false}} into {{I|Equiranite|gridview=false}} and {{I|Equprium|gridview=false}} respectively.
+
+For E-Arrays, there are two tiers of arrays:
+* '''T1''' Arrays have a '''40%''' chance to transmute items.
+* '''T2''' Arrays have a '''80%''' chance to transmute items.
+
+== T-Array ==
+
+The '''T-Array''' infuses items with turbid (T) properties.
+{{RecipeTable|facility=T-Array}}
+
+== L-Array ==
+
+The '''L-Array''' infuses items with luminous (L) properties.
+{{RecipeTable|facility=L-Array}}
+
+== E-Array ==
+
+The '''E-Array''' infuses items with equilibrated (E) properties.
+{{RecipeTable|facility=E-Array}}
+
+==Trivia==
+{{Trivia notice}}
+*The Hui and Ming mechanic is a reference to the idiom "from dusk to dawn" and alludes to the [[wikipedia:Yin and yang|Yin-Yang]] philosophy in Chinese culture.
+*This mechanic was used in the original [[arknightsgg:Arknights|Arknights]] game event, titled [[arknightsgg:Who is Real|Who is Real]].
+
+==Navigation==
+{{AIC Mechanics nav}}
+[[Category: AIC Mechanics]]

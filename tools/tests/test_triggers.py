@@ -5,7 +5,9 @@ with the real vocabulary, so a wiki rewording or a vocabulary change that
 breaks a reading shows here before it shows on the track.
 """
 
+import io
 import unittest
+from contextlib import redirect_stdout
 from functools import lru_cache
 
 from tools.ef.rotation import (
@@ -23,6 +25,7 @@ from tools.ef.synergy import (
     build_index,
     charges,
     detonates,
+    device,
     echoes,
     forced_levels,
     load_aliases,
@@ -60,6 +63,10 @@ class Groups(unittest.TestCase):
     def test_or_is_one_group_and_is_two(self):
         self.assertEqual(groups("Pogranichnik"), [["Crush", "Breach"], ["Vulnerable"]])
         self.assertEqual(groups("Rossi"), [["Vulnerable"], ["Arts Infliction"]])
+
+    def test_a_comma_list_closed_by_or_is_one_group(self):
+        # «When applying Lift, Knock Down, Solidification, or Immobilization on an enemy …»
+        self.assertEqual(groups("Mimino"), [["Lift", "Knock Down", "Solidification", "Immobilization"]])
 
     def test_or_across_a_few_words(self):
         self.assertEqual(groups("Lifeng"), [["Physical Susceptibility", "Breach"]])
@@ -332,3 +339,51 @@ class OwnStacks(unittest.TestCase):
 
     def test_nobody_else(self):
         self.assertEqual([key for key, record in operators().items() if own_stacks(record)], ["Laevatain"])
+
+
+class Device(unittest.TestCase):
+    """Mimino's Portable Defender: planted by one press, set off by the next or by her combo."""
+
+    def test_the_device_and_what_sets_it_off(self):
+        # «MOVE 1 - Zone Marking: … throws a Portable Defender that temporarily sticks to the target»;
+        # «casting the combo skill Concentrating Fusillade can enhance and set off … after a 1.5s delay»;
+        # either explosion «applies 1 stack of Vulnerability»
+        self.assertEqual(
+            device(operators()["Mimino"]),
+            {
+                "skill": "Counter-Assault Tactic",
+                "name": "Portable Defender",
+                "combo": "Concentrating Fusillade",
+                "enhanced": "Enhanced Portable Defender",
+                "delay": 1.5,
+                "vulnerable": 1,
+            },
+        )
+        self.assertEqual([key for key, op in operators().items() if device(op)], ["Mimino"])
+
+    def test_what_the_engine_is_handed(self):
+        from tools.ef.export import export_synergy
+
+        with redirect_stdout(io.StringIO()):
+            synergy = export_synergy(operators())
+        self.assertEqual(list(synergy["devices"]), ["Mimino"])
+        entry = synergy["devices"]["Mimino"]
+        # How long it holds and the second press come from the client.
+        self.assertEqual((entry["seconds"], entry["purge"]), (20.0, {"seconds": 0.5667, "lands": 0.5}))
+        self.assertEqual(synergy["comboTriggers"]["Mimino"]["device"], "Portable Defender")
+        self.assertEqual(synergy["applies"]["Mimino"]["Vulnerable"], ["Counter-Assault Tactic", "Enhanced Portable Defender"])
+
+
+class TriggerWords(unittest.TestCase):
+    """«When applying X …» waits for somebody's X: the combo itself applies nothing."""
+
+    def applied_by(self, operator: str, skill_name: str) -> set[str]:
+        capabilities = build_index({operator: operators()[operator]})[operator]["capabilities"]
+        return {term for term, relations in capabilities.items() if skill_name in relations.get("applies", [])}
+
+    def test_mimino_combo_applies_none_of_its_trigger(self):
+        self.assertEqual(self.applied_by("Mimino", "Concentrating Fusillade"), set())
+
+    def test_tangtang_combo_does_not_apply_cryo_infliction(self):
+        self.assertNotIn("Cryo Infliction", self.applied_by("Tangtang", "RIVER, TO ME!"))
+        self.assertIn("Cryo Infliction", self.applied_by("Tangtang", "IMA WAVERIDAAH!"))

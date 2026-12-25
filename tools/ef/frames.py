@@ -496,6 +496,37 @@ def battle_skill_fuse(char_id: str) -> float | None:
     return None
 
 
+def battle_skill_device(char_id: str) -> dict | None:
+    """The device a battle skill sticks on the target, and the second press that sets it off: Mimino's.
+
+    The projectile's hit creates ``buff_<char>_normal_skill_frozen`` on the
+    target; the device stands while it does (``seconds``). The second press is
+    its own skill, ``<char>_normal_skillcombo``: ``purge`` is its window, and
+    ``lands`` — the frame it puts the explosion on. The explosion hits on the
+    entity's first frame; the buff's own tick before that is not read.
+    """
+    hold = BUFFS / f"buff_{char_id}_normal_skill_frozen.json"
+    second = load_skill(f"{char_id}_normal_skillcombo")
+    if second is None or not hold.exists():
+        return None
+    data = json.loads((SKILLS / f"{char_id}_normal_skillcombo.json").read_text(encoding="utf-8"))
+    sets_off = f"buff_{char_id}_normal_skillcombo"
+    lands = [
+        entry["_startFrame"]
+        for entry in data["actionGroupData"]["timelineActions"]
+        for action in _actions(entry.get("_sequenceActionData"))
+        if _short(action.get("$type", "")) == "CreateBuffAction"
+        and any(buff.get("buffId") == sets_off for buff in action.get("buffs") or [])
+    ]
+    seconds = (json.loads(hold.read_text(encoding="utf-8")).get("duration") or {}).get("value")
+    if not lands or not seconds:
+        return None
+    return {
+        "seconds": seconds,
+        "purge": {"seconds": round(second.exclusive / FPS, 4), "lands": round(min(lands) / FPS, 4)},
+    }
+
+
 # Operators whose windows were measured on video (measurements, #35):
 # combo — another operator's battle skill ~25 client frames after the start
 # (model 24), ultimate — 46 after (model 45, the cutscene's end).
@@ -998,6 +1029,7 @@ def cmd_export() -> int:
     when each hit lands: the engine schedules events by them
     (ENGINE_CORE_PLAN.md, stage Ya1). ``finalStrikeHit`` (``final_strike_hit``) is
     the hit that opens Final Strike combos.
+    ``battleSkillDevice`` (``battle_skill_device``, Mimino's Portable Defender).
     ``comboSequences`` (``combo_sequences``) — the hits of a combo pressed
     in sequences, one record per sequence (Rossi).
     """
@@ -1036,6 +1068,8 @@ def cmd_export() -> int:
             record["battleSkillEntity"] = summoned
         if (fuse := battle_skill_fuse(char_id)) is not None:
             record["battleSkillFuse"] = fuse
+        if stuck := battle_skill_device(char_id):
+            record["battleSkillDevice"] = stuck
         if windows := skill_windows(name, char_id):
             record["skillWindows"] = windows
         if plunge := dive(char_id):

@@ -69,6 +69,36 @@ local data = {
     facility = "Fitting Unit",
     enviroment = "",
 },
+{
+    time = 2,
+    mode = "Solid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "L-Cuprium", count = 1 } },
+    products = { { item = "L-Cuprium Part", count = 1 } },
+    facility = "Fitting Unit",
+    enviroment = "",
+},
+{
+    time = 2,
+    mode = "Solid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "T-Cuprium", count = 1 } },
+    products = { { item = "T-Cuprium Part", count = 1 } },
+    facility = "Fitting Unit",
+    enviroment = "",
+},
+{
+    time = 2,
+    mode = "Solid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "Lucidolite", count = 1 } },
+    products = { { item = "Lucidolite Part", count = 1 } },
+    facility = "Fitting Unit",
+    enviroment = "",
+},
 }
 
 return data

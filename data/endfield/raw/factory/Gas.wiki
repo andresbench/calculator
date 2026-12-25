@@ -1,0 +1,168 @@
+[[File: Flow Rate screenshot.png|right|thumb|An active {{I|Solid-Gas Transmuting Unit|g=0}} with {{I|Xiragen|g=0}} and {{I|Heavy Xiragen|g=0}}, two types of gases.]]
+'''Gases''' are a [[material state]]{{Ref|Described as a '''material state''' in the social media post ''[https://x.com/AKEndfield/status/2077649437199876538/ Gas: Fueling a New Era]''.}} and a classification for items in ''[[Arknights: Endfield]]''. Gases are primarily defined as items that are able to be transported using a {{I|Pipe|g=0}} and are able to be stored in a {{I|Gas Tank|g=0}} or {{I|Cuprium Canister|g=0}}.
+
+The following describes the properties of '''gases''':
+* Some gases such as {{I|Inergen|g=0}} may be acquired by using a {{I|Gas Extractor|g=0}} in a [[vent]].
+* Some gases such as {{I|Xiragen|g=0}} can be converted into a [[solid]] material state using an active {{I|Solid-Gas Transmuting Unit|g=0}} or into a [[fluid]] material state using an active {{I|Fluid-Gas Transmuting Unit|g=0}}. Some gases such as {{I|Turbid Lucidolite Gas|g=0}} do not have a solid or fluid item form.
+* Some gases such as {{I|Xiragen|g=0}} may be inserted to a {{I|Purification Unit|g=0}} to produce a new type of gas or through a {{I|Gas Dispersing Unit|g=0}} to produce an [[environment]].
+* Some gases such as {{I|Cuprium Gas|g=0}} may be combined with other gases through a {{I|Gas Reactor Globe|g=0}} to produce a new type of gas.
+
+
+{{TOC limit|2}}
+
+== Types of Gases ==
+The following collection shows the list of '''gases''' that are available in-game:
+{{Item box
+|item1=Inergen
+|item2=Aquagen
+|item3=Acridgen
+|item4=Xiragen
+|item5=Heavy Xiragen
+|item6=Cuprium Gas
+|item7=Hetonite Gas
+|item8=Pyrrolite Gas
+|item9=Equprium Gas
+|item10=Equiragen
+|item11=Clean Lucidolite Gas
+|item12=Turbid Lucidolite Gas
+}}
+
+The following table shows the acquisition method and usage of each gas:
+
+{|class="wikitable wikitable-mobile"
+! style="width:20%;"| Gas
+! style="width:40%;"| {{Tip|Acquisition Method|Not including use of a Cuprium Canister or Gas Tank.}}
+! style="width:40%;"| {{Tip|Usage|Not including storage to a Cuprium Canister or Gas Tank.}}
+|-
+|{{I|Inergen}}<br>'''[[Inergen]]'''
+|style="text-align:left;"|
+* [[Inergen Vents]]
+|style="text-align:left;"|
+* {{Icon|Stable ENV icon|[[Stable Environment]]}} through a {{I|Gas Dispersing Unit|g=0}}
+|-
+|{{I|Aquagen}}<br>'''[[Aquagen]]'''
+|style="text-align:left;"|
+* {{I|Clean Water|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+|style="text-align:left;"|
+* {{I|Clean Water|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+* {{Icon|Humid ENV icon|[[Humid Environment]]}} through a {{I|Gas Dispersing Unit|g=0}}
+|-
+|{{I|Acridgen}}<br>'''[[Acridgen]]'''
+|style="text-align:left;"|
+* {{I|Precipitation Acid|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+|style="text-align:left;"|
+* {{I|Precipitation Acid|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+* {{Icon|Acrid ENV icon|[[Acrid Environment]]}} through a {{I|Gas Dispersing Unit|g=0}}
+|-
+|{{I|Xiragen}}<br>'''[[Xiragen]]'''
+|style="text-align:left;"|
+* {{I|Xiranite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Liquid Xiranite|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+* [[Xiragen Vent]]s
+|style="text-align:left;"|
+* {{I|Xiranite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Liquid Xiranite|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+* Powering a {{I|Solid-Gas Transmuting Unit|g=0}} with 6/min of [[flow rate]]
+* {{Icon|Xiranite ENV icon|[[Xiranite Environment]]}} through a {{I|Gas Dispersing Unit|g=0}}
+* {{I|Pyrrolite Gas|g=0}} through a {{I|Gas Reactor Globe|g=0}} with {{I|Hetonite Gas|g=0}} affected by an {{Icon|Acrid ENV icon|[[Acrid Environment]]}}
+|-
+|{{I|Heavy Xiragen}}<br>'''[[Heavy Xiragen]]'''
+|style="text-align:left;"|
+* {{I|Heavy Xiranite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Liquid Heavy Xiranite|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+* {{I|Xiranite|g=0}} and {{I|Separator Core|g=0}} through a {{I|Purification Unit|g=0}} (may be affected with {{Icon|Stable ENV icon|[[Stable Environment]]}} for material decrease)
+|style="text-align:left;"|
+* {{I|Heavy Xiranite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Liquid Heavy Xiranite|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+|-
+|{{I|Cuprium Gas}}<br>'''[[Cuprium Gas]]'''
+|style="text-align:left;"|
+* {{I|Cuprium|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Cuprium Solution|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+|style="text-align:left;"|
+* {{I|Cuprium|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Cuprium Solution|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+* {{I|Hetonite Gas|g=0}} through a {{I|Purification Node|g=0}} with a {{I|Separator Core|g=0}} (may be affected by a {{Icon|Stable ENV icon|[[Stable Environment]]}} for material decrease)
+|-
+|{{I|Hetonite Gas}}<br>'''[[Hetonite Gas]]'''
+|style="text-align:left;"|
+* {{I|Hetonite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Hetonite Solution|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+* {{I|Cuprium Gas|g=0}} and {{I|Separator Core|g=0}} through a {{I|Purification Unit|g=0}} (may be affected by a {{Icon|Stable ENV icon|[[Stable Environment]]}} for material decrease)
+|style="text-align:left;"|
+* {{I|Hetonite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Hetonite Solution|g=0}} through a {{I|Fluid-Gas Transmuting Unit|g=0}}
+* {{I|Pyrrolite Gas|g=0}} through a {{I|Gas Reactor Globe|g=0}} with {{I|Xiragen|g=0}} affected by an {{Icon|Acrid ENV icon|[[Acrid Environment]]}}
+|-
+|{{I|Pyrrolite Gas}}<br>'''[[Pyrrolite Gas]]'''
+|style="text-align:left;"|
+* {{I|Pyrrolite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Hetonite Gas|g=0}} and {{I|Xiragen|g=0}} through a {{I|Gas Reactor Globe|g=0}} affected by an {{Icon|Acrid ENV icon|[[Acrid Environment]]}}
+|style="text-align:left;"|
+* {{I|Pyrrolite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+|-
+|{{I|Equprium Gas}}<br>'''[[Equprium Gas]]'''
+|style="text-align:left;"|
+* {{I|Equprium|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+|style="text-align:left;"|
+* {{I|Equprium|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{Color|50% chance|code=24d2aa}} for {{I|Clean Lucidolite Gas|g=0}} to be created through a {{I|Gas Reactor Globe|g=0}} with {{I|Equiragen|g=0}}
+* {{Color|50% chance|code=24d2aa}} for {{I|Turbid Lucidolite Gas|g=0}} to be created through a {{I|Gas Reactor Globe|g=0}} with {{I|Equiragen|g=0}}
+|-
+|{{I|Equiragen}}<br>'''[[Equiragen]]'''
+|style="text-align:left;"|
+* {{I|Equiranite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+|style="text-align:left;"|
+* {{I|Equiranite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{Color|50% chance|code=24d2aa}} for {{I|Clean Lucidolite Gas|g=0}} to be created through a {{I|Gas Reactor Globe|g=0}} with {{I|Equprium Gas|g=0}}
+* {{Color|50% chance|code=24d2aa}} for {{I|Turbid Lucidolite Gas|g=0}} to be created through a {{I|Gas Reactor Globe|g=0}} with {{I|Equprium Gas|g=0}}
+|-
+|{{I|Clean Lucidolite Gas}}<br>'''[[Clean Lucidolite Gas]]'''
+|style="text-align:left;"|
+* {{I|Lucidolite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+* {{I|Turbid Lucidolite Gas|g=0}} and {{I|Separator Core|g=0}} through a {{I|Purification Unit|g=0}}
+* {{Color|50% chance|code=24d2aa}} to be created from {{I|Equprium Gas|g=0}} and {{I|Equiragen|g=0}} through a {{I|Gas Reactor Globe|g=0}}
+|style="text-align:left;"|
+* {{I|Lucidolite|g=0}} through a {{I|Solid-Gas Transmuting Unit|g=0}}
+|-
+|{{I|Turbid Lucidolite Gas}}<br>'''[[Turbid Lucidolite Gas]]'''
+|style="text-align:left;"|
+* {{Color|50% chance|code=24d2aa}} to be created from {{I|Equprium Gas|g=0}} and {{I|Equiragen|g=0}} through a {{I|Gas Reactor Globe|g=0}}
+|style="text-align:left;"|
+* {{I|Clean Lucidolite Gas|g=0}} through a {{I|Purification Unit|g=0}} with {{I|Separator Core|g=0}}
+* Treatment through a {{I|Waste Treatment Unit|g=0}}
+|}
+
+== Gas Facilities ==
+The following [[facility|facilities]] are related to '''acquiring gases''':
+{{Item box
+|item1=Gas Extractor
+|item2=Fluid-Gas Transmuting Unit
+|item3=Solid-Gas Transmuting Unit
+|item4=Purification Unit
+|item5=Gas Reactor Globe
+}}
+
+The following [[facility|facilities]] are related to '''using gases''':
+{{Item box
+|item1=Waste Treatment Unit
+|item2=Fluid-Gas Transmuting Unit
+|item3=Solid-Gas Transmuting Unit
+|item4=Purification Unit
+|item5=Gas Reactor Globe
+|item6=Gas Dispersing Unit
+}}
+
+== Gallery ==
+<gallery>
+Gas Fueling a New Era page 1.png|''Gas: Fueling A New Era'' (Page 1)
+Gas Fueling a New Era page 2.png|''Gas: Fueling A New Era'' (Page 2)
+Gas Fueling a New Era page 3.png|''Gas: Fueling A New Era'' (Page 3)
+</gallery>
+
+== References ==
+{{Reflist}}
+
+== Navigation ==
+{{AIC Mechanics nav}}
+[[Category: AIC Mechanics]][[Category: Material States]]

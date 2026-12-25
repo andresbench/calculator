@@ -1,10 +1,9 @@
 {{Regional Development tab}}
 {{Hatnote|This article is about the locations and points of interest that contribute to Regional Development. For the placable constructs when using the [[Automated Industry Complex]] (AIC), see [[Facility]].}}
-{{Incomplete data notice|This page's data is incomplete.}}
 
 '''Facilities''' are locations and points of interest across the overworld in ''[[Arknights: Endfield]]''.
 
-Facilities can be upgraded using each respective region's stock bills and provide additional activities, opportunities to obtain regional stock bills, or operator progression for the player. Facilities can be upgraded using each region's respective stock bills, providing additional [[Regional Development Metric]].
+Facilities can be upgraded using each respective region's stock bills and provide additional activities, opportunities to obtain regional stock bills, increase [[Regional Development Metric]], or provide more operator progression for the player.
 
 == All ==
 The following '''facilities''' are shared across regions and can be upgraded using each region's respective Regional Stock Bills.
@@ -26,24 +25,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Valley Regional Development Metric}} Valley [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Base Earning Efficiency {{Color|+2 940|1d}}<br>Stock Bill Capacity {{Color|+18 000|1d}}<br>Unlocks new tradable goods
+| style="text-align:left;" | Base Earning Efficiency {{Color|+2,940|1d}}<br>Stock Bill Capacity {{Color|+18,000|1d}}<br>Unlocks new tradable goods
 | 0
-| {{Currency|Valley Regional Development Metric|1 000}}
+| {{Currency|Valley Regional Development Metric|1,000}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Base Earning Efficiency {{Color|+4 200|1d}}<br>Stock Bill Capacity {{Color|+125 000|1d}}<br>Unlocks new tradable goods
-| 12 000
-| {{Currency|Valley Regional Development Metric|1 200}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+4,200|1d}}<br>Stock Bill Capacity {{Color|+125,000|1d}}<br>Unlocks new tradable goods
+| 12,000
+| {{Currency|Valley Regional Development Metric|1,200}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Base Earning Efficiency {{Color|+13 320|1d}}<br>Stock Bill Capacity {{Color|+420 000|1d}}<br>Unlocks new tradable goods
-| 163 000
-| {{Currency|Valley Regional Development Metric|1 500}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+13,320|1d}}<br>Stock Bill Capacity {{Color|+420,000|1d}}<br>Unlocks new tradable goods
+| 163,000
+| {{Currency|Valley Regional Development Metric|1,500}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Base Earning Efficiency {{Color|+20 820|1d}}<br>Stock Bill Capacity {{Color|+2 200 000|1d}}<br>Unlocks new tradable goods
-| 917 000
-| {{Currency|Valley Regional Development Metric|2 000}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+20,820|1d}}<br>Stock Bill Capacity {{Color|+2,200,000|1d}}<br>Unlocks new tradable goods
+| 917,000
+| {{Currency|Valley Regional Development Metric|2,000}}
 |}
 |-|Originium Science Park=
 {{Hatnote|For more details about the outpost in this area, see [[Infra-Station]].}}
@@ -54,24 +53,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Valley Regional Development Metric}} Valley [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Base Earning Efficiency {{Color|+4 260|1d}}<br>Stock Bill Capacity {{Color|+120 000|1d}}<br>Unlocks new tradable goods
+| style="text-align:left;" | Base Earning Efficiency {{Color|+4,260|1d}}<br>Stock Bill Capacity {{Color|+120,000|1d}}<br>Unlocks new tradable goods
 | 0
-| {{Currency|Valley Regional Development Metric|1 000}}
+| {{Currency|Valley Regional Development Metric|1,000}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Base Earning Efficiency {{Color|+11 400|1d}}<br>Stock Bill Capacity {{Color|+680 000|1d}}<br>Unlocks new tradable goods
+| style="text-align:left;" | Base Earning Efficiency {{Color|+11,400|1d}}<br>Stock Bill Capacity {{Color|+680,000|1d}}<br>Unlocks new tradable goods
 | 75 000
-| {{Currency|Valley Regional Development Metric|1 200}}
+| {{Currency|Valley Regional Development Metric|1,200}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Base Earning Efficiency {{Color|+22 560|1d}}<br>Stock Bill Capacity {{Color|+2 100 000|1d}}<br>Unlocks new tradable goods
-| 378 000
-| {{Currency|Valley Regional Development Metric|1 500}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+22,560|1d}}<br>Stock Bill Capacity {{Color|+2,100,000|1d}}<br>Unlocks new tradable goods
+| 378,000
+| {{Currency|Valley Regional Development Metric|1,500}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Base Earning Efficiency {{Color|+27 840|1d}}<br>Stock Bill Capacity {{Color|+3 000 000|1d}}<br>Unlocks new tradable goods
-| 1 566 000
-| {{Currency|Valley Regional Development Metric|2 000}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+27,840|1d}}<br>Stock Bill Capacity {{Color|+3,000,000|1d}}<br>Unlocks new tradable goods
+| 1,566,000
+| {{Currency|Valley Regional Development Metric|2,000}}
 |}
 |-|Power Plateau=
 {{Hatnote|For more details about the outpost in this area, see [[Reconstruction HQ]].}}
@@ -82,24 +81,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Valley Regional Development Metric}} Valley [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Base Earning Efficiency {{Color|+7 370|1d}}<br>Stock Bill Capacity {{Color|+326 000|1d}}<br>Unlocks new tradable goods
+| style="text-align:left;" | Base Earning Efficiency {{Color|+7,370|1d}}<br>Stock Bill Capacity {{Color|+326,000|1d}}<br>Unlocks new tradable goods
 | 0
-| {{Currency|Valley Regional Development Metric|1 000}}
+| {{Currency|Valley Regional Development Metric|1,000}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Base Earning Efficiency {{Color|+17 340|1d}}<br>Stock Bill Capacity {{Color|+1 000 000|1d}}<br>Unlocks new tradable goods
-| 49 000
-| {{Currency|Valley Regional Development Metric|1 200}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+17,340|1d}}<br>Stock Bill Capacity {{Color|+1,000,000|1d}}<br>Unlocks new tradable goods
+| 49,000
+| {{Currency|Valley Regional Development Metric|1,200}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Base Earning Efficiency {{Color|+26 160|1d}}<br>Stock Bill Capacity {{Color|+2 400 000|1d}}<br>Unlocks new tradable goods
-| 326 000
-| {{Currency|Valley Regional Development Metric|1 500}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+26,160|1d}}<br>Stock Bill Capacity {{Color|+2,400,000|1d}}<br>Unlocks new tradable goods
+| 326,000
+| {{Currency|Valley Regional Development Metric|1,500}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Base Earning Efficiency {{Color|+42 840|1d}}<br>Stock Bill Capacity {{Color|+3 800 000|1d}}<br>Unlocks new tradable goods
-| 1 406 000
-| {{Currency|Valley Regional Development Metric|2 000}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+42,840|1d}}<br>Stock Bill Capacity {{Color|+3,800,000|1d}}<br>Unlocks new tradable goods
+| 1,406,000
+| {{Currency|Valley Regional Development Metric|2,000}}
 |}
 |-|Jingyu Valley=
 {{Hatnote|For more details about the outpost in this area, see [[Sky King Flats Construction Site]].}}
@@ -110,24 +109,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Base Earning Efficiency {{Color|+4 680|1d}}<br>Stock Bill Capacity {{Color|+135 000|1d}}<br>Unlocks new tradable goods
+| style="text-align:left;" | Base Earning Efficiency {{Color|+4,680|1d}}<br>Stock Bill Capacity {{Color|+135,000|1d}}<br>Unlocks new tradable goods
 | 0
-| {{Currency|Wuling Regional Development Metric|1 000}}
+| {{Currency|Wuling Regional Development Metric|1,000}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Base Earning Efficiency {{Color|+12 900|1d}}<br>Stock Bill Capacity {{Color|+1 250 000|1d}}<br>Unlocks new tradable goods
-| 250 000
-| {{Currency|Wuling Regional Development Metric|1 200}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+12,900|1d}}<br>Stock Bill Capacity {{Color|+1,250,000|1d}}<br>Unlocks new tradable goods
+| 250,000
+| {{Currency|Wuling Regional Development Metric|1,200}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Base Earning Efficiency {{Color|+26 880|1d}}<br>Stock Bill Capacity {{Color|+2 600 000|1d}}<br>Unlocks new tradable goods
-| 1 450 000
-| {{Currency|Wuling Regional Development Metric|2 250}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+26,880|1d}}<br>Stock Bill Capacity {{Color|+2,600,000|1d}}<br>Unlocks new tradable goods
+| 1,450,000
+| {{Currency|Wuling Regional Development Metric|2,250}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Base Earning Efficiency {{Color|+30 000|1d}}<br>Stock Bill Capacity {{Color|+3 200 000|1d}}<br>Unlocks new tradable goods
-| 3 000 000
-| {{Currency|Wuling Regional Development Metric|3 000}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+30,000|1d}}<br>Stock Bill Capacity {{Color|+3,200,000|1d}}<br>Unlocks new tradable goods
+| 3,000,000
+| {{Currency|Wuling Regional Development Metric|3,000}}
 |}
 |-|Marker Stone=
 {{Hatnote|For more details about the outpost in this area, see [[Cardiac Remediation Station]].}}
@@ -138,24 +137,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Base Earning Efficiency {{Color|+3 300|1d}}<br>Stock Bill Capacity {{Color|+280 000|1d}}<br>Unlocks new tradable goods
+| style="text-align:left;" | Base Earning Efficiency {{Color|+3,300|1d}}<br>Stock Bill Capacity {{Color|+280,000|1d}}<br>Unlocks new tradable goods
 | 0
-| {{Currency|Wuling Regional Development Metric|1 200}}
+| {{Currency|Wuling Regional Development Metric|1,200}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Base Earning Efficiency {{Color|+8 400|1d}}<br>Stock Bill Capacity {{Color|+720 000|1d}}<br>Unlocks new tradable goods
-| 320 000
-| {{Currency|Wuling Regional Development Metric|1 600}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+8,400|1d}}<br>Stock Bill Capacity {{Color|+720,000|1d}}<br>Unlocks new tradable goods
+| 320,000
+| {{Currency|Wuling Regional Development Metric|1,600}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Base Earning Efficiency {{Color|+19 500|1d}}<br>Stock Bill Capacity {{Color|+1 600 000|1d}}<br>Unlocks new tradable goods
-| 800 000
-| {{Currency|Wuling Regional Development Metric|3 000}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+19,500|1d}}<br>Stock Bill Capacity {{Color|+1,600,000|1d}}<br>Unlocks new tradable goods
+| 800,000
+| {{Currency|Wuling Regional Development Metric|3,000}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Base Earning Efficiency {{Color|+22 800|1d}}<br>Stock Bill Capacity {{Color|+2 000 000|1d}}<br>Unlocks new tradable goods
-| 1 800 000
-| {{Currency|Wuling Regional Development Metric|4 200}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+22,800|1d}}<br>Stock Bill Capacity {{Color|+2,000,000|1d}}<br>Unlocks new tradable goods
+| 1,800,000
+| {{Currency|Wuling Regional Development Metric|4,200}}
 |}
 |-|Yinglung Pass=
 {{Hatnote|For more details about the outpost in this area, see [[Xiranflow Cloudseeder Station]].}}
@@ -166,24 +165,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Base Earning Efficiency {{Color|+2 700|1d}}<br>Stock Bill Capacity {{Color|+240 000|1d}}<br>Unlocks new tradable goods
+| style="text-align:left;" | Base Earning Efficiency {{Color|+2,700|1d}}<br>Stock Bill Capacity {{Color|+240,000|1d}}<br>Unlocks new tradable goods
 | 0
-| {{Currency|Wuling Regional Development Metric|2 400}}
+| {{Currency|Wuling Regional Development Metric|2,400}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Base Earning Efficiency {{Color|+6 300|1d}}<br>Stock Bill Capacity {{Color|+600 000|1d}}
-| 280 000
-| {{Currency|Wuling Regional Development Metric|3 200}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+6,300|1d}}<br>Stock Bill Capacity {{Color|+600,000|1d}}
+| 280,000
+| {{Currency|Wuling Regional Development Metric|3,200}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Base Earning Efficiency {{Color|+14 400|1d}}<br>Stock Bill Capacity {{Color|+1 400 000|1d}}
-| 660 000
-| {{Currency|Wuling Regional Development Metric|6 000}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+14,400|1d}}<br>Stock Bill Capacity {{Color|+1,400,000|1d}}
+| 660,000
+| {{Currency|Wuling Regional Development Metric|6,000}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Base Earning Efficiency {{Color|+24 000|1d}}<br>Stock Bill Capacity {{Color|+2 500 000|1d}}
-| 1 600 000
-| {{Currency|Wuling Regional Development Metric|7 000}}
+| style="text-align:left;" | Base Earning Efficiency {{Color|+24,000|1d}}<br>Stock Bill Capacity {{Color|+2,500,000|1d}}
+| 1,600,000
+| {{Currency|Wuling Regional Development Metric|7,000}}
 |}
 </tabber>
 <hr>
@@ -200,24 +199,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Valley Regional Development Metric}} Valley [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Depot Size {{Color|+3 000|1d}}
-| {{Currency|Valley Stock Bill|4 500}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+3,000|1d}}
+| {{Currency|Valley Stock Bill|4,500}}
+| {{Currency|Valley Regional Development Metric|500}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Depot Size {{Color|+3 000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
-| {{Currency|Valley Stock Bill|40 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+3,000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
+| {{Currency|Valley Stock Bill|40,000}}
+| {{Currency|Valley Regional Development Metric|600}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Depot Size {{Color|+6 000|1d}}<br>Fragile Goods can now be delivered<br>Goods can now be delivered in medium-sized crates
-| {{Currency|Valley Stock Bill|240 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+6,000|1d}}<br>Fragile Goods can now be delivered<br>Goods can now be delivered in medium-sized crates
+| {{Currency|Valley Stock Bill|240,000}}
+| {{Currency|Valley Regional Development Metric|750}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Depot Size {{Color|+8 000|1d}}<br>Super Fragile Goods can now be delivered<br>Goods can now be delivered in large-sized crates
-| {{Currency|Valley Stock Bill|400 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+8,000|1d}}<br>Super Fragile Goods can now be delivered<br>Goods can now be delivered in large-sized crates
+| {{Currency|Valley Stock Bill|400,000}}
+| {{Currency|Valley Regional Development Metric|1,000}}
 |}
 
 {| class="wikitable"
@@ -230,22 +229,22 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! Super Fragile
 |-
 | S
-| 3 000
-| {{Currency|Valley Stock Bill|60 000}}
-| {{Currency|Valley Stock Bill|66 000}}
-| {{Currency|Valley Stock Bill|72 000}}
+| 3,000
+| {{Currency|Valley Stock Bill|60,000}}
+| {{Currency|Valley Stock Bill|66,000}}
+| {{Currency|Valley Stock Bill|72,000}}
 |-
 | M
-| 5 000
-| {{Currency|Valley Stock Bill|100 000}}
-| {{Currency|Valley Stock Bill|110 000}}
-| {{Currency|Valley Stock Bill|120 000}}
+| 5,000
+| {{Currency|Valley Stock Bill|100,000}}
+| {{Currency|Valley Stock Bill|110,000}}
+| {{Currency|Valley Stock Bill|120,000}}
 |-
 | L
-| 8 000
-| {{Currency|Valley Stock Bill|160 000}}
-| {{Currency|Valley Stock Bill|176 000}}
-| {{Currency|Valley Stock Bill|192 000}}
+| 8,000
+| {{Currency|Valley Stock Bill|160,000}}
+| {{Currency|Valley Stock Bill|176,000}}
+| {{Currency|Valley Stock Bill|192,000}}
 |}
 |-|Origin Lodespring=
 {| class="wikitable"
@@ -255,24 +254,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Valley Regional Development Metric}} Valley [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Depot Size {{Color|+4 000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
-| {{Currency|Valley Stock Bill|37 500}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+4,000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
+| {{Currency|Valley Stock Bill|37,500}}
+| {{Currency|Valley Regional Development Metric|500}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Depot Size {{Color|+4 000|1d}}<br>Fragile goods can now be delivered
-| {{Currency|Valley Stock Bill|192 500}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+4,000|1d}}<br>Fragile goods can now be delivered
+| {{Currency|Valley Stock Bill|192,500}}
+| {{Currency|Valley Regional Development Metric|600}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Depot Size {{Color|+6 000|1d}}<br>Super Fragile Goods can now be delivered<br>Goods can now be delivered in medium-sized crates
-| {{Currency|Valley Stock Bill|343 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+6,000|1d}}<br>Super Fragile Goods can now be delivered<br>Goods can now be delivered in medium-sized crates
+| {{Currency|Valley Stock Bill|343,000}}
+| {{Currency|Valley Regional Development Metric|750}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Depot Size {{Color|+8 000|1d}}<br>Goods can now be delivered in large-sized crates
-| {{Currency|Valley Stock Bill|545 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+8,000|1d}}<br>Goods can now be delivered in large-sized crates
+| {{Currency|Valley Stock Bill|545,000}}
+| {{Currency|Valley Regional Development Metric|1,000}}
 |}
 
 {| class="wikitable"
@@ -285,22 +284,22 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! Super Fragile
 |-
 | S
-| 3 000
-| {{Currency|Valley Stock Bill|60 000}}
-| {{Currency|Valley Stock Bill|66 000}}
-| {{Currency|Valley Stock Bill|72 000}}
+| 3,000
+| {{Currency|Valley Stock Bill|60,000}}
+| {{Currency|Valley Stock Bill|66,000}}
+| {{Currency|Valley Stock Bill|72,000}}
 |-
 | M
-| 6 000
-| {{Currency|Valley Stock Bill|120 000}}
-| {{Currency|Valley Stock Bill|132 000}}
-| {{Currency|Valley Stock Bill|144 000}}
+| 6,000
+| {{Currency|Valley Stock Bill|120,000}}
+| {{Currency|Valley Stock Bill|132,000}}
+| {{Currency|Valley Stock Bill|144,000}}
 |-
 | L
-| 13 000
-| {{Currency|Valley Stock Bill|260 000}}
-| {{Currency|Valley Stock Bill|286 000}}
-| {{Currency|Valley Stock Bill|312 000}}
+| 13,000
+| {{Currency|Valley Stock Bill|260,000}}
+| {{Currency|Valley Stock Bill|286,000}}
+| {{Currency|Valley Stock Bill|312,000}}
 |}
 |-|Power Plateau=
 {| class="wikitable"
@@ -310,24 +309,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Valley Regional Development Metric}} Valley [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Depot Size {{Color|+6 000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
-| {{Currency|Valley Stock Bill|80 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+6,000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
+| {{Currency|Valley Stock Bill|80,000}}
+| {{Currency|Valley Regional Development Metric|500}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Depot Size {{Color|+6 000|1d}}<br>Fragile goods can now be delivered
-| {{Currency|Valley Stock Bill|300 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+6,000|1d}}<br>Fragile goods can now be delivered
+| {{Currency|Valley Stock Bill|300,000}}
+| {{Currency|Valley Regional Development Metric|600}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Depot Size {{Color|+8 000|1d}}<br>Super Fragile Goods can now be delivered<br>Goods can now be delivered in medium-sized crates
-| {{Currency|Valley Stock Bill|465 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+8,000|1d}}<br>Super Fragile Goods can now be delivered<br>Goods can now be delivered in medium-sized crates
+| {{Currency|Valley Stock Bill|465,000}}
+| {{Currency|Valley Regional Development Metric|750}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Depot Size {{Color|+10 000|1d}}<br>Goods can now be delivered in large-sized crates
-| {{Currency|Valley Stock Bill|600 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+10,000|1d}}<br>Goods can now be delivered in large-sized crates
+| {{Currency|Valley Stock Bill|600,000}}
+| {{Currency|Valley Regional Development Metric|1,000}}
 |}
 
 {| class="wikitable"
@@ -340,22 +339,22 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! Super Fragile
 |-
 | S
-| 3 000
-| {{Currency|Valley Stock Bill|60 000}}
-| {{Currency|Valley Stock Bill|66 000}}
-| {{Currency|Valley Stock Bill|72 000}}
+| 3,000
+| {{Currency|Valley Stock Bill|60,000}}
+| {{Currency|Valley Stock Bill|66,000}}
+| {{Currency|Valley Stock Bill|72,000}}
 |-
 | M
-| 7 000
-| {{Currency|Valley Stock Bill|140 000}}
-| {{Currency|Valley Stock Bill|154 000}}
-| {{Currency|Valley Stock Bill|168 000}}
+| 7,000
+| {{Currency|Valley Stock Bill|140,000}}
+| {{Currency|Valley Stock Bill|154,000}}
+| {{Currency|Valley Stock Bill|168,000}}
 |-
 | L
-| 14 000
-| {{Currency|Valley Stock Bill|280 000}}
-| {{Currency|Valley Stock Bill|308 000}}
-| {{Currency|Valley Stock Bill|336 000}}
+| 14,000
+| {{Currency|Valley Stock Bill|280,000}}
+| {{Currency|Valley Stock Bill|308,000}}
+| {{Currency|Valley Stock Bill|336,000}}
 |}
 |-|Wuling City=
 {| class="wikitable"
@@ -365,24 +364,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Depot Size {{Color|+10 000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
-| {{Currency|Wuling Stock Bill|12 500}}
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+10,000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
+| {{Currency|Wuling Stock Bill|12,500}}
+| {{Currency|Wuling Regional Development Metric|500}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Depot Size {{Color|+40 000|1d}}<br>Fragile goods can now be delivered<br>Goods can now be delivered in medium-sized crates
-| {{Currency|Wuling Stock Bill|72 000}}
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+40,000|1d}}<br>Fragile goods can now be delivered<br>Goods can now be delivered in medium-sized crates
+| {{Currency|Wuling Stock Bill|72,000}}
+| {{Currency|Wuling Regional Development Metric|600}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Depot Size {{Color|+50 000|1d}}<br>Super Fragile Goods can now be delivered
-| {{Currency|Wuling Stock Bill|150 000}}
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+50,000|1d}}<br>Super Fragile Goods can now be delivered
+| {{Currency|Wuling Stock Bill|150,000}}
+| {{Currency|Wuling Regional Development Metric|1,125}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Depot Size {{Color|+60 000|1d}}<br>Goods can now be delivered in large-sized crates
-| {{Currency|Wuling Stock Bill|900 000}}
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+60,000|1d}}<br>Goods can now be delivered in large-sized crates
+| {{Currency|Wuling Stock Bill|900,000}}
+| {{Currency|Wuling Regional Development Metric|1,600}}
 |}
 
 {| class="wikitable"
@@ -395,22 +394,22 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! Super Fragile
 |-
 | S
-| 1 500
-| {{Currency|Wuling Stock Bill|18 000}}
-| {{Currency|Wuling Stock Bill|19 800}}
-| {{Currency|Wuling Stock Bill|21 600}}
+| 1,500
+| {{Currency|Wuling Stock Bill|18,000}}
+| {{Currency|Wuling Stock Bill|19,800}}
+| {{Currency|Wuling Stock Bill|21,600}}
 |-
 | M
-| 6 000
-| {{Currency|Wuling Stock Bill|72 000}}
-| {{Currency|Wuling Stock Bill|79 200}}
-| {{Currency|Wuling Stock Bill|86 400}}
+| 6,000
+| {{Currency|Wuling Stock Bill|72,000}}
+| {{Currency|Wuling Stock Bill|79,200}}
+| {{Currency|Wuling Stock Bill|86,400}}
 |-
 | L
-| 9 000
-| {{Currency|Wuling Stock Bill|108 000}}
-| {{Currency|Wuling Stock Bill|118 800}}
-| {{Currency|Wuling Stock Bill|129 600}}
+| 9,000
+| {{Currency|Wuling Stock Bill|108,000}}
+| {{Currency|Wuling Stock Bill|118,800}}
+| {{Currency|Wuling Stock Bill|129,600}}
 |}
 |-|Test Area=
 {| class="wikitable"
@@ -420,24 +419,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Depot Size {{Color|+4 000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
-| {{Currency|Wuling Stock Bill|60 000}}
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+4,000|1d}}<br>Unlocks Pack and Deliver for this Depot Node
+| {{Currency|Wuling Stock Bill|60,000}}
+| {{Currency|Wuling Regional Development Metric|800}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Depot Size {{Color|+8 000|1d}}<br>Raw materials can now be delivered<br>Goods can now be delivered in medium-sized crates
-| {{Currency|Wuling Stock Bill|160 000}}
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+8,000|1d}}<br>Raw materials can now be delivered<br>Goods can now be delivered in medium-sized crates
+| {{Currency|Wuling Stock Bill|160,000}}
+| {{Currency|Wuling Regional Development Metric|1,000}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | Depot Size {{Color|+14 000|1d}}<br>Factory goods can now be delivered
-| {{Currency|Wuling Stock Bill|200 000}}
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+14,000|1d}}<br>Factory goods can now be delivered
+| {{Currency|Wuling Stock Bill|200,000}}
+| {{Currency|Wuling Regional Development Metric|1,500}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | Depot Size {{Color|+22 000|1d}}<br>Goods can now be delivered in large-sized crates
-| {{Currency|Wuling Stock Bill|1 200 000}}
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Depot Size {{Color|+22,000|1d}}<br>Goods can now be delivered in large-sized crates
+| {{Currency|Wuling Stock Bill|1,200,000}}
+| {{Currency|Wuling Regional Development Metric|2,400}}
 |}
 
 {| class="wikitable"
@@ -450,22 +449,22 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! Super Fragile
 |-
 | S
-| 3 000
-| {{Currency|Wuling Stock Bill|36 000}}
-| {{Currency|Wuling Stock Bill|39 600}}
-| {{Currency|Wuling Stock Bill|43 200}}
+| 3,000
+| {{Currency|Wuling Stock Bill|36,000}}
+| {{Currency|Wuling Stock Bill|39,600}}
+| {{Currency|Wuling Stock Bill|43,200}}
 |-
 | M
-| 8 000
-| {{Currency|Wuling Stock Bill|96 000}}
-| {{Currency|Wuling Stock Bill|105 600}}
-| {{Currency|Wuling Stock Bill|115 200}}
+| 8,000
+| {{Currency|Wuling Stock Bill|96,000}}
+| {{Currency|Wuling Stock Bill|105,600}}
+| {{Currency|Wuling Stock Bill|115,200}}
 |-
 | L
-| 12 000
-| {{Currency|Wuling Stock Bill|144 000}}
-| {{Currency|Wuling Stock Bill|158 400}}
-| {{Currency|Wuling Stock Bill|172 800}}
+| 12,000
+| {{Currency|Wuling Stock Bill|144,000}}
+| {{Currency|Wuling Stock Bill|158,400}}
+| {{Currency|Wuling Stock Bill|172,800}}
 |}
 </tabber>
 
@@ -486,22 +485,22 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 | 0 ▶ 1
 | style="text-align:left;" | Unlocks staple goods system
 | {{Currency|Valley Stock Bill|500}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Regional Development Metric|500}}
 |-
 | 1 ▶ 2
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks elastic goods system for [[Valley IV]]
-| {{Currency|Valley Stock Bill|4 500}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|4,500}}
+| {{Currency|Valley Regional Development Metric|600}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+40|1d}}<br>Daily Supplies Replenishment Limit {{Color|+20|1d}}<br>
-| {{Currency|Valley Stock Bill|33 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|33,000}}
+| {{Currency|Valley Regional Development Metric|750}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+40|1d}}<br>Daily Supplies Replenishment Limit {{Color|+25|1d}}<br>
-| {{Currency|Valley Stock Bill|38 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|38,000}}
+| {{Currency|Valley Regional Development Metric|1,000}}
 |}
 |-|Originium Science Park=
 {| class="wikitable"
@@ -512,23 +511,23 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 |-
 | 0 ▶ 1
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+50|1d}}<br>Daily Supplies Replenishment Limit {{Color|+20|1d}}
-| {{Currency|Valley Stock Bill|6 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|6,000}}
+| {{Currency|Valley Regional Development Metric|500}}
 |-
 | 1 ▶ 2
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+60|1d}}<br>Daily Supplies Replenishment Limit {{Color|+30|1d}}
-| {{Currency|Valley Stock Bill|50 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|50,000}}
+| {{Currency|Valley Regional Development Metric|600}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+90|1d}}<br>Daily Supplies Replenishment Limit {{Color|+30|1d}}
-| {{Currency|Valley Stock Bill|260 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|260,000}}
+| {{Currency|Valley Regional Development Metric|750}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | Unlocks additional staple goods<br>Supplies Purchase Limit {{Color|+120|1d}}<br>Daily Supplies Replenishment Limit {{Color|+30|1d}}
-| {{Currency|Valley Stock Bill|430 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|430,000}}
+| {{Currency|Valley Regional Development Metric|1,000}}
 |}
 |-|Origin Lodespring=
 {| class="wikitable"
@@ -539,23 +538,23 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 |-
 | 0 ▶ 1
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+90|1d}}<br>Daily Supplies Replenishment Limit {{Color|+30|1d}}
-| {{Currency|Valley Stock Bill|36 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|36,000}}
+| {{Currency|Valley Regional Development Metric|500}}
 |-
 | 1 ▶ 2
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+120|1d}}<br>Daily Supplies Replenishment Limit {{Color|+40|1d}}
-| {{Currency|Valley Stock Bill|200 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|200,000}}
+| {{Currency|Valley Regional Development Metric|600}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | Unlocks additional staple goods<br>Supplies Purchase Limit {{Color|+160|1d}}<br>Daily Supplies Replenishment Limit {{Color|+40|1d}}
-| {{Currency|Valley Stock Bill|325 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|325,000}}
+| {{Currency|Valley Regional Development Metric|750}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | Unlocks additional staple goods<br>Supplies Purchase Limit {{Color|+160|1d}}<br>Daily Supplies Replenishment Limit {{Color|+40|1d}}
-| {{Currency|Valley Stock Bill|480 000}}
-| {{Currency|Valley Regional Development Metric|???}}
+| {{Currency|Valley Stock Bill|480,000}}
+| {{Currency|Valley Regional Development Metric|1,000}}
 |}
 |-|Jingyu Valley=
 {| class="wikitable"
@@ -566,23 +565,23 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 |-
 | 0 ▶ 1
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks elastic goods system for [[Wuling]]<br>Unlocks gear templates
-| {{Currency|Wuling Stock Bill|5 000}}
+| {{Currency|Wuling Stock Bill|5,000}}
 | {{Currency|Wuling Regional Development Metric|500}}
 |-
 | 1 ▶ 2
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Unlocks gear templates<br>Supplies Purchase Limit {{Color|+20|1d}}<br>Daily Supplies Replenishment Limit {{Color|+40|1d}}
-| {{Currency|Wuling Stock Bill|64 000}}
+| {{Currency|Wuling Stock Bill|64,000}}
 | {{Currency|Wuling Regional Development Metric|600}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Unlocks gear templates<br>Supplies Purchase Limit {{Color|+30|1d}}<br>Daily Supplies Replenishment Limit {{Color|+15|1d}}
-| {{Currency|Wuling Stock Bill|450 000}}
-| {{Currency|Wuling Regional Development Metric|1 125}}
+| {{Currency|Wuling Stock Bill|450,000}}
+| {{Currency|Wuling Regional Development Metric|1,125}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+30|1d}}<br>Daily Supplies Replenishment Limit {{Color|+15|1d}}
-| {{Currency|Wuling Stock Bill|1 400 000}}
-| {{Currency|Wuling Regional Development Metric|1 600}}
+| {{Currency|Wuling Stock Bill|1,400,000}}
+| {{Currency|Wuling Regional Development Metric|1,600}}
 |}
 |-|Marker Stone=
 {| class="wikitable"
@@ -593,23 +592,23 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 |-
 | 0 ▶ 1
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+60|1d}}<br>Daily Supplies Replenishment Limit {{Color|+30|1d}}
-| {{Currency|Wuling Stock Bill|30 000}}
+| {{Currency|Wuling Stock Bill|30,000}}
 | {{Currency|Wuling Regional Development Metric|800}}
 |-
 | 1 ▶ 2
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+60|1d}}<br>Daily Supplies Replenishment Limit {{Color|+30|1d}}
-| {{Currency|Wuling Stock Bill|400 000}}
-| {{Currency|Wuling Regional Development Metric|1 000}}
+| {{Currency|Wuling Stock Bill|400,000}}
+| {{Currency|Wuling Regional Development Metric|1,000}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+60|1d}}<br>Daily Supplies Replenishment Limit {{Color|+30|1d}}
-| {{Currency|Wuling Stock Bill|650 000}}
-| {{Currency|Wuling Regional Development Metric|1 500}}
+| {{Currency|Wuling Stock Bill|650,000}}
+| {{Currency|Wuling Regional Development Metric|1,500}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+30|1d}}<br>Daily Supplies Replenishment Limit {{Color|+15|1d}}
-| {{Currency|Wuling Stock Bill|1 000 000}}
-| {{Currency|Wuling Regional Development Metric|2 400}}
+| {{Currency|Wuling Stock Bill|1,000,000}}
+| {{Currency|Wuling Regional Development Metric|2,400}}
 |}
 |-|Yinglung Pass=
 {| class="wikitable"
@@ -619,14 +618,24 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 ! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+30|1d}}<br>Daily Supplies Replenishment Limit {{Color|+185|1d}}
-| {{Currency|Wuling Stock Bill|50 000}}
-| {{Currency|Wuling Regional Development Metric|1 500}}
+| style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+30|1d}}<br>Daily Supplies Replenishment Limit {{Color|+15|1d}}
+| {{Currency|Wuling Stock Bill|50,000}}
+| {{Currency|Wuling Regional Development Metric|1,500}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+30|1d}}<br>Daily Supplies Replenishment Limit {{Color|+185|1d}}
-| {{Currency|Wuling Stock Bill|600 000}}
-| {{Currency|Wuling Regional Development Metric|2 000}}
+| style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+30|1d}}<br>Daily Supplies Replenishment Limit {{Color|+15|1d}}
+| {{Currency|Wuling Stock Bill|600,000}}
+| {{Currency|Wuling Regional Development Metric|2,000}}
+|-
+| 2 ▶ 3
+| style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+30|1d}}<br>Daily Supplies Replenishment Limit {{Color|+15|1d}}
+| {{Currency|Wuling Stock Bill|800,000}}
+| {{Currency|Wuling Regional Development Metric|3,000}}
+|-
+| 3 ▶ 4
+| style="text-align:left;" | Unlocks additional staple goods<br>Unlocks additional elastic goods<br>Supplies Purchase Limit {{Color|+30|1d}}<br>Daily Supplies Replenishment Limit {{Color|+15|1d}}
+| {{Currency|Wuling Stock Bill|1,500,000}}
+| {{Currency|Wuling Regional Development Metric|5,000}}
 |}
 |-|
 </tabber>
@@ -635,7 +644,7 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 === {{Icon|Recycling Station facility icon|text=false|size=30}} Recycling Station ===
 [[File:Recycling_Station_Small_Image.png|frameless|right]]
 '''[[Recycling Station]]s''' are facilities unlockable in several areas in [[Talos-II]] which regularly produce {{I|Aerospace Material I|g=0}} and {{I|Aerospace Material II|g=0}} which can be used to upgrade [[Dijiang]]. The materials have a short cooldown in-between collections. The facility can be upgraded to increase the amount of materials given per collection.
-
+{{Clr}}
 <tabber>
 |-|Valley IV=
 {| class="wikitable"
@@ -651,17 +660,17 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 |-
 | 1 ▶ 2
 | style="text-align:left;" | {{I|Aerospace Material I|6|g=0}} per Claim
-| {{Currency|Valley Stock Bill|1 000}}
+| {{Currency|Valley Stock Bill|1,000}}
 | {{Currency|Valley Regional Development Metric|75}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | {{I|Aerospace Material I|6|g=0}} <br>{{I|Aerospace Material II|3|g=0}} per Claim
-| {{Currency|Valley Stock Bill|5 000}}
+| {{Currency|Valley Stock Bill|5,000}}
 | {{Currency|Valley Regional Development Metric|100}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | {{I|Aerospace Material I|6|g=0}} <br> {{I|Aerospace Material II|6|g=0}} per Claim
-| {{Currency|Valley Stock Bill|20 000}}
+| {{Currency|Valley Stock Bill|20,000}}
 | {{Currency|Valley Regional Development Metric|125}}
 |}
 |-|Wuling=
@@ -678,17 +687,17 @@ In '''Outpost Defense''', players select a level and defend the outpost against 
 |-
 | 1 ▶ 2
 | style="text-align:left;" | {{I|Aerospace Material I|6|g=0}} per Claim
-| {{Currency|Wuling Stock Bill|1 000}}
+| {{Currency|Wuling Stock Bill|1,000}}
 | {{Currency|Wuling Regional Development Metric|75}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | {{I|Aerospace Material I|6|g=0}} <br>{{I|Aerospace Material II|3|g=0}} per Claim
-| {{Currency|Wuling Stock Bill|5 000}}
+| {{Currency|Wuling Stock Bill|5,000}}
 | {{Currency|Wuling Regional Development Metric|100}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | {{I|Aerospace Material I|6|g=0}} <br> {{I|Aerospace Material II|6|g=0}} per Claim
-| {{Currency|Wuling Stock Bill|20 000}}
+| {{Currency|Wuling Stock Bill|20,000}}
 | {{Currency|Wuling Regional Development Metric|125}}
 |}
 </tabber>
@@ -710,24 +719,24 @@ If the amount of job slots are already filled, the oldest monitoring job is slot
 ! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | ???
+| style="text-align:left;" | Unlocks the Environment Monitoring Job Feature
 | {{Currency|Wuling Stock Bill|0}}
 | {{Currency|Wuling Regional Development Metric|500}}
 |-
 | 1 ▶ 2
 | style="text-align:left;" | More environment monitoring job slots (2 → 3)<br>Better job payment<br>More environment monitoring jobs
-| {{Currency|Wuling Stock Bill|186 000}}
+| {{Currency|Wuling Stock Bill|186,000}}
 | {{Currency|Wuling Regional Development Metric|600}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | Better job payment<br>More environment monitoring jobs
-| {{Currency|Wuling Stock Bill|250 000}}
-| {{Currency|Wuling Regional Development Metric|1125}}
+| {{Currency|Wuling Stock Bill|250,000}}
+| {{Currency|Wuling Regional Development Metric|1,125}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | Better job payment<br>More environment monitoring jobs
-| {{Currency|Wuling Stock Bill|450 000}}
-| {{Currency|Wuling Regional Development Metric|1600}}
+| {{Currency|Wuling Stock Bill|450,000}}
+| {{Currency|Wuling Regional Development Metric|1,600}}
 |}
 |-|Marker Stone=
 {| class="wikitable"
@@ -737,24 +746,24 @@ If the amount of job slots are already filled, the oldest monitoring job is slot
 ! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | ???
-| {{Currency|Wuling Stock Bill|30 000}}
+| style="text-align:left;" | Unlocks the Environment Monitoring Job Feature
+| {{Currency|Wuling Stock Bill|30,000}}
 | {{Currency|Wuling Regional Development Metric|500}}
 |-
 | 1 ▶ 2
 | style="text-align:left;" |  More environment monitoring job slots (2 → 3)<br>Better job payment<br>More environment monitoring jobs
-| {{Currency|Wuling Stock Bill|240 000}}
+| {{Currency|Wuling Stock Bill|240,000}}
 | {{Currency|Wuling Regional Development Metric|600}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | Better job payment<br>More environment monitoring jobs
-| {{Currency|Wuling Stock Bill|320 000}}
-| {{Currency|Wuling Regional Development Metric|1125}}
+| {{Currency|Wuling Stock Bill|320,000}}
+| {{Currency|Wuling Regional Development Metric|1,125}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | Better job payment<br>More environment monitoring jobs
-| {{Currency|Wuling Stock Bill|500 000}}
-| {{Currency|Wuling Regional Development Metric|1600}}
+| {{Currency|Wuling Stock Bill|500,000}}
+| {{Currency|Wuling Regional Development Metric|1,600}}
 |}
 </tabber>
 <hr>
@@ -777,18 +786,18 @@ At Facility Level 4, the {{I|Xircon Effluent|g=0}} outlet is unlocked. Inserted 
 |-
 | 1 ▶ 2
 | style="text-align:left;" | {{I|Sewage|g=0}} Inlet ×2
-| {{Currency|Wuling Stock Bill|250 000}}
+| {{Currency|Wuling Stock Bill|250,000}}
 | {{Currency|Wuling Regional Development Metric|500}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | {{I|Sewage|g=0}} Inlet ×3
-| {{Currency|Wuling Stock Bill|450 000}}
+| {{Currency|Wuling Stock Bill|450,000}}
 | {{Currency|Wuling Regional Development Metric|800}}
 |-
 | 3 ▶ 4 
 | style="text-align:left;" | {{I|Xircon Effluent|g=0}} Outlet ×1
-| {{Currency|Wuling Stock Bill|1 200 000}}
-| {{Currency|Wuling Regional Development Metric|1 200}}
+| {{Currency|Wuling Stock Bill|1,200,000}}
+| {{Currency|Wuling Regional Development Metric|1,200}}
 |}
 <hr>
 === {{Icon|Trial Arena facility icon|text=false|size=30}}Trial of Swordmancy ===
@@ -805,23 +814,23 @@ At Facility Level 2, '''Daily Rewards Doubling''' is unlocked which allows playe
 |-
 | 0 ▶ 1
 | style="text-align:left;" | Maximum of {{Currency|Wuling Stock Bill|30 000}} per Trial
-| {{Currency|Wuling Stock Bill|30 000}}
+| {{Currency|Wuling Stock Bill|30,000}}
 | {{Currency|Wuling Regional Development Metric|800}}
 |-
 | 1 ▶ 2
 | style="text-align:left;" | Maximum of {{Currency|Wuling Stock Bill|60 000}} per Trial<br>Increase daily rewards doubling attempts from 0 ▶ 1
-| {{Currency|Wuling Stock Bill|60 000}}
-| {{Currency|Wuling Regional Development Metric|1000}}
+| {{Currency|Wuling Stock Bill|60,000}}
+| {{Currency|Wuling Regional Development Metric|1,000}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" | Maximum of {{Currency|Wuling Stock Bill|100 000}} per Trial<br>Increase daily rewards doubling attempts from 1 ▶ 2
-| {{Currency|Wuling Stock Bill|600 000}}
-| {{Currency|Wuling Regional Development Metric|1500}}
+| {{Currency|Wuling Stock Bill|600,000}}
+| {{Currency|Wuling Regional Development Metric|1,500}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" | Maximum of {{Currency|Wuling Stock Bill|160 000}} per Trial
-| {{Currency|Wuling Stock Bill|1 600 000}}
-| {{Currency|Wuling Regional Development Metric|2400}}
+| {{Currency|Wuling Stock Bill|1,600,000}}
+| {{Currency|Wuling Regional Development Metric|2,400}}
 |}
 <hr>
 === {{Icon|Typhoeus's Archery Range facility icon|text=false|size=30}}Typhoeus's Archery Range ===
@@ -847,22 +856,46 @@ Unlock "Daily Exercise 01"
 Unlock Simulation: "Basic Training: Rime Tip"<br>
 Unlock Simulation: "Basic Training: Flaming Resin"<br>
 Unlock "Daily Exercise 02"
-| {{Currency|Wuling Stock Bill|50 000}}
+| {{Currency|Wuling Stock Bill|50,000}}
 | {{Currency|Wuling Regional Development Metric|500}}
 |-
 | 2 ▶ 3
 | style="text-align:left;" |
 Unlock Simulation: "Basic Training: Dawnbreaker"<br>
 Unlock "Daily Exercise 03"
-| {{Currency|Wuling Stock Bill|120 000}}
+| {{Currency|Wuling Stock Bill|120,000}}
 | {{Currency|Wuling Regional Development Metric|850}}
 |-
 | 3 ▶ 4
 | style="text-align:left;" |
 Unlock Simulation: "Advanced Training"<br>
 Unlock "Daily Exercise 04"
-| {{Currency|Wuling Stock Bill|300 000}}
-| {{Currency|Wuling Regional Development Metric|1 200}}
+| {{Currency|Wuling Stock Bill|300,000}}
+| {{Currency|Wuling Regional Development Metric|1,200}}
+|}
+
+=== {{Icon|Yuanyuan Manor Inn facility icon|text=false|size=30}}Yuanyuan Manor Inn ===
+Yuanyuan Manor Inn is a facility in [[Si's Painting]] where players can manage a restaurant through [[Innkeeping]], raise beasts through [[Ranching]], and plant crops through [[Eco-Farming]].
+{| class="wikitable"
+! Level Upgrade
+! Changes
+! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
+|-
+| 0 ▶ 1
+| style="text-align:left;" | Tables: 2<br/>Patron Limit: 200<br/>Tip Bonus: 10%<br/>Chance for [Choice]: 2%
+| {{Currency|Wuling Regional Development Metric|800}}
+|-
+| 1 ▶ 2
+| style="text-align:left;" | Tables: 4<br/>Patron Limit: 400<br/>Tip Bonus: 15%<br/>Chance for [Choice]: 4%<br/>Unlock Assist Roles: Collect
+| {{Currency|Wuling Regional Development Metric|1,000}}
+|-
+| 2 ▶ 3
+| style="text-align:left;" | Tables: 6<br/>Patron Limit: 600<br/>Tip Bonus: 20%<br/>Chance for [Choice]: 6%<br/>Unlock Assist Roles: Serve Drinks
+| {{Currency|Wuling Regional Development Metric|1,500}}
+|-
+| 3 ▶ 4
+| style="text-align:left;" | Patron Limit: 1,000<br/>Tip Bonus: 25%<br/>Chance for [Choice]: 8%<br/>Unlock Assist Roles: Serve Dishes
+| {{Currency|Wuling Regional Development Metric|2,400}}
 |}
 
 == Navigation ==

@@ -20,6 +20,11 @@
 Explore the world to unlock its [[Crafting]] formula.
 {{RecipeTable|product=Cabbage Plot}}
 
+==Changelog==
+{{Changelog|
+*'''[[Sanctuary of Ink]]'''
+** Cabbage Plot introduced.}}
+
 ==Navigation==
 {{Facilities nav}}
 [[Category:Facilities]]

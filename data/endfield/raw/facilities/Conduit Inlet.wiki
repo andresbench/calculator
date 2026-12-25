@@ -16,11 +16,19 @@ Conduit Inlet.png:Full
 
 {{Item description|An inlet for an underground pipeline. Connect this to a matching Conduit Outlet to transport fluids through it.|The development process of underground pipelines has not been a smooth one. The Tianshi of Wuling once conceptualized Xiranite pipelines. They envisioned Xiranite particles being capable of carrying and encasing fluid molecules to achieve flexible adjustments of flow volume and flow rate. Unfortunately, such amorphous pipelines were never produced due to various safety concerns.}}
 ==Usage==
-An inlet for an underground pipeline. Connect this to a matching Conduit Outlet to transport fluids through it.
+An inlet for an underground pipeline. Connect this to a matching [[Conduit Outlet]] to transport fluids through it.
 
 ==Acquisition==
 Requirement : [[AIC Factory Plan#Wuling AIC Plan|Wuling AIC Plan - Wuling AIC II - Conduits]]
 {{RecipeTable|product=Conduit Inlet}}
+
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** The connection distance for conduits is now calculated based on straight-line distance, with the upper limit increased from 200 meters to 300 meters. If teleportation would break the conduit connection, a confirmation prompt will appear. When saving blueprints that contain conduits, their connection states will now be saved along with the blueprint. When both the connected conduit inlet and outlet are selected and moved, copied, or saved as a blueprint in bulk, the connection state will be preserved.
+*'''[[Old Deep Water Dies, by Rising Tide It is Denied]]'''
+** Conduit Inlet introduced.
+}}
 
 ==Navigation==
 {{Facilities}}

@@ -1,3 +1,4 @@
+{{Unobtainable}}
 {{Facility infobox
 |name = Sourberry Plot [A]
 |filename = item_port_soil_corp_strawberry_2
@@ -8,7 +9,7 @@
 |krname = 고급 푸른잎베리 논배미
 |spname = Terreno de Bayamarga [A]
 |runame = Участок кисляники [A]
-|type = Facilities
+|type = Planting
 |rarity = 3
 |power = }}
 '''Sourberry Plot [A]''' is an [[AIC]] [[Facilities|facility]] in ''[[Arknights: Endfield]]''.

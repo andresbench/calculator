@@ -1,3 +1,4 @@
+{{Unobtainable}}
 {{Facility infobox
 |name = Cabbage Plot [A]
 |filename = item_port_soil_corp_cabbage_2
@@ -8,7 +9,7 @@
 |krname = 고급 청경채 논배미
 |spname = Terreno de Col [A]
 |runame = Участок капусты [A]
-|type = Facilities
+|type = Planting
 |rarity = 3
 |power = }}
 '''Cabbage Plot [A]''' is an [[AIC]] [[Facilities|facility]] in ''[[Arknights: Endfield]]''.

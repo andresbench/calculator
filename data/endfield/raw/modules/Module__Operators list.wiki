@@ -1,0 +1,275 @@
+-- Operators list
+-- This module retrieves the list of operators and iterates each table row
+-- with the Operators list item template. Allows functionality to filter by
+-- different operator properties.
+--
+-- Version: 1.0
+-- Change Date: 2026/12/11
+-- Author: Ghy
+
+local cargo = mw.ext.cargo
+local p = {}
+
+-- Queries the list of operators.
+local function get_operators_list()
+	local query_results = cargo.query('Operators', '_pageName, Operator, Icon, Gender, Rarity, Class, Weapon, Element, Faction, MainAttr, SubAttr, Tags, Headhunting')
+	
+	local operators_list = {}
+	for _, operator in pairs(query_results) do
+		-- Special case: Endministrator should only appear once
+		if not (operator.Operator == 'Endministrator' and operator.Gender == 'Male') then
+			table.insert(operators_list, operator)
+		end
+	end
+	return operators_list
+end
+
+-- Local reusable component for rendering filter rows.
+local function render_filter(label_text, button_class, filters)
+	local div = mw.html.create("div")
+		:css("display", "flex")
+		:css("flex-wrap", "wrap")
+		:css("align-items", "center")
+		:css("gap", "0.5rem")
+		
+	div:tag("span")
+		:css("width", "5rem")
+		:css("display", "inline-block")
+		:css("color", "#bbb")
+		:css("text-transform", "uppercase")
+		:css("font-weight", "600")
+		:css("font-size", "0.7rem")
+		:wikitext(label_text)
+		
+	local buttons = div:tag("div")
+		:css("display", "flex")
+		:css("flex-wrap", "wrap")
+		:css("gap", "0.5rem")
+		
+	for _, filter in ipairs(filters) do
+		buttons:tag("span")
+			:addClass("mw-ui-button operator-filter-button " .. button_class)
+			:attr("data-filter", filter.value)
+			:wikitext(filter.label)
+	end
+
+	return div
+end
+
+-- Defines the filter buttons generated.
+local filter_definitions = {
+	{
+		label = "Gender",
+		class = "gender-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "Female", value = "Female"},
+			{label = "Male", value = "Male"},
+		}
+	},
+	{
+		label = "Rarity",
+		class = "rarity-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "6 [[File:Star.svg|20px|link=]]", value = "6"},
+			{label = "5 [[File:Star.svg|20px|link=]]", value = "5"},
+			{label = "4 [[File:Star.svg|20px|link=]]", value = "4"}
+		}
+	},
+	{
+		label = "Class",
+		class = "class-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "{{Icon|Caster|text=false}} Caster", value = "Caster"},
+			{label = "{{Icon|Defender|text=false}} Defender", value = "Defender"},
+			{label = "{{Icon|Guard|text=false}} Guard", value = "Guard"},
+			{label = "{{Icon|Striker|text=false}} Striker", value = "Striker"},
+			{label = "{{Icon|Supporter|text=false}} Supporter", value = "Supporter"},
+			{label = "{{Icon|Vanguard|text=false}} Vanguard", value = "Vanguard"},
+		}
+	},
+	{
+		label = "Weapon",
+		class = "weapon-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "{{Icon|Arts Unit|text=false}} Arts Unit", value = "Arts Unit"},
+			{label = "{{Icon|Great Sword|text=false}} Great Sword", value = "Great Sword"},
+			{label = "{{Icon|Handcannon|text=false}} Handcannon", value = "Handcannon"},
+			{label = "{{Icon|Polearm|text=false}} Polearm", value = "Polearm"},
+			{label = "{{Icon|Sword|text=false}} Sword", value = "Sword"},
+		}
+	},
+	{
+		label = "Element",
+		class = "element-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "{{Element icon label|Physical|no link=true}}", value = "Physical"},
+			{label = "{{Element icon label|Heat|no link=true}}", value = "Heat"},
+			{label = "{{Element icon label|Electric|no link=true}}", value = "Electric"},
+			{label = "{{Element icon label|Cryo|no link=true}}", value = "Cryo"},
+			{label = "{{Element icon label|Nature|no link=true}}", value = "Nature"}
+		}
+	},
+	{
+		label = "Faction",
+		class = "faction-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "Cabal of Tranquility", value = "Cabal of Tranquility"},
+			{label = "Endfield Industries", value = "Endfield Industries"},
+			{label = "Hannabit Circuit", value = "Hannabit Circuit"},
+			{label = "Hongshan Academy of Sciences", value = "Hongshan Academy of Sciences (HAS)"},
+			{label = "Order of Steel Oath", value = "Order of Steel Oath"},
+			{label = "Rhodes Island", value = "Rhodes Island"},
+			{label = "Seš'qa", value = "Seš'qa"},
+			{label = "Talos-II General Chamber of Commerce", value = "Talos-II General Chamber of Commerce (TGCC)"},
+			{label = "United Workers' Syndicates of Talos II", value = "United Workers' Syndicates of Talos II"},
+		}
+	},
+	{
+		label = "Main Attribute",
+		class = "main-attribute-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "Strength", value = "Strength"},
+			{label = "Agility", value = "Agility"},
+			{label = "Intellect", value = "Intellect"},
+			{label = "Will", value = "Will"}
+		}
+	},
+	{
+		label = "Secondary Attribute",
+		class = "secondary-attribute-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "Strength", value = "Strength"},
+			{label = "Agility", value = "Agility"},
+			{label = "Intellect", value = "Intellect"},
+			{label = "Will", value = "Will"}
+		}
+	},
+	{
+		label = "Headhunting",
+		class = "headhunting-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "Standard", value = "standard"},
+			{label = "Chartered", value = "chartered"},
+			{label = "Welfare", value = "welfare"}
+		}
+	},
+	{
+		label = "Tags",
+		class = "tags-filter-button",
+		filters = {
+			{label = "All", value = "all"},
+			{label = "Amp", value = "Amp"},
+			{label = "Arts Susceptibility", value = "Arts Susc."},
+			{label = "Breach", value = "Breach"},
+			{label = "Combustion", value = "Combust"},
+			{label = "Corrosion", value = "Corrode"},
+			{label = "Crowd Control", value = "Crowd Control"},
+			{label = "Cryo Infliction", value = "Cryo Infliction"},
+			{label = "Crit", value = "Crit"},
+			{label = "Crush", value = "Crush"},
+			{label = "Damage Dealer", value = "Damage Dealer"},
+			{label = "Electric Infliction", value = "Electric Infliction"},
+			{label = "Electrification", value = "Electrify"},
+			{label = "Heat Infliction", value = "Heat Infliction"},
+			{label = "HP Treatment", value = "HP Treatment"},
+			{label = "Knock Down", value = "Knock Down"},
+			{label = "Link", value = "Link"},
+			{label = "Lift", value = "Lift"},
+			{label = "Nature Infliction", value = "Nature Infliction"},
+			{label = "Protection", value = "Protect"},
+			{label = "Physical Susceptibility", value = "PHY Susc."},
+			{label = "Shield", value = "Shield"},
+			{label = "Solidification", value = "Solidify"},
+			{label = "SP Recovery", value = "SP Recovery"},
+			{label = "Stagger", value = "Stagger"},
+			{label = "Susceptibility", value = "Susceptibility"},
+			{label = "Vulnerability", value = "Vulnerable"},
+			{label = "Weakness", value = "Weakness"},
+		}
+	}
+}
+
+local function render_filters()
+	local div = mw.html.create("div")
+		:css("display", "flex")
+		:css("flex-direction", "column")
+		:css("gap", "0.75rem")
+
+	for _, definition in ipairs(filter_definitions) do
+		div:node(render_filter(
+			definition.label,
+			definition.class,
+			definition.filters
+		))
+	end
+	return div
+end
+
+local function render_operators()
+	local div = mw.html.create('div')
+	
+	div:css("margin-top", "2rem")
+	
+	local operators_list = get_operators_list()
+	for _, operator in pairs(operators_list) do
+		local row = div:tag('div')
+		
+		local name = operator.Operator
+		local gender = operator.Gender
+		local rarity = operator.Rarity
+		local class = operator.Class
+		local weapon = operator.Weapon
+		local element = operator.Element
+		local faction = operator.Faction
+		local main_attribute = operator.MainAttr
+		local secondary_attribute = operator.SubAttr or "None"
+		local tags = operator.Tags
+		local headhunting = operator.Headhunting or "None"
+
+		local item = row:tag('div')
+			:addClass('operator-cargo-item')
+			:attr('data-gender', tostring(gender or ''))
+			:attr('data-rarity', tostring(rarity or ''))
+			:attr('data-class', tostring(class or ''))
+			:attr('data-weapon', tostring(weapon or ''))
+			:attr('data-element', tostring(element or ''))
+			:attr('data-faction', tostring(faction or ''))
+			:attr('data-main-attribute', tostring(main_attribute or ''))
+			:attr('data-secondary-attribute', tostring(secondary_attribute or ''))
+			:attr('data-tags', tostring(tags or ''))
+			:attr('data-headhunting', tostring(headhunting or ''))
+			
+		item:wikitext('{{Operators list item|' .. name .. '|' .. gender .. '|' .. rarity .. '|' .. class .. '|' .. weapon
+			.. '|' .. element .. '|' .. faction .. '|' .. main_attribute .. '|' .. secondary_attribute .. '|' .. tags 
+			.. '|' .. headhunting .. '}}')
+		
+	end
+	return div
+end
+
+local function _render()
+	local div = mw.html.create("div")
+	
+	div:node(render_filters())
+	div:node(render_operators())
+	
+	return tostring(div)
+end
+
+function p.render(frame)
+	frame = frame or mw.getCurrentFrame()
+	local render = _render()
+	mw.log(render)
+    return frame:preprocess(render)
+end
+
+return p

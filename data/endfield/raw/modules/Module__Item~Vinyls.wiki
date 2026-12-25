@@ -8,5 +8,7 @@ local data={
 	["Skipping Through Light (Vinyl)"]={name="Skipping Through Light (Vinyl)", tier=5, image="Vinyl (Default)", use="This can be played with Phonograph MKV-I in the Reception Room abroad Dijiang.", desc="Gently it invited a drizzle of spring light.", obtain="Talosite Exchange"},
 	["Flow of Eons (Vinyl)"]={name="Flow of Eons (Vinyl)", tier=5, image="Vinyl (Default)", use="This can be played with Phonograph MKV-I in the Reception Room abroad Dijiang.", desc="Listen to the wind that brushes against dormant earth, where a tale from a century ago quietly sleeps within.", obtain="Talosite Exchange"},
 	["Snowy Forest (Vinyl)"]={name="Snowy Forest (Vinyl)", tier=5, image="Vinyl (Default)", use="This can be played with Phonograph MKV-I in the Reception Room abroad Dijiang.", desc="From 'neath the snow we picked up a few lines of prophecy. And then with song and dance, they put themselves onto paper.", obtain="Talosite Exchange"},
+	["Where We Go, When We Return (Vinyl)"]={name="Where We Go, When We Return (Vinyl)", tier=5, image="Vinyl (Default)", use="This can be played with Phonograph MKV-I in the Reception Room abroad Dijiang.", desc="Where there is a place to go, there will be a time of return.", obtain="Talosite Exchange"},
+	["Drifting Raft (Vinyl)"]={name="Drifting Raft (Vinyl)", tier=5, image="Vinyl (Default)", use="This can be played with Phonograph MKV-I in the Reception Room abroad Dijiang.", desc="Upon a raft adrift, into autumn it carries me.", obtain="Talosite Exchange"},
 }
 return data

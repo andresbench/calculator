@@ -105,6 +105,13 @@
   "Prefer": "Valley Protocol's Choice"
  },
  {
+  "_pageName": "The Unicity",
+  "Gift": "The Unicity",
+  "Hobby1": "Sports",
+  "Hobby2": "Technology",
+  "Prefer": "Wuling Sightseeker's Choice"
+ },
+ {
   "_pageName": "Tidestone Specimen",
   "Gift": "Tidestone Specimen",
   "Hobby1": "Nature",
@@ -124,6 +131,13 @@
   "Hobby1": "Creative",
   "Hobby2": "Mind Honing",
   "Prefer": "Wuling Merchants' Choice"
+ },
+ {
+  "_pageName": "WOW-FFLE: Fusion Event",
+  "Gift": "WOW-FFLE: Fusion Event",
+  "Hobby1": "Creative",
+  "Hobby2": "Lifestyle",
+  "Prefer": "Wuling Sightseeker's Choice"
  },
  {
   "_pageName": "Yinglung Dumbbells",

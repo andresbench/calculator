@@ -326,6 +326,7 @@ export function statusDebuffs(
       stacks: 1,
       scale: 1,
       ...(debuff.expiresAt != null ? { until: debuff.expiresAt } : {}),
+      since: debuff.appliedAt,
     };
   };
 

@@ -45,6 +45,8 @@ export const RU_MESSAGES: Catalog = {
     `сработал одновременно с комбонавыком ${c.name(m.other)} (шаг ${m.otherStep}), но у ${c.name(m.operator)} ` +
     'приоритет выше, и игра нажмёт его первым — поменяйте шаги местами или приоритет',
   finisherNoMeter: () => 'добиванию нужна ошеломлённая цель, а шкала ошеломления не задана — выберите врага',
+  deviceMissing: (m) => `на цели нет ${m.name}: сначала его надо прикрепить, а статус — наложить после`,
+  deviceStanding: (m) => `${m.name} уже на цели: это нажатие подорвёт его, а не бросит новый`,
   perfectUnused: () => '«!» — нажатие в точное время, а у этого нажатия от времени ничего не зависит',
   finisherNotStaggered: (m) => `добиванию нужна ошеломлённая цель: ${m.stagger.toFixed(0)} из ${m.meter}`,
 
@@ -102,6 +104,8 @@ export const RU_MESSAGES: Catalog = {
     m.elements.length > 0
       ? `повторяет ${m.elements.map((element) => `${element} Infliction`).join(', ')}: уже на цели`
       : `ничего не повторяет: на цели нет ${m.min > 1 ? `${m.min}+ стаков ` : ''}нужных элементов`,
+  devicePlanted: (m) => `${m.name} на цели${m.until == null ? '' : ` до ${m.until.toFixed(1)} с`}`,
+  deviceSetOff: (m) => `подрывает ${m.name} с шага ${m.step}: взрыв через ${m.seconds.toFixed(1)} с`,
   detonated: (m) => `подрывает ${m.name} с шага ${m.step}: взрыв засчитан здесь, усиленный`,
   barrage: (m) => `всё окно: ${m.shots} выстрелов и завершающий удар — ${m.seconds.toFixed(1)} с`,
   transformedCast: (m) => `${m.move}: считается как ${SKILL_RU[m.as]}`,

@@ -968,6 +968,50 @@
   "Description": "Assign to Reception Room to grant operators Clue 3 Rate-UP: HAS (activates upon assignment; effects of the same type cannot stack)"
  },
  {
+  "_pageName": "Mimino",
+  "BaseSkill": "Glorious is the Laborer",
+  "Postfix": "α",
+  "Icon": "GC-plant_power_consume.png",
+  "Operator": "Mimino",
+  "Facility": "2",
+  "Slot": "1",
+  "Phase": "1",
+  "Description": "Assign to Growth Chamber to slow Mood Drop of all operators in it by 10%"
+ },
+ {
+  "_pageName": "Mimino",
+  "BaseSkill": "Glorious is the Laborer",
+  "Postfix": "β",
+  "Icon": "GC-plant_power_consume.png",
+  "Operator": "Mimino",
+  "Facility": "2",
+  "Slot": "1",
+  "Phase": "3",
+  "Description": "Assign to Growth Chamber to slow Mood Drop of all operators in it by 14%"
+ },
+ {
+  "_pageName": "Mimino",
+  "BaseSkill": "Victory Through Unity",
+  "Postfix": "β",
+  "Icon": "CN-physical_power.png",
+  "Operator": "Mimino",
+  "Facility": "0",
+  "Slot": "2",
+  "Phase": "2",
+  "Description": "Assign to Control Nexus to grant all operators' Mood Regen +12%"
+ },
+ {
+  "_pageName": "Mimino",
+  "BaseSkill": "Victory Through Unity",
+  "Postfix": "γ",
+  "Icon": "CN-physical_power.png",
+  "Operator": "Mimino",
+  "Facility": "0",
+  "Slot": "2",
+  "Phase": "4",
+  "Description": "Assign to Control Nexus to grant all operators' Mood Regen +16%"
+ },
+ {
   "_pageName": "Perlica",
   "BaseSkill": "Protocol Redistribution",
   "Postfix": "β",

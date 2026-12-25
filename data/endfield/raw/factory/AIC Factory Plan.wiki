@@ -17,13 +17,15 @@ An AIC Factory Plan that includes basic factory facilities, transport belts, and
 An AIC Factory Plan that includes fluid facilities, pipes, and pipe logistics units.
 
 In order to expand the AIC Plan, progress through the following missions:
-* '''{{Color|Wuling AIC Plan I|0}}''' — Chapter II Process II: [[Ready the Easterlies]]
-* '''{{Color|Xiranite Industry|0}}''' — Chapter II Process II: [[Of Grace and Gentle Might]]
-* '''{{Color|Wuling AIC Plan II|0}}''' — Chapter II Process III: [[Surging From a Withered Spring]]
-* '''{{Color|Wuling AIC Plan III|0}}''' — Chapter II Process IV: [[Free Will]]
-* '''{{Color|Forge Expansion IV|0}}''' — [[Spring's Return III]]
-* '''{{Color|Gas Facilities|0}}''' — Chapter II Process VII: [[Thus Begins the Homeward March]]
-** Specific nodes such as '''{{Color|Rift Neutralization|0}}''' and '''{{Color|Gas Dispersal|0}}''' require doing [[Fissure Filling and Land Grouting]] (Exploration Mission)
+* '''Wuling AIC Plan I''' — [[Chapter II Process II]]: [[Ready the Easterlies]]
+* '''Xiranite Industry''' — [[Chapter II Process II]]: [[Of Grace and Gentle Might]]
+* '''Wuling AIC Plan II''' — [[Chapter II Process III]]: [[Surging From a Withered Spring]]
+* '''Wuling AIC Plan III''' — [[Chapter II Process IV]]: [[Free Will]]
+* '''Forge Expansion IV''' — [[Spring's Return III]]
+* '''Gas Facilities''' — [[Chapter II Process VII]]: [[Thus Begins the Homeward March]]
+** Specific nodes such as '''Rift Neutralization''' and '''Gas Dispersal''' require doing [[Fissure Filling and Land Grouting]] (Exploration Mission)
+* '''Array Technologies''' and '''Forge Expansion V''' — Side Mission: [[Rebuilding a Home I]] (Complete [[Chapter II Process VII]]: [[Stubbornly Lingers the Setting Sun]] and Narrative Event: Kay: [[I Dream of Honey Waffles]] to unlock this mission chain)
+** More nodes are unlocked by progressing the Side Mission chain Rebuilding a Home [[Rebuilding a Home II|II]] and [[Rebuilding a Home III|III]]
 
 {{AICPlanWuling}}
 

@@ -20,6 +20,11 @@
 Explore the world to unlock its [[Crafting]] formula.
 {{RecipeTable|product=Pingtuber Plot}}
 
+==Changelog==
+{{Changelog|
+*'''[[Sanctuary of Ink]]'''
+** Pingtuber Plot introduced.}}
+
 ==Navigation==
 {{Facilities nav}}
 [[Category:Facilities]]

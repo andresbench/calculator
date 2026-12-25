@@ -496,6 +496,14 @@
   "term": "Originium Crystal",
   "title": "Originium Crystal"
  },
+ "Physical Amp": {
+  "aliases": [],
+  "description": "Physical Amped targets temporarily deal more Physical DMG. The number represents the degree of increase. Effects of the same type can stack.",
+  "name": "Physical Amp",
+  "source_module": "Module:Glossary/misc",
+  "term": "Physical Amp",
+  "title": null
+ },
  "Physical Status": {
   "aliases": [
    "Physical Statuses"

@@ -1,7 +1,7 @@
 # Arknights: Endfield mechanics for rotations
 
 Generated from the Andre's Bench data bundle by `mcp/src/skill.ts` (`cd mcp && npm run skill`). Do not edit by hand.
-Game data: Endfield Talos Wiki (https://endfield.wiki.gg), CC BY-SA 4.0, modified (parsed and annotated), wiki revisions up to 80824; frame and timing data from the game client.
+Game data: Endfield Talos Wiki (https://endfield.wiki.gg), CC BY-SA 4.0, modified (parsed and annotated), wiki revisions up to 84098; frame and timing data from the game client.
 Each line is the wiki glossary, a constant of the Andre's Bench engine (tested against in-game measurements, published at
 https://github.com/andresbench/calculator/blob/main/docs/measurements.md), or marked ASSUMPTION.
 

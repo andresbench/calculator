@@ -48,7 +48,7 @@
 
 The revived Æthillu (indicated by being glowed up) has extra abilities:
 *Attack more frequent, being more aggressive, attacks has longer range.
-*Lose HP over time.
+*Take {{G|Fixed DMG}} equals to 4% of Max HP per tick.
 *When defeated, trigger an explosion at the location, dealing large AOE Aether DMG.
 
 ==See Also==

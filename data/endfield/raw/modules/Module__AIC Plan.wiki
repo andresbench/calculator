@@ -1,0 +1,51 @@
+-- WIP
+local data = require('Module:AIC Plan/data')
+local p = {}
+
+function p.main(frame)
+	local args = frame.args
+	local region = args[1]
+	return p._main(region)
+end
+
+function p._main(region)
+	local group = data[region]
+	local root = mw.html.create('div')
+		:addClass('aic-plan aic-plan-'..region)
+		:cssText('border: 2px solid orange; background: #ffffff')
+	local wrapper = root:tag('div')
+		:addClass('aic-plan-wrapper')
+		:cssText('width:100%; max-width:100vw; overflow-x: auto; overflow-y:hidden; position: relative;')
+	-- local layers = wrapper:tag('div')
+	-- 	:addClass('aic-plan-layers')
+	-- 	:cssText('position:absolute; top:0; left:0; background: #E7E7E7; width:100%; height: 100%;')
+	local nodes = wrapper:tag('div')
+		:addClass('aic-plan-nodes')
+		:cssText('display: grid; gap: 20px 25px; grid-template-columns: repeat(12, 1fr); padding: 20px; width: fit-content;')
+	for _, obj in pairs(group.nodes) do
+		nodes:node( p.node(obj) )
+	end
+	return root
+end
+
+function p.node(obj)
+	local name = obj.name
+	local pos = obj.pos -- game position index starts from 0
+	local col, row = unpack(pos)
+	local node = mw.html.create('div')
+		:addClass('aic-plan-node')
+		:css('--row', row+1) -- CSS index starts from 1
+		:css('--col', col+1)
+		:cssText('position: relative; width: 32px; height: 32px; border: solid 3px #0003; grid-column: var(--col); grid-row: var(--row); color: black;')
+	local icon = node:tag('div')
+		:addClass('icon')
+		:cssText('filter:var(--wiki-icon-general-filter);')
+		:wikitext(string.format('[[File:%s AIC Plan icon.png|18x18px|link=|%s]]', name, name))
+	return node
+end
+
+function p.test()
+	return p._main('Basic')
+end
+
+return p

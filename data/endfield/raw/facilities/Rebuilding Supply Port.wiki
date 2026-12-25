@@ -1,24 +1,32 @@
 {{Facility infobox
 |name = Rebuilding Supply Port
 |filename = item_port_wonder_supply_port_1
-|images = Rebuilding_Supply_Port.png
+|images = Rebuilding_Supply_Port_icon.png:Icon; Rebuilding_Supply_Port.png:Full
 |cnname = 重建供应端口
 |tcname = 重建供應接口
 |jpname = 再建用供給口
 |krname = 재건 공급 포트
 |spname = Puerto de Suministro de reconstrucción
 |runame = Восстановительный порт снабжения
-|type = Facilities
+|type = Depot Access
 |rarity = 4
 |power = }}
 '''Rebuilding Supply Port''' is an [[AIC]] [[Facilities|facility]] in ''[[Arknights: Endfield]]''.
 
 {{Item description|A supply port for the North Wuling Exclusion Zone (NWEZ) Rebuilding project. Input the required rebuilding materials into this port to automatically raise project progression.|A special supply port for transporting special cuprium-packaged (CuPKG) items. It is safe and easy to use.}}
 ==Usage==
+The Rebuilding Supply Port has a similar function to the [[Protocol Stash]], but used exclusively for [[Exclusion Zone Rebuilding]] and transfers items into a separate Rebuilding Depot instead of the regular Depot. It can only accept materials needed by the current rebuilding phase, which includes {{I|CuPKG Luminarite Component|g=0}}, {{I|CuPKG Heavy IC|g=0}}, and {{I|Lucidolite Energy Brick|g=0}}.
+
+The Rebuilding Depot automatically makes a supply attempt every 10s. If the Rebuilding Depot lacks enough materials for the supply, the supply attempt will fail and no materials will be consumed. When there are enough supplies, it will consume the required supplies and auto-complete the supply attempt. Each successful supply attempt gives a specified amount of Rebuilding Progress.
 
 ==Acquisition==
-Construction: Requires Specified Wuling AIC Plan Tech
+Construction: Requires Specified [[Wuling AIC Plan]] Tech
 {{RecipeTable|product=Rebuilding Supply Port}}
+
+==Changelog==
+{{Changelog|
+*'''[[Meeting You in the World o'Shrooms]]'''
+** Rebuilding Supply Port introduced.}}
 
 ==Navigation==
 {{Facilities}}

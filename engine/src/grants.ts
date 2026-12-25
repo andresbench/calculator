@@ -24,7 +24,7 @@
 
 import type { ActiveBuff } from './buffs.js';
 import type { AttributeKey, Bundle, Skill, SkillGrant, SkillType } from './bundle.js';
-import { grantModifiers, type Effect, type GrantModifier } from './effects.js';
+import { grantModifiers, grantOf, type Effect, type GrantModifier } from './effects.js';
 import { statAt, type Frame } from './simulate.js';
 
 /** The applier as their skills see them: skill levels, attributes, what their potentials change. */
@@ -130,8 +130,11 @@ export function grantBuffs(
   const buffsOf = (debuff: TargetDebuff, index: number): ActiveBuff[] | null => {
     const id = instanceId(debuff);
     if (valued.has(id)) return valued.get(id)!;
-    const skill = debuff.skill ? bundle.operators[debuff.source]?.skills.find((item) => item.name === debuff.skill) : undefined;
-    const grant = skill?.grants?.find((item) => item.term === debuff.term);
+    const name = debuff.skill;
+    const skill = name
+      ? bundle.operators[debuff.source]?.skills.find((item) => item.name === name || item.grants?.some((row) => row.move === name))
+      : undefined;
+    const grant = skill && name ? grantOf(skill, name, debuff.term) : undefined;
     const granter = grant ? granterOf(debuff.source) : null;
     let out: ActiveBuff[] | null = null;
     if (skill && grant && granter) {
@@ -160,6 +163,7 @@ export function grantBuffs(
           stacks: 1,
           scale: 1,
           ...(debuff.expiresAt != null ? { until: debuff.expiresAt } : {}),
+          since: debuff.appliedAt,
         }));
       }
     }

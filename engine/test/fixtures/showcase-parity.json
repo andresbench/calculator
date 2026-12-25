@@ -373,19 +373,19 @@
      {
       "key": 1,
       "value": {
-       "templateid": 3024
+       "templateid": 5439
       }
      },
      {
       "key": 2,
       "value": {
-       "templateid": 2848
+       "templateid": 4644
       }
      },
      {
       "key": 3,
       "value": {
-       "templateid": 3150
+       "templateid": 999999
       }
      }
     ]
@@ -458,21 +458,22 @@
      },
      {
       "slot": 1,
-      "name": "Catastrophe Heavy Armor T1",
-      "set": "suit_usp01",
-      "template_id": 3024
+      "name": "Frontiers HVY Steel Plate",
+      "set": "suit_atb01",
+      "template_id": 5439
      },
      {
       "slot": 2,
-      "name": "Bonekrusha Mask",
-      "set": "suit_attri01",
-      "template_id": 2848
+      "name": "Eternal Xiranite Bracing Slab T1",
+      "set": "suit_usp02",
+      "template_id": 4644
      },
      {
       "slot": 3,
-      "name": "Roving MSGR Gyro",
-      "set": "suit_agi01",
-      "template_id": 3150
+      "name": null,
+      "set": null,
+      "template_id": 999999,
+      "unresolved": true
      }
     ]
    }
@@ -480,26 +481,26 @@
   {
    "operator": "Arcane",
    "char": {
-    "templateId": 64,
-    "level": 80,
-    "potentialLevel": 5,
+    "templateId": 39,
+    "level": 90,
+    "potentialLevel": 2,
     "skillInfo": {
      "levelInfo": [
       {
        "skillId": "chr_0032_lizhiyan_NormalAttack",
-       "skillLevel": 8
+       "skillLevel": 12
       },
       {
        "skillId": "chr_0032_lizhiyan_NormalSkill",
-       "skillLevel": 5
+       "skillLevel": 8
       },
       {
        "skillId": "chr_0032_lizhiyan_ComboSkill",
-       "skillLevel": 10
+       "skillLevel": 5
       },
       {
        "skillId": "chr_0032_lizhiyan_UltimateSkill",
-       "skillLevel": 2
+       "skillLevel": 10
       },
       {
        "skillId": "chr_0032_lizhiyan_talent_0",
@@ -509,53 +510,31 @@
     },
     "talent": {
      "attrNodes": [],
-     "latestPassiveSkillNodes": [
-      "chr_0032_lizhiyan_passive_skill_0_2",
-      "chr_0032_lizhiyan_passive_skill_1_1"
-     ]
+     "latestPassiveSkillNodes": []
     },
     "weapon": {
-     "templateId": 1791,
+     "templateId": 1795,
      "weaponLv": 80,
-     "refineLv": 3,
-     "breakthroughLv": 4,
-     "attachedGem": {
-      "templateId": 1070,
-      "domainId": 1,
-      "totalCost": 0,
-      "terms": [
-       {
-        "termNumId": 68,
-        "cost": 6
-       },
-       {
-        "termNumId": 999,
-        "cost": 3
-       },
-       {
-        "termNumId": 42,
-        "cost": 5
-       }
-      ]
-     }
+     "refineLv": 1,
+     "breakthroughLv": 4
     },
     "equip": [
      {
       "key": 0,
       "value": {
-       "templateid": 4778
+       "templateid": 4734
       }
      },
      {
       "key": 1,
       "value": {
-       "templateid": 4985
+       "templateid": 3171
       }
      },
      {
       "key": 2,
       "value": {
-       "templateid": 4676
+       "templateid": 2838
       }
      },
      {
@@ -568,84 +547,44 @@
    },
    "expected": {
     "key": "Arcane",
-    "level": 80,
-    "potential": 5,
+    "level": 90,
+    "potential": 2,
     "skills": {
-     "basic": 8,
-     "battle": 5,
-     "combo": 10,
-     "ultimate": 2
+     "basic": 12,
+     "battle": 8,
+     "combo": 5,
+     "ultimate": 10
     },
     "talentNodes": {
      "attribute": 0,
-     "passive": [
-      2,
-      1
-     ]
+     "passive": []
     },
     "weapon": {
-     "name": "Oblivion",
+     "name": "Jiminy 12",
      "level": 80,
-     "rank": 4,
+     "rank": 2,
      "breakthrough": 4,
-     "template_id": 1791,
-     "essence": {
-      "template_id": 1070,
-      "domain_id": 1,
-      "total_cost": 0,
-      "terms": [
-       {
-        "term": 68,
-        "cost": 6
-       },
-       {
-        "term": 999,
-        "cost": 3
-       },
-       {
-        "term": 42,
-        "cost": 5
-       }
-      ]
-     },
-     "columns": {
-      "Intellect [L]": {
-       "column": 9,
-       "confidence": "confirmed",
-       "via": "term 68 — Intellect",
-       "cost": 6
-      },
-      "Arts DMG [L]": {
-       "column": 6,
-       "confidence": "inferred",
-       "via": "term 999 not recognised, taken by position",
-       "cost": 3
-      },
-      "Twilight: Humiliation": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Twilight"
-      }
-     }
+     "template_id": 1795,
+     "columns": null
     },
     "gear": [
      {
       "slot": 0,
-      "name": "AIC Fieldwork Hands",
-      "set": "suit_generaltype",
-      "template_id": 4778
+      "name": "Hot Work Hands PPE",
+      "set": "suit_fire_natr01",
+      "template_id": 4734
      },
      {
       "slot": 1,
-      "name": "AIC Fieldwork Medic Armor",
-      "set": "suit_generaltype",
-      "template_id": 4985
+      "name": "Frontiers Armor T1",
+      "set": "suit_atb01",
+      "template_id": 3171
      },
      {
       "slot": 2,
-      "name": "Rift Trekker Armor Slab",
-      "set": "",
-      "template_id": 4676
+      "name": "Aburrey Auditory Chip T1",
+      "set": "suit_atk01",
+      "template_id": 2838
      },
      {
       "slot": 3,
@@ -660,9 +599,9 @@
   {
    "operator": "Arclight",
    "char": {
-    "templateId": 12,
+    "templateId": 72,
     "level": 80,
-    "potentialLevel": 3,
+    "potentialLevel": 2,
     "skillInfo": {
      "levelInfo": [
       {
@@ -671,15 +610,15 @@
       },
       {
        "skillId": "chr_0007_ikut_NormalSkill",
-       "skillLevel": 11
+       "skillLevel": 6
       },
       {
        "skillId": "chr_0007_ikut_ComboSkill",
-       "skillLevel": 2
+       "skillLevel": 10
       },
       {
        "skillId": "chr_0007_ikut_UltimateSkill",
-       "skillLevel": 1
+       "skillLevel": 8
       },
       {
        "skillId": "chr_0007_ikut_talent_0",
@@ -690,18 +629,38 @@
     "talent": {
      "attrNodes": [
       "chr_0007_ikut_0",
-      "chr_0007_ikut_1"
+      "chr_0007_ikut_1",
+      "chr_0007_ikut_2",
+      "chr_0007_ikut_3"
      ],
      "latestPassiveSkillNodes": [
-      "chr_0007_ikut_passive_skill_0_3",
-      "chr_0007_ikut_passive_skill_1_3"
+      "chr_0007_ikut_passive_skill_0_1"
      ]
     },
     "weapon": {
-     "templateId": 1816,
-     "weaponLv": 90,
-     "refineLv": 3,
-     "breakthroughLv": 4
+     "templateId": 1811,
+     "weaponLv": 80,
+     "refineLv": 0,
+     "breakthroughLv": 4,
+     "attachedGem": {
+      "templateId": 1070,
+      "domainId": 1,
+      "totalCost": 0,
+      "terms": [
+       {
+        "termNumId": 53,
+        "cost": 3
+       },
+       {
+        "termNumId": 42,
+        "cost": 6
+       },
+       {
+        "termNumId": 79,
+        "cost": 4
+       }
+      ]
+     }
     },
     "equip": [
      {
@@ -733,27 +692,62 @@
    "expected": {
     "key": "Arclight",
     "level": 80,
-    "potential": 3,
+    "potential": 2,
     "skills": {
      "basic": 12,
-     "battle": 11,
-     "combo": 2,
-     "ultimate": 1
+     "battle": 6,
+     "combo": 10,
+     "ultimate": 8
     },
     "talentNodes": {
-     "attribute": 2,
+     "attribute": 4,
      "passive": [
-      3,
-      3
+      1
      ]
     },
     "weapon": {
-     "name": "White Night Nova",
-     "level": 90,
-     "rank": 4,
+     "name": "Eminent Repute",
+     "level": 80,
+     "rank": 1,
      "breakthrough": 4,
-     "template_id": 1816,
-     "columns": null
+     "template_id": 1811,
+     "essence": {
+      "template_id": 1070,
+      "domain_id": 1,
+      "total_cost": 0,
+      "terms": [
+       {
+        "term": 53,
+        "cost": 3
+       },
+       {
+        "term": 42,
+        "cost": 6
+       },
+       {
+        "term": 79,
+        "cost": 4
+       }
+      ]
+     },
+     "columns": {
+      "Main Attribute [L]": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Main Attribute"
+      },
+      "Physical DMG [L]": {
+       "column": 6,
+       "confidence": "confirmed",
+       "via": "term 53 — Physical DMG",
+       "cost": 3
+      },
+      "Brutality: Disciplinarian": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Brutality"
+      }
+     }
     },
     "gear": [
      {
@@ -1818,7 +1812,7 @@
      {
       "key": 3,
       "value": {
-       "templateid": 3041
+       "templateid": 5371
       }
      }
     ]
@@ -1903,9 +1897,9 @@
      },
      {
       "slot": 3,
-      "name": "Roving MSGR Gyro T1",
-      "set": "suit_agi01",
-      "template_id": 3041
+      "name": "Rift Trekker Rock Pick",
+      "set": "",
+      "template_id": 5371
      }
     ]
    }
@@ -1913,7 +1907,7 @@
   {
    "operator": "Ember",
    "char": {
-    "templateId": 97,
+    "templateId": 92,
     "level": 70,
     "potentialLevel": 3,
     "skillInfo": {
@@ -2876,7 +2870,7 @@
    }
   },
   {
-   "operator": "Laevatain",
+   "operator": "Kay",
    "char": {
     "templateId": 47,
     "level": 60,
@@ -2884,23 +2878,23 @@
     "skillInfo": {
      "levelInfo": [
       {
-       "skillId": "chr_0016_laevat_NormalAttack",
+       "skillId": "chr_0040_sweetpie_NormalAttack",
        "skillLevel": 9
       },
       {
-       "skillId": "chr_0016_laevat_NormalSkill",
+       "skillId": "chr_0040_sweetpie_NormalSkill",
        "skillLevel": 8
       },
       {
-       "skillId": "chr_0016_laevat_ComboSkill",
+       "skillId": "chr_0040_sweetpie_ComboSkill",
        "skillLevel": 8
       },
       {
-       "skillId": "chr_0016_laevat_UltimateSkill",
+       "skillId": "chr_0040_sweetpie_UltimateSkill",
        "skillLevel": 12
       },
       {
-       "skillId": "chr_0016_laevat_talent_0",
+       "skillId": "chr_0040_sweetpie_talent_0",
        "skillLevel": 1
       }
      ]
@@ -2908,11 +2902,11 @@
     "talent": {
      "attrNodes": [],
      "latestPassiveSkillNodes": [
-      "chr_0016_laevat_passive_skill_0_2"
+      "chr_0040_sweetpie_passive_skill_0_2"
      ]
     },
     "weapon": {
-     "templateId": 3275,
+     "templateId": 2012,
      "weaponLv": 60,
      "refineLv": 0,
      "breakthroughLv": 4,
@@ -2922,16 +2916,16 @@
       "totalCost": 0,
       "terms": [
        {
-        "termNumId": 51,
-        "cost": 1
-       },
-       {
         "termNumId": 999,
         "cost": 2
        },
        {
-        "termNumId": 44,
+        "termNumId": 85,
         "cost": 3
+       },
+       {
+        "termNumId": 53,
+        "cost": 2
        }
       ]
      }
@@ -2940,31 +2934,31 @@
      {
       "key": 0,
       "value": {
-       "templateid": 2957
+       "templateid": 4447
       }
      },
      {
       "key": 1,
       "value": {
-       "templateid": 3172
+       "templateid": 5377
       }
      },
      {
       "key": 2,
       "value": {
-       "templateid": 4987
+       "templateid": 4777
       }
      },
      {
       "key": 3,
       "value": {
-       "templateid": 3243
+       "templateid": 2946
       }
      }
     ]
    },
    "expected": {
-    "key": "Laevatain",
+    "key": "Kay",
     "level": 60,
     "potential": 2,
     "skills": {
@@ -2980,74 +2974,255 @@
      ]
     },
     "weapon": {
-     "name": "Finchaser 3.0",
+     "name": "Mountain Bearer",
      "level": 60,
      "rank": 1,
      "breakthrough": 4,
-     "template_id": 3275,
+     "template_id": 2012,
      "essence": {
       "template_id": 1070,
       "domain_id": 1,
       "total_cost": 0,
       "terms": [
        {
-        "term": 51,
-        "cost": 1
-       },
-       {
         "term": 999,
         "cost": 2
        },
        {
-        "term": 44,
+        "term": 85,
         "cost": 3
+       },
+       {
+        "term": 53,
+        "cost": 2
        }
       ]
      },
      "columns": {
-      "Strength [M]": {
-       "column": 6,
-       "confidence": "inferred",
-       "via": "term 44 — Strength",
-       "cost": 3
-      },
-      "Cryo DMG [M]": {
+      "Agility [L]": {
        "column": 5,
        "confidence": "inferred",
        "via": "term 999 not recognised, taken by position",
        "cost": 2
       },
-      "Suppression: Fin Chaser's Intent": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Suppression"
+      "Physical DMG [L]": {
+       "column": 5,
+       "confidence": "confirmed",
+       "via": "term 53 — Physical DMG",
+       "cost": 2
+      },
+      "Efficacy: Weight of Mountain": {
+       "column": 4,
+       "confidence": "inferred",
+       "via": "term 85 — Efficacy",
+       "cost": 3
       }
      }
     },
     "gear": [
      {
       "slot": 0,
-      "name": "Hot Work Gauntlets T1",
-      "set": "suit_fire_natr01",
-      "template_id": 2957
+      "name": "Grizzled Edge Gauntlets T1",
+      "set": "suit_crush_fracture",
+      "template_id": 4447
      },
      {
       "slot": 1,
-      "name": "Miner Vest",
+      "name": "Rift Trekker LITE Armor",
       "set": "",
-      "template_id": 3172
+      "template_id": 5377
      },
      {
       "slot": 2,
-      "name": "Eternal Xiranite Heavy Slab",
-      "set": "suit_usp02",
-      "template_id": 4987
+      "name": "AIC Fieldwork Ember",
+      "set": "suit_generaltype",
+      "template_id": 4777
      },
      {
       "slot": 3,
-      "name": "LYNX Connector",
-      "set": "suit_heal01",
-      "template_id": 3243
+      "name": "Hot Work Power Cartridge",
+      "set": "suit_fire_natr01",
+      "template_id": 2946
+     }
+    ]
+   }
+  },
+  {
+   "operator": "Laevatain",
+   "char": {
+    "templateId": 69,
+    "level": 90,
+    "potentialLevel": 5,
+    "skillInfo": {
+     "levelInfo": [
+      {
+       "skillId": "chr_0016_laevat_NormalAttack",
+       "skillLevel": 6
+      },
+      {
+       "skillId": "chr_0016_laevat_NormalSkill",
+       "skillLevel": 2
+      },
+      {
+       "skillId": "chr_0016_laevat_ComboSkill",
+       "skillLevel": 5
+      },
+      {
+       "skillId": "chr_0016_laevat_UltimateSkill",
+       "skillLevel": 1
+      },
+      {
+       "skillId": "chr_0016_laevat_talent_0",
+       "skillLevel": 1
+      }
+     ]
+    },
+    "talent": {
+     "attrNodes": [
+      "chr_0016_laevat_0"
+     ],
+     "latestPassiveSkillNodes": [
+      "chr_0016_laevat_passive_skill_0_1"
+     ]
+    },
+    "weapon": {
+     "templateId": 1779,
+     "weaponLv": 90,
+     "refineLv": 0,
+     "breakthroughLv": 4,
+     "attachedGem": {
+      "templateId": 1070,
+      "domainId": 1,
+      "totalCost": 0,
+      "terms": [
+       {
+        "termNumId": 999,
+        "cost": 4
+       },
+       {
+        "termNumId": 53,
+        "cost": 1
+       },
+       {
+        "termNumId": 42,
+        "cost": 3
+       }
+      ]
+     }
+    },
+    "equip": [
+     {
+      "key": 0,
+      "value": {
+       "templateid": 5201
+      }
+     },
+     {
+      "key": 1,
+      "value": {
+       "templateid": 3171
+      }
+     },
+     {
+      "key": 2,
+      "value": {
+       "templateid": 5435
+      }
+     },
+     {
+      "key": 3,
+      "value": {
+       "templateid": 999999
+      }
+     }
+    ]
+   },
+   "expected": {
+    "key": "Laevatain",
+    "level": 90,
+    "potential": 5,
+    "skills": {
+     "basic": 6,
+     "battle": 2,
+     "combo": 5,
+     "ultimate": 1
+    },
+    "talentNodes": {
+     "attribute": 1,
+     "passive": [
+      1
+     ]
+    },
+    "weapon": {
+     "name": "Sundering Steel",
+     "level": 90,
+     "rank": 1,
+     "breakthrough": 4,
+     "template_id": 1779,
+     "essence": {
+      "template_id": 1070,
+      "domain_id": 1,
+      "total_cost": 0,
+      "terms": [
+       {
+        "term": 999,
+        "cost": 4
+       },
+       {
+        "term": 53,
+        "cost": 1
+       },
+       {
+        "term": 42,
+        "cost": 3
+       }
+      ]
+     },
+     "columns": {
+      "Agility [M]": {
+       "column": 6,
+       "confidence": "confirmed",
+       "via": "term 42 — Agility",
+       "cost": 3
+      },
+      "Physical DMG [M]": {
+       "column": 4,
+       "confidence": "confirmed",
+       "via": "term 53 — Physical DMG",
+       "cost": 1
+      },
+      "Combative: Anthem of Cinder": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Combative"
+      }
+     }
+    },
+    "gear": [
+     {
+      "slot": 0,
+      "name": "Pulser Labs Light Gauntlets",
+      "set": "suit_pulse_cryst01",
+      "template_id": 5201
+     },
+     {
+      "slot": 1,
+      "name": "Frontiers Armor T1",
+      "set": "suit_atb01",
+      "template_id": 3171
+     },
+     {
+      "slot": 2,
+      "name": "Frontiers Compressed Slab",
+      "set": "suit_atb01",
+      "template_id": 5435
+     },
+     {
+      "slot": 3,
+      "name": null,
+      "set": null,
+      "template_id": 999999,
+      "unresolved": true
      }
     ]
    }
@@ -3055,26 +3230,26 @@
   {
    "operator": "Last Rite",
    "char": {
-    "templateId": 34,
-    "level": 90,
-    "potentialLevel": 1,
+    "templateId": 17,
+    "level": 60,
+    "potentialLevel": 4,
     "skillInfo": {
      "levelInfo": [
       {
        "skillId": "chr_0026_lastrite_NormalAttack",
-       "skillLevel": 9
+       "skillLevel": 12
       },
       {
        "skillId": "chr_0026_lastrite_NormalSkill",
-       "skillLevel": 9
+       "skillLevel": 4
       },
       {
        "skillId": "chr_0026_lastrite_ComboSkill",
-       "skillLevel": 10
+       "skillLevel": 2
       },
       {
        "skillId": "chr_0026_lastrite_UltimateSkill",
-       "skillLevel": 8
+       "skillLevel": 3
       },
       {
        "skillId": "chr_0026_lastrite_talent_0",
@@ -3090,9 +3265,9 @@
      "latestPassiveSkillNodes": []
     },
     "weapon": {
-     "templateId": 1785,
-     "weaponLv": 90,
-     "refineLv": 1,
+     "templateId": 1806,
+     "weaponLv": 80,
+     "refineLv": 2,
      "breakthroughLv": 4,
      "attachedGem": {
       "templateId": 1070,
@@ -3100,15 +3275,15 @@
       "totalCost": 0,
       "terms": [
        {
-        "termNumId": 85,
-        "cost": 1
-       },
-       {
-        "termNumId": 999,
+        "termNumId": 69,
         "cost": 5
        },
        {
-        "termNumId": 51,
+        "termNumId": 50,
+        "cost": 6
+       },
+       {
+        "termNumId": 79,
         "cost": 2
        }
       ]
@@ -3118,113 +3293,105 @@
      {
       "key": 0,
       "value": {
-       "templateid": 2888
+       "templateid": 3077
       }
      },
      {
       "key": 1,
       "value": {
-       "templateid": 3029
+       "templateid": 3104
       }
      },
      {
       "key": 2,
       "value": {
-       "templateid": 4994
+       "templateid": 4676
       }
      },
      {
       "key": 3,
       "value": {
-       "templateid": 2866
+       "templateid": 2821
       }
      }
     ]
    },
    "expected": {
     "key": "Last Rite",
-    "level": 90,
-    "potential": 1,
+    "level": 60,
+    "potential": 4,
     "skills": {
-     "basic": 9,
-     "battle": 9,
-     "combo": 10,
-     "ultimate": 8
+     "basic": 12,
+     "battle": 4,
+     "combo": 2,
+     "ultimate": 3
     },
     "talentNodes": {
      "attribute": 2,
      "passive": []
     },
     "weapon": {
-     "name": "Former Finery",
-     "level": 90,
-     "rank": 2,
+     "name": "Darhoff 7",
+     "level": 80,
+     "rank": 3,
      "breakthrough": 4,
-     "template_id": 1785,
+     "template_id": 1806,
      "essence": {
       "template_id": 1070,
       "domain_id": 1,
       "total_cost": 0,
       "terms": [
        {
-        "term": 85,
-        "cost": 1
-       },
-       {
-        "term": 999,
+        "term": 69,
         "cost": 5
        },
        {
-        "term": 51,
+        "term": 50,
+        "cost": 6
+       },
+       {
+        "term": 79,
         "cost": 2
        }
       ]
      },
      "columns": {
-      "Will [L]": {
-       "column": 5,
-       "confidence": "confirmed",
-       "via": "term 51 — Will",
-       "cost": 2
+      "Main Attribute [S]": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Main Attribute"
       },
-      "HP [L]": {
-       "column": 8,
-       "confidence": "inferred",
-       "via": "term 999 not recognised, taken by position",
-       "cost": 5
-      },
-      "Efficacy: Mincing Therapy": {
-       "column": 3,
-       "confidence": "inferred",
-       "via": "term 85 — Efficacy",
-       "cost": 1
+      "Assault: Armament Prep": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Assault"
       }
      }
     },
     "gear": [
      {
       "slot": 0,
-      "name": "Miner Fists T1",
-      "set": "",
-      "template_id": 2888
+      "name": "Bonekrusha Wristband T1",
+      "set": "suit_attri01",
+      "template_id": 3077
      },
      {
       "slot": 1,
-      "name": "Type 50 Yinglung Heavy Armor T2",
-      "set": "suit_atk02",
-      "template_id": 3029
+      "name": "Mordvolt Insulation Vest T1",
+      "set": "suit_wisd01",
+      "template_id": 3104
      },
      {
       "slot": 2,
-      "name": "AIC Fieldwork Power Bank",
-      "set": "suit_generaltype",
-      "template_id": 4994
+      "name": "Rift Trekker Armor Slab",
+      "set": "",
+      "template_id": 4676
      },
      {
       "slot": 3,
-      "name": "Miner Turbine",
-      "set": "",
-      "template_id": 2866
+      "name": "Type 50 Yinglung Radar T2",
+      "set": "suit_atk02",
+      "template_id": 2821
      }
     ]
    }
@@ -3232,26 +3399,26 @@
   {
    "operator": "Lifeng",
    "char": {
-    "templateId": 44,
-    "level": 90,
-    "potentialLevel": 2,
+    "templateId": 5,
+    "level": 60,
+    "potentialLevel": 0,
     "skillInfo": {
      "levelInfo": [
       {
        "skillId": "chr_0015_lifeng_NormalAttack",
-       "skillLevel": 10
+       "skillLevel": 12
       },
       {
        "skillId": "chr_0015_lifeng_NormalSkill",
-       "skillLevel": 3
+       "skillLevel": 9
       },
       {
        "skillId": "chr_0015_lifeng_ComboSkill",
-       "skillLevel": 1
+       "skillLevel": 9
       },
       {
        "skillId": "chr_0015_lifeng_UltimateSkill",
-       "skillLevel": 9
+       "skillLevel": 4
       },
       {
        "skillId": "chr_0015_lifeng_talent_0",
@@ -3261,187 +3428,13 @@
     },
     "talent": {
      "attrNodes": [
-      "chr_0015_lifeng_0"
-     ],
-     "latestPassiveSkillNodes": []
-    },
-    "weapon": {
-     "templateId": 1793,
-     "weaponLv": 60,
-     "refineLv": 1,
-     "breakthroughLv": 4,
-     "attachedGem": {
-      "templateId": 1070,
-      "domainId": 1,
-      "totalCost": 0,
-      "terms": [
-       {
-        "termNumId": 49,
-        "cost": 3
-       },
-       {
-        "termNumId": 42,
-        "cost": 4
-       },
-       {
-        "termNumId": 53,
-        "cost": 5
-       }
-      ]
-     }
-    },
-    "equip": [
-     {
-      "key": 0,
-      "value": {
-       "templateid": 3000
-      }
-     },
-     {
-      "key": 1,
-      "value": {
-       "templateid": 3051
-      }
-     },
-     {
-      "key": 2,
-      "value": {
-       "templateid": 3011
-      }
-     },
-     {
-      "key": 3,
-      "value": {
-       "templateid": 999999
-      }
-     }
-    ]
-   },
-   "expected": {
-    "key": "Lifeng",
-    "level": 90,
-    "potential": 2,
-    "skills": {
-     "basic": 10,
-     "battle": 3,
-     "combo": 1,
-     "ultimate": 9
-    },
-    "talentNodes": {
-     "attribute": 1,
-     "passive": []
-    },
-    "weapon": {
-     "name": "Pathfinder's Beacon",
-     "level": 60,
-     "rank": 2,
-     "breakthrough": 4,
-     "template_id": 1793,
-     "essence": {
-      "template_id": 1070,
-      "domain_id": 1,
-      "total_cost": 0,
-      "terms": [
-       {
-        "term": 49,
-        "cost": 3
-       },
-       {
-        "term": 42,
-        "cost": 4
-       },
-       {
-        "term": 53,
-        "cost": 5
-       }
-      ]
-     },
-     "columns": {
-      "Agility [S]": {
-       "column": 7,
-       "confidence": "confirmed",
-       "via": "term 42 — Agility",
-       "cost": 4
-      },
-      "ATK [S]": {
-       "column": 6,
-       "confidence": "confirmed",
-       "via": "term 49 — ATK",
-       "cost": 3
-      },
-      "Inspiring: Start of a Saga": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Inspiring"
-      }
-     }
-    },
-    "gear": [
-     {
-      "slot": 0,
-      "name": "Swordmancer TAC Gauntlets",
-      "set": "suit_phy01",
-      "template_id": 3000
-     },
-     {
-      "slot": 1,
-      "name": "Miner Overalls T1",
-      "set": "",
-      "template_id": 3051
-     },
-     {
-      "slot": 2,
-      "name": "LYNX Connector T2",
-      "set": "suit_heal01",
-      "template_id": 3011
-     },
-     {
-      "slot": 3,
-      "name": null,
-      "set": null,
-      "template_id": 999999,
-      "unresolved": true
-     }
-    ]
-   }
-  },
-  {
-   "operator": "Liino",
-   "char": {
-    "templateId": 33,
-    "level": 60,
-    "potentialLevel": 0,
-    "skillInfo": {
-     "levelInfo": [
-      {
-       "skillId": "chr_0035_liino_NormalAttack",
-       "skillLevel": 1
-      },
-      {
-       "skillId": "chr_0035_liino_NormalSkill",
-       "skillLevel": 12
-      },
-      {
-       "skillId": "chr_0035_liino_ComboSkill",
-       "skillLevel": 9
-      },
-      {
-       "skillId": "chr_0035_liino_UltimateSkill",
-       "skillLevel": 9
-      },
-      {
-       "skillId": "chr_0035_liino_talent_0",
-       "skillLevel": 1
-      }
-     ]
-    },
-    "talent": {
-     "attrNodes": [
-      "chr_0035_liino_0"
+      "chr_0015_lifeng_0",
+      "chr_0015_lifeng_1",
+      "chr_0015_lifeng_2",
+      "chr_0015_lifeng_3"
      ],
      "latestPassiveSkillNodes": [
-      "chr_0035_liino_passive_skill_0_2",
-      "chr_0035_liino_passive_skill_1_1"
+      "chr_0015_lifeng_passive_skill_0_1"
      ]
     },
     "weapon": {
@@ -3478,19 +3471,18 @@
     ]
    },
    "expected": {
-    "key": "Liino",
+    "key": "Lifeng",
     "level": 60,
     "potential": 0,
     "skills": {
-     "basic": 1,
-     "battle": 12,
+     "basic": 12,
+     "battle": 9,
      "combo": 9,
-     "ultimate": 9
+     "ultimate": 4
     },
     "talentNodes": {
-     "attribute": 1,
+     "attribute": 4,
      "passive": [
-      2,
       1
      ]
     },
@@ -3531,7 +3523,7 @@
    }
   },
   {
-   "operator": "Mi Fu",
+   "operator": "Liino",
    "char": {
     "templateId": 65,
     "level": 80,
@@ -3539,37 +3531,37 @@
     "skillInfo": {
      "levelInfo": [
       {
-       "skillId": "chr_0031_mifu_NormalAttack",
+       "skillId": "chr_0035_liino_NormalAttack",
        "skillLevel": 4
       },
       {
-       "skillId": "chr_0031_mifu_NormalSkill",
+       "skillId": "chr_0035_liino_NormalSkill",
        "skillLevel": 4
       },
       {
-       "skillId": "chr_0031_mifu_ComboSkill",
+       "skillId": "chr_0035_liino_ComboSkill",
        "skillLevel": 6
       },
       {
-       "skillId": "chr_0031_mifu_UltimateSkill",
+       "skillId": "chr_0035_liino_UltimateSkill",
        "skillLevel": 4
       },
       {
-       "skillId": "chr_0031_mifu_talent_0",
+       "skillId": "chr_0035_liino_talent_0",
        "skillLevel": 1
       }
      ]
     },
     "talent": {
      "attrNodes": [
-      "chr_0031_mifu_0"
+      "chr_0035_liino_0"
      ],
      "latestPassiveSkillNodes": [
-      "chr_0031_mifu_passive_skill_0_2"
+      "chr_0035_liino_passive_skill_0_2"
      ]
     },
     "weapon": {
-     "templateId": 1799,
+     "templateId": 5172,
      "weaponLv": 60,
      "refineLv": 0,
      "breakthroughLv": 4,
@@ -3603,25 +3595,25 @@
      {
       "key": 1,
       "value": {
-       "templateid": 3065
+       "templateid": 5372
       }
      },
      {
       "key": 2,
       "value": {
-       "templateid": 3166
+       "templateid": 2967
       }
      },
      {
       "key": 3,
       "value": {
-       "templateid": 2937
+       "templateid": 999999
       }
      }
     ]
    },
    "expected": {
-    "key": "Mi Fu",
+    "key": "Liino",
     "level": 80,
     "potential": 5,
     "skills": {
@@ -3637,11 +3629,11 @@
      ]
     },
     "weapon": {
-     "name": "Seeker of Dark Lung",
+     "name": "Raid Comet",
      "level": 60,
      "rank": 1,
      "breakthrough": 4,
-     "template_id": 1799,
+     "template_id": 5172,
      "essence": {
       "template_id": 1070,
       "domain_id": 1,
@@ -3662,19 +3654,19 @@
       ]
      },
      "columns": {
-      "Strength [M]": {
+      "Strength [L]": {
        "column": 7,
        "confidence": "inferred",
        "via": "term 44 — Strength",
        "cost": 4
       },
-      "ULT Efficiency [M]": {
+      "ULT Efficiency [L]": {
        "column": 9,
        "confidence": "inferred",
        "via": "term 79 — ULT Efficiency",
        "cost": 6
       },
-      "Detonate: Seeker of the Esoteric": {
+      "Detonate: Skybreaker": {
        "column": 2,
        "confidence": "inferred",
        "via": "term 72 — Detonate",
@@ -3691,68 +3683,66 @@
      },
      {
       "slot": 1,
-      "name": "Miner Armor T1",
+      "name": "Rift Trekker HVY Plate",
       "set": "",
-      "template_id": 3065
+      "template_id": 5372
      },
      {
       "slot": 2,
-      "name": "Hanging River O2 Tube",
-      "set": "suit_burst01",
-      "template_id": 3166
+      "name": "Emergency Comm",
+      "set": "",
+      "template_id": 2967
      },
      {
       "slot": 3,
-      "name": "Frontiers Comm",
-      "set": "suit_atb01",
-      "template_id": 2937
+      "name": null,
+      "set": null,
+      "template_id": 999999,
+      "unresolved": true
      }
     ]
    }
   },
   {
-   "operator": "Perlica",
+   "operator": "Mi Fu",
    "char": {
-    "templateId": 6,
-    "level": 90,
-    "potentialLevel": 1,
+    "templateId": 38,
+    "level": 60,
+    "potentialLevel": 3,
     "skillInfo": {
      "levelInfo": [
       {
-       "skillId": "chr_0004_pelica_NormalAttack",
+       "skillId": "chr_0031_mifu_NormalAttack",
        "skillLevel": 3
       },
       {
-       "skillId": "chr_0004_pelica_NormalSkill",
+       "skillId": "chr_0031_mifu_NormalSkill",
+       "skillLevel": 3
+      },
+      {
+       "skillId": "chr_0031_mifu_ComboSkill",
        "skillLevel": 5
       },
       {
-       "skillId": "chr_0004_pelica_ComboSkill",
+       "skillId": "chr_0031_mifu_UltimateSkill",
        "skillLevel": 8
       },
       {
-       "skillId": "chr_0004_pelica_UltimateSkill",
-       "skillLevel": 1
-      },
-      {
-       "skillId": "chr_0004_pelica_talent_0",
+       "skillId": "chr_0031_mifu_talent_0",
        "skillLevel": 1
       }
      ]
     },
     "talent": {
-     "attrNodes": [
-      "chr_0004_pelica_0",
-      "chr_0004_pelica_1"
-     ],
+     "attrNodes": [],
      "latestPassiveSkillNodes": [
-      "chr_0004_pelica_passive_skill_0_2"
+      "chr_0031_mifu_passive_skill_0_2"
      ]
     },
     "weapon": {
-     "templateId": 1800,
+     "templateId": 3268,
      "weaponLv": 60,
-     "refineLv": 2,
+     "refineLv": 0,
      "breakthroughLv": 4,
      "attachedGem": {
       "templateId": 1070,
@@ -3760,16 +3750,16 @@
       "totalCost": 0,
       "terms": [
        {
-        "termNumId": 65,
-        "cost": 1
-       },
-       {
-        "termNumId": 999,
+        "termNumId": 85,
         "cost": 4
        },
        {
-        "termNumId": 51,
-        "cost": 3
+        "termNumId": 999,
+        "cost": 1
+       },
+       {
+        "termNumId": 44,
+        "cost": 4
        }
       ]
      }
@@ -3778,120 +3768,122 @@
      {
       "key": 0,
       "value": {
-       "templateid": 4783
+       "templateid": 3078
       }
      },
      {
       "key": 1,
       "value": {
-       "templateid": 5219
+       "templateid": 4455
       }
      },
      {
       "key": 2,
       "value": {
-       "templateid": 2910
+       "templateid": 3187
       }
      },
      {
       "key": 3,
       "value": {
-       "templateid": 2937
+       "templateid": 999999
       }
      }
     ]
    },
    "expected": {
-    "key": "Perlica",
-    "level": 90,
-    "potential": 1,
+    "key": "Mi Fu",
+    "level": 60,
+    "potential": 3,
     "skills": {
      "basic": 3,
-     "battle": 5,
-     "combo": 8,
-     "ultimate": 1
+     "battle": 3,
+     "combo": 5,
+     "ultimate": 8
     },
     "talentNodes": {
-     "attribute": 2,
+     "attribute": 0,
      "passive": [
       2
      ]
     },
     "weapon": {
-     "name": "Opus: Etch Figure",
+     "name": "OBJ Heavy Burden",
      "level": 60,
-     "rank": 3,
+     "rank": 1,
      "breakthrough": 4,
-     "template_id": 1800,
+     "template_id": 3268,
      "essence": {
       "template_id": 1070,
       "domain_id": 1,
       "total_cost": 0,
       "terms": [
        {
-        "term": 65,
-        "cost": 1
-       },
-       {
-        "term": 999,
+        "term": 85,
         "cost": 4
        },
        {
-        "term": 51,
-        "cost": 3
+        "term": 999,
+        "cost": 1
+       },
+       {
+        "term": 44,
+        "cost": 4
        }
       ]
      },
      "columns": {
-      "Will [L]": {
-       "column": 6,
-       "confidence": "confirmed",
-       "via": "term 51 — Will",
-       "cost": 3
-      },
-      "Nature DMG [L]": {
+      "Strength [M]": {
        "column": 7,
        "confidence": "inferred",
-       "via": "term 999 not recognised, taken by position",
+       "via": "term 44 — Strength",
        "cost": 4
       },
-      "Suppression: Tillite Etchings": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Suppression"
+      "HP [M]": {
+       "column": 4,
+       "confidence": "inferred",
+       "via": "term 999 not recognised, taken by position",
+       "cost": 1
+      },
+      "Efficacy: Tenacious Will": {
+       "column": 5,
+       "confidence": "inferred",
+       "via": "term 85 — Efficacy",
+       "cost": 4
       }
      }
     },
     "gear": [
      {
       "slot": 0,
-      "name": "AIC Fieldwork Wraps",
-      "set": "suit_generaltype",
-      "template_id": 4783
+      "name": "Æthertech Gloves",
+      "set": "suit_poise01",
+      "template_id": 3078
      },
      {
       "slot": 1,
-      "name": "Eternal Xiranite MOD Armor",
-      "set": "suit_usp02",
-      "template_id": 5219
+      "name": "Swordmancer Fiber Armor",
+      "set": "suit_phy01",
+      "template_id": 4455
      },
      {
       "slot": 2,
-      "name": "Armored MSGR Gyro T1",
-      "set": "suit_str01",
-      "template_id": 2910
+      "name": "Pulser Labs Probe",
+      "set": "suit_pulse_cryst01",
+      "template_id": 3187
      },
      {
       "slot": 3,
-      "name": "Frontiers Comm",
-      "set": "suit_atb01",
-      "template_id": 2937
+      "name": null,
+      "set": null,
+      "template_id": 999999,
+      "unresolved": true
      }
     ]
    }
   },
   {
-   "operator": "Pogranichnik",
+   "operator": "Mimino",
    "char": {
     "templateId": 1,
     "level": 60,
@@ -3899,23 +3891,23 @@
     "skillInfo": {
      "levelInfo": [
       {
-       "skillId": "chr_0029_pograni_NormalAttack",
+       "skillId": "chr_0039_mimino_NormalAttack",
        "skillLevel": 2
       },
       {
-       "skillId": "chr_0029_pograni_NormalSkill",
+       "skillId": "chr_0039_mimino_NormalSkill",
        "skillLevel": 3
       },
       {
-       "skillId": "chr_0029_pograni_ComboSkill",
+       "skillId": "chr_0039_mimino_ComboSkill",
        "skillLevel": 7
       },
       {
-       "skillId": "chr_0029_pograni_UltimateSkill",
+       "skillId": "chr_0039_mimino_UltimateSkill",
        "skillLevel": 10
       },
       {
-       "skillId": "chr_0029_pograni_talent_0",
+       "skillId": "chr_0039_mimino_talent_0",
        "skillLevel": 1
       }
      ]
@@ -3923,11 +3915,11 @@
     "talent": {
      "attrNodes": [],
      "latestPassiveSkillNodes": [
-      "chr_0029_pograni_passive_skill_0_1"
+      "chr_0039_mimino_passive_skill_0_1"
      ]
     },
     "weapon": {
-     "templateId": 1816,
+     "templateId": 1804,
      "weaponLv": 90,
      "refineLv": 1,
      "breakthroughLv": 4,
@@ -3945,7 +3937,7 @@
         "cost": 4
        },
        {
-        "termNumId": 69,
+        "termNumId": 42,
         "cost": 2
        }
       ]
@@ -3979,7 +3971,7 @@
     ]
    },
    "expected": {
-    "key": "Pogranichnik",
+    "key": "Mimino",
     "level": 60,
     "potential": 2,
     "skills": {
@@ -3995,11 +3987,11 @@
      ]
     },
     "weapon": {
-     "name": "White Night Nova",
+     "name": "Home Longing",
      "level": 90,
      "rank": 2,
      "breakthrough": 4,
-     "template_id": 1816,
+     "template_id": 1804,
      "essence": {
       "template_id": 1070,
       "domain_id": 1,
@@ -4014,28 +4006,28 @@
         "cost": 4
        },
        {
-        "term": 69,
+        "term": 42,
         "cost": 2
        }
       ]
      },
      "columns": {
-      "Main Attribute [L]": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Main Attribute"
+      "Agility [L]": {
+       "column": 5,
+       "confidence": "confirmed",
+       "via": "term 42 — Agility",
+       "cost": 2
       },
-      "Arts Intensity [L]": {
+      "Cryo DMG [L]": {
        "column": 7,
        "confidence": "inferred",
        "via": "term 999 not recognised, taken by position",
        "cost": 4
       },
-      "Infliction: White Night Nova": {
-       "column": 4,
-       "confidence": "confirmed",
-       "via": "term 69 — Infliction",
-       "cost": 2
+      "Suppression: Olden Moon": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Suppression"
       }
      }
     },
@@ -4069,7 +4061,7 @@
    }
   },
   {
-   "operator": "Purrchena",
+   "operator": "Perlica",
    "char": {
     "templateId": 92,
     "level": 90,
@@ -4077,41 +4069,41 @@
     "skillInfo": {
      "levelInfo": [
       {
-       "skillId": "chr_0038_purrche_NormalAttack",
+       "skillId": "chr_0004_pelica_NormalAttack",
        "skillLevel": 12
       },
       {
-       "skillId": "chr_0038_purrche_NormalSkill",
+       "skillId": "chr_0004_pelica_NormalSkill",
        "skillLevel": 9
       },
       {
-       "skillId": "chr_0038_purrche_ComboSkill",
+       "skillId": "chr_0004_pelica_ComboSkill",
        "skillLevel": 3
       },
       {
-       "skillId": "chr_0038_purrche_UltimateSkill",
+       "skillId": "chr_0004_pelica_UltimateSkill",
        "skillLevel": 9
       },
       {
-       "skillId": "chr_0038_purrche_talent_0",
+       "skillId": "chr_0004_pelica_talent_0",
        "skillLevel": 1
       }
      ]
     },
     "talent": {
      "attrNodes": [
-      "chr_0038_purrche_0",
-      "chr_0038_purrche_1",
-      "chr_0038_purrche_2",
-      "chr_0038_purrche_3"
+      "chr_0004_pelica_0",
+      "chr_0004_pelica_1",
+      "chr_0004_pelica_2",
+      "chr_0004_pelica_3"
      ],
      "latestPassiveSkillNodes": [
-      "chr_0038_purrche_passive_skill_0_1",
-      "chr_0038_purrche_passive_skill_1_3"
+      "chr_0004_pelica_passive_skill_0_1",
+      "chr_0004_pelica_passive_skill_1_3"
      ]
     },
     "weapon": {
-     "templateId": 1788,
+     "templateId": 1781,
      "weaponLv": 60,
      "refineLv": 0,
      "breakthroughLv": 4,
@@ -4121,16 +4113,16 @@
       "totalCost": 0,
       "terms": [
        {
-        "termNumId": 53,
-        "cost": 4
-       },
-       {
-        "termNumId": 72,
+        "termNumId": 49,
         "cost": 5
        },
        {
-        "termNumId": 49,
+        "termNumId": 70,
         "cost": 1
+       },
+       {
+        "termNumId": 68,
+        "cost": 6
        }
       ]
      }
@@ -4163,7 +4155,7 @@
     ]
    },
    "expected": {
-    "key": "Purrchena",
+    "key": "Perlica",
     "level": 90,
     "potential": 5,
     "skills": {
@@ -4180,40 +4172,48 @@
      ]
     },
     "weapon": {
-     "name": "Tarr 11",
+     "name": "Stanza of Memorials",
      "level": 60,
      "rank": 1,
      "breakthrough": 4,
-     "template_id": 1788,
+     "template_id": 1781,
      "essence": {
       "template_id": 1070,
       "domain_id": 1,
       "total_cost": 0,
       "terms": [
        {
-        "term": 53,
-        "cost": 4
-       },
-       {
-        "term": 72,
+        "term": 49,
         "cost": 5
        },
        {
-        "term": 49,
+        "term": 70,
         "cost": 1
+       },
+       {
+        "term": 68,
+        "cost": 6
        }
       ]
      },
      "columns": {
-      "Main Attribute [S]": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Main Attribute"
+      "Intellect [M]": {
+       "column": 9,
+       "confidence": "confirmed",
+       "via": "term 68 — Intellect",
+       "cost": 6
       },
-      "Assault: Armament Prep": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Assault"
+      "ATK [M]": {
+       "column": 8,
+       "confidence": "confirmed",
+       "via": "term 49 — ATK",
+       "cost": 5
+      },
+      "Twilight: Lustrous Pyre": {
+       "column": 2,
+       "confidence": "inferred",
+       "via": "term 70 — Twilight",
+       "cost": 1
       }
      }
     },
@@ -4247,7 +4247,7 @@
    }
   },
   {
-   "operator": "Rossi",
+   "operator": "Pogranichnik",
    "char": {
     "templateId": 34,
     "level": 60,
@@ -4255,23 +4255,23 @@
     "skillInfo": {
      "levelInfo": [
       {
-       "skillId": "chr_0028_wulfa_NormalAttack",
+       "skillId": "chr_0029_pograni_NormalAttack",
        "skillLevel": 2
       },
       {
-       "skillId": "chr_0028_wulfa_NormalSkill",
+       "skillId": "chr_0029_pograni_NormalSkill",
        "skillLevel": 12
       },
       {
-       "skillId": "chr_0028_wulfa_ComboSkill",
+       "skillId": "chr_0029_pograni_ComboSkill",
        "skillLevel": 9
       },
       {
-       "skillId": "chr_0028_wulfa_UltimateSkill",
+       "skillId": "chr_0029_pograni_UltimateSkill",
        "skillLevel": 9
       },
       {
-       "skillId": "chr_0028_wulfa_talent_0",
+       "skillId": "chr_0029_pograni_talent_0",
        "skillLevel": 1
       }
      ]
@@ -4279,8 +4279,8 @@
     "talent": {
      "attrNodes": [],
      "latestPassiveSkillNodes": [
-      "chr_0028_wulfa_passive_skill_0_3",
-      "chr_0028_wulfa_passive_skill_1_1"
+      "chr_0029_pograni_passive_skill_0_3",
+      "chr_0029_pograni_passive_skill_1_1"
      ]
     },
     "weapon": {
@@ -4317,7 +4317,7 @@
     ]
    },
    "expected": {
-    "key": "Rossi",
+    "key": "Pogranichnik",
     "level": 60,
     "potential": 3,
     "skills": {
@@ -4370,7 +4370,7 @@
    }
   },
   {
-   "operator": "Si",
+   "operator": "Purrchena",
    "char": {
     "templateId": 59,
     "level": 90,
@@ -4378,23 +4378,23 @@
     "skillInfo": {
      "levelInfo": [
       {
-       "skillId": "chr_0036_jsspsi_NormalAttack",
+       "skillId": "chr_0038_purrche_NormalAttack",
        "skillLevel": 2
       },
       {
-       "skillId": "chr_0036_jsspsi_NormalSkill",
+       "skillId": "chr_0038_purrche_NormalSkill",
        "skillLevel": 8
       },
       {
-       "skillId": "chr_0036_jsspsi_ComboSkill",
+       "skillId": "chr_0038_purrche_ComboSkill",
        "skillLevel": 11
       },
       {
-       "skillId": "chr_0036_jsspsi_UltimateSkill",
+       "skillId": "chr_0038_purrche_UltimateSkill",
        "skillLevel": 5
       },
       {
-       "skillId": "chr_0036_jsspsi_talent_0",
+       "skillId": "chr_0038_purrche_talent_0",
        "skillLevel": 1
       }
      ]
@@ -4402,12 +4402,12 @@
     "talent": {
      "attrNodes": [],
      "latestPassiveSkillNodes": [
-      "chr_0036_jsspsi_passive_skill_0_3",
-      "chr_0036_jsspsi_passive_skill_1_3"
+      "chr_0038_purrche_passive_skill_0_3",
+      "chr_0038_purrche_passive_skill_1_3"
      ]
     },
     "weapon": {
-     "templateId": 1789,
+     "templateId": 1788,
      "weaponLv": 90,
      "refineLv": 1,
      "breakthroughLv": 4,
@@ -4417,16 +4417,16 @@
       "totalCost": 0,
       "terms": [
        {
-        "termNumId": 50,
-        "cost": 1
+        "termNumId": 53,
+        "cost": 5
        },
        {
-        "termNumId": 44,
-        "cost": 4
+        "termNumId": 51,
+        "cost": 5
        },
        {
-        "termNumId": 68,
-        "cost": 1
+        "termNumId": 72,
+        "cost": 2
        }
       ]
      }
@@ -4435,31 +4435,31 @@
      {
       "key": 0,
       "value": {
-       "templateid": 4734
+       "templateid": 2823
       }
      },
      {
       "key": 1,
       "value": {
-       "templateid": 3051
+       "templateid": 4178
       }
      },
      {
       "key": 2,
       "value": {
-       "templateid": 3243
+       "templateid": 2843
       }
      },
      {
       "key": 3,
       "value": {
-       "templateid": 2855
+       "templateid": 999999
       }
      }
     ]
    },
    "expected": {
-    "key": "Si",
+    "key": "Purrchena",
     "level": 90,
     "potential": 3,
     "skills": {
@@ -4476,747 +4476,27 @@
      ]
     },
     "weapon": {
-     "name": "Sundered Prince",
+     "name": "Tarr 11",
      "level": 90,
      "rank": 2,
      "breakthrough": 4,
-     "template_id": 1789,
+     "template_id": 1788,
      "essence": {
       "template_id": 1070,
       "domain_id": 1,
       "total_cost": 0,
       "terms": [
        {
-        "term": 50,
-        "cost": 1
+        "term": 53,
+        "cost": 5
        },
        {
-        "term": 44,
-        "cost": 4
+        "term": 51,
+        "cost": 5
        },
-       {
-        "term": 68,
-        "cost": 1
-       }
-      ]
-     },
-     "columns": {
-      "Strength [L]": {
-       "column": 7,
-       "confidence": "inferred",
-       "via": "term 44 — Strength",
-       "cost": 4
-      },
-      "Critical Rate [L]": {
-       "column": 4,
-       "confidence": "inferred",
-       "via": "term 50 — Critical Rate",
-       "cost": 1
-      },
-      "Crusher: Princely Deterrence": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Crusher"
-      }
-     }
-    },
-    "gear": [
-     {
-      "slot": 0,
-      "name": "Hot Work Hands PPE",
-      "set": "suit_fire_natr01",
-      "template_id": 4734
-     },
-     {
-      "slot": 1,
-      "name": "Miner Overalls T1",
-      "set": "",
-      "template_id": 3051
-     },
-     {
-      "slot": 2,
-      "name": "LYNX Connector",
-      "set": "suit_heal01",
-      "template_id": 3243
-     },
-     {
-      "slot": 3,
-      "name": "Pulser Labs Calibrator",
-      "set": "suit_pulse_cryst01",
-      "template_id": 2855
-     }
-    ]
-   }
-  },
-  {
-   "operator": "Snowshine",
-   "char": {
-    "templateId": 87,
-    "level": 90,
-    "potentialLevel": 2,
-    "skillInfo": {
-     "levelInfo": [
-      {
-       "skillId": "chr_0014_aurora_NormalAttack",
-       "skillLevel": 12
-      },
-      {
-       "skillId": "chr_0014_aurora_NormalSkill",
-       "skillLevel": 9
-      },
-      {
-       "skillId": "chr_0014_aurora_ComboSkill",
-       "skillLevel": 5
-      },
-      {
-       "skillId": "chr_0014_aurora_UltimateSkill",
-       "skillLevel": 8
-      },
-      {
-       "skillId": "chr_0014_aurora_talent_0",
-       "skillLevel": 1
-      }
-     ]
-    },
-    "talent": {
-     "attrNodes": [
-      "chr_0014_aurora_0",
-      "chr_0014_aurora_1",
-      "chr_0014_aurora_2"
-     ],
-     "latestPassiveSkillNodes": [
-      "chr_0014_aurora_passive_skill_0_1"
-     ]
-    },
-    "weapon": {
-     "templateId": 3266,
-     "weaponLv": 60,
-     "refineLv": 3,
-     "breakthroughLv": 4,
-     "attachedGem": {
-      "templateId": 1070,
-      "domainId": 1,
-      "totalCost": 0,
-      "terms": [
-       {
-        "termNumId": 72,
-        "cost": 3
-       },
-       {
-        "termNumId": 49,
-        "cost": 4
-       },
-       {
-        "termNumId": 44,
-        "cost": 2
-       }
-      ]
-     }
-    },
-    "equip": [
-     {
-      "key": 0,
-      "value": {
-       "templateid": 3042
-      }
-     },
-     {
-      "key": 1,
-      "value": {
-       "templateid": 2885
-      }
-     },
-     {
-      "key": 2,
-      "value": {
-       "templateid": 3151
-      }
-     },
-     {
-      "key": 3,
-      "value": {
-       "templateid": 999999
-      }
-     }
-    ]
-   },
-   "expected": {
-    "key": "Snowshine",
-    "level": 90,
-    "potential": 2,
-    "skills": {
-     "basic": 12,
-     "battle": 9,
-     "combo": 5,
-     "ultimate": 8
-    },
-    "talentNodes": {
-     "attribute": 3,
-     "passive": [
-      1
-     ]
-    },
-    "weapon": {
-     "name": "Khravengger",
-     "level": 60,
-     "rank": 4,
-     "breakthrough": 4,
-     "template_id": 3266,
-     "essence": {
-      "template_id": 1070,
-      "domain_id": 1,
-      "total_cost": 0,
-      "terms": [
        {
         "term": 72,
-        "cost": 3
-       },
-       {
-        "term": 49,
-        "cost": 4
-       },
-       {
-        "term": 44,
         "cost": 2
-       }
-      ]
-     },
-     "columns": {
-      "Strength [L]": {
-       "column": 5,
-       "confidence": "inferred",
-       "via": "term 44 — Strength",
-       "cost": 2
-      },
-      "ATK [L]": {
-       "column": 7,
-       "confidence": "confirmed",
-       "via": "term 49 — ATK",
-       "cost": 4
-      },
-      "Detonate: Bonechilling": {
-       "column": 7,
-       "confidence": "inferred",
-       "via": "term 72 — Detonate",
-       "cost": 3
-      }
-     }
-    },
-    "gear": [
-     {
-      "slot": 0,
-      "name": "Redeemer Hands",
-      "set": "",
-      "template_id": 3042
-     },
-     {
-      "slot": 1,
-      "name": "Aburrey Light Armor",
-      "set": "suit_atk01",
-      "template_id": 2885
-     },
-     {
-      "slot": 2,
-      "name": "Swordmancer Micro Filter",
-      "set": "suit_phy01",
-      "template_id": 3151
-     },
-     {
-      "slot": 3,
-      "name": null,
-      "set": null,
-      "template_id": 999999,
-      "unresolved": true
-     }
-    ]
-   }
-  },
-  {
-   "operator": "Tangtang",
-   "char": {
-    "templateId": 68,
-    "level": 80,
-    "potentialLevel": 2,
-    "skillInfo": {
-     "levelInfo": [
-      {
-       "skillId": "chr_0027_tangtang_NormalAttack",
-       "skillLevel": 3
-      },
-      {
-       "skillId": "chr_0027_tangtang_NormalSkill",
-       "skillLevel": 10
-      },
-      {
-       "skillId": "chr_0027_tangtang_ComboSkill",
-       "skillLevel": 11
-      },
-      {
-       "skillId": "chr_0027_tangtang_UltimateSkill",
-       "skillLevel": 9
-      },
-      {
-       "skillId": "chr_0027_tangtang_talent_0",
-       "skillLevel": 1
-      }
-     ]
-    },
-    "talent": {
-     "attrNodes": [
-      "chr_0027_tangtang_0",
-      "chr_0027_tangtang_1"
-     ],
-     "latestPassiveSkillNodes": []
-    },
-    "weapon": {
-     "templateId": 1798,
-     "weaponLv": 80,
-     "refineLv": 3,
-     "breakthroughLv": 4,
-     "attachedGem": {
-      "templateId": 1070,
-      "domainId": 1,
-      "totalCost": 0,
-      "terms": [
-       {
-        "termNumId": 65,
-        "cost": 4
-       },
-       {
-        "termNumId": 69,
-        "cost": 4
-       },
-       {
-        "termNumId": 999,
-        "cost": 3
-       }
-      ]
-     }
-    },
-    "equip": [
-     {
-      "key": 0,
-      "value": {
-       "templateid": 2984
-      }
-     },
-     {
-      "key": 1,
-      "value": {
-       "templateid": 3171
-      }
-     },
-     {
-      "key": 2,
-      "value": {
-       "templateid": 3011
-      }
-     },
-     {
-      "key": 3,
-      "value": {
-       "templateid": 3038
-      }
-     }
-    ]
-   },
-   "expected": {
-    "key": "Tangtang",
-    "level": 80,
-    "potential": 2,
-    "skills": {
-     "basic": 3,
-     "battle": 10,
-     "combo": 11,
-     "ultimate": 9
-    },
-    "talentNodes": {
-     "attribute": 2,
-     "passive": []
-    },
-    "weapon": {
-     "name": "Navigator",
-     "level": 80,
-     "rank": 4,
-     "breakthrough": 4,
-     "template_id": 1798,
-     "essence": {
-      "template_id": 1070,
-      "domain_id": 1,
-      "total_cost": 0,
-      "terms": [
-       {
-        "term": 65,
-        "cost": 4
-       },
-       {
-        "term": 69,
-        "cost": 4
-       },
-       {
-        "term": 999,
-        "cost": 3
-       }
-      ]
-     },
-     "columns": {
-      "Intellect [L]": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Intellect"
-      },
-      "Cryo DMG [L]": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Cryo DMG"
-      },
-      "Infliction: Lone and Distant Sail": {
-       "column": 8,
-       "confidence": "confirmed",
-       "via": "term 69 — Infliction",
-       "cost": 4
-      }
-     }
-    },
-    "gear": [
-     {
-      "slot": 0,
-      "name": "Basic Gauntlets",
-      "set": "",
-      "template_id": 2984
-     },
-     {
-      "slot": 1,
-      "name": "Frontiers Armor T1",
-      "set": "suit_atb01",
-      "template_id": 3171
-     },
-     {
-      "slot": 2,
-      "name": "LYNX Connector T2",
-      "set": "suit_heal01",
-      "template_id": 3011
-     },
-     {
-      "slot": 3,
-      "name": "Redeemer Tag",
-      "set": "",
-      "template_id": 3038
-     }
-    ]
-   }
-  },
-  {
-   "operator": "Typhoeus",
-   "char": {
-    "templateId": 43,
-    "level": 60,
-    "potentialLevel": 2,
-    "skillInfo": {
-     "levelInfo": [
-      {
-       "skillId": "chr_0034_typhoea_NormalAttack",
-       "skillLevel": 6
-      },
-      {
-       "skillId": "chr_0034_typhoea_NormalSkill",
-       "skillLevel": 7
-      },
-      {
-       "skillId": "chr_0034_typhoea_ComboSkill",
-       "skillLevel": 2
-      },
-      {
-       "skillId": "chr_0034_typhoea_UltimateSkill",
-       "skillLevel": 4
-      },
-      {
-       "skillId": "chr_0034_typhoea_talent_0",
-       "skillLevel": 1
-      }
-     ]
-    },
-    "talent": {
-     "attrNodes": [],
-     "latestPassiveSkillNodes": [
-      "chr_0034_typhoea_passive_skill_0_2",
-      "chr_0034_typhoea_passive_skill_1_2"
-     ]
-    },
-    "weapon": {
-     "templateId": 1781,
-     "weaponLv": 80,
-     "refineLv": 3,
-     "breakthroughLv": 4,
-     "attachedGem": {
-      "templateId": 1070,
-      "domainId": 1,
-      "totalCost": 0,
-      "terms": [
-       {
-        "termNumId": 999,
-        "cost": 3
-       },
-       {
-        "termNumId": 70,
-        "cost": 1
-       },
-       {
-        "termNumId": 68,
-        "cost": 1
-       }
-      ]
-     }
-    },
-    "equip": [
-     {
-      "key": 0,
-      "value": {
-       "templateid": 3079
-      }
-     },
-     {
-      "key": 1,
-      "value": {
-       "templateid": 5211
-      }
-     },
-     {
-      "key": 2,
-      "value": {
-       "templateid": 2880
-      }
-     },
-     {
-      "key": 3,
-      "value": {
-       "templateid": 2937
-      }
-     }
-    ]
-   },
-   "expected": {
-    "key": "Typhoeus",
-    "level": 60,
-    "potential": 2,
-    "skills": {
-     "basic": 6,
-     "battle": 7,
-     "combo": 2,
-     "ultimate": 4
-    },
-    "talentNodes": {
-     "attribute": 0,
-     "passive": [
-      2,
-      2
-     ]
-    },
-    "weapon": {
-     "name": "Stanza of Memorials",
-     "level": 80,
-     "rank": 4,
-     "breakthrough": 4,
-     "template_id": 1781,
-     "essence": {
-      "template_id": 1070,
-      "domain_id": 1,
-      "total_cost": 0,
-      "terms": [
-       {
-        "term": 999,
-        "cost": 3
-       },
-       {
-        "term": 70,
-        "cost": 1
-       },
-       {
-        "term": 68,
-        "cost": 1
-       }
-      ]
-     },
-     "columns": {
-      "Intellect [M]": {
-       "column": 4,
-       "confidence": "confirmed",
-       "via": "term 68 — Intellect",
-       "cost": 1
-      },
-      "ATK [M]": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family ATK"
-      },
-      "Twilight: Lustrous Pyre": {
-       "column": 5,
-       "confidence": "inferred",
-       "via": "term 70 — Twilight",
-       "cost": 1
-      }
-     }
-    },
-    "gear": [
-     {
-      "slot": 0,
-      "name": "Miner Gloves T1",
-      "set": "",
-      "template_id": 3079
-     },
-     {
-      "slot": 1,
-      "name": "AIC Fieldwork CQB Armor",
-      "set": "suit_generaltype",
-      "template_id": 5211
-     },
-     {
-      "slot": 2,
-      "name": "Mordvolt Insulation Battery",
-      "set": "suit_wisd01",
-      "template_id": 2880
-     },
-     {
-      "slot": 3,
-      "name": "Frontiers Comm",
-      "set": "suit_atb01",
-      "template_id": 2937
-     }
-    ]
-   }
-  },
-  {
-   "operator": "Wulfgard",
-   "char": {
-    "templateId": 56,
-    "level": 80,
-    "potentialLevel": 1,
-    "skillInfo": {
-     "levelInfo": [
-      {
-       "skillId": "chr_0006_wolfgd_NormalAttack",
-       "skillLevel": 6
-      },
-      {
-       "skillId": "chr_0006_wolfgd_NormalSkill",
-       "skillLevel": 7
-      },
-      {
-       "skillId": "chr_0006_wolfgd_ComboSkill",
-       "skillLevel": 1
-      },
-      {
-       "skillId": "chr_0006_wolfgd_UltimateSkill",
-       "skillLevel": 11
-      },
-      {
-       "skillId": "chr_0006_wolfgd_talent_0",
-       "skillLevel": 1
-      }
-     ]
-    },
-    "talent": {
-     "attrNodes": [
-      "chr_0006_wolfgd_0",
-      "chr_0006_wolfgd_1",
-      "chr_0006_wolfgd_2"
-     ],
-     "latestPassiveSkillNodes": [
-      "chr_0006_wolfgd_passive_skill_0_3",
-      "chr_0006_wolfgd_passive_skill_1_1"
-     ]
-    },
-    "weapon": {
-     "templateId": 1608,
-     "weaponLv": 90,
-     "refineLv": 3,
-     "breakthroughLv": 4,
-     "attachedGem": {
-      "templateId": 1070,
-      "domainId": 1,
-      "totalCost": 0,
-      "terms": [
-       {
-        "termNumId": 68,
-        "cost": 4
-       },
-       {
-        "termNumId": 70,
-        "cost": 1
-       },
-       {
-        "termNumId": 49,
-        "cost": 5
-       }
-      ]
-     }
-    },
-    "equip": [
-     {
-      "key": 0,
-      "value": {
-       "templateid": 2957
-      }
-     },
-     {
-      "key": 1,
-      "value": {
-       "templateid": 2979
-      }
-     },
-     {
-      "key": 2,
-      "value": {
-       "templateid": 3099
-      }
-     },
-     {
-      "key": 3,
-      "value": {
-       "templateid": 3056
-      }
-     }
-    ]
-   },
-   "expected": {
-    "key": "Wulfgard",
-    "level": 80,
-    "potential": 1,
-    "skills": {
-     "basic": 6,
-     "battle": 7,
-     "combo": 1,
-     "ultimate": 11
-    },
-    "talentNodes": {
-     "attribute": 3,
-     "passive": [
-      3,
-      1
-     ]
-    },
-    "weapon": {
-     "name": "Peco 5",
-     "level": 90,
-     "rank": 4,
-     "breakthrough": 4,
-     "template_id": 1608,
-     "essence": {
-      "template_id": 1070,
-      "domain_id": 1,
-      "total_cost": 0,
-      "terms": [
-       {
-        "term": 68,
-        "cost": 4
-       },
-       {
-        "term": 70,
-        "cost": 1
-       },
-       {
-        "term": 49,
-        "cost": 5
        }
       ]
      },
@@ -5236,111 +4516,937 @@
     "gear": [
      {
       "slot": 0,
-      "name": "Hot Work Gauntlets T1",
-      "set": "suit_fire_natr01",
-      "template_id": 2957
+      "name": "Redeemer Gloves",
+      "set": "",
+      "template_id": 2823
      },
      {
       "slot": 1,
-      "name": "Mordvolt Resistant Vest",
-      "set": "suit_will01",
-      "template_id": 2979
+      "name": "Xiranflow Light Armor",
+      "set": "suit_expend_spell01",
+      "template_id": 4178
      },
      {
       "slot": 2,
-      "name": "Mordvolt Insulation Wrench T2",
-      "set": "suit_wisd01",
-      "template_id": 3099
+      "name": "Swordmancer NAV Beacon",
+      "set": "suit_phy01",
+      "template_id": 2843
      },
      {
       "slot": 3,
-      "name": "Roving MSGR Flashlight",
-      "set": "suit_agi01",
-      "template_id": 3056
+      "name": null,
+      "set": null,
+      "template_id": 999999,
+      "unresolved": true
      }
     ]
    }
   },
   {
-   "operator": "Xaihi",
+   "operator": "Rossi",
    "char": {
-    "templateId": 39,
-    "level": 80,
+    "templateId": 87,
+    "level": 60,
     "potentialLevel": 5,
     "skillInfo": {
      "levelInfo": [
       {
-       "skillId": "chr_0011_seraph_NormalAttack",
-       "skillLevel": 12
+       "skillId": "chr_0028_wulfa_NormalAttack",
+       "skillLevel": 4
       },
       {
-       "skillId": "chr_0011_seraph_NormalSkill",
+       "skillId": "chr_0028_wulfa_NormalSkill",
        "skillLevel": 11
       },
       {
-       "skillId": "chr_0011_seraph_ComboSkill",
+       "skillId": "chr_0028_wulfa_ComboSkill",
+       "skillLevel": 8
+      },
+      {
+       "skillId": "chr_0028_wulfa_UltimateSkill",
        "skillLevel": 5
       },
       {
-       "skillId": "chr_0011_seraph_UltimateSkill",
-       "skillLevel": 7
-      },
-      {
-       "skillId": "chr_0011_seraph_talent_0",
+       "skillId": "chr_0028_wulfa_talent_0",
        "skillLevel": 1
       }
      ]
     },
     "talent": {
      "attrNodes": [
-      "chr_0011_seraph_0"
+      "chr_0028_wulfa_0",
+      "chr_0028_wulfa_1",
+      "chr_0028_wulfa_2",
+      "chr_0028_wulfa_3"
      ],
      "latestPassiveSkillNodes": [
-      "chr_0011_seraph_passive_skill_0_2"
+      "chr_0028_wulfa_passive_skill_0_2"
      ]
     },
     "weapon": {
-     "templateId": 1786,
+     "templateId": 3272,
      "weaponLv": 60,
-     "refineLv": 1,
+     "refineLv": 4,
      "breakthroughLv": 4
     },
     "equip": [
      {
       "key": 0,
       "value": {
-       "templateid": 2895
+       "templateid": 3016
       }
      },
      {
       "key": 1,
       "value": {
-       "templateid": 3007
+       "templateid": 3076
       }
      },
      {
       "key": 2,
       "value": {
-       "templateid": 3114
+       "templateid": 2848
       }
      },
      {
       "key": 3,
       "value": {
-       "templateid": 5292
+       "templateid": 5442
       }
      }
     ]
    },
    "expected": {
-    "key": "Xaihi",
-    "level": 80,
+    "key": "Rossi",
+    "level": 60,
     "potential": 5,
     "skills": {
-     "basic": 12,
+     "basic": 4,
      "battle": 11,
+     "combo": 8,
+     "ultimate": 5
+    },
+    "talentNodes": {
+     "attribute": 4,
+     "passive": [
+      2
+     ]
+    },
+    "weapon": {
+     "name": "Never Rest",
+     "level": 60,
+     "rank": 5,
+     "breakthrough": 4,
+     "template_id": 3272,
+     "columns": null
+    },
+    "gear": [
+     {
+      "slot": 0,
+      "name": "Armored MSGR Gloves T2",
+      "set": "suit_str01",
+      "template_id": 3016
+     },
+     {
+      "slot": 1,
+      "name": "Mordvolt Insulation Vest T2",
+      "set": "suit_wisd01",
+      "template_id": 3076
+     },
+     {
+      "slot": 2,
+      "name": "Bonekrusha Mask",
+      "set": "suit_attri01",
+      "template_id": 2848
+     },
+     {
+      "slot": 3,
+      "name": "Frontiers Composite RHA",
+      "set": "suit_atb01",
+      "template_id": 5442
+     }
+    ]
+   }
+  },
+  {
+   "operator": "Si",
+   "char": {
+    "templateId": 38,
+    "level": 90,
+    "potentialLevel": 0,
+    "skillInfo": {
+     "levelInfo": [
+      {
+       "skillId": "chr_0036_jsspsi_NormalAttack",
+       "skillLevel": 9
+      },
+      {
+       "skillId": "chr_0036_jsspsi_NormalSkill",
+       "skillLevel": 8
+      },
+      {
+       "skillId": "chr_0036_jsspsi_ComboSkill",
+       "skillLevel": 5
+      },
+      {
+       "skillId": "chr_0036_jsspsi_UltimateSkill",
+       "skillLevel": 7
+      },
+      {
+       "skillId": "chr_0036_jsspsi_talent_0",
+       "skillLevel": 1
+      }
+     ]
+    },
+    "talent": {
+     "attrNodes": [
+      "chr_0036_jsspsi_0"
+     ],
+     "latestPassiveSkillNodes": []
+    },
+    "weapon": {
+     "templateId": 1789,
+     "weaponLv": 60,
+     "refineLv": 4,
+     "breakthroughLv": 4,
+     "attachedGem": {
+      "templateId": 1070,
+      "domainId": 1,
+      "totalCost": 0,
+      "terms": [
+       {
+        "termNumId": 44,
+        "cost": 1
+       },
+       {
+        "termNumId": 50,
+        "cost": 6
+       },
+       {
+        "termNumId": 65,
+        "cost": 3
+       }
+      ]
+     }
+    },
+    "equip": [
+     {
+      "key": 0,
+      "value": {
+       "templateid": 3053
+      }
+     },
+     {
+      "key": 1,
+      "value": {
+       "templateid": 4453
+      }
+     },
+     {
+      "key": 2,
+      "value": {
+       "templateid": 5288
+      }
+     },
+     {
+      "key": 3,
+      "value": {
+       "templateid": 5213
+      }
+     }
+    ]
+   },
+   "expected": {
+    "key": "Si",
+    "level": 90,
+    "potential": 0,
+    "skills": {
+     "basic": 9,
+     "battle": 8,
      "combo": 5,
      "ultimate": 7
+    },
+    "talentNodes": {
+     "attribute": 1,
+     "passive": []
+    },
+    "weapon": {
+     "name": "Sundered Prince",
+     "level": 60,
+     "rank": 5,
+     "breakthrough": 4,
+     "template_id": 1789,
+     "essence": {
+      "template_id": 1070,
+      "domain_id": 1,
+      "total_cost": 0,
+      "terms": [
+       {
+        "term": 44,
+        "cost": 1
+       },
+       {
+        "term": 50,
+        "cost": 6
+       },
+       {
+        "term": 65,
+        "cost": 3
+       }
+      ]
+     },
+     "columns": {
+      "Strength [L]": {
+       "column": 4,
+       "confidence": "inferred",
+       "via": "term 44 — Strength",
+       "cost": 1
+      },
+      "Critical Rate [L]": {
+       "column": 9,
+       "confidence": "inferred",
+       "via": "term 50 — Critical Rate",
+       "cost": 6
+      },
+      "Crusher: Princely Deterrence": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Crusher"
+      }
+     }
+    },
+    "gear": [
+     {
+      "slot": 0,
+      "name": "MI Security Hands PPE T1",
+      "set": "suit_criti01",
+      "template_id": 3053
+     },
+     {
+      "slot": 1,
+      "name": "Grizzled Edge Armor",
+      "set": "suit_crush_fracture",
+      "template_id": 4453
+     },
+     {
+      "slot": 2,
+      "name": "Eternal Xiranite Rangefinder",
+      "set": "suit_usp02",
+      "template_id": 5288
+     },
+     {
+      "slot": 3,
+      "name": "Pulser Labs Armor Slab",
+      "set": "suit_pulse_cryst01",
+      "template_id": 5213
+     }
+    ]
+   }
+  },
+  {
+   "operator": "Snowshine",
+   "char": {
+    "templateId": 4,
+    "level": 70,
+    "potentialLevel": 0,
+    "skillInfo": {
+     "levelInfo": [
+      {
+       "skillId": "chr_0014_aurora_NormalAttack",
+       "skillLevel": 8
+      },
+      {
+       "skillId": "chr_0014_aurora_NormalSkill",
+       "skillLevel": 11
+      },
+      {
+       "skillId": "chr_0014_aurora_ComboSkill",
+       "skillLevel": 8
+      },
+      {
+       "skillId": "chr_0014_aurora_UltimateSkill",
+       "skillLevel": 7
+      },
+      {
+       "skillId": "chr_0014_aurora_talent_0",
+       "skillLevel": 1
+      }
+     ]
+    },
+    "talent": {
+     "attrNodes": [
+      "chr_0014_aurora_0",
+      "chr_0014_aurora_1"
+     ],
+     "latestPassiveSkillNodes": [
+      "chr_0014_aurora_passive_skill_0_1",
+      "chr_0014_aurora_passive_skill_1_2"
+     ]
+    },
+    "weapon": {
+     "templateId": 3523,
+     "weaponLv": 80,
+     "refineLv": 0,
+     "breakthroughLv": 4,
+     "attachedGem": {
+      "templateId": 1070,
+      "domainId": 1,
+      "totalCost": 0,
+      "terms": [
+       {
+        "termNumId": 999,
+        "cost": 2
+       },
+       {
+        "termNumId": 42,
+        "cost": 6
+       },
+       {
+        "termNumId": 65,
+        "cost": 1
+       }
+      ]
+     }
+    },
+    "equip": [
+     {
+      "key": 0,
+      "value": {
+       "templateid": 3082
+      }
+     },
+     {
+      "key": 1,
+      "value": {
+       "templateid": 3026
+      }
+     },
+     {
+      "key": 2,
+      "value": {
+       "templateid": 3037
+      }
+     },
+     {
+      "key": 3,
+      "value": {
+       "templateid": 2845
+      }
+     }
+    ]
+   },
+   "expected": {
+    "key": "Snowshine",
+    "level": 70,
+    "potential": 0,
+    "skills": {
+     "basic": 8,
+     "battle": 11,
+     "combo": 8,
+     "ultimate": 7
+    },
+    "talentNodes": {
+     "attribute": 2,
+     "passive": [
+      1,
+      2
+     ]
+    },
+    "weapon": {
+     "name": "Phantom Pain",
+     "level": 80,
+     "rank": 1,
+     "breakthrough": 4,
+     "template_id": 3523,
+     "essence": {
+      "template_id": 1070,
+      "domain_id": 1,
+      "total_cost": 0,
+      "terms": [
+       {
+        "term": 999,
+        "cost": 2
+       },
+       {
+        "term": 42,
+        "cost": 6
+       },
+       {
+        "term": 65,
+        "cost": 1
+       }
+      ]
+     },
+     "columns": {
+      "Strength [L]": {
+       "column": 5,
+       "confidence": "inferred",
+       "via": "term 999 not recognised, taken by position",
+       "cost": 2
+      },
+      "Arts Intensity [L]": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Arts Intensity"
+      },
+      "Suppression: Layered Suffering": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Suppression"
+      }
+     }
+    },
+    "gear": [
+     {
+      "slot": 0,
+      "name": "Æthertech Light Gloves",
+      "set": "suit_poise01",
+      "template_id": 3082
+     },
+     {
+      "slot": 1,
+      "name": "Miner Armor",
+      "set": "",
+      "template_id": 3026
+     },
+     {
+      "slot": 2,
+      "name": "Eternal Xiranite Power Core T1",
+      "set": "suit_usp02",
+      "template_id": 3037
+     },
+     {
+      "slot": 3,
+      "name": "Pulser Labs Invasion Core",
+      "set": "suit_pulse_cryst01",
+      "template_id": 2845
+     }
+    ]
+   }
+  },
+  {
+   "operator": "Tangtang",
+   "char": {
+    "templateId": 76,
+    "level": 60,
+    "potentialLevel": 2,
+    "skillInfo": {
+     "levelInfo": [
+      {
+       "skillId": "chr_0027_tangtang_NormalAttack",
+       "skillLevel": 7
+      },
+      {
+       "skillId": "chr_0027_tangtang_NormalSkill",
+       "skillLevel": 5
+      },
+      {
+       "skillId": "chr_0027_tangtang_ComboSkill",
+       "skillLevel": 1
+      },
+      {
+       "skillId": "chr_0027_tangtang_UltimateSkill",
+       "skillLevel": 5
+      },
+      {
+       "skillId": "chr_0027_tangtang_talent_0",
+       "skillLevel": 1
+      }
+     ]
+    },
+    "talent": {
+     "attrNodes": [],
+     "latestPassiveSkillNodes": []
+    },
+    "weapon": {
+     "templateId": 3274,
+     "weaponLv": 60,
+     "refineLv": 1,
+     "breakthroughLv": 4,
+     "attachedGem": {
+      "templateId": 1070,
+      "domainId": 1,
+      "totalCost": 0,
+      "terms": [
+       {
+        "termNumId": 79,
+        "cost": 4
+       },
+       {
+        "termNumId": 999,
+        "cost": 1
+       },
+       {
+        "termNumId": 72,
+        "cost": 6
+       }
+      ]
+     }
+    },
+    "equip": [
+     {
+      "key": 0,
+      "value": {
+       "templateid": 4165
+      }
+     },
+     {
+      "key": 1,
+      "value": {
+       "templateid": 4661
+      }
+     },
+     {
+      "key": 2,
+      "value": {
+       "templateid": 3130
+      }
+     },
+     {
+      "key": 3,
+      "value": {
+       "templateid": 2915
+      }
+     }
+    ]
+   },
+   "expected": {
+    "key": "Tangtang",
+    "level": 60,
+    "potential": 2,
+    "skills": {
+     "basic": 7,
+     "battle": 5,
+     "combo": 1,
+     "ultimate": 5
+    },
+    "talentNodes": {
+     "attribute": 0,
+     "passive": []
+    },
+    "weapon": {
+     "name": "OBJ Velocitous",
+     "level": 60,
+     "rank": 2,
+     "breakthrough": 4,
+     "template_id": 3274,
+     "essence": {
+      "template_id": 1070,
+      "domain_id": 1,
+      "total_cost": 0,
+      "terms": [
+       {
+        "term": 79,
+        "cost": 4
+       },
+       {
+        "term": 999,
+        "cost": 1
+       },
+       {
+        "term": 72,
+        "cost": 6
+       }
+      ]
+     },
+     "columns": {
+      "Agility [M]": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Agility"
+      },
+      "ULT Efficiency [M]": {
+       "column": 7,
+       "confidence": "inferred",
+       "via": "term 79 — ULT Efficiency",
+       "cost": 4
+      },
+      "Detonate: Rapid Strike": {
+       "column": 8,
+       "confidence": "inferred",
+       "via": "term 72 — Detonate",
+       "cost": 6
+      }
+     }
+    },
+    "gear": [
+     {
+      "slot": 0,
+      "name": "Qingbo Gauntlets",
+      "set": "suit_combo_cd01",
+      "template_id": 4165
+     },
+     {
+      "slot": 1,
+      "name": "Tide Fall Light Armor T1",
+      "set": "suit_burst01",
+      "template_id": 4661
+     },
+     {
+      "slot": 2,
+      "name": "Æthertech Stabilizer T1",
+      "set": "suit_poise01",
+      "template_id": 3130
+     },
+     {
+      "slot": 3,
+      "name": "Mordvolt Insulation Wrench T1",
+      "set": "suit_wisd01",
+      "template_id": 2915
+     }
+    ]
+   }
+  },
+  {
+   "operator": "Typhoeus",
+   "char": {
+    "templateId": 7,
+    "level": 90,
+    "potentialLevel": 3,
+    "skillInfo": {
+     "levelInfo": [
+      {
+       "skillId": "chr_0034_typhoea_NormalAttack",
+       "skillLevel": 10
+      },
+      {
+       "skillId": "chr_0034_typhoea_NormalSkill",
+       "skillLevel": 3
+      },
+      {
+       "skillId": "chr_0034_typhoea_ComboSkill",
+       "skillLevel": 11
+      },
+      {
+       "skillId": "chr_0034_typhoea_UltimateSkill",
+       "skillLevel": 5
+      },
+      {
+       "skillId": "chr_0034_typhoea_talent_0",
+       "skillLevel": 1
+      }
+     ]
+    },
+    "talent": {
+     "attrNodes": [
+      "chr_0034_typhoea_0",
+      "chr_0034_typhoea_1",
+      "chr_0034_typhoea_2"
+     ],
+     "latestPassiveSkillNodes": []
+    },
+    "weapon": {
+     "templateId": 1795,
+     "weaponLv": 80,
+     "refineLv": 3,
+     "breakthroughLv": 4,
+     "attachedGem": {
+      "templateId": 1070,
+      "domainId": 1,
+      "totalCost": 0,
+      "terms": [
+       {
+        "termNumId": 53,
+        "cost": 4
+       },
+       {
+        "termNumId": 79,
+        "cost": 6
+       },
+       {
+        "termNumId": 51,
+        "cost": 2
+       }
+      ]
+     }
+    },
+    "equip": [
+     {
+      "key": 0,
+      "value": {
+       "templateid": 3092
+      }
+     },
+     {
+      "key": 1,
+      "value": {
+       "templateid": 4178
+      }
+     },
+     {
+      "key": 2,
+      "value": {
+       "templateid": 3139
+      }
+     },
+     {
+      "key": 3,
+      "value": {
+       "templateid": 3191
+      }
+     }
+    ]
+   },
+   "expected": {
+    "key": "Typhoeus",
+    "level": 90,
+    "potential": 3,
+    "skills": {
+     "basic": 10,
+     "battle": 3,
+     "combo": 11,
+     "ultimate": 5
+    },
+    "talentNodes": {
+     "attribute": 3,
+     "passive": []
+    },
+    "weapon": {
+     "name": "Jiminy 12",
+     "level": 80,
+     "rank": 4,
+     "breakthrough": 4,
+     "template_id": 1795,
+     "essence": {
+      "template_id": 1070,
+      "domain_id": 1,
+      "total_cost": 0,
+      "terms": [
+       {
+        "term": 53,
+        "cost": 4
+       },
+       {
+        "term": 79,
+        "cost": 6
+       },
+       {
+        "term": 51,
+        "cost": 2
+       }
+      ]
+     },
+     "columns": {
+      "Main Attribute [S]": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Main Attribute"
+      },
+      "Assault: Armament Prep": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Assault"
+      }
+     }
+    },
+    "gear": [
+     {
+      "slot": 0,
+      "name": "Eternal Xiranite Gloves",
+      "set": "suit_usp02",
+      "template_id": 3092
+     },
+     {
+      "slot": 1,
+      "name": "Xiranflow Light Armor",
+      "set": "suit_expend_spell01",
+      "template_id": 4178
+     },
+     {
+      "slot": 2,
+      "name": "Redeemer Tag T1",
+      "set": "",
+      "template_id": 3139
+     },
+     {
+      "slot": 3,
+      "name": "Bonekrusha Mask T1",
+      "set": "suit_attri01",
+      "template_id": 3191
+     }
+    ]
+   }
+  },
+  {
+   "operator": "Wulfgard",
+   "char": {
+    "templateId": 22,
+    "level": 70,
+    "potentialLevel": 0,
+    "skillInfo": {
+     "levelInfo": [
+      {
+       "skillId": "chr_0006_wolfgd_NormalAttack",
+       "skillLevel": 4
+      },
+      {
+       "skillId": "chr_0006_wolfgd_NormalSkill",
+       "skillLevel": 9
+      },
+      {
+       "skillId": "chr_0006_wolfgd_ComboSkill",
+       "skillLevel": 8
+      },
+      {
+       "skillId": "chr_0006_wolfgd_UltimateSkill",
+       "skillLevel": 9
+      },
+      {
+       "skillId": "chr_0006_wolfgd_talent_0",
+       "skillLevel": 1
+      }
+     ]
+    },
+    "talent": {
+     "attrNodes": [
+      "chr_0006_wolfgd_0"
+     ],
+     "latestPassiveSkillNodes": [
+      "chr_0006_wolfgd_passive_skill_0_2"
+     ]
+    },
+    "weapon": {
+     "templateId": 1812,
+     "weaponLv": 60,
+     "refineLv": 4,
+     "breakthroughLv": 4
+    },
+    "equip": [
+     {
+      "key": 0,
+      "value": {
+       "templateid": 3012
+      }
+     },
+     {
+      "key": 1,
+      "value": {
+       "templateid": 3024
+      }
+     },
+     {
+      "key": 2,
+      "value": {
+       "templateid": 2854
+      }
+     },
+     {
+      "key": 3,
+      "value": {
+       "templateid": 2898
+      }
+     }
+    ]
+   },
+   "expected": {
+    "key": "Wulfgard",
+    "level": 70,
+    "potential": 0,
+    "skills": {
+     "basic": 4,
+     "battle": 9,
+     "combo": 8,
+     "ultimate": 9
     },
     "talentNodes": {
      "attribute": 1,
@@ -5349,37 +5455,160 @@
      ]
     },
     "weapon": {
-     "name": "Monaihe",
+     "name": "Howling Guard",
      "level": 60,
-     "rank": 2,
+     "rank": 5,
      "breakthrough": 4,
-     "template_id": 1786,
+     "template_id": 1812,
      "columns": null
     },
     "gear": [
      {
       "slot": 0,
-      "name": "Roving MSGR Fists",
-      "set": "suit_agi01",
-      "template_id": 2895
+      "name": "Swordmancer TAC Gloves",
+      "set": "suit_phy01",
+      "template_id": 3012
      },
      {
       "slot": 1,
-      "name": "Swordmancer Heavy Armor",
-      "set": "suit_phy01",
-      "template_id": 3007
+      "name": "Catastrophe Heavy Armor T1",
+      "set": "suit_usp01",
+      "template_id": 3024
      },
      {
       "slot": 2,
-      "name": "Redeemer Seal",
-      "set": "",
-      "template_id": 3114
+      "name": "Frontiers O2 Tube",
+      "set": "suit_atb01",
+      "template_id": 2854
      },
      {
       "slot": 3,
-      "name": "Type 50 Yinglung Beacon",
-      "set": "suit_atk02",
-      "template_id": 5292
+      "name": "Redeemer Seal T1",
+      "set": "",
+      "template_id": 2898
+     }
+    ]
+   }
+  },
+  {
+   "operator": "Xaihi",
+   "char": {
+    "templateId": 12,
+    "level": 80,
+    "potentialLevel": 1,
+    "skillInfo": {
+     "levelInfo": [
+      {
+       "skillId": "chr_0011_seraph_NormalAttack",
+       "skillLevel": 6
+      },
+      {
+       "skillId": "chr_0011_seraph_NormalSkill",
+       "skillLevel": 5
+      },
+      {
+       "skillId": "chr_0011_seraph_ComboSkill",
+       "skillLevel": 10
+      },
+      {
+       "skillId": "chr_0011_seraph_UltimateSkill",
+       "skillLevel": 4
+      },
+      {
+       "skillId": "chr_0011_seraph_talent_0",
+       "skillLevel": 1
+      }
+     ]
+    },
+    "talent": {
+     "attrNodes": [],
+     "latestPassiveSkillNodes": [
+      "chr_0011_seraph_passive_skill_0_2",
+      "chr_0011_seraph_passive_skill_1_2"
+     ]
+    },
+    "weapon": {
+     "templateId": 3789,
+     "weaponLv": 60,
+     "refineLv": 3,
+     "breakthroughLv": 4
+    },
+    "equip": [
+     {
+      "key": 0,
+      "value": {
+       "templateid": 3077
+      }
+     },
+     {
+      "key": 1,
+      "value": {
+       "templateid": 3097
+      }
+     },
+     {
+      "key": 2,
+      "value": {
+       "templateid": 4445
+      }
+     },
+     {
+      "key": 3,
+      "value": {
+       "templateid": 2843
+      }
+     }
+    ]
+   },
+   "expected": {
+    "key": "Xaihi",
+    "level": 80,
+    "potential": 1,
+    "skills": {
+     "basic": 6,
+     "battle": 5,
+     "combo": 10,
+     "ultimate": 4
+    },
+    "talentNodes": {
+     "attribute": 0,
+     "passive": [
+      2,
+      2
+     ]
+    },
+    "weapon": {
+     "name": "Type 42: Solemn Phalanx",
+     "level": 60,
+     "rank": 4,
+     "breakthrough": 4,
+     "template_id": 3789,
+     "columns": null
+    },
+    "gear": [
+     {
+      "slot": 0,
+      "name": "Bonekrusha Wristband T1",
+      "set": "suit_attri01",
+      "template_id": 3077
+     },
+     {
+      "slot": 1,
+      "name": "Pulser Labs Disruptor Suit",
+      "set": "suit_pulse_cryst01",
+      "template_id": 3097
+     },
+     {
+      "slot": 2,
+      "name": "Grizzled Edge Push Knife",
+      "set": "suit_crush_fracture",
+      "template_id": 4445
+     },
+     {
+      "slot": 3,
+      "name": "Swordmancer NAV Beacon",
+      "set": "suit_phy01",
+      "template_id": 2843
      }
     ]
    }
@@ -5387,26 +5616,26 @@
   {
    "operator": "Yvonne",
    "char": {
-    "templateId": 71,
-    "level": 70,
-    "potentialLevel": 3,
+    "templateId": 74,
+    "level": 80,
+    "potentialLevel": 1,
     "skillInfo": {
      "levelInfo": [
       {
        "skillId": "chr_0017_yvonne_NormalAttack",
-       "skillLevel": 6
+       "skillLevel": 11
       },
       {
        "skillId": "chr_0017_yvonne_NormalSkill",
-       "skillLevel": 8
+       "skillLevel": 9
       },
       {
        "skillId": "chr_0017_yvonne_ComboSkill",
-       "skillLevel": 7
+       "skillLevel": 9
       },
       {
        "skillId": "chr_0017_yvonne_UltimateSkill",
-       "skillLevel": 3
+       "skillLevel": 11
       },
       {
        "skillId": "chr_0017_yvonne_talent_0",
@@ -5416,196 +5645,14 @@
     },
     "talent": {
      "attrNodes": [
-      "chr_0017_yvonne_0",
-      "chr_0017_yvonne_1",
-      "chr_0017_yvonne_2",
-      "chr_0017_yvonne_3"
+      "chr_0017_yvonne_0"
      ],
      "latestPassiveSkillNodes": []
     },
     "weapon": {
-     "templateId": 1776,
-     "weaponLv": 60,
-     "refineLv": 2,
-     "breakthroughLv": 4,
-     "attachedGem": {
-      "templateId": 1070,
-      "domainId": 1,
-      "totalCost": 0,
-      "terms": [
-       {
-        "termNumId": 49,
-        "cost": 3
-       },
-       {
-        "termNumId": 70,
-        "cost": 5
-       },
-       {
-        "termNumId": 44,
-        "cost": 2
-       }
-      ]
-     }
-    },
-    "equip": [
-     {
-      "key": 0,
-      "value": {
-       "templateid": 2824
-      }
-     },
-     {
-      "key": 1,
-      "value": {
-       "templateid": 3155
-      }
-     },
-     {
-      "key": 2,
-      "value": {
-       "templateid": 3041
-      }
-     },
-     {
-      "key": 3,
-      "value": {
-       "templateid": 3052
-      }
-     }
-    ]
-   },
-   "expected": {
-    "key": "Yvonne",
-    "level": 70,
-    "potential": 3,
-    "skills": {
-     "basic": 6,
-     "battle": 8,
-     "combo": 7,
-     "ultimate": 3
-    },
-    "talentNodes": {
-     "attribute": 4,
-     "passive": []
-    },
-    "weapon": {
-     "name": "Long Road",
-     "level": 60,
-     "rank": 3,
-     "breakthrough": 4,
-     "template_id": 1776,
-     "essence": {
-      "template_id": 1070,
-      "domain_id": 1,
-      "total_cost": 0,
-      "terms": [
-       {
-        "term": 49,
-        "cost": 3
-       },
-       {
-        "term": 70,
-        "cost": 5
-       },
-       {
-        "term": 44,
-        "cost": 2
-       }
-      ]
-     },
-     "columns": {
-      "Strength [S]": {
-       "column": 5,
-       "confidence": "inferred",
-       "via": "term 44 — Strength",
-       "cost": 2
-      },
-      "Arts DMG [S]": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Arts DMG"
-      },
-      "Pursuit: Unending Cycle": {
-       "column": null,
-       "confidence": "unknown",
-       "via": "no term of family Pursuit"
-      }
-     }
-    },
-    "gear": [
-     {
-      "slot": 0,
-      "name": "Miner Gloves",
-      "set": "",
-      "template_id": 2824
-     },
-     {
-      "slot": 1,
-      "name": "LYNX Heavy Armor",
-      "set": "suit_heal01",
-      "template_id": 3155
-     },
-     {
-      "slot": 2,
-      "name": "Roving MSGR Gyro T1",
-      "set": "suit_agi01",
-      "template_id": 3041
-     },
-     {
-      "slot": 3,
-      "name": "Catastrophe Gauze Cartridge T1",
-      "set": "suit_usp01",
-      "template_id": 3052
-     }
-    ]
-   }
-  },
-  {
-   "operator": "Zhuang Fangyi",
-   "char": {
-    "templateId": 27,
-    "level": 90,
-    "potentialLevel": 2,
-    "skillInfo": {
-     "levelInfo": [
-      {
-       "skillId": "chr_0030_zhuangfy_NormalAttack",
-       "skillLevel": 6
-      },
-      {
-       "skillId": "chr_0030_zhuangfy_NormalSkill",
-       "skillLevel": 1
-      },
-      {
-       "skillId": "chr_0030_zhuangfy_ComboSkill",
-       "skillLevel": 8
-      },
-      {
-       "skillId": "chr_0030_zhuangfy_UltimateSkill",
-       "skillLevel": 5
-      },
-      {
-       "skillId": "chr_0030_zhuangfy_talent_0",
-       "skillLevel": 1
-      }
-     ]
-    },
-    "talent": {
-     "attrNodes": [
-      "chr_0030_zhuangfy_0",
-      "chr_0030_zhuangfy_1",
-      "chr_0030_zhuangfy_2",
-      "chr_0030_zhuangfy_3"
-     ],
-     "latestPassiveSkillNodes": [
-      "chr_0030_zhuangfy_passive_skill_0_1"
-     ]
-    },
-    "weapon": {
-     "templateId": 1781,
+     "templateId": 1798,
      "weaponLv": 80,
-     "refineLv": 1,
+     "refineLv": 3,
      "breakthroughLv": 4,
      "attachedGem": {
       "templateId": 1070,
@@ -5613,16 +5660,16 @@
       "totalCost": 0,
       "terms": [
        {
-        "termNumId": 49,
+        "termNumId": 999,
         "cost": 1
-       },
-       {
-        "termNumId": 70,
-        "cost": 2
        },
        {
         "termNumId": 68,
-        "cost": 1
+        "cost": 4
+       },
+       {
+        "termNumId": 69,
+        "cost": 6
        }
       ]
      }
@@ -5631,19 +5678,19 @@
      {
       "key": 0,
       "value": {
-       "templateid": 4447
+       "templateid": 4672
       }
      },
      {
       "key": 1,
       "value": {
-       "templateid": 4166
+       "templateid": 4992
       }
      },
      {
       "key": 2,
       "value": {
-       "templateid": 3164
+       "templateid": 3101
       }
      },
      {
@@ -5655,85 +5702,82 @@
     ]
    },
    "expected": {
-    "key": "Zhuang Fangyi",
-    "level": 90,
-    "potential": 2,
+    "key": "Yvonne",
+    "level": 80,
+    "potential": 1,
     "skills": {
-     "basic": 6,
-     "battle": 1,
-     "combo": 8,
-     "ultimate": 5
+     "basic": 11,
+     "battle": 9,
+     "combo": 9,
+     "ultimate": 11
     },
     "talentNodes": {
-     "attribute": 4,
-     "passive": [
-      1
-     ]
+     "attribute": 1,
+     "passive": []
     },
     "weapon": {
-     "name": "Stanza of Memorials",
+     "name": "Navigator",
      "level": 80,
-     "rank": 2,
+     "rank": 4,
      "breakthrough": 4,
-     "template_id": 1781,
+     "template_id": 1798,
      "essence": {
       "template_id": 1070,
       "domain_id": 1,
       "total_cost": 0,
       "terms": [
        {
-        "term": 49,
+        "term": 999,
         "cost": 1
-       },
-       {
-        "term": 70,
-        "cost": 2
        },
        {
         "term": 68,
-        "cost": 1
+        "cost": 4
+       },
+       {
+        "term": 69,
+        "cost": 6
        }
       ]
      },
      "columns": {
-      "Intellect [M]": {
-       "column": 4,
+      "Intellect [L]": {
+       "column": 7,
        "confidence": "confirmed",
        "via": "term 68 — Intellect",
-       "cost": 1
+       "cost": 4
       },
-      "ATK [M]": {
-       "column": 4,
+      "Cryo DMG [L]": {
+       "column": null,
+       "confidence": "unknown",
+       "via": "no term of family Cryo DMG"
+      },
+      "Infliction: Lone and Distant Sail": {
+       "column": 9,
        "confidence": "confirmed",
-       "via": "term 49 — ATK",
-       "cost": 1
-      },
-      "Twilight: Lustrous Pyre": {
-       "column": 4,
-       "confidence": "inferred",
-       "via": "term 70 — Twilight",
-       "cost": 2
+       "via": "term 69 — Infliction",
+       "cost": 6
       }
      }
     },
     "gear": [
      {
       "slot": 0,
-      "name": "Grizzled Edge Gauntlets T1",
-      "set": "suit_crush_fracture",
-      "template_id": 4447
+      "name": "Rift Trekker Hands",
+      "set": "",
+      "template_id": 4672
      },
      {
       "slot": 1,
-      "name": "Qingbo Light Armor",
-      "set": "suit_combo_cd01",
-      "template_id": 4166
+      "name": "Wave Swell Heavy Armor",
+      "set": "suit_burst01",
+      "template_id": 4992
      },
      {
       "slot": 2,
-      "name": "Mordvolt Resistant Wrench",
-      "set": "suit_will01",
-      "template_id": 3164
+      "name": "Type 50 Yinglung Radar T1",
+      "set": "suit_atk02",
+      "template_id": 3101
      },
      {
       "slot": 3,
@@ -5741,6 +5785,131 @@
       "set": null,
       "template_id": 999999,
       "unresolved": true
+     }
+    ]
+   }
+  },
+  {
+   "operator": "Zhuang Fangyi",
+   "char": {
+    "templateId": 68,
+    "level": 90,
+    "potentialLevel": 3,
+    "skillInfo": {
+     "levelInfo": [
+      {
+       "skillId": "chr_0030_zhuangfy_NormalAttack",
+       "skillLevel": 4
+      },
+      {
+       "skillId": "chr_0030_zhuangfy_NormalSkill",
+       "skillLevel": 2
+      },
+      {
+       "skillId": "chr_0030_zhuangfy_ComboSkill",
+       "skillLevel": 4
+      },
+      {
+       "skillId": "chr_0030_zhuangfy_UltimateSkill",
+       "skillLevel": 3
+      },
+      {
+       "skillId": "chr_0030_zhuangfy_talent_0",
+       "skillLevel": 1
+      }
+     ]
+    },
+    "talent": {
+     "attrNodes": [
+      "chr_0030_zhuangfy_0"
+     ],
+     "latestPassiveSkillNodes": [
+      "chr_0030_zhuangfy_passive_skill_0_3",
+      "chr_0030_zhuangfy_passive_skill_1_1"
+     ]
+    },
+    "weapon": {
+     "templateId": 1781,
+     "weaponLv": 90,
+     "refineLv": 0,
+     "breakthroughLv": 4
+    },
+    "equip": [
+     {
+      "key": 0,
+      "value": {
+       "templateid": 2814
+      }
+     },
+     {
+      "key": 1,
+      "value": {
+       "templateid": 2929
+      }
+     },
+     {
+      "key": 2,
+      "value": {
+       "templateid": 2925
+      }
+     },
+     {
+      "key": 3,
+      "value": {
+       "templateid": 3145
+      }
+     }
+    ]
+   },
+   "expected": {
+    "key": "Zhuang Fangyi",
+    "level": 90,
+    "potential": 3,
+    "skills": {
+     "basic": 4,
+     "battle": 2,
+     "combo": 4,
+     "ultimate": 3
+    },
+    "talentNodes": {
+     "attribute": 1,
+     "passive": [
+      3,
+      1
+     ]
+    },
+    "weapon": {
+     "name": "Stanza of Memorials",
+     "level": 90,
+     "rank": 1,
+     "breakthrough": 4,
+     "template_id": 1781,
+     "columns": null
+    },
+    "gear": [
+     {
+      "slot": 0,
+      "name": "MI Security Hands PPE",
+      "set": "suit_criti01",
+      "template_id": 2814
+     },
+     {
+      "slot": 1,
+      "name": "Type 50 Yinglung Heavy Armor T1",
+      "set": "suit_atk02",
+      "template_id": 2929
+     },
+     {
+      "slot": 2,
+      "name": "AIC Light Plate",
+      "set": "suit_wisdwill01",
+      "template_id": 2925
+     },
+     {
+      "slot": 3,
+      "name": "Eternal Xiranite Power Core",
+      "set": "suit_usp02",
+      "template_id": 3145
      }
     ]
    }

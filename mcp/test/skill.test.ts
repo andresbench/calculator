@@ -103,6 +103,10 @@ describeWithData('the skill reference', ({ data }) => {
     expect(operators).toMatch(/^## Pogranichnik[\s\S]*?Breach ← Pogranichnik's own BS/m);
   });
 
+  it("says how Mimino's device is planted and set off", () => {
+    expect(operators).toMatch(/^## Mimino[\s\S]*?`BS1` sticks the Portable Defender on the enemy[\s\S]*?Lift\/Knock Down\/Solidification\/Immobilization applied AFTER/m);
+  });
+
   it('stays small enough to read whole', () => {
     expect(Buffer.byteLength(operators)).toBeLessThan(50 * 1024);
   });

@@ -85,10 +85,14 @@ local function getItemAttrs(itemKey)
 	return attrs
 end
 -- function used to create the html objects required for an item display box
-local function renderItemBox(itemName, count, attrs)
+local function renderItemBox(itemName, count, attrs, opts)
     if not itemName or itemName == "" then
         return ""
     end
+
+    opts = opts or {}
+    local discount = opts.discount
+    local chance = opts.chance
 
     local rarity = attrs['data-tier'] or 1
 
@@ -161,10 +165,34 @@ local function renderItemBox(itemName, count, attrs)
             :wikitext(countText)
     end
 
+    -- discount display
+    if discount and tostring(discount) ~= "" then
+        -- Strip any existing '-' or '%' just in case
+        local cleanDiscount = tostring(discount):gsub("[%-%%]", "")
+        
+        if cleanDiscount ~= "" then
+            box:tag("div")
+                :addClass("item-discount")
+                :wikitext("-" .. cleanDiscount .. "%")
+        end
+    end
+    
+    -- chance display
+    if chance and tostring(chance) ~= "" then
+        -- Strip any existing '%' just in case
+        local cleanChance = tostring(chance):gsub("%%", "")
+        
+        if cleanChance ~= "" then
+            box:tag("div")
+                :addClass("item-chance")
+                :wikitext(cleanChance .. "%")
+        end
+    end
+
     return tostring(box)
 end
 -- public function that can be called by other modules to generate an item display
-function p.renderItemBox(itemName, count)
+function p.renderItemBox(itemName, count, opts)
 	local attrs = getItemAttrs(itemName)
 	
 	if type(itemName) ~= "string" then
@@ -194,7 +222,7 @@ function p.renderItemBox(itemName, count)
 		['data-link'] = item.link,
 	}
 	
-	return renderItemBox(itemName, count, attrs)
+	return renderItemBox(itemName, count, attrs, opts)
 end
 function p.main(frame)
 	local args = getArgs(frame)
@@ -245,7 +273,9 @@ function p._main(args)
 	
 	local root = mw.html.create('')
 	if gridview then
-		return renderItemBox(name, qty, attrs)
+		return renderItemBox(name, qty, attrs, {
+        discount = args.discount,
+        chance = args.chance})
 	else
 		local span = root:tag('span')
 		:css('display', 'inline-block')

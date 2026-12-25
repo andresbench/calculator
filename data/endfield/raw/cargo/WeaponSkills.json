@@ -700,6 +700,16 @@
   "SkillTag3": "Twilight"
  },
  {
+  "_pageName": "Star of Tomorrow",
+  "Weapon": "Star of Tomorrow",
+  "Skill1": "Strength [M]",
+  "SkillTag1": "Strength",
+  "Skill2": "ULT Efficiency [M]",
+  "SkillTag2": "ULT Efficiency",
+  "Skill3": "Assault: Total Support",
+  "SkillTag3": "Assault"
+ },
+ {
   "_pageName": "Suffering's End",
   "Weapon": "Suffering's End",
   "Skill1": "Agility [L]",

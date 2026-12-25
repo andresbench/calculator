@@ -1,6 +1,4 @@
 {{Hatnote|For the restaurant management simulator, see [[Innkeeping]]. For planting crops in the same area, see [[Eco-Farming]]. For raising beasts in the same area, see [[Ranching]].}}
-{{Incomplete data notice|This page's data is incomplete.}}
-{{Construction}}
 
 {{#invoke:Infobox|main
 |sep = ;
@@ -29,20 +27,20 @@ To upgrade the Inn Rating, players must earn enough Innkeeping EXP and at Facili
 ! {{Currency|Wuling Regional Development Metric}} Wuling [[Regional Development Metric|RDM]] Given
 |-
 | 0 ▶ 1
-| style="text-align:left;" | 
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Tables: 2<br/>Patron Limit: 200<br/>Tip Bonus: 10%<br/>Chance for [Choice]: 2%
+| {{Currency|Wuling Regional Development Metric|800}}
 |-
 | 1 ▶ 2
-| style="text-align:left;" | 
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Tables: 4<br/>Patron Limit: 400<br/>Tip Bonus: 15%<br/>Chance for [Choice]: 4%<br/>Unlock Assist Roles: Collect
+| {{Currency|Wuling Regional Development Metric|1000}}
 |-
 | 2 ▶ 3
-| style="text-align:left;" | 
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Tables: 6<br/>Patron Limit: 600<br/>Tip Bonus: 20%<br/>Chance for [Choice]: 6%<br/>Unlock Assist Roles: Serve Drinks
+| {{Currency|Wuling Regional Development Metric|1500}}
 |-
 | 3 ▶ 4
-| style="text-align:left;" | 
-| {{Currency|Wuling Regional Development Metric|???}}
+| style="text-align:left;" | Patron Limit: 1000<br/>Tip Bonus: 25%<br/>Chance for [Choice]: 8%<br/>Unlock Assist Roles: Serve Dishes
+| {{Currency|Wuling Regional Development Metric|2400}}
 |}
 
 == Navigation ==

@@ -1,0 +1,80 @@
+{{Hatnote|"Stockpile Transfer" and "Metastorage Transfer" redirect here. For each transfer type, please see the [[#Stockpile Transfer|Stockpile Transfer]] and [[#Metastorage Transfer|Metastorage Transfer]] sections respectively.}}
+
+[[File: Regional Transfer screenshot.png|right|thumb|A screenshot of {{I|Ferrium Ore|g=0}} being transferred from [[Valley IV]] and {{I|Heavy Xiranite|g=0}} being transferred from [[Wuling]] using the '''Regional Transfer''' mechanic.]]
+'''Regional Transfer''' is a feature in ''[[Arknights: Endfield]]'' that allows items to be transferred across [[region]]s.
+
+Regional Transfer is a mechanic that allows players to transfer selected items automatically between [[depot]]s of different regions. Regional Transfer is unlocked upon reaching certain [[Regional Development|Regional Development Levels]]. Each region can have one type of Regional Transfer and only up to two regions can have active Regional Transfers at any time. There are two types of Regional Transfer: '''Stockpile Transfer''' and '''Metastorage Transfer'''.
+
+The selected items are transferred all at once every hour and a player can only transfer a limited number of items at a time. Each transferrable item has a corresponding value known as the '''Total Transfer Value (TTV)''' based on the rarity or difficulty to produce that item using the [[Automated Industry Complex]]. The '''Maximum Total Transfer Value''' is increased when reaching certain Regional Development Levels. For more information on the Maximum TTV for each Region, see [[#Stockpile Transfer|Stockpile Transfer]].
+
+== Stockpile Transfer ==
+[[File: Stockpile Transfer screenshot.png|right|thumb|A screenshot of {{I|Ferrium Ore|g=0}} being transferred from [[Valley IV]] to [[Wuling]] using the '''Stockpile Transfer''' mechanic.]]
+In '''Stockpile Transfer''', the player is prompted to choose a '''Source''' region and a '''Destination''' region. After selecting the two regions, the player is then prompted to select which items from the Source Depot are to be transferred to the Destination Depot. After item selection, a one-hour countdown is started. Items are then transferred once the countdown is completed. Attempting to change the transfer type or items to be transferred resets the countdown of the transfer.
+
+Stockpile Transfer is only unlocked upon reaching a certain [[Regional Development|Regional Development Level]] for that region. A player can only transfer a limited number of items every hour with each item having a corresponding '''Total Transfer Value'''. The following table shows the Stockpile Transfer unlock condition per region and the '''Maximum Total Transfer Value''' per [[Regional Development|Regional Development Level]]:
+
+<tabber>
+|-|Valley IV=
+{|class="wikitable wikitable-mobile"
+!Level
+!Total Transfer Value
+|-
+! 8
+| 800 (Unlocked)
+|-
+! 9
+| 900
+|-
+! 10
+| 1,000
+|-
+! 11
+| 1,200
+|-
+! 12
+| 1,500
+|}
+|-|Wuling=
+{|class="wikitable wikitable-mobile"
+!Level
+!Total Transfer Value
+|-
+! 31
+| 1,000 (Unlocked)
+|-
+! 32
+| 1,200
+|-
+! 33
+| 1,500
+|}
+</tabber>
+
+== Metastorage Transfer ==
+[[File: Metastorage Transfer screenshot.png|right|thumb|A screenshot of {{I|Cuprium|g=0}} being created in [[Valley IV]] using the '''Metastorage Transfer''' of [[Wuling]].]]
+In '''Metastorage Transfer''', the selected items are created in the '''Destination''' Depot and are not consumed in the '''Source''' Depot. However, only items from the region of the Source can be created in the Destination Depot. For example, {{I|Xiranite|g=0}} cannot be created with [[Valley IV]] as the Source Depot as the item is exclusive to [[Wuling]].
+
+Metastorage Transfer is only unlocked upon reaching the final [[Regional Development|Regional Development Level]] for that region. Like Stockpile Transfer, players can only create a limited number of items per hour based on each item's '''Total Transfer Value'''. The TTV for both Stockpile and Metastorage Transfer is the same. The following table shows the Metastorage Transfer unlock condition per region and the '''Maximum Total Transfer Value''':
+
+<tabber>
+|-|Valley IV=
+{|class="wikitable wikitable-mobile"
+!Level
+!Total Transfer Value
+|-
+! 12
+| 1,500 (Unlocked)
+|}
+|-|Wuling=
+{|class="wikitable wikitable-mobile"
+!Level
+!Total Transfer Value
+|-
+! 33
+| 1,500 (Unlocked)
+|}
+</tabber>
+
+== Navigation ==
+{{AIC Mechanics nav}}
+[[Category: AIC Mechanics]]

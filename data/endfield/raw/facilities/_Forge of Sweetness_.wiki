@@ -1,0 +1,24 @@
+{{Facility infobox
+|name = "Forge of Sweetness"
+|filename = item_port_dg017oven_1
+|images = "Forge_of_Sweetness"_icon.png:Icon;
+"Forge_of_Sweetness".png:Full
+|cnname = “甜有蜜炉”
+|tcname = 「甜有蜜爐」
+|jpname = 「甜有蜜炉」
+|krname = '달콤로'
+|spname = “Forja de la dulzura”
+|runame = Сладкая кузница
+|type = Ornamental
+|rarity = 5}}
+'''"Forge of Sweetness"''' is an [[Ornamental|Ornamental]] [[item]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List.|One small step for Endfield Industries, one solid stride into the culinary sector.}}
+==Usage==
+
+==Acquisition==
+Claimable from the Ornamentals menu after completing the mission [[I Dream of Honey Waffles]].
+
+==Navigation==
+{{Items}}
+[[Category:Ornamental]]

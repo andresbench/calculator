@@ -3,7 +3,6 @@ local p = {}
 local getArgs = require('Module:Arguments').getArgs
 local yesno = require('Module:Yesno')
 
-
 local dataModules = {
 	--Production I
     mw.loadData('Module:Recipe/Refining_Unit'),
@@ -12,6 +11,7 @@ local dataModules = {
     mw.loadData('Module:Recipe/Moulding_Unit'),
     mw.loadData('Module:Recipe/Planting_Unit'),
     mw.loadData('Module:Recipe/Seed-Picking_Unit'),
+    mw.loadData('Module:Recipe/Waste_Treatment_Unit'),
 	--Production II / Assembly
     mw.loadData('Module:Recipe/Gearing_Unit'),
     mw.loadData('Module:Recipe/Filling_Unit'),
@@ -25,6 +25,8 @@ local dataModules = {
     mw.loadData('Module:Recipe/Fluid-Gas_Transmuting_Unit'),
     mw.loadData('Module:Recipe/Solid-Gas_Transmuting_Unit'),
     mw.loadData('Module:Recipe/Gas_Reactor_Globe'),
+    mw.loadData('Module:Recipe/Arrays'),
+    mw.loadData('Module:Recipe/Forge_of_Equilibrium'),
     --Events
     mw.loadData('Module:Recipe/Palm-Top_Savior'),
     mw.loadData('Module:Recipe/Chubby_Lung_Attacks'),
@@ -45,8 +47,8 @@ end
 local itemModule = require('Module:Item')
 local currentFrame = mw.getCurrentFrame()
 
-local function renderItemIcon(itemName, count)
-    return itemModule.renderItemBox(itemName, count)
+local function renderItemIcon(itemName, count, opts)
+    return itemModule.renderItemBox(itemName, count, opts)
 end
 
 function p._main(args)
@@ -91,11 +93,18 @@ function p._main(args)
 
         if include and productFilter then
             include = false
-            for _, prod in ipairs(recipe.products or {}) do
-                if mw.ustring.lower(prod.item or '') == productFilter then
-                    include = true
-                    break
-                end
+            if type(recipe.products) == 'string' then
+            	if mw.ustring.lower(recipe.product or '') == productFilter then
+            		include = true
+            		break
+            	end
+            else
+	            for _, prod in ipairs(recipe.products or {}) do
+	                if mw.ustring.lower(prod.item or '') == productFilter then
+	                    include = true
+	                    break
+	                end
+	            end
             end
         end
 
@@ -140,31 +149,28 @@ function p._main(args)
 
         if include then
 			local ingOut = ""
-        	local prodOut = ""
-            for _, ing in ipairs(recipe.ingredients or {}) do
-                if recipe.time then
-                	ingOut = ingOut .. "<div style='display: inline-block;'>" .. tostring(renderItemIcon(ing.item, ing.count)) .. "<br>" .. tostring(ing.count / recipe.time * 60 .. "/min") .. "</div> "
-                else
-                	ingOut = ingOut .. tostring(renderItemIcon(ing.item, ing.count))
-                end
-            end
+			local prodOut = ""
+			for _, ing in ipairs(recipe.ingredients or {}) do
+            	if recipe.time then
+            		ingOut = ingOut .. "<div style='display: inline-block;'>" .. tostring(renderItemIcon(ing.item, ing.count, ing)) .. "<br>" .. tostring(ing.count / recipe.time * 60 .. "/min") .. "</div> "
+            	else
+            		ingOut = ingOut .. tostring(renderItemIcon(ing.item, ing.count, ing.chance))
+            	end
+			end
 
-            for _, prod in ipairs(recipe.products or {}) do
-                if recipe.time then
-                	prodOut =  prodOut .. "<div style='display: inline-block;'>" .. tostring(renderItemIcon(prod.item, prod.count)) .. "<br>" .. tostring(prod.count / recipe.time * 60 .. "/min") .. "</div> "
-				else
-					prodOut =  prodOut .. tostring(renderItemIcon(prod.item, prod.count))
-				end
-            end
-            -- for special recipes with no prodcut such as Treating Unit
-            if prodOut == nil then
-            	prodOut = '-'
-            end
-            
+			if type(recipe.products) == 'string' then
+        		prodOut = recipe.products
+        	else
+	            for _, prod in ipairs(recipe.products or {}) do
+	                if recipe.time then
+	                	prodOut =  prodOut .. "<div style='display: inline-block;'>" .. tostring(renderItemIcon(prod.item, prod.count, prod)) .. "<br>" .. tostring(prod.count / recipe.time * 60 .. "/min") .. "</div> "
+					else
+						prodOut =  prodOut .. tostring(renderItemIcon(prod.item, prod.count, prod.chance))
+					end
+	            end
+	    	end
             
             local enviromentRow = ""
-            
-            
             if recipe.enviroment ~= nil and recipe.enviroment ~= "" then
             	local extraRowBackgroundColor = ""
             	local enviromentRowStyling = ""
@@ -172,12 +178,29 @@ function p._main(args)
             	if recipe.enviroment == "Stable ENV" then
             		extraRowBackgroundColor = '#38C0FC80'
             		enviromentRowStyling = 'style="background-color: #38C0FC20"'
-            	elseif recipe.enviroment == "Acrid ENV" then
+            	elseif recipe.enviroment == "Humid ENV" then
+            		extraRowBackgroundColor = '#41414180'
+    				enviromentRowStyling = 'style="background-color: #41414120'
+    			elseif recipe.enviroment == "Acrid ENV" then
             		extraRowBackgroundColor = '#FFB90180'
     				enviromentRowStyling = 'style="background-color: #FFB90120'
+    			elseif recipe.enviroment == "Xiranite ENV" then
+            		extraRowBackgroundColor = '#24D2AA80'
+    				enviromentRowStyling = 'style="background-color: #24D2AA20'
+    			elseif recipe.enviroment == "T-Array" then
+            		extraRowBackgroundColor = '#41414180'
+    				enviromentRowStyling = 'style="background-color: #41414120'
+    			elseif recipe.enviroment == "L-Array" then
+            		extraRowBackgroundColor = '#E0E0E080'
+    				enviromentRowStyling = 'style="background-color: #E0E0E020'
+    			elseif recipe.enviroment == "E-Array" then
+            		extraRowBackgroundColor = '#24D2AA80'
+    				enviromentRowStyling = 'style="background-color: #24D2AA20'
     			end
-            	enviromentRow = string.format('| style="background-color: %s;" colspan="100%%" | %s\n|-%s\n',
+            	enviromentRow = string.format('| style="background-color: %s; font-weight: bold;" colspan="100%%" | [[File:%s icon.png|20px|middle|link=%s]] %s\n|-%s\n',
             		extraRowBackgroundColor,
+            		recipe.enviroment,
+            		recipe.enviroment,
             		recipe.enviroment,
             		enviromentRowStyling)
             end
@@ -191,6 +214,12 @@ function p._main(args)
                     facilityCell = '<span title="Manual crafting via the crafting menu accessed from the backpack panel">Crafting</span>'
                 elseif recipe.facility == "Construct" then
                     facilityCell = '<span title="Manual crafting via the construction menu">Construct</span>'
+                elseif recipe.facility == "L-Array" then
+                	facilityCell = '[[File:L-Array.png|55x55px|link=Array#L-Array]]<br><span>' .. recipe.mode .. '</span>'
+                elseif recipe.facility == "T-Array" then
+                	facilityCell = '[[File:T-Array.png|55x55px|link=Array#T-Array]]<br><span>' .. recipe.mode .. '</span>'
+                elseif recipe.facility == "E-Array" then
+                	facilityCell = '[[File:E-Array.png|55x55px|link=Array#E-Array]]<br><span>' .. recipe.mode .. '</span>'
                 else
                     facilityCell = tostring(renderItemIcon(recipe.facility or ' ', nil))
                 end

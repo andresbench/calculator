@@ -1,0 +1,31 @@
+# Mimino instead of Lifeng in the main squad (2026-12-25). Simulated, not played:
+# her explosion breaks the seal, so the combo goes before the first seal and the
+# second press before the second one. On Teo's builds, boss dummy: 39.4k DPS.
+title: Endmin / Chen / Pogranichnik / Mimino
+team: Mimino, Chen Qianyu, Pogranichnik, Endministrator
+ultimates: charged
+
+cycle 1:
+Mimino: BS1
+Endministrator: BA > FS
+Chen Qianyu: BS > CS
+Mimino: CS
+Endministrator: BA > FS
+Endministrator: CS
+Endministrator: ULT
+Chen Qianyu: BS
+Pogranichnik: BS
+Endministrator: BA > FS
+Pogranichnik: CS
+Endministrator: BA > FS
+Mimino: ULT
+Mimino: BS1
+Endministrator: BA > FS
+Mimino: BS2
+Endministrator: BA > FS
+Chen Qianyu: BS > CS
+Endministrator: CS
+Chen Qianyu: BS
+Endministrator: BA > FS
+Endministrator: BS
+Pogranichnik: CS

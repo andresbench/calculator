@@ -23,6 +23,11 @@ Hyper Beam Tower.png:Full
 Research the specified tech in the Wuling AIC Plan to construct this.
 {{RecipeTable|product=Hyper Beam Tower}}
 
+==Changelog==
+{{Changelog|
+*'''[[At the Wake of Spring]]'''
+** Hyper Beam Tower introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

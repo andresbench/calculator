@@ -9,6 +9,16 @@ local data = {
     facility = "Gas Reactor Globe",
     enviroment = "Acrid ENV",
 },
+{
+    time = 2,
+    mode = "Gas",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "Equprium Gas", count = 1 }, { item = "Equiragen", count = 1 } },
+    products = { { item = "Clean Lucidolite Gas", count = 2, chance = 50 }, { item = "Turbid Lucidolite Gas", count = 2, chance = 50 } },
+    facility = "Gas Reactor Globe",
+    enviroment = "",
+},
 }
 
 return data

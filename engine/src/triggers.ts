@@ -46,6 +46,12 @@ export interface ComboTrigger {
    */
   own?: string;
   /**
+   * «… on an enemy with a Portable Defender sticking on them» (Mimino): the
+   * operator's own device (`Synergy.devices`) has to stand, and the term
+   * has to land after it was stuck.
+   */
+  device?: string;
+  /**
    * «While Vocalist Stance is active, …»: the caster's own stance, required
    * on top of the groups (Liino).
    */
@@ -164,6 +170,29 @@ export interface DetonateEntry {
   boost: string;
   /** Seconds from the battle skill's start to its own explosion; `null` — unknown. */
   fuse: number | null;
+}
+
+/**
+ * A device a two-press battle skill sticks on the target (`Synergy.devices`):
+ * Mimino's Portable Defender. The first press plants it, the second sets it
+ * off; her combo sets it off instead, as the `enhanced` move of the same
+ * skill, `delay` seconds later.
+ */
+export interface DeviceEntry {
+  /** The battle skill that plants it. */
+  skill: string;
+  name: string;
+  combo: string;
+  /** The explosion after the combo: its rows carry this `move`, and `applies` lists its terms under it. */
+  enhanced: string;
+  /** Seconds from the combo to that explosion. */
+  delay: number;
+  /** Vulnerable stacks either explosion adds directly: no Lift or Knock Down brings them. */
+  vulnerable: number;
+  /** How long the device holds, from the client; `null` — unknown. */
+  seconds: number | null;
+  /** The second press: its window and when its explosion lands, from the client. */
+  purge?: { seconds: number; lands: number };
 }
 
 /** A move an ultimate turns a skill into (`Synergy.transforms`). */
@@ -305,6 +334,8 @@ export interface Synergy {
    * `Battle Skill DMG Boost`. The explosion is the battle skill's own hit.
    */
   detonates?: Record<string, Record<string, DetonateEntry>>;
+  /** operator → the device their battle skill sticks on the target (`DeviceEntry`): Mimino's Portable Defender. */
+  devices?: Record<string, DeviceEntry>;
   /**
    * operator → skill → the elements it repeats: one more stack of whichever
    * is already on the target with at least `min` stacks. Fluorite's combo
@@ -400,6 +431,8 @@ export interface TriggerCheck {
   present: string[];
   /** The stance the trigger needs (`while`), when the caster is not in it. */
   outOfStance?: string;
+  /** The device the trigger needs (`device`), when it is not on the target. */
+  noDevice?: string;
 }
 
 /**
@@ -419,9 +452,9 @@ export function perfectEntryFor(
   return entry.sequence == null || sequence == null || sequence === entry.sequence ? entry : null;
 }
 
-/** Nothing missing, nothing forbidden in the way, the stance is up. */
+/** Nothing missing, nothing forbidden in the way, the stance and the device are up. */
 export function isOpen(check: TriggerCheck): boolean {
-  return check.missing.length === 0 && check.present.length === 0 && !check.outOfStance;
+  return check.missing.length === 0 && check.present.length === 0 && !check.outOfStance && !check.noDevice;
 }
 
 /**
@@ -533,9 +566,13 @@ export function checkTrigger(
     else missing.push([term]);
   }
 
+  // The device as it stands: a Lift that landed before it was stuck opens nothing.
+  const device = trigger.device && live?.device ? live.device() : undefined;
+  const noDevice = device === null ? trigger.device : undefined;
   for (const group of trigger.groups) {
     let hit: TriggerHit | null = null;
     for (const term of group) {
+      if (device && (live?.appliedAt?.(term) ?? -Infinity) < device.at - 1e-9) continue;
       const absorbed = absorbedHit(term);
       const step = absorbed ? null : hitOf(term);
       if (absorbed || step !== null) {
@@ -552,7 +589,7 @@ export function checkTrigger(
   const present = live ? (trigger.absent ?? []).filter((term) => (live.count(term) ?? 0) > 0) : [];
   const outOfStance = trigger.while && live?.inStance && !live.inStance(trigger.while) ? trigger.while : undefined;
 
-  return { trigger, satisfiedBy, missing, present, ...(outOfStance ? { outOfStance } : {}) };
+  return { trigger, satisfiedBy, missing, present, ...(outOfStance ? { outOfStance } : {}), ...(noDevice ? { noDevice } : {}) };
 }
 
 /**
@@ -571,6 +608,10 @@ export interface LiveTarget {
    * minute ago and expired does not open the combo.
    */
   active?: (term: string) => boolean | null;
+  /** The combo's own operator's device on the target, with the world time it was stuck; `null` — none. */
+  device?: () => { at: number } | null;
+  /** World time of a term's latest application. */
+  appliedAt?: (term: string) => number | undefined;
   /** Whether the combo's own operator is in the named stance now. */
   inStance?: (stance: string) => boolean;
   /** Step at which the term's stacks were last consumed. */

@@ -1,0 +1,53 @@
+-- ToRomanNumeral
+-- Utility function that converts the passed Hindu-Arabic Numeral to a Roman Numeral.
+
+local p = {}
+
+function p.convert(number)
+    number = tonumber(number)
+
+    if not number or number < 1 or number > 3999999
+        or number ~= math.floor(number) then
+        return "Invalid number"
+    end
+
+    local numerals = {
+        {1000, "M"},
+        {900, "CM"},
+        {500, "D"},
+        {400, "CD"},
+        {100, "C"},
+        {90, "XC"},
+        {50, "L"},
+        {40, "XL"},
+        {10, "X"},
+        {9, "IX"},
+        {5, "V"},
+        {4, "IV"},
+        {1, "I"}
+    }
+
+    local result = {}
+
+    for _, entry in ipairs(numerals) do
+        local value = entry[1]
+        local symbol = entry[2]
+
+        while number >= value do
+            table.insert(result, symbol)
+            number = number - value
+        end
+    end
+
+    return table.concat(result)
+end
+
+function p.main(frame)
+    local number = frame.args[1]
+        or frame.args.number
+        or ""
+
+    return p.convert(number)
+end
+
+return p

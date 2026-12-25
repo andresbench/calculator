@@ -23,6 +23,11 @@ The Fluid-Gas Transmuting Unit requires a minimum input of 6/min {{I|Liquid Xira
 Construction: Requires Specified Wuling AIC Plan Tech
 {{RecipeTable|product=Fluid-Gas Transmuting Unit}}
 
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** Fluid-Gas Transmuting Unit introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

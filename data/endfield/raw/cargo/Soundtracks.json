@@ -60,6 +60,21 @@
   "ReleaseDate__precision": "1"
  },
  {
+  "_pageName": "DATURA paroxysm (Arknights: Endfield Edit)",
+  "Title": "DATURA [paroxysm] (''Arknights: Endfield'' Edit)",
+  "Category": "Miscellaneous",
+  "Image": "Sanctuary of Ink OST-CN.png",
+  "Length": "05:03",
+  "Characters": "",
+  "ReleaseDate": "2026-10-17",
+  "ReleaseVersion": "Sanctuary of Ink",
+  "Spotify": "https://open.spotify.com/album/2cZcJ1ZWBaYV6hy5aeJ1ds",
+  "YoutubeMusic": "",
+  "AppleMusic": "",
+  "Remarks": "",
+  "ReleaseDate__precision": "1"
+ },
+ {
   "_pageName": "Dreamscape of Wind and Snow OST",
   "Title": "Dreamscape of Wind and Snow OST",
   "Category": "In-Game",
@@ -162,6 +177,21 @@
   "YoutubeMusic": "",
   "AppleMusic": "",
   "Remarks": "",
+  "ReleaseDate__precision": "1"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms OST",
+  "Title": "Meeting You in the World o'Shrooms OST",
+  "Category": "In-Game",
+  "Image": "Meeting_You_in_the_World_o%27Shrooms_OST.png",
+  "Length": "32:57",
+  "Characters": "",
+  "ReleaseDate": "2026-11-29",
+  "ReleaseVersion": "Meeting You in the World o'Shrooms",
+  "Spotify": "https://open.spotify.com/album/2zf0MOc3ZUt9IFH4ydwBfm",
+  "YoutubeMusic": "",
+  "AppleMusic": "",
+  "Remarks": "Original soundtrack released for the version [[Meeting You in the World o'Shrooms]].",
   "ReleaseDate__precision": "1"
  },
  {

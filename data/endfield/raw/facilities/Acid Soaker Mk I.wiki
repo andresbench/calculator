@@ -23,6 +23,11 @@ Acid Soaker Mk I.png:Full
 Research the specified tech in the Wuling AIC Plan to construct this.
 {{RecipeTable|product=Acid Soaker Mk I}}
 
+==Changelog==
+{{Changelog|
+*'''[[At the Wake of Spring]]'''
+** Acid Soaker Mk I introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

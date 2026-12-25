@@ -41,13 +41,6 @@
   "revid": 53890,
   "timestamp": "2026-06-26T04:45:25Z"
  },
- "AIC Factory Plan": {
-  "fetched_at": "2026-10-25T00:46:04Z",
-  "kind": "factory",
-  "path": "raw/factory/AIC Factory Plan.wiki",
-  "revid": 61106,
-  "timestamp": "2026-08-27T13:01:00Z"
- },
  "AIC Fieldwork": {
   "fetched_at": "2026-09-02T23:38:45Z",
   "kind": "gear_sets",
@@ -321,20 +314,6 @@
   "revid": 63148,
   "timestamp": "2026-09-11T16:02:46Z"
  },
- "Acid Resistant Pump Mk II": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Acid Resistant Pump Mk II.wiki",
-  "revid": 58137,
-  "timestamp": "2026-07-29T09:25:21Z"
- },
- "Acid Soaker Mk I": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Acid Soaker Mk I.wiki",
-  "revid": 46712,
-  "timestamp": "2026-04-24T22:58:28Z"
- },
  "Aggeloslayer": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
@@ -383,13 +362,6 @@
   "path": "raw/facilities/Amma's Tender Love.wiki",
   "revid": 62339,
   "timestamp": "2026-09-03T17:00:33Z"
- },
- "Amp": {
-  "fetched_at": "2026-10-15T22:19:06Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Amp.wiki",
-  "revid": 64616,
-  "timestamp": "2026-10-11T03:46:07Z"
  },
  "Ancient Canal": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -489,26 +461,12 @@
   "revid": 55733,
   "timestamp": "2026-07-16T02:24:47Z"
  },
- "Arts Amp": {
-  "fetched_at": "2026-10-15T22:19:06Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Arts Amp.wiki",
-  "revid": 64602,
-  "timestamp": "2026-10-11T01:00:21Z"
- },
  "Arts Burst": {
   "fetched_at": "2026-09-04T03:27:45Z",
   "kind": "mechanics",
   "path": "raw/mechanics/Arts Burst.wiki",
   "revid": 62379,
   "timestamp": "2026-09-03T18:13:28Z"
- },
- "Arts Infliction": {
-  "fetched_at": "2026-09-02T23:38:57Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Arts Infliction.wiki",
-  "revid": 54628,
-  "timestamp": "2026-07-02T03:16:48Z"
  },
  "Arts Intensity": {
   "fetched_at": "2026-09-02T23:38:57Z",
@@ -558,13 +516,6 @@
   "path": "raw/operators/Avywenna.wiki",
   "revid": 64975,
   "timestamp": "2026-10-15T01:57:45Z"
- },
- "Ballpea Plot": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Ballpea Plot.wiki",
-  "revid": 66063,
-  "timestamp": "2026-10-20T04:00:32Z"
  },
  "Basic": {
   "fetched_at": "2026-09-02T23:38:45Z",
@@ -762,20 +713,6 @@
   "revid": 48342,
   "timestamp": "2026-05-11T12:56:07Z"
  },
- "Cabbage Plot": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Cabbage Plot.wiki",
-  "revid": 66061,
-  "timestamp": "2026-10-20T03:59:54Z"
- },
- "Cabbage Plot (A)": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Cabbage Plot (A).wiki",
-  "revid": 65028,
-  "timestamp": "2026-10-15T02:07:11Z"
- },
  "Camille": {
   "fetched_at": "2026-10-15T22:18:39Z",
   "kind": "operators",
@@ -902,34 +839,6 @@
   "revid": 64965,
   "timestamp": "2026-10-15T01:56:01Z"
  },
- "Conduit Inlet": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Conduit Inlet.wiki",
-  "revid": 53422,
-  "timestamp": "2026-06-22T22:21:49Z"
- },
- "Conduit Inlet Manifold": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Conduit Inlet Manifold.wiki",
-  "revid": 53420,
-  "timestamp": "2026-06-22T22:17:55Z"
- },
- "Conduit Outlet": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Conduit Outlet.wiki",
-  "revid": 53423,
-  "timestamp": "2026-06-22T22:21:55Z"
- },
- "Conduit Outlet Manifold": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Conduit Outlet Manifold.wiki",
-  "revid": 53421,
-  "timestamp": "2026-06-22T22:18:03Z"
- },
  "Converger": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -951,13 +860,6 @@
   "revid": 52093,
   "timestamp": "2026-06-08T10:52:20Z"
  },
- "Crunchcane Plot": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Crunchcane Plot.wiki",
-  "revid": 66062,
-  "timestamp": "2026-10-20T04:00:10Z"
- },
  "Cryo Amp": {
   "fetched_at": "2026-10-15T22:19:06Z",
   "kind": "mechanics",
@@ -971,13 +873,6 @@
   "path": "raw/mechanics/Cryo Burst.wiki",
   "revid": 49032,
   "timestamp": "2026-05-22T10:56:36Z"
- },
- "Cryo Infliction": {
-  "fetched_at": "2026-09-02T23:38:57Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Cryo Infliction.wiki",
-  "revid": 54632,
-  "timestamp": "2026-07-02T03:36:06Z"
  },
  "Cryo Susceptibility": {
   "fetched_at": "2026-10-15T22:19:06Z",
@@ -1119,26 +1014,12 @@
   "revid": 46668,
   "timestamp": "2026-04-24T22:14:16Z"
  },
- "Electric Amp": {
-  "fetched_at": "2026-10-15T22:19:06Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Electric Amp.wiki",
-  "revid": 64608,
-  "timestamp": "2026-10-11T01:54:40Z"
- },
  "Electric Burst": {
   "fetched_at": "2026-09-02T23:38:57Z",
   "kind": "mechanics",
   "path": "raw/mechanics/Electric Burst.wiki",
   "revid": 49031,
   "timestamp": "2026-05-22T10:55:39Z"
- },
- "Electric Infliction": {
-  "fetched_at": "2026-09-02T23:38:57Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Electric Infliction.wiki",
-  "revid": 54631,
-  "timestamp": "2026-07-02T03:26:33Z"
  },
  "Electric Mining Rig": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -1182,13 +1063,6 @@
   "revid": 64260,
   "timestamp": "2026-10-05T18:58:04Z"
  },
- "Electrocharger Model A-2": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Electrocharger Model A-2.wiki",
-  "revid": 58826,
-  "timestamp": "2026-08-01T16:32:02Z"
- },
  "Element": {
   "fetched_at": "2026-09-02T23:38:57Z",
   "kind": "mechanics",
@@ -1230,13 +1104,6 @@
   "path": "raw/operators/Endministrator.wiki",
   "revid": 64967,
   "timestamp": "2026-10-15T01:56:25Z"
- },
- "Environment": {
-  "fetched_at": "2026-10-25T00:46:04Z",
-  "kind": "factory",
-  "path": "raw/factory/Environment.wiki",
-  "revid": 59956,
-  "timestamp": "2026-08-09T12:58:56Z"
  },
  "Estella": {
   "fetched_at": "2026-10-15T22:18:39Z",
@@ -1378,20 +1245,6 @@
   "revid": 61806,
   "timestamp": "2026-09-02T01:58:36Z"
  },
- "Expanded Crucible": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Expanded Crucible.wiki",
-  "revid": 53428,
-  "timestamp": "2026-06-22T23:23:08Z"
- },
- "Facility (Regional Development)": {
-  "fetched_at": "2026-10-25T03:38:38Z",
-  "kind": "factory",
-  "path": "raw/factory/Facility (Regional Development).wiki",
-  "revid": 63985,
-  "timestamp": "2026-10-04T03:40:06Z"
- },
  "Farsight": {
   "fetched_at": "2026-10-15T22:18:42Z",
   "kind": "weapons",
@@ -1434,13 +1287,6 @@
   "revid": 61848,
   "timestamp": "2026-09-02T02:04:23Z"
  },
- "Flow Rate": {
-  "fetched_at": "2026-10-25T00:46:04Z",
-  "kind": "factory",
-  "path": "raw/factory/Flow Rate.wiki",
-  "revid": 60374,
-  "timestamp": "2026-08-15T04:15:30Z"
- },
  "Fluid Pump": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -1462,13 +1308,6 @@
   "revid": 62123,
   "timestamp": "2026-09-02T13:03:10Z"
  },
- "Fluid-Gas Transmuting Unit": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Fluid-Gas Transmuting Unit.wiki",
-  "revid": 61025,
-  "timestamp": "2026-08-26T12:45:27Z"
- },
  "Fluorescent Roc": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
@@ -1489,13 +1328,6 @@
   "path": "raw/facilities/Forge of the Sky.wiki",
   "revid": 46659,
   "timestamp": "2026-04-24T22:11:05Z"
- },
- "Forgeborn Scathe": {
-  "fetched_at": "2026-11-05T18:27:24Z",
-  "kind": "weapons",
-  "path": "raw/weapons/Forgeborn Scathe.wiki",
-  "revid": 67091,
-  "timestamp": "2026-11-05T05:10:47Z"
  },
  "Former Finery": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -1623,34 +1455,6 @@
   "revid": 53971,
   "timestamp": "2026-06-26T04:58:55Z"
  },
- "Gas Dispersing Unit": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Gas Dispersing Unit.wiki",
-  "revid": 57967,
-  "timestamp": "2026-07-27T22:18:04Z"
- },
- "Gas Extractor": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Gas Extractor.wiki",
-  "revid": 64730,
-  "timestamp": "2026-10-12T21:21:51Z"
- },
- "Gas Reactor Globe": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Gas Reactor Globe.wiki",
-  "revid": 58824,
-  "timestamp": "2026-08-01T16:31:14Z"
- },
- "Gas Tank": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Gas Tank.wiki",
-  "revid": 62122,
-  "timestamp": "2026-09-02T13:02:47Z"
- },
  "Gearing Unit": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -1678,13 +1482,6 @@
   "path": "raw/weapons/Golden Age.wiki",
   "revid": 61864,
   "timestamp": "2026-09-02T02:07:03Z"
- },
- "Grand Vision": {
-  "fetched_at": "2026-09-02T23:38:43Z",
-  "kind": "weapons",
-  "path": "raw/weapons/Grand Vision.wiki",
-  "revid": 61894,
-  "timestamp": "2026-09-02T02:12:03Z"
  },
  "Grenade Tower": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -1790,13 +1587,6 @@
   "path": "raw/mechanics/Heat Burst.wiki",
   "revid": 49030,
   "timestamp": "2026-05-22T10:54:35Z"
- },
- "Heat Infliction": {
-  "fetched_at": "2026-09-02T23:38:57Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Heat Infliction.wiki",
-  "revid": 55068,
-  "timestamp": "2026-07-09T04:49:44Z"
  },
  "Heat Susceptibility": {
   "fetched_at": "2026-10-15T22:19:06Z",
@@ -1923,13 +1713,6 @@
   "path": "raw/facilities/Hydro Mining Rig.wiki",
   "revid": 58142,
   "timestamp": "2026-07-29T09:27:36Z"
- },
- "Hyper Beam Tower": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Hyper Beam Tower.wiki",
-  "revid": 46714,
-  "timestamp": "2026-04-24T22:58:32Z"
  },
  "Hypernova Auto": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -2148,13 +1931,6 @@
   "revid": 67092,
   "timestamp": "2026-11-05T05:11:07Z"
  },
- "Lung by the Lantern": {
-  "fetched_at": "2026-11-05T18:27:39Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Lung by the Lantern.wiki",
-  "revid": 66055,
-  "timestamp": "2026-10-20T03:55:26Z"
- },
  "Lupine Scarlet": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
@@ -2280,13 +2056,6 @@
   "path": "raw/facilities/Marsh Gas Mk I.wiki",
   "revid": 46709,
   "timestamp": "2026-04-24T22:58:23Z"
- },
- "Matoberry Plot": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Matoberry Plot.wiki",
-  "revid": 66060,
-  "timestamp": "2026-10-20T03:59:26Z"
  },
  "Medical Tower": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -2596,13 +2365,6 @@
   "revid": 2773,
   "timestamp": "2025-01-26T03:42:31Z"
  },
- "Module:Glossary/misc": {
-  "fetched_at": "2026-11-05T18:27:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Glossary~misc.wiki",
-  "revid": 66708,
-  "timestamp": "2026-10-30T09:32:40Z"
- },
  "Module:Glossary/narrative": {
   "fetched_at": "2026-09-02T23:38:52Z",
   "kind": "modules",
@@ -2617,27 +2379,6 @@
   "revid": 55251,
   "timestamp": "2026-07-12T02:51:18Z"
  },
- "Module:Item/AIC Products": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~AIC Products.wiki",
-  "revid": 66053,
-  "timestamp": "2026-10-20T03:43:33Z"
- },
- "Module:Item/Consumables": {
-  "fetched_at": "2026-11-05T18:27:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Consumables.wiki",
-  "revid": 66844,
-  "timestamp": "2026-11-01T15:56:47Z"
- },
- "Module:Item/Currency": {
-  "fetched_at": "2026-11-05T18:27:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Currency.wiki",
-  "revid": 67161,
-  "timestamp": "2026-11-05T13:58:18Z"
- },
  "Module:Item/Employment Contracts": {
   "fetched_at": "2026-09-24T19:51:44Z",
   "kind": "modules",
@@ -2645,61 +2386,12 @@
   "revid": 63475,
   "timestamp": "2026-09-24T08:11:19Z"
  },
- "Module:Item/Essences": {
-  "fetched_at": "2026-09-02T23:38:52Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Essences.wiki",
-  "revid": 52152,
-  "timestamp": "2026-06-09T12:45:55Z"
- },
  "Module:Item/Etchspace": {
   "fetched_at": "2026-09-02T23:38:52Z",
   "kind": "modules",
   "path": "raw/modules/Module__Item~Etchspace.wiki",
   "revid": 30317,
   "timestamp": "2026-01-13T05:49:44Z"
- },
- "Module:Item/Formulas": {
-  "fetched_at": "2026-11-05T18:27:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Formulas.wiki",
-  "revid": 66970,
-  "timestamp": "2026-11-02T20:13:46Z"
- },
- "Module:Item/Gatherables": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Gatherables.wiki",
-  "revid": 65756,
-  "timestamp": "2026-10-18T06:28:14Z"
- },
- "Module:Item/Gear": {
-  "fetched_at": "2026-09-24T19:51:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Gear.wiki",
-  "revid": 62466,
-  "timestamp": "2026-09-04T16:54:27Z"
- },
- "Module:Item/Gifts": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Gifts.wiki",
-  "revid": 65812,
-  "timestamp": "2026-10-18T09:13:01Z"
- },
- "Module:Item/Miscellaneous": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Miscellaneous.wiki",
-  "revid": 65813,
-  "timestamp": "2026-10-18T09:32:08Z"
- },
- "Module:Item/Naturals": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Naturals.wiki",
-  "revid": 65810,
-  "timestamp": "2026-10-18T08:19:14Z"
  },
  "Module:Item/Operator Snapshots": {
   "fetched_at": "2026-09-02T23:38:52Z",
@@ -2722,20 +2414,6 @@
   "revid": 56331,
   "timestamp": "2026-07-18T02:40:51Z"
  },
- "Module:Item/Personal Devices": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Personal Devices.wiki",
-  "revid": 65814,
-  "timestamp": "2026-10-18T10:22:20Z"
- },
- "Module:Item/Profile": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Profile.wiki",
-  "revid": 65551,
-  "timestamp": "2026-10-17T13:25:27Z"
- },
  "Module:Item/Progression Materials": {
   "fetched_at": "2026-10-15T22:18:59Z",
   "kind": "modules",
@@ -2757,13 +2435,6 @@
   "revid": 56347,
   "timestamp": "2026-07-18T05:09:41Z"
  },
- "Module:Item/Sanity": {
-  "fetched_at": "2026-11-05T18:27:44Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Sanity.wiki",
-  "revid": 66762,
-  "timestamp": "2026-11-01T12:39:03Z"
- },
  "Module:Item/Seeds": {
   "fetched_at": "2026-09-02T23:38:52Z",
   "kind": "modules",
@@ -2777,13 +2448,6 @@
   "path": "raw/modules/Module__Item~System Blueprints.wiki",
   "revid": 26529,
   "timestamp": "2025-12-26T17:22:07Z"
- },
- "Module:Item/Weapons": {
-  "fetched_at": "2026-09-02T23:38:52Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Item~Weapons.wiki",
-  "revid": 51674,
-  "timestamp": "2026-06-06T13:20:05Z"
  },
  "Module:Item/aicproduct": {
   "fetched_at": "2026-09-02T23:38:52Z",
@@ -2967,82 +2631,12 @@
   "revid": 256,
   "timestamp": "2023-12-19T14:26:49Z"
  },
- "Module:Recipe": {
-  "fetched_at": "2026-09-04T03:27:38Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe.wiki",
-  "revid": 62344,
-  "timestamp": "2026-09-03T17:21:27Z"
- },
  "Module:Recipe/Chubby Lung Attacks": {
   "fetched_at": "2026-09-04T03:27:38Z",
   "kind": "modules",
   "path": "raw/modules/Module__Recipe~Chubby Lung Attacks.wiki",
   "revid": 62342,
   "timestamp": "2026-09-03T17:18:14Z"
- },
- "Module:Recipe/Construct": {
-  "fetched_at": "2026-09-02T23:38:52Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Construct.wiki",
-  "revid": 57003,
-  "timestamp": "2026-07-21T15:53:10Z"
- },
- "Module:Recipe/Crafting": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Crafting.wiki",
-  "revid": 65428,
-  "timestamp": "2026-10-16T10:13:53Z"
- },
- "Module:Recipe/Expanded Crucible": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Expanded Crucible.wiki",
-  "revid": 65422,
-  "timestamp": "2026-10-16T10:00:44Z"
- },
- "Module:Recipe/Filling Unit": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Filling Unit.wiki",
-  "revid": 65420,
-  "timestamp": "2026-10-16T09:58:17Z"
- },
- "Module:Recipe/Fitting Unit": {
-  "fetched_at": "2026-09-02T23:38:52Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Fitting Unit.wiki",
-  "revid": 56950,
-  "timestamp": "2026-07-21T13:42:04Z"
- },
- "Module:Recipe/Fluid-Gas Transmuting Unit": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Fluid-Gas Transmuting Unit.wiki",
-  "revid": 65426,
-  "timestamp": "2026-10-16T10:03:11Z"
- },
- "Module:Recipe/Forge of the Sky": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Forge of the Sky.wiki",
-  "revid": 65423,
-  "timestamp": "2026-10-16T10:01:22Z"
- },
- "Module:Recipe/Gas Reactor Globe": {
-  "fetched_at": "2026-09-02T23:38:52Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Gas Reactor Globe.wiki",
-  "revid": 56996,
-  "timestamp": "2026-07-21T14:48:20Z"
- },
- "Module:Recipe/Gearing Unit": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Gearing Unit.wiki",
-  "revid": 65419,
-  "timestamp": "2026-10-16T09:56:59Z"
  },
  "Module:Recipe/Grinding Unit": {
   "fetched_at": "2026-09-02T23:38:52Z",
@@ -3058,40 +2652,12 @@
   "revid": 65418,
   "timestamp": "2026-10-16T09:55:51Z"
  },
- "Module:Recipe/Packaging Unit": {
-  "fetched_at": "2026-09-02T23:38:52Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Packaging Unit.wiki",
-  "revid": 56958,
-  "timestamp": "2026-07-21T13:54:21Z"
- },
  "Module:Recipe/Palm-Top Savior": {
   "fetched_at": "2026-09-02T23:38:52Z",
   "kind": "modules",
   "path": "raw/modules/Module__Recipe~Palm-Top Savior.wiki",
   "revid": 56997,
   "timestamp": "2026-07-21T14:48:51Z"
- },
- "Module:Recipe/Planting Unit": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Planting Unit.wiki",
-  "revid": 65395,
-  "timestamp": "2026-10-16T09:49:02Z"
- },
- "Module:Recipe/Purification Unit": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Purification Unit.wiki",
-  "revid": 65425,
-  "timestamp": "2026-10-16T10:02:34Z"
- },
- "Module:Recipe/Reactor Crucible": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Reactor Crucible.wiki",
-  "revid": 65421,
-  "timestamp": "2026-10-16T10:00:12Z"
  },
  "Module:Recipe/Refining Unit": {
   "fetched_at": "2026-09-02T23:38:52Z",
@@ -3106,41 +2672,6 @@
   "path": "raw/modules/Module__Recipe~Seed-Picking Unit.wiki",
   "revid": 65429,
   "timestamp": "2026-10-16T10:23:23Z"
- },
- "Module:Recipe/Separating Unit": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Separating Unit.wiki",
-  "revid": 65424,
-  "timestamp": "2026-10-16T10:02:08Z"
- },
- "Module:Recipe/Shredding Unit": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Shredding Unit.wiki",
-  "revid": 65417,
-  "timestamp": "2026-10-16T09:54:53Z"
- },
- "Module:Recipe/Solid-Gas Transmuting Unit": {
-  "fetched_at": "2026-10-25T00:45:54Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Solid-Gas Transmuting Unit.wiki",
-  "revid": 65427,
-  "timestamp": "2026-10-16T10:03:36Z"
- },
- "Module:Recipe/Thermal Bank": {
-  "fetched_at": "2026-09-02T23:38:52Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Recipe~Thermal Bank.wiki",
-  "revid": 33264,
-  "timestamp": "2026-02-01T09:01:42Z"
- },
- "Module:Schedule handler": {
-  "fetched_at": "2026-09-02T23:38:52Z",
-  "kind": "modules",
-  "path": "raw/modules/Module__Schedule handler.wiki",
-  "revid": 59591,
-  "timestamp": "2026-08-07T03:33:19Z"
  },
  "Module:Skill upgrade": {
   "fetched_at": "2026-09-02T23:38:52Z",
@@ -3429,13 +2960,6 @@
   "revid": 49033,
   "timestamp": "2026-05-22T11:03:55Z"
  },
- "Nature Infliction": {
-  "fetched_at": "2026-09-02T23:38:57Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Nature Infliction.wiki",
-  "revid": 54633,
-  "timestamp": "2026-07-02T03:40:45Z"
- },
  "Nature Susceptibility": {
   "fetched_at": "2026-10-15T22:19:06Z",
   "kind": "mechanics",
@@ -3498,13 +3022,6 @@
   "path": "raw/weapons/Oblivion.wiki",
   "revid": 61838,
   "timestamp": "2026-09-02T02:03:03Z"
- },
- "Oilseed Bloom Plot": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Oilseed Bloom Plot.wiki",
-  "revid": 66067,
-  "timestamp": "2026-10-20T04:02:15Z"
  },
  "Omnidirectional Sonic Tower": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -3590,13 +3107,6 @@
   "revid": 64578,
   "timestamp": "2026-10-10T16:53:20Z"
  },
- "Pingtuber Plot": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Pingtuber Plot.wiki",
-  "revid": 66059,
-  "timestamp": "2026-10-20T03:58:58Z"
- },
  "Pipe": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -3610,13 +3120,6 @@
   "path": "raw/facilities/Pipe Bridge.wiki",
   "revid": 53417,
   "timestamp": "2026-06-22T21:58:52Z"
- },
- "Pipe Control Port": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Pipe Control Port.wiki",
-  "revid": 46603,
-  "timestamp": "2026-04-24T17:05:31Z"
  },
  "Pipe Converger": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -3764,13 +3267,6 @@
   "path": "raw/factory/Purification Node.wiki",
   "revid": 63200,
   "timestamp": "2026-09-12T16:19:24Z"
- },
- "Purification Unit": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Purification Unit.wiki",
-  "revid": 56965,
-  "timestamp": "2026-07-21T14:06:52Z"
  },
  "Purrchena": {
   "fetched_at": "2026-10-15T22:18:39Z",
@@ -3947,13 +3443,6 @@
   "revid": 55759,
   "timestamp": "2026-07-16T02:28:57Z"
  },
- "Redistribution Made Manifest": {
-  "fetched_at": "2026-11-05T18:27:39Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Redistribution Made Manifest.wiki",
-  "revid": 66056,
-  "timestamp": "2026-10-20T03:56:44Z"
- },
  "Redjade Ginseng Plot": {
   "fetched_at": "2026-10-25T00:45:49Z",
   "kind": "facilities",
@@ -3988,13 +3477,6 @@
   "path": "raw/facilities/Relishroom Plot.wiki",
   "revid": 66064,
   "timestamp": "2026-10-20T04:00:48Z"
- },
- "Relishroom Plot (A)": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Relishroom Plot (A).wiki",
-  "revid": 65031,
-  "timestamp": "2026-10-15T02:07:41Z"
  },
  "Rift Trekker": {
   "fetched_at": "2026-09-02T23:38:45Z",
@@ -4143,13 +3625,6 @@
   "revid": 46586,
   "timestamp": "2026-04-24T16:42:42Z"
  },
- "Sledgehammer Mortar": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Sledgehammer Mortar.wiki",
-  "revid": 46713,
-  "timestamp": "2026-04-24T22:58:30Z"
- },
  "Slow": {
   "fetched_at": "2026-10-15T22:19:06Z",
   "kind": "mechanics",
@@ -4164,33 +3639,12 @@
   "revid": 64977,
   "timestamp": "2026-10-15T01:58:05Z"
  },
- "Solid-Gas Transmuting Unit": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Solid-Gas Transmuting Unit.wiki",
-  "revid": 61024,
-  "timestamp": "2026-08-26T12:44:57Z"
- },
  "Solidification": {
   "fetched_at": "2026-09-02T23:38:57Z",
   "kind": "mechanics",
   "path": "raw/mechanics/Solidification.wiki",
   "revid": 54626,
   "timestamp": "2026-07-02T02:38:15Z"
- },
- "Sourberry Plot": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Sourberry Plot.wiki",
-  "revid": 66065,
-  "timestamp": "2026-10-20T04:01:08Z"
- },
- "Sourberry Plot (A)": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Sourberry Plot (A).wiki",
-  "revid": 65034,
-  "timestamp": "2026-10-15T02:08:11Z"
  },
  "Splitter": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -4212,13 +3666,6 @@
   "path": "raw/weapons/Stanza of Memorials.wiki",
   "revid": 61832,
   "timestamp": "2026-09-02T02:02:23Z"
- },
- "Stock Redistribution": {
-  "fetched_at": "2026-10-25T03:38:38Z",
-  "kind": "factory",
-  "path": "raw/factory/Stock Redistribution.wiki",
-  "revid": 65811,
-  "timestamp": "2026-10-18T08:56:42Z"
  },
  "Sub-PAC": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -4367,13 +3814,6 @@
   "revid": 48340,
   "timestamp": "2026-05-11T12:55:43Z"
  },
- "Thermal Bank": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Thermal Bank.wiki",
-  "revid": 46667,
-  "timestamp": "2026-04-24T22:13:40Z"
- },
  "Thermite Cutter": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
@@ -4422,13 +3862,6 @@
   "path": "raw/facilities/Tiger Cage.wiki",
   "revid": 58121,
   "timestamp": "2026-07-29T09:10:18Z"
- },
- "Torrent Gun Tower": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Torrent Gun Tower.wiki",
-  "revid": 58825,
-  "timestamp": "2026-08-01T16:31:44Z"
  },
  "Transport Belt": {
   "fetched_at": "2026-10-25T00:45:49Z",
@@ -4584,13 +4017,6 @@
   "revid": 64997,
   "timestamp": "2026-10-15T02:01:25Z"
  },
- "Typhoeus's Archery Range": {
-  "fetched_at": "2026-10-25T03:38:38Z",
-  "kind": "factory",
-  "path": "raw/factory/Typhoeus's Archery Range.wiki",
-  "revid": 63298,
-  "timestamp": "2026-09-17T07:46:23Z"
- },
  "Ultimate Energy": {
   "fetched_at": "2026-09-24T19:51:51Z",
   "kind": "mechanics",
@@ -4647,13 +4073,6 @@
   "revid": 64573,
   "timestamp": "2026-10-10T16:05:35Z"
  },
- "Weapon": {
-  "fetched_at": "2026-09-24T19:51:51Z",
-  "kind": "mechanics",
-  "path": "raw/mechanics/Weapon.wiki",
-  "revid": 63234,
-  "timestamp": "2026-09-14T14:04:51Z"
- },
  "Wedge": {
   "fetched_at": "2026-09-02T23:38:43Z",
   "kind": "weapons",
@@ -4667,13 +4086,6 @@
   "path": "raw/weapons/White Night Nova.wiki",
   "revid": 61887,
   "timestamp": "2026-09-02T02:10:53Z"
- },
- "Whitemelon Plot": {
-  "fetched_at": "2026-10-25T00:45:49Z",
-  "kind": "facilities",
-  "path": "raw/facilities/Whitemelon Plot.wiki",
-  "revid": 66066,
-  "timestamp": "2026-10-20T04:01:39Z"
  },
  "Wild Wanderer": {
   "fetched_at": "2026-09-02T23:38:43Z",
@@ -4774,34 +4186,40 @@
   "timestamp": "2026-04-24T22:15:04Z"
  },
  "cargo:Abilities": {
-  "fetched_at": "2026-11-25T04:51:15Z",
+  "fetched_at": "2026-12-17T00:45:10Z",
   "kind": "cargo",
   "path": "raw/cargo/Abilities.json",
   "rows": 24
  },
  "cargo:AbilityMatrixUpgrades": {
-  "fetched_at": "2026-11-25T04:51:16Z",
+  "fetched_at": "2026-12-17T00:45:11Z",
   "kind": "cargo",
   "path": "raw/cargo/AbilityMatrixUpgrades.json",
-  "rows": 140
+  "rows": 144
  },
  "cargo:Banners": {
-  "fetched_at": "2026-11-25T04:51:17Z",
+  "fetched_at": "2026-12-17T00:45:12Z",
   "kind": "cargo",
   "path": "raw/cargo/Banners.json",
   "rows": 21
  },
+ "cargo:Banners_BETA": {
+  "fetched_at": "2026-12-17T00:45:13Z",
+  "kind": "cargo",
+  "path": "raw/cargo/Banners_BETA.json",
+  "rows": 1
+ },
  "cargo:BaseFacilities": {
-  "fetched_at": "2026-11-25T04:51:18Z",
+  "fetched_at": "2026-12-17T00:45:14Z",
   "kind": "cargo",
   "path": "raw/cargo/BaseFacilities.json",
   "rows": 4
  },
  "cargo:BaseSkills": {
-  "fetched_at": "2026-11-25T04:51:19Z",
+  "fetched_at": "2026-12-17T00:45:15Z",
   "kind": "cargo",
   "path": "raw/cargo/BaseSkills.json",
-  "rows": 136
+  "rows": 140
  },
  "cargo:CameraPose": {
   "fetched_at": "2026-11-25T04:51:20Z",
@@ -4809,128 +4227,158 @@
   "path": "raw/cargo/CameraPose.json",
   "rows": 25
  },
+ "cargo:CameraPoses": {
+  "fetched_at": "2026-12-17T00:45:16Z",
+  "kind": "cargo",
+  "path": "raw/cargo/CameraPoses.json",
+  "rows": 29
+ },
+ "cargo:Chapters": {
+  "fetched_at": "2026-12-17T00:45:17Z",
+  "kind": "cargo",
+  "path": "raw/cargo/Chapters.json",
+  "rows": 1
+ },
  "cargo:Characters": {
-  "fetched_at": "2026-11-25T04:51:21Z",
+  "fetched_at": "2026-12-17T00:45:19Z",
   "kind": "cargo",
   "path": "raw/cargo/Characters.json",
-  "rows": 253
+  "rows": 257
  },
  "cargo:Enemies": {
-  "fetched_at": "2026-11-25T04:51:22Z",
+  "fetched_at": "2026-12-17T00:45:20Z",
   "kind": "cargo",
   "path": "raw/cargo/Enemies.json",
   "rows": 96
  },
  "cargo:Events": {
-  "fetched_at": "2026-11-25T04:51:23Z",
+  "fetched_at": "2026-12-17T00:45:21Z",
   "kind": "cargo",
   "path": "raw/cargo/Events.json",
-  "rows": 117
- },
- "cargo:Facilities": {
-  "fetched_at": "2026-11-25T04:51:24Z",
-  "kind": "cargo",
-  "path": "raw/cargo/Facilities.json",
   "rows": 120
  },
+ "cargo:Facilities": {
+  "fetched_at": "2026-12-17T00:45:22Z",
+  "kind": "cargo",
+  "path": "raw/cargo/Facilities.json",
+  "rows": 123
+ },
  "cargo:Formulas": {
-  "fetched_at": "2026-11-25T04:51:25Z",
+  "fetched_at": "2026-12-17T00:45:23Z",
   "kind": "cargo",
   "path": "raw/cargo/Formulas.json",
   "rows": 0
  },
  "cargo:GearSets": {
-  "fetched_at": "2026-11-25T04:51:26Z",
+  "fetched_at": "2026-12-17T00:45:24Z",
   "kind": "cargo",
   "path": "raw/cargo/GearSets.json",
   "rows": 30
  },
  "cargo:GearStats": {
-  "fetched_at": "2026-11-25T04:51:27Z",
+  "fetched_at": "2026-12-17T00:45:25Z",
   "kind": "cargo",
   "path": "raw/cargo/GearStats.json",
   "rows": 291
  },
  "cargo:Gears": {
-  "fetched_at": "2026-11-25T04:51:28Z",
+  "fetched_at": "2026-12-17T00:45:26Z",
   "kind": "cargo",
   "path": "raw/cargo/Gears.json",
   "rows": 291
  },
  "cargo:Gifts": {
-  "fetched_at": "2026-11-25T04:51:29Z",
+  "fetched_at": "2026-12-17T00:45:27Z",
   "kind": "cargo",
   "path": "raw/cargo/Gifts.json",
-  "rows": 20
+  "rows": 22
  },
  "cargo:Ingredients": {
-  "fetched_at": "2026-11-25T04:51:30Z",
+  "fetched_at": "2026-12-17T00:45:28Z",
   "kind": "cargo",
   "path": "raw/cargo/Ingredients.json",
   "rows": 0
  },
+ "cargo:IntelArchives": {
+  "fetched_at": "2026-12-17T00:45:29Z",
+  "kind": "cargo",
+  "path": "raw/cargo/IntelArchives.json",
+  "rows": 5
+ },
+ "cargo:Investigations": {
+  "fetched_at": "2026-12-17T00:45:30Z",
+  "kind": "cargo",
+  "path": "raw/cargo/Investigations.json",
+  "rows": 1
+ },
  "cargo:Issues": {
-  "fetched_at": "2026-11-25T04:51:31Z",
+  "fetched_at": "2026-12-17T00:45:31Z",
   "kind": "cargo",
   "path": "raw/cargo/Issues.json",
   "rows": 25
  },
  "cargo:ItemDescriptions": {
-  "fetched_at": "2026-11-25T04:51:33Z",
+  "fetched_at": "2026-12-17T00:45:37Z",
   "kind": "cargo",
   "path": "raw/cargo/ItemDescriptions.json",
-  "rows": 61
+  "rows": 2640
  },
  "cargo:Items": {
-  "fetched_at": "2026-11-25T04:51:38Z",
+  "fetched_at": "2026-12-17T00:45:42Z",
   "kind": "cargo",
   "path": "raw/cargo/Items.json",
-  "rows": 2104
+  "rows": 2107
  },
  "cargo:Locales": {
-  "fetched_at": "2026-11-25T04:52:19Z",
+  "fetched_at": "2026-12-17T00:46:23Z",
   "kind": "cargo",
   "path": "raw/cargo/Locales.json",
-  "rows": 19868
+  "rows": 19807
  },
  "cargo:Music": {
-  "fetched_at": "2026-11-25T04:52:19Z",
+  "fetched_at": "2026-12-17T00:46:23Z",
   "kind": "cargo",
   "path": "raw/cargo/Music.json",
-  "rows": 251
+  "rows": 263
  },
  "cargo:Operators": {
-  "fetched_at": "2026-11-25T04:52:20Z",
+  "fetched_at": "2026-12-17T00:46:24Z",
   "kind": "cargo",
   "path": "raw/cargo/Operators.json",
   "rows": 37
  },
+ "cargo:Processes": {
+  "fetched_at": "2026-12-17T00:46:25Z",
+  "kind": "cargo",
+  "path": "raw/cargo/Processes.json",
+  "rows": 12
+ },
  "cargo:Products": {
-  "fetched_at": "2026-11-25T04:52:21Z",
+  "fetched_at": "2026-12-17T00:46:26Z",
   "kind": "cargo",
   "path": "raw/cargo/Products.json",
   "rows": 0
  },
  "cargo:ProtocolPasses": {
-  "fetched_at": "2026-11-25T04:52:22Z",
+  "fetched_at": "2026-12-17T00:46:27Z",
   "kind": "cargo",
   "path": "raw/cargo/ProtocolPasses.json",
   "rows": 8
  },
  "cargo:Servers": {
-  "fetched_at": "2026-11-25T04:52:25Z",
+  "fetched_at": "2026-12-17T00:46:28Z",
   "kind": "cargo",
   "path": "raw/cargo/Servers.json",
   "rows": 4
  },
  "cargo:Soundtracks": {
-  "fetched_at": "2026-11-25T04:52:25Z",
+  "fetched_at": "2026-12-17T00:46:29Z",
   "kind": "cargo",
   "path": "raw/cargo/Soundtracks.json",
-  "rows": 20
+  "rows": 22
  },
  "cargo:Versions": {
-  "fetched_at": "2026-11-25T04:52:26Z",
+  "fetched_at": "2026-12-17T00:46:30Z",
   "kind": "cargo",
   "path": "raw/cargo/Versions.json",
   "rows": 8
@@ -4941,23 +4389,29 @@
   "path": "raw/cargo/Vinyl.json",
   "rows": 11
  },
+ "cargo:Vinyls": {
+  "fetched_at": "2026-12-17T00:46:31Z",
+  "kind": "cargo",
+  "path": "raw/cargo/Vinyls.json",
+  "rows": 11
+ },
  "cargo:WeaponSkills": {
-  "fetched_at": "2026-11-25T04:52:28Z",
+  "fetched_at": "2026-12-17T00:46:32Z",
   "kind": "cargo",
   "path": "raw/cargo/WeaponSkills.json",
-  "rows": 86
+  "rows": 87
  },
  "cargo:Weapons": {
-  "fetched_at": "2026-11-25T04:52:29Z",
+  "fetched_at": "2026-12-17T00:46:33Z",
   "kind": "cargo",
   "path": "raw/cargo/Weapons.json",
-  "rows": 86
+  "rows": 87
  },
  "cargo:_schemas": {
-  "fetched_at": "2026-11-25T04:52:29Z",
+  "fetched_at": "2026-12-17T00:46:33Z",
   "kind": "cargo",
   "path": "raw/cargo/_schemas.json",
-  "rows": 30
+  "rows": 35
  },
  "enemies:Acid Originium Slug": {
   "fetched_at": "2026-11-25T04:52:47Z",
@@ -4974,11 +4428,11 @@
   "timestamp": "2026-11-25T01:56:33Z"
  },
  "enemies:Alleikhreos, Chiliarch": {
-  "fetched_at": "2026-11-25T04:52:47Z",
+  "fetched_at": "2026-12-17T00:46:48Z",
   "kind": "enemies",
   "path": "raw/enemies/Alleikhreos, Chiliarch.wiki",
-  "revid": 80569,
-  "timestamp": "2026-11-25T02:00:03Z"
+  "revid": 84081,
+  "timestamp": "2026-12-16T14:10:11Z"
  },
  "enemies:Armored Manglerbeast": {
   "fetched_at": "2026-11-25T04:52:47Z",
@@ -5471,11 +4925,11 @@
   "timestamp": "2026-11-25T02:01:53Z"
  },
  "enemies:Si/Enemy": {
-  "fetched_at": "2026-11-25T04:52:49Z",
+  "fetched_at": "2026-12-17T00:46:48Z",
   "kind": "enemies",
   "path": "raw/enemies/Si~Enemy.wiki",
-  "revid": 80577,
-  "timestamp": "2026-11-25T02:01:23Z"
+  "revid": 83905,
+  "timestamp": "2026-12-16T05:34:36Z"
  },
  "enemies:Simmer's Purge": {
   "fetched_at": "2026-11-25T04:52:49Z",
@@ -5625,60 +5079,382 @@
   "timestamp": "2026-11-25T01:59:23Z"
  },
  "enemies:Æthillu": {
-  "fetched_at": "2026-11-25T04:52:49Z",
+  "fetched_at": "2026-12-17T00:46:48Z",
   "kind": "enemies",
   "path": "raw/enemies/Æthillu.wiki",
-  "revid": 80543,
-  "timestamp": "2026-11-25T01:55:43Z"
+  "revid": 82210,
+  "timestamp": "2026-12-03T13:25:01Z"
+ },
+ "facilities:\"Eukaryotic Prince\"": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/_Eukaryotic Prince_.wiki",
+  "revid": 82065,
+  "timestamp": "2026-12-01T16:05:26Z"
+ },
+ "facilities:\"Forge of Sweetness\"": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/_Forge of Sweetness_.wiki",
+  "revid": 82064,
+  "timestamp": "2026-12-01T16:04:28Z"
+ },
+ "facilities:Acid Resistant Pump Mk II": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Acid Resistant Pump Mk II.wiki",
+  "revid": 81908,
+  "timestamp": "2026-12-01T03:11:57Z"
+ },
+ "facilities:Acid Soaker Mk I": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Acid Soaker Mk I.wiki",
+  "revid": 81934,
+  "timestamp": "2026-12-01T04:22:26Z"
+ },
+ "facilities:Ballpea Plot": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Ballpea Plot.wiki",
+  "revid": 81968,
+  "timestamp": "2026-12-01T09:53:03Z"
  },
  "facilities:Bipolar Forge of Luminance": {
-  "fetched_at": "2026-11-25T04:52:54Z",
+  "fetched_at": "2026-12-17T00:46:52Z",
   "kind": "facilities",
   "path": "raw/facilities/Bipolar Forge of Luminance.wiki",
-  "revid": 80703,
-  "timestamp": "2026-11-25T02:23:28Z"
+  "revid": 83441,
+  "timestamp": "2026-12-12T03:55:25Z"
+ },
+ "facilities:Cabbage Plot": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Cabbage Plot.wiki",
+  "revid": 81969,
+  "timestamp": "2026-12-01T09:53:31Z"
+ },
+ "facilities:Cabbage Plot (A)": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Cabbage Plot (A).wiki",
+  "revid": 82026,
+  "timestamp": "2026-12-01T14:43:03Z"
+ },
+ "facilities:Conduit Inlet": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Conduit Inlet.wiki",
+  "revid": 84059,
+  "timestamp": "2026-12-16T11:03:06Z"
+ },
+ "facilities:Conduit Inlet Manifold": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Conduit Inlet Manifold.wiki",
+  "revid": 83637,
+  "timestamp": "2026-12-13T05:34:10Z"
+ },
+ "facilities:Conduit Outlet": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Conduit Outlet.wiki",
+  "revid": 84060,
+  "timestamp": "2026-12-16T11:03:25Z"
+ },
+ "facilities:Conduit Outlet Manifold": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Conduit Outlet Manifold.wiki",
+  "revid": 83639,
+  "timestamp": "2026-12-13T05:36:06Z"
+ },
+ "facilities:Crunchcane Plot": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Crunchcane Plot.wiki",
+  "revid": 81970,
+  "timestamp": "2026-12-01T09:53:55Z"
+ },
+ "facilities:Electrocharger Model A-2": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Electrocharger Model A-2.wiki",
+  "revid": 81944,
+  "timestamp": "2026-12-01T04:58:43Z"
+ },
+ "facilities:Expanded Crucible": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Expanded Crucible.wiki",
+  "revid": 81913,
+  "timestamp": "2026-12-01T03:49:10Z"
+ },
+ "facilities:Fluid-Gas Transmuting Unit": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Fluid-Gas Transmuting Unit.wiki",
+  "revid": 81938,
+  "timestamp": "2026-12-01T04:47:17Z"
  },
  "facilities:Forge of Equilibrium": {
-  "fetched_at": "2026-11-25T04:52:54Z",
+  "fetched_at": "2026-12-17T00:46:52Z",
   "kind": "facilities",
   "path": "raw/facilities/Forge of Equilibrium.wiki",
-  "revid": 80701,
-  "timestamp": "2026-11-25T02:23:08Z"
+  "revid": 83443,
+  "timestamp": "2026-12-12T03:56:11Z"
  },
  "facilities:Forge of Luminance": {
-  "fetched_at": "2026-11-25T04:52:54Z",
+  "fetched_at": "2026-12-17T00:46:52Z",
   "kind": "facilities",
   "path": "raw/facilities/Forge of Luminance.wiki",
-  "revid": 80702,
-  "timestamp": "2026-11-25T02:23:18Z"
+  "revid": 83438,
+  "timestamp": "2026-12-12T03:53:58Z"
+ },
+ "facilities:Gas Dispersing Unit": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Gas Dispersing Unit.wiki",
+  "revid": 81939,
+  "timestamp": "2026-12-01T04:48:52Z"
+ },
+ "facilities:Gas Extractor": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Gas Extractor.wiki",
+  "revid": 81936,
+  "timestamp": "2026-12-01T04:45:24Z"
+ },
+ "facilities:Gas Reactor Globe": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Gas Reactor Globe.wiki",
+  "revid": 81940,
+  "timestamp": "2026-12-01T04:50:29Z"
+ },
+ "facilities:Gas Tank": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Gas Tank.wiki",
+  "revid": 81941,
+  "timestamp": "2026-12-01T04:56:58Z"
+ },
+ "facilities:Hyper Beam Tower": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Hyper Beam Tower.wiki",
+  "revid": 81932,
+  "timestamp": "2026-12-01T04:19:33Z"
+ },
+ "facilities:Lung by the Lantern": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Lung by the Lantern.wiki",
+  "revid": 83445,
+  "timestamp": "2026-12-12T03:58:56Z"
+ },
+ "facilities:Matoberry Plot": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Matoberry Plot.wiki",
+  "revid": 81971,
+  "timestamp": "2026-12-01T09:54:25Z"
+ },
+ "facilities:Oilseed Bloom Plot": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Oilseed Bloom Plot.wiki",
+  "revid": 81972,
+  "timestamp": "2026-12-01T09:55:00Z"
+ },
+ "facilities:Pingtuber Plot": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Pingtuber Plot.wiki",
+  "revid": 81973,
+  "timestamp": "2026-12-01T09:55:26Z"
+ },
+ "facilities:Pipe Control Port": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Pipe Control Port.wiki",
+  "revid": 83643,
+  "timestamp": "2026-12-13T05:44:33Z"
+ },
+ "facilities:Purification Unit": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Purification Unit.wiki",
+  "revid": 81928,
+  "timestamp": "2026-12-01T04:07:40Z"
  },
  "facilities:Rebuilding Supply Port": {
-  "fetched_at": "2026-11-25T04:52:54Z",
+  "fetched_at": "2026-12-17T00:46:52Z",
   "kind": "facilities",
   "path": "raw/facilities/Rebuilding Supply Port.wiki",
-  "revid": 80704,
-  "timestamp": "2026-11-25T02:23:38Z"
+  "revid": 83440,
+  "timestamp": "2026-12-12T03:55:00Z"
+ },
+ "facilities:Redistribution Made Manifest": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Redistribution Made Manifest.wiki",
+  "revid": 83446,
+  "timestamp": "2026-12-12T03:59:16Z"
+ },
+ "facilities:Relishroom Plot (A)": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Relishroom Plot (A).wiki",
+  "revid": 82027,
+  "timestamp": "2026-12-01T14:43:30Z"
  },
  "facilities:Rocking Nuli": {
-  "fetched_at": "2026-11-25T04:52:54Z",
+  "fetched_at": "2026-12-17T00:46:52Z",
   "kind": "facilities",
   "path": "raw/facilities/Rocking Nuli.wiki",
-  "revid": 67300,
-  "timestamp": "2026-11-06T17:55:29Z"
+  "revid": 83444,
+  "timestamp": "2026-12-12T03:58:25Z"
+ },
+ "facilities:Sledgehammer Mortar": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Sledgehammer Mortar.wiki",
+  "revid": 81933,
+  "timestamp": "2026-12-01T04:21:03Z"
+ },
+ "facilities:Solid-Gas Transmuting Unit": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Solid-Gas Transmuting Unit.wiki",
+  "revid": 83436,
+  "timestamp": "2026-12-12T03:50:20Z"
+ },
+ "facilities:Sourberry Plot": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Sourberry Plot.wiki",
+  "revid": 81974,
+  "timestamp": "2026-12-01T09:56:17Z"
+ },
+ "facilities:Sourberry Plot (A)": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Sourberry Plot (A).wiki",
+  "revid": 82028,
+  "timestamp": "2026-12-01T14:43:38Z"
+ },
+ "facilities:Sweet Prayer": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Sweet Prayer.wiki",
+  "revid": 82068,
+  "timestamp": "2026-12-01T16:09:20Z"
+ },
+ "facilities:Thermal Bank": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Thermal Bank.wiki",
+  "revid": 81184,
+  "timestamp": "2026-11-27T05:57:37Z"
+ },
+ "facilities:Torrent Gun Tower": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Torrent Gun Tower.wiki",
+  "revid": 81942,
+  "timestamp": "2026-12-01T04:58:05Z"
+ },
+ "facilities:Waste Treatment Unit": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Waste Treatment Unit.wiki",
+  "revid": 82410,
+  "timestamp": "2026-12-06T07:09:53Z"
+ },
+ "facilities:Whitemelon Plot": {
+  "fetched_at": "2026-12-17T00:46:52Z",
+  "kind": "facilities",
+  "path": "raw/facilities/Whitemelon Plot.wiki",
+  "revid": 81975,
+  "timestamp": "2026-12-01T09:56:46Z"
+ },
+ "factory:AIC Factory Plan": {
+  "fetched_at": "2026-12-17T00:47:08Z",
+  "kind": "factory",
+  "path": "raw/factory/AIC Factory Plan.wiki",
+  "revid": 84098,
+  "timestamp": "2026-12-16T16:09:49Z"
+ },
+ "factory:Array": {
+  "fetched_at": "2026-12-17T00:47:08Z",
+  "kind": "factory",
+  "path": "raw/factory/Array.wiki",
+  "revid": 83707,
+  "timestamp": "2026-12-14T02:46:53Z"
+ },
+ "factory:Environment": {
+  "fetched_at": "2026-12-17T00:47:08Z",
+  "kind": "factory",
+  "path": "raw/factory/Environment.wiki",
+  "revid": 83704,
+  "timestamp": "2026-12-14T02:42:28Z"
+ },
+ "factory:Facility (Regional Development)": {
+  "fetched_at": "2026-12-17T00:47:08Z",
+  "kind": "factory",
+  "path": "raw/factory/Facility (Regional Development).wiki",
+  "revid": 83521,
+  "timestamp": "2026-12-12T15:35:00Z"
+ },
+ "factory:Flow Rate": {
+  "fetched_at": "2026-12-17T00:47:08Z",
+  "kind": "factory",
+  "path": "raw/factory/Flow Rate.wiki",
+  "revid": 83705,
+  "timestamp": "2026-12-14T02:44:02Z"
+ },
+ "factory:Gas": {
+  "fetched_at": "2026-12-17T00:47:08Z",
+  "kind": "factory",
+  "path": "raw/factory/Gas.wiki",
+  "revid": 83717,
+  "timestamp": "2026-12-14T07:26:42Z"
  },
  "factory:Outpost": {
-  "fetched_at": "2026-11-25T04:53:10Z",
+  "fetched_at": "2026-12-17T00:47:08Z",
   "kind": "factory",
   "path": "raw/factory/Outpost.wiki",
-  "revid": 80030,
-  "timestamp": "2026-11-21T03:58:56Z"
+  "revid": 82391,
+  "timestamp": "2026-12-05T16:58:42Z"
+ },
+ "factory:Regional Transfer": {
+  "fetched_at": "2026-12-17T00:47:08Z",
+  "kind": "factory",
+  "path": "raw/factory/Regional Transfer.wiki",
+  "revid": 83706,
+  "timestamp": "2026-12-14T02:45:13Z"
+ },
+ "factory:Stock Redistribution": {
+  "fetched_at": "2026-12-17T00:47:08Z",
+  "kind": "factory",
+  "path": "raw/factory/Stock Redistribution.wiki",
+  "revid": 83291,
+  "timestamp": "2026-12-11T08:03:07Z"
+ },
+ "factory:Typhoeus's Archery Range": {
+  "fetched_at": "2026-12-17T00:47:08Z",
+  "kind": "factory",
+  "path": "raw/factory/Typhoeus's Archery Range.wiki",
+  "revid": 82086,
+  "timestamp": "2026-12-02T05:14:34Z"
  },
  "factory:Yuanyuan Manor Inn": {
-  "fetched_at": "2026-11-25T04:53:10Z",
+  "fetched_at": "2026-12-17T00:47:08Z",
   "kind": "factory",
   "path": "raw/factory/Yuanyuan Manor Inn.wiki",
-  "revid": 70907,
-  "timestamp": "2026-11-14T08:26:09Z"
+  "revid": 83265,
+  "timestamp": "2026-12-11T06:21:26Z"
  },
  "gear:AIC Fieldwork Mecha-Armor": {
   "fetched_at": "2026-11-25T04:52:42Z",
@@ -12737,6 +12513,27 @@
   "source_url": "https://endfield.wiki.gg/images/%C3%86thertech_Watch.png?13ddfb",
   "width": 254
  },
+ "mechanics:Amp": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Amp.wiki",
+  "revid": 81083,
+  "timestamp": "2026-11-26T13:20:26Z"
+ },
+ "mechanics:Arts Amp": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Arts Amp.wiki",
+  "revid": 81084,
+  "timestamp": "2026-11-26T13:21:02Z"
+ },
+ "mechanics:Arts Infliction": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Arts Infliction.wiki",
+  "revid": 82119,
+  "timestamp": "2026-12-02T13:09:24Z"
+ },
  "mechanics:Class": {
   "fetched_at": "2026-11-25T04:53:06Z",
   "kind": "mechanics",
@@ -12772,6 +12569,34 @@
   "revid": 67608,
   "timestamp": "2026-11-10T15:10:41Z"
  },
+ "mechanics:Cryo Infliction": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Cryo Infliction.wiki",
+  "revid": 82122,
+  "timestamp": "2026-12-02T13:10:05Z"
+ },
+ "mechanics:Electric Amp": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Electric Amp.wiki",
+  "revid": 81085,
+  "timestamp": "2026-11-26T13:22:35Z"
+ },
+ "mechanics:Electric Infliction": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Electric Infliction.wiki",
+  "revid": 82121,
+  "timestamp": "2026-12-02T13:09:55Z"
+ },
+ "mechanics:Heat Infliction": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Heat Infliction.wiki",
+  "revid": 82120,
+  "timestamp": "2026-12-02T13:09:43Z"
+ },
  "mechanics:Immobilization": {
   "fetched_at": "2026-11-25T04:53:06Z",
   "kind": "mechanics",
@@ -12787,11 +12612,11 @@
   "timestamp": "2026-11-14T16:55:26Z"
  },
  "mechanics:Lift": {
-  "fetched_at": "2026-11-25T04:53:06Z",
+  "fetched_at": "2026-12-17T00:47:04Z",
   "kind": "mechanics",
   "path": "raw/mechanics/Lift.wiki",
-  "revid": 72597,
-  "timestamp": "2026-11-14T16:54:48Z"
+  "revid": 81687,
+  "timestamp": "2026-11-29T13:44:59Z"
  },
  "mechanics:Link": {
   "fetched_at": "2026-11-25T04:53:06Z",
@@ -12799,6 +12624,20 @@
   "path": "raw/mechanics/Link.wiki",
   "revid": 67889,
   "timestamp": "2026-11-12T18:56:45Z"
+ },
+ "mechanics:Nature Infliction": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Nature Infliction.wiki",
+  "revid": 82123,
+  "timestamp": "2026-12-02T13:10:14Z"
+ },
+ "mechanics:Physical Amp": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Physical Amp.wiki",
+  "revid": 84047,
+  "timestamp": "2026-12-16T10:12:34Z"
  },
  "mechanics:Skill Points": {
   "fetched_at": "2026-11-25T04:53:06Z",
@@ -12821,6 +12660,27 @@
   "revid": 67611,
   "timestamp": "2026-11-10T15:16:38Z"
  },
+ "mechanics:Weapon": {
+  "fetched_at": "2026-12-17T00:47:04Z",
+  "kind": "mechanics",
+  "path": "raw/mechanics/Weapon.wiki",
+  "revid": 84037,
+  "timestamp": "2026-12-16T07:47:51Z"
+ },
+ "modules:Module:AIC Plan": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__AIC Plan.wiki",
+  "revid": 82307,
+  "timestamp": "2026-12-04T11:57:25Z"
+ },
+ "modules:Module:AIC Plan/data": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__AIC Plan~data.wiki",
+  "revid": 82329,
+  "timestamp": "2026-12-04T18:02:30Z"
+ },
  "modules:Module:Finding View": {
   "fetched_at": "2026-11-25T04:52:59Z",
   "kind": "modules",
@@ -12835,12 +12695,19 @@
   "revid": 72602,
   "timestamp": "2026-11-14T17:23:29Z"
  },
+ "modules:Module:Glossary/misc": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Glossary~misc.wiki",
+  "revid": 83972,
+  "timestamp": "2026-12-16T06:12:21Z"
+ },
  "modules:Module:HelperFuncs": {
-  "fetched_at": "2026-11-25T04:52:59Z",
+  "fetched_at": "2026-12-17T00:46:57Z",
   "kind": "modules",
   "path": "raw/modules/Module__HelperFuncs.wiki",
-  "revid": 67247,
-  "timestamp": "2026-11-06T11:24:05Z"
+  "revid": 82617,
+  "timestamp": "2026-12-08T07:25:41Z"
  },
  "modules:Module:Infobox/Hooks": {
   "fetched_at": "2026-11-25T04:52:59Z",
@@ -12850,53 +12717,319 @@
   "timestamp": "2026-11-07T20:03:26Z"
  },
  "modules:Module:Item": {
-  "fetched_at": "2026-11-25T04:52:59Z",
+  "fetched_at": "2026-12-17T00:46:57Z",
   "kind": "modules",
   "path": "raw/modules/Module__Item.wiki",
-  "revid": 67496,
-  "timestamp": "2026-11-08T15:21:34Z"
+  "revid": 82401,
+  "timestamp": "2026-12-06T06:28:32Z"
+ },
+ "modules:Module:Item/AIC Products": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~AIC Products.wiki",
+  "revid": 83262,
+  "timestamp": "2026-12-11T06:10:36Z"
+ },
+ "modules:Module:Item/Consumables": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Consumables.wiki",
+  "revid": 83248,
+  "timestamp": "2026-12-11T05:38:30Z"
  },
  "modules:Module:Item/Containers": {
-  "fetched_at": "2026-11-25T04:52:59Z",
+  "fetched_at": "2026-12-17T00:46:57Z",
   "kind": "modules",
   "path": "raw/modules/Module__Item~Containers.wiki",
-  "revid": 67526,
-  "timestamp": "2026-11-09T16:37:00Z"
+  "revid": 81799,
+  "timestamp": "2026-11-30T12:08:33Z"
+ },
+ "modules:Module:Item/Currency": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Currency.wiki",
+  "revid": 82234,
+  "timestamp": "2026-12-03T15:18:45Z"
+ },
+ "modules:Module:Item/Essences": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Essences.wiki",
+  "revid": 83390,
+  "timestamp": "2026-12-11T14:25:07Z"
  },
  "modules:Module:Item/Facilities": {
-  "fetched_at": "2026-11-25T04:52:59Z",
+  "fetched_at": "2026-12-17T00:46:57Z",
   "kind": "modules",
   "path": "raw/modules/Module__Item~Facilities.wiki",
-  "revid": 67245,
-  "timestamp": "2026-11-06T10:21:26Z"
+  "revid": 83280,
+  "timestamp": "2026-12-11T07:02:44Z"
+ },
+ "modules:Module:Item/Formulas": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Formulas.wiki",
+  "revid": 83620,
+  "timestamp": "2026-12-13T04:28:37Z"
+ },
+ "modules:Module:Item/Gatherables": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Gatherables.wiki",
+  "revid": 82104,
+  "timestamp": "2026-12-02T09:57:59Z"
+ },
+ "modules:Module:Item/Gear": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Gear.wiki",
+  "revid": 81879,
+  "timestamp": "2026-11-30T18:24:18Z"
+ },
+ "modules:Module:Item/Gifts": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Gifts.wiki",
+  "revid": 82098,
+  "timestamp": "2026-12-02T09:00:22Z"
  },
  "modules:Module:Item/Headhunting": {
-  "fetched_at": "2026-11-25T04:52:59Z",
+  "fetched_at": "2026-12-17T00:46:57Z",
   "kind": "modules",
   "path": "raw/modules/Module__Item~Headhunting.wiki",
-  "revid": 67627,
-  "timestamp": "2026-11-11T18:55:08Z"
+  "revid": 81786,
+  "timestamp": "2026-11-30T11:14:51Z"
+ },
+ "modules:Module:Item/Miscellaneous": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Miscellaneous.wiki",
+  "revid": 83252,
+  "timestamp": "2026-12-11T05:49:39Z"
+ },
+ "modules:Module:Item/Naturals": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Naturals.wiki",
+  "revid": 82103,
+  "timestamp": "2026-12-02T09:53:44Z"
+ },
+ "modules:Module:Item/Personal Devices": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Personal Devices.wiki",
+  "revid": 81783,
+  "timestamp": "2026-11-30T11:07:34Z"
  },
  "modules:Module:Item/Photo": {
-  "fetched_at": "2026-11-25T04:52:59Z",
+  "fetched_at": "2026-12-17T00:46:57Z",
   "kind": "modules",
   "path": "raw/modules/Module__Item~Photo.wiki",
-  "revid": 67298,
-  "timestamp": "2026-11-06T17:45:23Z"
+  "revid": 81788,
+  "timestamp": "2026-11-30T11:48:21Z"
+ },
+ "modules:Module:Item/Profile": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Profile.wiki",
+  "revid": 81800,
+  "timestamp": "2026-11-30T12:22:28Z"
+ },
+ "modules:Module:Item/Sanity": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Sanity.wiki",
+  "revid": 81787,
+  "timestamp": "2026-11-30T11:22:40Z"
  },
  "modules:Module:Item/Vinyls": {
-  "fetched_at": "2026-11-25T04:52:59Z",
+  "fetched_at": "2026-12-17T00:46:57Z",
   "kind": "modules",
   "path": "raw/modules/Module__Item~Vinyls.wiki",
-  "revid": 67497,
-  "timestamp": "2026-11-08T15:33:48Z"
+  "revid": 81784,
+  "timestamp": "2026-11-30T11:10:36Z"
+ },
+ "modules:Module:Item/Weapons": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Item~Weapons.wiki",
+  "revid": 82200,
+  "timestamp": "2026-12-03T09:01:22Z"
+ },
+ "modules:Module:Operators list": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Operators list.wiki",
+  "revid": 83230,
+  "timestamp": "2026-12-11T02:23:07Z"
+ },
+ "modules:Module:Recipe": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe.wiki",
+  "revid": 82409,
+  "timestamp": "2026-12-06T07:07:56Z"
+ },
+ "modules:Module:Recipe/Arrays": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Arrays.wiki",
+  "revid": 82358,
+  "timestamp": "2026-12-05T10:37:40Z"
+ },
+ "modules:Module:Recipe/Construct": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Construct.wiki",
+  "revid": 80932,
+  "timestamp": "2026-11-25T21:45:43Z"
+ },
+ "modules:Module:Recipe/Crafting": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Crafting.wiki",
+  "revid": 80927,
+  "timestamp": "2026-11-25T21:29:08Z"
+ },
+ "modules:Module:Recipe/Expanded Crucible": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Expanded Crucible.wiki",
+  "revid": 80946,
+  "timestamp": "2026-11-25T22:03:30Z"
+ },
+ "modules:Module:Recipe/Filling Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Filling Unit.wiki",
+  "revid": 80943,
+  "timestamp": "2026-11-25T22:00:48Z"
+ },
+ "modules:Module:Recipe/Fitting Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Fitting Unit.wiki",
+  "revid": 80940,
+  "timestamp": "2026-11-25T21:57:32Z"
+ },
+ "modules:Module:Recipe/Fluid-Gas Transmuting Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Fluid-Gas Transmuting Unit.wiki",
+  "revid": 80953,
+  "timestamp": "2026-11-25T22:15:16Z"
+ },
+ "modules:Module:Recipe/Forge of Equilibrium": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Forge of Equilibrium.wiki",
+  "revid": 82049,
+  "timestamp": "2026-12-01T15:08:08Z"
+ },
+ "modules:Module:Recipe/Forge of the Sky": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Forge of the Sky.wiki",
+  "revid": 80947,
+  "timestamp": "2026-11-25T22:04:07Z"
+ },
+ "modules:Module:Recipe/Gas Reactor Globe": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Gas Reactor Globe.wiki",
+  "revid": 82400,
+  "timestamp": "2026-12-06T06:25:55Z"
+ },
+ "modules:Module:Recipe/Gearing Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Gearing Unit.wiki",
+  "revid": 80942,
+  "timestamp": "2026-11-25T21:59:45Z"
+ },
+ "modules:Module:Recipe/Packaging Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Packaging Unit.wiki",
+  "revid": 80944,
+  "timestamp": "2026-11-25T22:01:19Z"
+ },
+ "modules:Module:Recipe/Planting Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Planting Unit.wiki",
+  "revid": 80941,
+  "timestamp": "2026-11-25T21:58:32Z"
+ },
+ "modules:Module:Recipe/Purification Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Purification Unit.wiki",
+  "revid": 80952,
+  "timestamp": "2026-11-25T22:12:31Z"
+ },
+ "modules:Module:Recipe/Reactor Crucible": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Reactor Crucible.wiki",
+  "revid": 80945,
+  "timestamp": "2026-11-25T22:02:59Z"
+ },
+ "modules:Module:Recipe/Separating Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Separating Unit.wiki",
+  "revid": 80948,
+  "timestamp": "2026-11-25T22:06:54Z"
+ },
+ "modules:Module:Recipe/Shredding Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Shredding Unit.wiki",
+  "revid": 80939,
+  "timestamp": "2026-11-25T21:56:44Z"
+ },
+ "modules:Module:Recipe/Solid-Gas Transmuting Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Solid-Gas Transmuting Unit.wiki",
+  "revid": 80954,
+  "timestamp": "2026-11-25T22:15:41Z"
+ },
+ "modules:Module:Recipe/Thermal Bank": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Thermal Bank.wiki",
+  "revid": 81182,
+  "timestamp": "2026-11-27T05:50:23Z"
+ },
+ "modules:Module:Recipe/Waste Treatment Unit": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Recipe~Waste Treatment Unit.wiki",
+  "revid": 82407,
+  "timestamp": "2026-12-06T06:55:47Z"
+ },
+ "modules:Module:Schedule handler": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__Schedule handler.wiki",
+  "revid": 82709,
+  "timestamp": "2026-12-09T07:12:35Z"
+ },
+ "modules:Module:ToRomanNumeral": {
+  "fetched_at": "2026-12-17T00:46:57Z",
+  "kind": "modules",
+  "path": "raw/modules/Module__ToRomanNumeral.wiki",
+  "revid": 82639,
+  "timestamp": "2026-12-08T13:42:06Z"
  },
  "modules:Module:Weapon skill/data": {
-  "fetched_at": "2026-11-25T04:52:59Z",
+  "fetched_at": "2026-12-17T00:46:57Z",
   "kind": "modules",
   "path": "raw/modules/Module__Weapon skill~data.wiki",
-  "revid": 80628,
-  "timestamp": "2026-11-25T02:10:04Z"
+  "revid": 83909,
+  "timestamp": "2026-12-16T05:35:27Z"
  },
  "operators:Arcane": {
   "fetched_at": "2026-11-25T04:52:31Z",
@@ -12913,18 +13046,18 @@
   "timestamp": "2026-11-25T02:16:35Z"
  },
  "operators:Kay": {
-  "fetched_at": "2026-11-25T04:52:31Z",
+  "fetched_at": "2026-12-17T00:46:35Z",
   "kind": "operators",
   "path": "raw/operators/Kay.wiki",
-  "revid": 80670,
-  "timestamp": "2026-11-25T02:17:05Z"
+  "revid": 81000,
+  "timestamp": "2026-11-26T03:02:04Z"
  },
  "operators:Mimino": {
-  "fetched_at": "2026-11-25T04:52:31Z",
+  "fetched_at": "2026-12-17T00:46:35Z",
   "kind": "operators",
   "path": "raw/operators/Mimino.wiki",
-  "revid": 80129,
-  "timestamp": "2026-11-21T21:01:56Z"
+  "revid": 83942,
+  "timestamp": "2026-12-16T05:40:58Z"
  },
  "operators:Si": {
   "fetched_at": "2026-11-25T04:52:31Z",
@@ -12932,6 +13065,20 @@
   "path": "raw/operators/Si.wiki",
   "revid": 80665,
   "timestamp": "2026-11-25T02:16:15Z"
+ },
+ "weapons:Forgeborn Scathe": {
+  "fetched_at": "2026-12-17T00:46:38Z",
+  "kind": "weapons",
+  "path": "raw/weapons/Forgeborn Scathe.wiki",
+  "revid": 83907,
+  "timestamp": "2026-12-16T05:35:04Z"
+ },
+ "weapons:Grand Vision": {
+  "fetched_at": "2026-12-17T00:46:38Z",
+  "kind": "weapons",
+  "path": "raw/weapons/Grand Vision.wiki",
+  "revid": 83908,
+  "timestamp": "2026-12-16T05:35:14Z"
  },
  "weapons:Jade Vessel": {
   "fetched_at": "2026-11-25T04:52:34Z",
@@ -12953,6 +13100,13 @@
   "path": "raw/weapons/Raid Comet.wiki",
   "revid": 80627,
   "timestamp": "2026-11-25T02:09:51Z"
+ },
+ "weapons:Star of Tomorrow": {
+  "fetched_at": "2026-12-17T00:46:38Z",
+  "kind": "weapons",
+  "path": "raw/weapons/Star of Tomorrow.wiki",
+  "revid": 83906,
+  "timestamp": "2026-12-16T05:34:54Z"
  },
  "weapons:Sweet Deal": {
   "fetched_at": "2026-11-25T04:52:34Z",

@@ -227,6 +227,39 @@
    ]
   ]
  },
+ "Assault: Total Support": {
+  "key": "Assault: Total Support",
+  "ranks": 9,
+  "terms": [
+   "Vulnerable",
+   "Arts Infliction"
+  ],
+  "text_template": "Secondary Attribute +{0}%. When the wielder applies Vulnerability or Arts Infliction on the enemy, the entire team gains Physical DMG and Arts DMG Dealt +{1}% for 20.00s. This effect cannot stack.",
+  "values_by_rank": [
+   [
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    14.0
+   ],
+   [
+    6.5,
+    7.8,
+    9.1,
+    10.4,
+    11.7,
+    13.0,
+    14.3,
+    15.6,
+    18.2
+   ]
+  ]
+ },
  "Assault: Vision for Tomorrow": {
   "key": "Assault: Vision for Tomorrow",
   "ranks": 9,

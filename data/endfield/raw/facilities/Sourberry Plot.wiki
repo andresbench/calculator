@@ -20,6 +20,11 @@
 Explore the world to unlock its [[Crafting]] formula.
 {{RecipeTable|product=Sourberry Plot}}
 
+==Changelog==
+{{Changelog|
+*'''[[Sanctuary of Ink]]'''
+** Sourberry Plot introduced.}}
+
 ==Navigation==
 {{Facilities nav}}
 [[Category:Facilities]]

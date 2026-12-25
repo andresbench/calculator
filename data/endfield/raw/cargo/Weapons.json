@@ -770,6 +770,17 @@
   "Source": "Acquisition Center: Arsenal Exchange"
  },
  {
+  "_pageName": "Star of Tomorrow",
+  "Weapon": "Star of Tomorrow",
+  "Id": "wpn_pistol_0013",
+  "Icon": "Star_of_Tomorrow icon.png",
+  "Type": "Handcannon",
+  "Rarity": "5",
+  "Manufacturer": "",
+  "Skill": "",
+  "Source": "[[Workers' Guards: Roll Call]]"
+ },
+ {
   "_pageName": "Suffering's End",
   "Weapon": "Suffering's End",
   "Id": "wpn_funnel_0020",

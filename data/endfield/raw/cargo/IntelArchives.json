@@ -1,0 +1,72 @@
+[
+ {
+  "_pageName": "Nexus Files: Automated Industry Complex (AIC)",
+  "Page": "Nexus Files: Automated Industry Complex (AIC)",
+  "InternalId": "{{{filename}}}",
+  "Title": "Automated Industry Complex (AIC)",
+  "Category": "Nexus File",
+  "Type": "",
+  "ContainList": "Automated Industry Complex (AIC)",
+  "Area": "",
+  "Region": "",
+  "Mission": "{{{mission}}}",
+  "Icon": "",
+  "Unarchived": ""
+ },
+ {
+  "_pageName": "Nexus Files: Du-Shubina Dam",
+  "Page": "Nexus Files: Du-Shubina Dam",
+  "InternalId": "{{{filename}}}",
+  "Title": "Du-Shubina Dam",
+  "Category": "Nexus File",
+  "Type": "",
+  "ContainList": "Du-Shubina Dam",
+  "Area": "",
+  "Region": "",
+  "Mission": "{{{mission}}}",
+  "Icon": "",
+  "Unarchived": ""
+ },
+ {
+  "_pageName": "Origins of the Æther Test Site",
+  "Page": "Origins of the Æther Test Site",
+  "InternalId": "{{{filename}}}",
+  "Title": "IR: Æther Test Site",
+  "Category": "report",
+  "Type": "",
+  "ContainList": "IR: Æther Test Site",
+  "Area": "",
+  "Region": "",
+  "Mission": "{{{mission}}}",
+  "Icon": "",
+  "Unarchived": ""
+ },
+ {
+  "_pageName": "Template:Audio Record bigview",
+  "Page": "Audio Record bigview",
+  "InternalId": "",
+  "Title": "Research by an Amateur Aggelologist",
+  "Category": "Audio Records",
+  "Type": "Audio",
+  "ContainList": "Research by an Amateur Aggelologist",
+  "Area": "",
+  "Region": "",
+  "Mission": "",
+  "Icon": "",
+  "Unarchived": ""
+ },
+ {
+  "_pageName": "The Bonekrusher Clan",
+  "Page": "The Bonekrusher Clan",
+  "InternalId": "{{{filename}}}",
+  "Title": "IR: The Bonekrusher Clan",
+  "Category": "report",
+  "Type": "",
+  "ContainList": "IR: The Bonekrusher Clan",
+  "Area": "",
+  "Region": "",
+  "Mission": "{{{mission}}}",
+  "Icon": "",
+  "Unarchived": ""
+ }
+]

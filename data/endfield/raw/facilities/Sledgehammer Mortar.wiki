@@ -23,6 +23,11 @@ Sledgehammer Mortar.png:Full
 Research the specified tech in the Wuling AIC Plan to construct this.
 {{RecipeTable|product=Sledgehammer Mortar}}
 
+==Changelog==
+{{Changelog|
+*'''[[At the Wake of Spring]]'''
+** Sledgehammer Mortar introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

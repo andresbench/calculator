@@ -45,6 +45,11 @@ local data = {
     category = "Fine F&M",
 },
 {
+    ingredients = { { item = "Ink Droplet", count = 1 }, { item = "Black Treacle", count = 1 } },
+    products = { { item = "Herbal Tisane", count = 1 } },
+    category = "Fine F&M",
+},
+{
     ingredients = { { item = "Fillet", count = 2 }, { item = "Young Bamboo Sprout", count = 2 }, { item = "Reed Rye", count = 2 } },
     products = { { item = "Tian's Braised Meat Noodles", count = 1 } },
     category = "Fine F&M",
@@ -185,8 +190,13 @@ local data = {
     category = "Fine F&M",
 },
 {
-    ingredients = { { item = "Ink Droplet", count = 1 }, { item = "Black Treacle", count = 1 } },
-    products = { { item = "Herbal Tisane", count = 1 } },
+    ingredients = { { item = "Natural Sparkling Water", count = 1 }, { item = "Fungal King's Dust", count = 2 }, { item = "Loquacious Shroom", count = 1 } },
+    products = { { item = "Fungal King's Blood", count = 1 } },
+    category = "Fine F&M",
+},
+{
+    ingredients = { { item = "Century Rind", count = 1 }, { item = "Fungal King's Dust", count = 1 }, { item = "Loquacious Shroom", count = 2 } },
+    products = { { item = "Usurper's Waffle", count = 1 } },
     category = "Fine F&M",
 },
 {

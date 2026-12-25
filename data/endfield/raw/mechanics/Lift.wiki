@@ -84,7 +84,7 @@ Lift can be <u>forcibly applied</u> by some operators without requiring the enem
 |name = Distortion
 |type = Combo
 |content = 
-<b>SKILL DESCRIPTION:</b> Charges to the target to deal {{Color|Physical DMG|1}} and apply {{G|Lift|Lift}}.<br />If the target already has {{G|Vulnerable|Vulnerability}} stack(s), the skill also unleashes a {{Color|Wolven Ambrage|7}} that charges at the target to deal {{Color|Heat DMG|3}}.
+<b>COMBO TRIGGER:</b> When an enemy suffers {{G|Solidification|Solidification}}. <br /><b>SKILL DESCRIPTION:</b> Quickly moves to the enemy's side to deal {{Color|Physical DMG|1}} and forcibly {{G|Lift|Lift}} enemies in a small area. If the skill hits a target with {{G|Solidification|Solidification}}, the skill deals additional DMG and applies {{G|Physical Susceptibility|Physical Susceptibility}}.
 }}
 {{Operator table row/Combat skill
 |icon = Ult-Estella

@@ -23,6 +23,11 @@ A facility for running solid or liquid-state chemical reactions. It also comes w
 *Fluid Mode Requirement : [[AIC Plan#Wuling AIC Plan|Wuling AIC Plan - Wuling AIC III - Expanded Reaction]]
 {{RecipeTable|product=Expanded Crucible}}
 
+==Changelog==
+{{Changelog|
+*'''[[At the Wake of Spring]]'''
+** Expanded Crucible introduced}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

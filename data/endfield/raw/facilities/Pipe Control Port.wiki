@@ -21,6 +21,12 @@ Pipe Control Ports can limit the fluid and the quantity of fluids allowed to pas
 ==Acquisition==
 *Requirement : [[AIC Plan#Wuling AIC Plan|Wuling AIC Plan - Wuling AIC I - Pipe Control Port]]
 
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** Pipe Control Port introduced.
+}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

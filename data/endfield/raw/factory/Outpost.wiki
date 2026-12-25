@@ -114,9 +114,9 @@ When the '''Outpost''' is unlocked, AIC products may be exchanged through the ou
 Valley IV=
 {| class="wikitable" style="width: auto;"
 |-
-! colspan= "3"; | Refugee Camp
-! colspan= "3"; | Infra-Station
-! colspan= "3"; | Reconstruction HQ
+! colspan="3" | Refugee Camp
+! colspan="3" | Infra-Station
+! colspan="3" | Reconstruction HQ
 |-
 ! Item !! Price !! Level !! Item !! Price !! Level !! Item !! Price !! Level 
 |-
@@ -124,23 +124,23 @@ Valley IV=
 |-
 | {{I|Amethyst Part}} || {{Cur|Valley Stock Bill|1}} || 1 || {{I|Canned Citrome (C)}} || {{Cur|Valley Stock Bill|10}} || 4 || {{I|Canned Citrome (C)}} || {{Cur|Valley Stock Bill|10}} || 3
 |-
-| {{I|Amethyst Bottle}} || {{Cur|Valley Stock Bill|2}} || 1 || {{I|Buck Capsule (B)}} || {{Cur|Valley Stock Bill|27}} || 2 || {{I|Buck Capsule (B)}} || {{Cur|Valley Stock Bill|27}} || 1
+| {{I|Amethyst Bottle}} || {{Cur|Valley Stock Bill|2}} || 1 || {{I|LC Valley Battery}} || {{Cur|Valley Stock Bill|16}} || 1 || {{I|Canned Citrome (B)}} || {{Cur|Valley Stock Bill|27}} || 1
 |-
-| {{I|Buck Capsule (C)}} || {{Cur|Valley Stock Bill|10}} || 1 || {{I|Canned Citrome (B)}} || {{Cur|Valley Stock Bill|27}} || 4 || {{I|Canned Citrome (B)}} || {{Cur|Valley Stock Bill|27}} || 3
+| {{I|Canned Citrome (C)}} || {{Cur|Valley Stock Bill|10}} || 1 || {{I|Canned Citrome (B)}} || {{Cur|Valley Stock Bill|27}} || 2 || {{I|Buck Capsule (B)}} || {{Cur|Valley Stock Bill|27}} || 3
 |-
-| {{I|Canned Citrome (C)}} || {{Cur|Valley Stock Bill|10}} || 2 || {{I|LC Valley Battery}} || {{Cur|Valley Stock Bill|30}} || 1 || {{I|SC Valley Battery}} || {{Cur|Valley Stock Bill|30}} || 1
+| {{I|Buck Capsule (C)}} || {{Cur|Valley Stock Bill|10}} || 2 || {{I|Buck Capsule (B)}} || {{Cur|Valley Stock Bill|27}} || 4 || {{I|SC Valley Battery}} || {{Cur|Valley Stock Bill|30}} || 1
 |-
-| {{I|Buck Capsule (B)}} || {{Cur|Valley Stock Bill|27}} || 2 || {{I|SC Valley Battery}} || {{Cur|Valley Stock Bill|30}} || 2 || {{I|Buck Capsule (A)}} || {{Cur|Valley Stock Bill|70}} || 2
+| {{I|Canned Citrome (B)}} || {{Cur|Valley Stock Bill|27}} || 2 || {{I|SC Valley Battery}} || {{Cur|Valley Stock Bill|30}} || 2 || {{I|Canned Citrome (A)}} || {{Cur|Valley Stock Bill|70}} || 2
 |-
-| {{I|Canned Citrome (B)}} || {{Cur|Valley Stock Bill|27}} || 3 || {{I|Buck Capsule (A)}} || {{Cur|Valley Stock Bill|70}} || 3 || {{I|Canned Citrome (A)}} || {{Cur|Valley Stock Bill|70}} || 3
+| {{I|Buck Capsule (B)}} || {{Cur|Valley Stock Bill|27}} || 3 || {{I|Canned Citrome (A)}} || {{Cur|Valley Stock Bill|70}} || 3 || {{I|HC Valley Battery}} || {{Cur|Valley Stock Bill|70}} || 3
 |-
-| {{I|SC Valley Battery}} || {{Cur|Valley Stock Bill|30}} || 2 || {{I|Canned Citrome (A)}} || {{Cur|Valley Stock Bill|70}} || 4 || {{I|HC Valley Battery}} || {{Cur|Valley Stock Bill|70}} || 2
+| {{I|SC Valley Battery}} || {{Cur|Valley Stock Bill|30}} || 2 || {{I|Buck Capsule (A)}} || {{Cur|Valley Stock Bill|70}} || 4 || {{I|Buck Capsule (A)}} || {{Cur|Valley Stock Bill|70}} || 2
 |-
-| {{I|Buck Capsule (A)}} || {{Cur|Valley Stock Bill|70}} || 3 || {{I|HC Valley Battery}} || {{Cur|Valley Stock Bill|70}} || 3 || - || - || -
+| {{I|Canned Citrome (A)}} || {{Cur|Valley Stock Bill|70}} || 3 || {{I|HC Valley Battery}} || {{Cur|Valley Stock Bill|70}} || 3 || - || - || -
 |-
-| {{I|Canned Citrome (A)}} || {{Cur|Valley Stock Bill|70}} || 4 || - || - || - || - || - || -
+| {{I|HC Valley Battery}} || {{Cur|Valley Stock Bill|70}} || 4 || - || - || - || - || - || -
 |-
-| {{I|HC Valley Battery}} || {{Cur|Valley Stock Bill|70}} || 3 || - || - || - || - || - || -
+| {{I|Buck Capsule (A)}} || {{Cur|Valley Stock Bill|70}} || 3 || - || - || - || - || - || -
 |}
 |-|
 Wuling=
@@ -162,9 +162,9 @@ Wuling=
 |-
 | {{I|Yazhen Syringe (A)}} || {{Cur|Wuling Stock Bill|22}} || 3 || {{I|Heavy Xiranite}} || {{Cur|Wuling Stock Bill|27}} || 1 || {{I|Heavy Xiranite}} || {{Cur|Wuling Stock Bill|27}} || 1
 |-
-| {{I|LC Wuling Battery}} || {{Cur|Wuling Stock Bill|25}} || 1 || {{I|SC Wuling Battery}} || {{Cur|Wuling Stock Bill|54}} || 2 || {{I|SC Wuling Battery}} || {{Cur|Wuling Stock Bill|54}} || 1
+| {{I|LC Wuling Battery}} || {{Cur|Wuling Stock Bill|25}} || 1 || {{I|Hetonite Part}} || {{Cur|Wuling Stock Bill|48}} || 2 || {{I|SC Wuling Battery}} || {{Cur|Wuling Stock Bill|54}} || 1
 |-
-| {{I|Heavy Xiranite}} || {{Cur|Wuling Stock Bill|27}} || 4 || {{I|Hetonite Part}} || {{Cur|Wuling Stock Bill|48}} || 3 || {{I|Pyrrolite Part}} || {{Cur|Wuling Stock Bill|70}} || 1
+| {{I|Heavy Xiranite}} || {{Cur|Wuling Stock Bill|27}} || 4 || {{I|SC Wuling Battery}} || {{Cur|Wuling Stock Bill|54}} || 3 || {{I|Pyrrolite Part}} || {{Cur|Wuling Stock Bill|70}} || 1
 |-
 | {{I|Hetonite Part}} || {{Cur|Wuling Stock Bill|48}} || 4 || {{I|Pyrrolite Part}} || {{Cur|Wuling Stock Bill|70}} || 3 || - || - || -
 |-

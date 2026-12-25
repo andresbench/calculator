@@ -23,6 +23,11 @@ Electrocharger_Model_A-2.png:Full
 Construction: Requires Specified Wuling AIC Plan Tech
 {{RecipeTable|product=Electrocharger Model A-2}}
 
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** Electrocharger Model A-2 introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

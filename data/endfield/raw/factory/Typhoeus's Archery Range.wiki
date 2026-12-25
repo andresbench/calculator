@@ -367,7 +367,7 @@ The following medals in [[Path of Glory]] are related to participating in '''Typ
 {{Table end}}
 
 == Events ==
-[[File:Trial of the Bow event.png|center|400px|link=Trial of the Bow]]
+[[File:Trial of the Bow event.png|center|400px|class=imagefit|link=Trial of the Bow]]
 
 {{Main|Trial of the Bow}}
 '''Trial of the Bow''' is an exclusive limited-time event for the [[Dreamscape of Wind and Snow]] version that launches at the same time as '''Typhoeus's Archery Range'''. During the event, complete specific challenges in '''Trial of the Bow''' to claim rewards such as [{{I|Oroberyl|gv=false}}], [{{I|Mark of Perseverance|gv=false}}], [{{I|Advanced Progression Selection Crate I|gv=false}}].

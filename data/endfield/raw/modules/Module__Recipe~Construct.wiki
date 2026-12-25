@@ -197,7 +197,7 @@ local data = {
 },
 {
     ingredients = { { item = "Cuprium Part", count = 20 } },
-    products = { { item = "Water Treatment Unit", count = 1 } },
+    products = { { item = "Waste Treatment Unit", count = 1 } },
 },
 {
     ingredients = { { item = "Ferrium Part", count = 10 } },
@@ -241,11 +241,11 @@ local data = {
 },
 {
     ingredients = { { item = "Cuprium Part", count = 40 } },
-    products = { { item = "Fluid-Gas Transmuting Unit", count = 1 } },
+    products = { { item = "Conduit Inlet Manifold", count = 1 } },
 },
 {
     ingredients = { { item = "Cuprium Part", count = 40 } },
-    products = { { item = "Conduit Inlet Manifold", count = 1 } },
+    products = { { item = "Fluid-Gas Transmuting Unit", count = 1 } },
 },
 {
     ingredients = { { item = "Cuprium Part", count = 40 } },
@@ -257,15 +257,31 @@ local data = {
 },
 {
     ingredients = { { item = "Cuprium Part", count = 40 } },
-    products = { { item = "Gas Reactor Globe", count = 1 } },
-},
-{
-    ingredients = { { item = "Cuprium Part", count = 40 } },
     products = { { item = "Gas Dispersing Unit", count = 1 } },
 },
 {
     ingredients = { { item = "Cuprium Part", count = 40 } },
+    products = { { item = "Gas Reactor Globe", count = 1 } },
+},
+{
+    ingredients = { { item = "Cuprium Part", count = 40 } },
     products = { { item = "Conduit Outlet Manifold", count = 1 } },
+},
+{
+    ingredients = { { item = "Cuprium Part", count = 40 } },
+    products = { { item = "Forge of Luminance", count = 1 } },
+},
+{
+    ingredients = { { item = "Cuprium Part", count = 40 } },
+    products = { { item = "Bipolar Forge of Luminance", count = 1 } },
+},
+{
+    ingredients = { { item = "Cuprium Part", count = 40 } },
+    products = { { item = "Forge of Equilibrium", count = 1 } },
+},
+{
+    ingredients = { { item = "Cuprium Part", count = 40 } },
+    products = { { item = "Rebuilding Supply Port", count = 1 } },
 },
 }
 

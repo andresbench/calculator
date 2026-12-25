@@ -1,0 +1,34 @@
+local data = {
+{
+    time = 10,
+    mode = "Solid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "Luminarite", count = 5 }, { item = "Turbidarite", count = 5 } },
+    products = { { item = "Heavy Xiranite", count = 2 } },
+    facility = "Forge of Equilibrium",
+    enviroment = "",
+},
+{
+    time = 10,
+    mode = "Solid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "L-Cuprium", count = 10 }, { item = "T-Cuprium", count = 10 } },
+    products = { { item = "Hetonite", count = 5 } },
+    facility = "Forge of Equilibrium",
+    enviroment = "",
+},
+{
+    time = 10,
+    mode = "Solid",
+    event = false,
+    eventName = "",
+    ingredients = { { item = "Equiranite", count = 10 }, { item = "Equprium", count = 10 } },
+    products = { { item = "Lucidolite", count = 5 } },
+    facility = "Forge of Equilibrium",
+    enviroment = "",
+},
+}
+
+return data

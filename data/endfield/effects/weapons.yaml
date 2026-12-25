@@ -297,3 +297,11 @@ weapons:
     apply:
       - {stat: atk_pct, value: "{0}", duration: 20, trigger: "skill_hit:Battle Skill", target: self}
     note: "«when the battle skill hits»: an on-hit buff, as Chen's talent — neither the hit nor that cast's statuses get it (measurements #60); up from the next step"
+
+  - name: Star of Tomorrow
+    confidence: inferred
+    seen: "Secondary Attribute +{0}%. When the wielder applies Vulnerability or Arts Infliction on the enemy, the entire team gains Physical DMG and Arts DMG Dealt +{1}% for 20.00s. This effect cannot stack."
+    apply:
+      - {stat: attr_pct, attribute: SUB, value: "{0}"}
+      - {stat: dmg_bonus, element: Physical, value: "{1}", duration: 20, trigger: "applies:Vulnerable|applies:Arts Infliction", target: team}
+      - {stat: dmg_bonus, element: Arts, value: "{1}", duration: 20, trigger: "applies:Vulnerable|applies:Arts Infliction", target: team}

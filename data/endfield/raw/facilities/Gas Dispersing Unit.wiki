@@ -36,6 +36,11 @@ A Xiranite environment acts similar to a Yinglung Pillar, creating a safe zone w
 Construction: Requires Specified Wuling AIC Plan Tech
 {{RecipeTable|product=Gas Dispersing Unit}}
 
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** Gas Dispersing Unit introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

@@ -410,7 +410,7 @@ Unlocks Elastic Goods Trading for [[Wuling]].
 ! colspan= "6" | Yinglung Pass
 |-
 | 1
-| 50000
+| {{Cur|Wuling Stock Bill|50000}}
 |
 {{I|Basic HH Permit}}
 {{I|Sanity Usage Permit}}
@@ -426,7 +426,7 @@ Unlocks Elastic Goods Trading for [[Wuling]].
 * Daily supplies refreshment limit increase {{color|+185|0}}
 |-
 | 2
-| 600000
+| {{Cur|Wuling Stock Bill|600000}}
 | 
 {{I|Basic HH Permit}}
 {{I|Stonehold Remedy}}
@@ -443,7 +443,7 @@ Unlocks Elastic Goods Trading for [[Wuling]].
 * Daily supplies replenishment limit increase {{color|+15|0}}
 |-
 | 3
-| 800000
+| {{Cur|Wuling Stock Bill|800000}}
 | 
 {{I|Basic HH Permit}}
 {{I|Sanity Usage Permit}}
@@ -456,6 +456,24 @@ Unlocks Elastic Goods Trading for [[Wuling]].
 {{I|Protohedron}}
 | -
 | {{I|Chubby Lung Blimp (pkg)}}
+|
+* Daily supplies purchase limit increase {{color|+30|0}}
+* Daily supplies replenishment limit increase {{color|+15|0}}
+|-
+| 4
+| {{Cur|Wuling Stock Bill|1500000}}
+| 
+{{I|Basic HH Permit}}
+{{I|Sanity Usage Permit}}
+{{I|Fungal King's Blood}}
+{{I|Usurper's Waffle}}
+{{I|WOW-FFLE: Fusion Event}}
+{{I|The Unicity}}
+{{I|T-Creds}}
+{{I|Protohedron}}
+{{I|Wuling Multi-Line Engraving Kit}}
+| -
+| {{I|Tianshi Pillar Cores (pkg)}}
 |
 * Daily supplies purchase limit increase {{color|+30|0}}
 * Daily supplies replenishment limit increase {{color|+15|0}}

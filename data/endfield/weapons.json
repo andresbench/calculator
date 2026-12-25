@@ -2883,7 +2883,7 @@
   "skill_name": null,
   "source": {
    "page": "Forgeborn Scathe",
-   "revid": 67091
+   "revid": 83907
   },
   "source_of_acquisition": "Acquisition Center: Arsenal Exchange",
   "type": "Sword"
@@ -3541,7 +3541,7 @@
   "skill_name": null,
   "source": {
    "page": "Grand Vision",
-   "revid": 61894
+   "revid": 83908
   },
   "source_of_acquisition": "Acquisition Center: Arsenal Exchange",
   "type": "Sword"
@@ -7404,6 +7404,112 @@
   },
   "source_of_acquisition": "Acquisition Center: Arsenal Exchange",
   "type": "Arts Unit"
+ },
+ "Star of Tomorrow": {
+  "base_attack": {
+   "base": 42.0,
+   "elite1_lv20": 120.0,
+   "elite2_lv40": 203.0,
+   "elite3_lv60": 286.0,
+   "elite4_lv80": 369.0,
+   "elite4_lv90": 411.0
+  },
+  "id": "wpn_pistol_0013",
+  "key": "Star of Tomorrow",
+  "manufacturer": null,
+  "name": "Star of Tomorrow",
+  "page": "Star of Tomorrow",
+  "potential": {
+   "terms": [],
+   "text": "Skill Assault: Total Support improved."
+  },
+  "rarity": 5,
+  "skill": {
+   "name": "Assault: Total Support",
+   "stat1": "Strength [M]",
+   "stat2": "ULT Efficiency [M]",
+   "weapon_type": "Handcannon"
+  },
+  "skill_components": [
+   {
+    "key": "Strength [M]",
+    "tag": "Strength",
+    "terms": [],
+    "text_template": "Strength +{0}",
+    "values_by_rank": [
+     [
+      16.0,
+      28.0,
+      41.0,
+      54.0,
+      67.0,
+      80.0,
+      92.0,
+      105.0,
+      124.0
+     ]
+    ]
+   },
+   {
+    "key": "ULT Efficiency [M]",
+    "tag": "ULT Efficiency",
+    "terms": [],
+    "text_template": "Ultimate Gain Efficiency +{0}%",
+    "values_by_rank": [
+     [
+      4.76,
+      8.57,
+      12.38,
+      16.19,
+      20.0,
+      23.81,
+      27.62,
+      31.43,
+      37.14
+     ]
+    ]
+   },
+   {
+    "key": "Assault: Total Support",
+    "tag": "Assault",
+    "terms": [
+     "Vulnerable",
+     "Arts Infliction"
+    ],
+    "text_template": "Secondary Attribute +{0}%. When the wielder applies Vulnerability or Arts Infliction on the enemy, the entire team gains Physical DMG and Arts DMG Dealt +{1}% for 20.00s. This effect cannot stack.",
+    "values_by_rank": [
+     [
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0,
+      14.0
+     ],
+     [
+      6.5,
+      7.8,
+      9.1,
+      10.4,
+      11.7,
+      13.0,
+      14.3,
+      15.6,
+      18.2
+     ]
+    ]
+   }
+  ],
+  "skill_name": null,
+  "source": {
+   "page": "Star of Tomorrow",
+   "revid": 83906
+  },
+  "source_of_acquisition": "[[Workers' Guards: Roll Call]]",
+  "type": "Handcannon"
  },
  "Suffering's End": {
   "base_attack": {

@@ -16,11 +16,19 @@ Conduit Outlet Manifold.png:Full
 
 {{Item description|A large outlet facility for an underground pipeline. Connect this to a matching Conduit Inlet Manifold to transport fluids through it.|Underground pipelines with a rather convoluted history of development. This upgrade of the Conduit Outlet is furnished with a manifold of connection openings to greatly improve fluid transport efficiency.}}
 ==Usage==
-A large outlet facility for an underground pipeline. Connect this to a matching Conduit Inlet Manifold to transport fluids through it.
+A large outlet facility for an underground pipeline. Connect this to a matching [[Conduit Inlet Manifold]] to transport fluids through it.
 
 ==Acquisition==
 Requirement : [[AIC Factory Plan#Wuling AIC Plan|Wuling AIC Plan - Wuling AIC III - Conduit Manifolds]]
 {{RecipeTable|product=Conduit Outlet Manifold}}
+
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** The connection distance for conduits is now calculated based on straight-line distance, with the upper limit increased from 200 meters to 300 meters. If teleportation would break the conduit connection, a confirmation prompt will appear. When saving blueprints that contain conduits, their connection states will now be saved along with the blueprint. When both the connected conduit inlet and outlet are selected and moved, copied, or saved as a blueprint in bulk, the connection state will be preserved.
+*'''[[At the Wake of Spring]]'''
+** Conduit Outlet Manifold introduced.
+}}
 
 ==Navigation==
 {{Facilities}}

@@ -988,6 +988,14 @@ def plain_text(raw: str) -> str:
     return strip_markup(raw)
 
 
+def _recipe_items(value) -> list[dict]:
+    """Item/count pairs of a recipe side; text in place of a list gives none."""
+    if not isinstance(value, list):
+        return []
+    return [{"item": i["item"], "count": i["count"]}
+            for i in value if isinstance(i, dict)]
+
+
 def load_recipes() -> list[dict]:
     """Every Module:Recipe/* in one list.
 
@@ -1011,10 +1019,12 @@ def load_recipes() -> list[dict]:
                 "environment": entry.get("enviroment") or None,
                 "event": entry.get("eventName") or None if entry.get("event") else None,
                 "category": entry.get("category") or None,
-                "ingredients": [{"item": i["item"], "count": i["count"]}
-                                for i in entry.get("ingredients") or []],
-                "products": [{"item": p["item"], "count": p["count"]}
-                             for p in entry.get("products") or []],
+                "ingredients": _recipe_items(entry.get("ingredients")),
+                "products": _recipe_items(entry.get("products")),
+                # Waste Treatment Unit spells its output as text
+                # ("Treatment Complete") instead of an item list.
+                "result": (entry.get("products")
+                           if isinstance(entry.get("products"), str) else None),
             })
     return recipes
 

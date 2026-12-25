@@ -24,7 +24,7 @@
  *    are in it, and percent ATK does not affect attributes.
  */
 
-import type { AttributeKey, Operator, SkillType, Unit } from './bundle.js';
+import type { AttributeKey, Operator, Skill, SkillGrant, SkillType, Unit } from './bundle.js';
 import {
   ARTS_ELEMENTS,
   ATTRIBUTE_KEY,
@@ -226,6 +226,16 @@ export function grantModifiers(
   return mods.filter(
     (mod) => mod.term === term && mod.skillType === skill.type && (mod.variant == null || mod.variant === skill.variant),
   );
+}
+
+/**
+ * A skill's grant of `term` under the name that applied it: the move's own
+ * (Mimino's «Enhanced Portable Defender») or the skill's.
+ */
+export function grantOf(skill: Skill, name: string, term: string): SkillGrant | undefined {
+  // By the move first: a move is delivered as its host renamed (`setOffDevice`), so the plain grant would match too.
+  const moved = skill.grants?.some((item) => item.move === name) ?? false;
+  return skill.grants?.find((item) => item.term === term && (moved ? item.move === name : item.move == null));
 }
 
 /** A bundle record: the same as `Effect`, but rows still carry columns. */

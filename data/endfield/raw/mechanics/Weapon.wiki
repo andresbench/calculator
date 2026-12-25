@@ -1,6 +1,8 @@
 '''Weapons''' are one of the core pieces of Equipment for [[Operator]]s in ''Arknights: Endfield'', together with [[Gear]]s.
 [[File:Weapon icon.png|right|80px]]
 
+As of {{#time: F j, Y | {{#cargo_query:tables=Weapons,_pageData|join on=Weapons._pageID=_pageData._pageID|fields=MAX(_pageData._modificationDate)|format=text|no html}}}}, there are {{#cargo_query:tables=Weapons|fields=COUNT(DISTINCT _pageName)|format=text}} Weapons available.
+
 ==Overview==
 
 Each Operator has a predefined Weapon type that they can use, all Weapons of other different types cannot be equipped. While a Weapon can only be equipped by one Operator at a time, regardless of whether they are on the active team or not, Weapons can be freely swapped around between different Operators and the Inventory.

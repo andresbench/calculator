@@ -28,6 +28,13 @@ A facility for raising the purity of various solutions.
 *Requirement : [[AIC Plan#Wuling AIC Plan|Wuling AIC Plan - Wuling AIC III - Purification]]
 {{RecipeTable|product=Purification Unit}}
 
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+**Gas Mode added.
+*'''[[At the Wake of Spring]]'''
+** Purification Unit introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

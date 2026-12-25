@@ -19,6 +19,11 @@ An ornamental item.
 ==Acquisition==
 [[Talosite Exchange]]
 
+==Changelog==
+{{Changelog|
+*'''[[Sanctuary of Ink]]'''
+** Redistribution Made Manifest introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

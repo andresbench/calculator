@@ -10,7 +10,7 @@
 
 When operators are affected by '''Arts Amp''', they temporarily deal more {{Color|Arts DMG|7}}. The number represents the degree of increase.
 
-An operator that is '''Arts Amped''' is also considered Amped to all Arts Elements. For example, while {{I|Flickers in the Mist|g=0}}'s passive only explicitly states that it is triggered from the wielder gaining {{G|Electric Amp}}, gaining {{G|Arts Amp}} through an equipping {{Icon|Xaihi icon|[[Xaihi]]'s}} Battle Skill {{Color|Distributed DoS|7}} also triggers the weapon's passive.
+An operator that is '''Arts Amped''' is also considered '''Heat, Electric, Cryo, and Nature Amped'''. For example, while {{I|Flickers in the Mist|g=0}}'s passive only states that it is triggered from the wielder gaining {{G|Electric Amp}}, casting {{Icon|Xaihi icon|[[Xaihi]]'s}} {{Color|Distributed DoS|7}} to grant {{G|Arts Amp}} while having the weapon equipped also triggers the weapon's passive.
 
 Multiple sources of Arts Amp, as well as Amp specific only to Arts [[Element]]s such as {{G|Heat Amp}} stack <u>additively</u> to form the '''Amp Multiplier''' for that damage instance. The resulting Amp Mulitplier stacks <u>multiplicatively</u> with other damage multipliers to get the final value. For more information on calculating damage, see [[Damage calculation]].
 

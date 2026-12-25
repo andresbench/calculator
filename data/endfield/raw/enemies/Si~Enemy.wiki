@@ -78,7 +78,9 @@ Afterwards, Si uses all of her attacks from Phase 1, but with the following HP-b
 
 
 ==Changelog==
-
+{{Changelog|
+*'''[[Sanctuary of Ink]]'''
+** Si introduced.}}
 
 ==Navigation==
 {{Enemies}}

@@ -3,7 +3,7 @@
   "source": "client datamine: TableCfg/EnemyAttributeTemplateTable (*Resistance fields)",
   "upstream": {
    "url": "https://github.com/rmxlinux/EndfieldData.git",
-   "sha": "887923b9e56e132f2570a25e8c2cf5e971508736"
+   "sha": "54b0ea00fc2f4b005b2017b95047385deb9a9755"
   },
   "generator": "tools/ef/datamine.py --export-resistances",
   "unit": "multiplier: resistance 20 % = 0.8"

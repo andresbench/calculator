@@ -1,3 +1,4 @@
+{{Unobtainable}}
 {{Facility infobox
 |name = Relishroom Plot [A]
 |filename = item_port_soil_corp_mushroom_2
@@ -8,7 +9,7 @@
 |krname = 고급 다미버섯 논배미
 |spname = Terreno de Hongusto [A]
 |runame = Участок вкусногрибов [A]
-|type = Facilities
+|type = Planting
 |rarity = 3
 |power = }}
 '''Relishroom Plot [A]''' is an [[AIC]] [[Facilities|facility]] in ''[[Arknights: Endfield]]''.

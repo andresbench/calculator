@@ -1,0 +1,24 @@
+{{Facility infobox
+|name = Sweet Prayer
+|filename = item_port_biscuitmountain_1
+|images = Sweet_Prayer_icon.png:Icon;
+Sweet_Prayer.png:Full
+|cnname = 甜美祈愿
+|tcname = 甜美祈願
+|jpname = スウィートな祈り
+|krname = 달콤한 소원
+|spname = Dulce plegaria
+|runame = Сладкая молитва
+|type = Ornamental
+|rarity = 5}}
+'''Sweet Prayer''' is an [[Ornamental|Ornamental]] [[item]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List.|Listen to her prayer for sweetness never-ending.}}
+==Usage==
+
+==Acquisition==
+Talosite Exchange
+
+==Navigation==
+{{Items}}
+[[Category:Ornamental]]

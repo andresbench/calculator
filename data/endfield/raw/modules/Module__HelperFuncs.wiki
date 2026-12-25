@@ -15,8 +15,8 @@ function p.startswith ()
 	return args[1]:find('^' .. args[2]) ~= nil
 end
 
-function p.test_pg_return ()
-	args = mw.getCurrentFrame().args
+function p.test_pg_return (frame)
+	args = frame.args or mw.getCurrentFrame().args
 	return "<pre>page=[" .. mw.title.new(args.page_name or args[1]).content .. "]</pre>"
 end
 
@@ -24,7 +24,7 @@ function p.rgx_match ()
 	args = mw.getCurrentFrame().args
 	-- Define all used parameters
 	pg_name = args.page_name or args[1]
-	pattern = mw.text.unstripNoWiki(args.pattern):gsub("\\n", "\n")
+	pattern = args.pattern and mw.text.unstripNoWiki(args.pattern):gsub("\\n", "\n") or nil
 	start_s = args.start_s or args[2]
 	end_s = args.end_s or args[3]
 	text = mw.title.new(pg_name).content

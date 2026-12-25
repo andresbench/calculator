@@ -20,6 +20,11 @@ An ornamental that can be placed.
 ==Acquisition==
 [[Talosite Exchange]]
 
+==Changelog==
+{{Changelog|
+*'''[[Sanctuary of Ink]]'''
+** Lung by the Lantern introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

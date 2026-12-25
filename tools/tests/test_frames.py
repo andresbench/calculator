@@ -92,6 +92,11 @@ class HitTimeline(unittest.TestCase):
             self.assertTrue(lifts[0]["ifInflicted"])
         self.assertNotIn("comboSequences", frame_data()["Chen Qianyu"])
 
+    def test_the_device_and_its_second_press(self):
+        # Mimino's Portable Defender holds 20 s; MOVE 2 puts the explosion on frame 15 of 17.
+        devices = {name: record["battleSkillDevice"] for name, record in frame_data().items() if "battleSkillDevice" in record}
+        self.assertEqual(devices, {"Mimino": {"seconds": 20.0, "purge": {"seconds": 0.5667, "lands": 0.5}}})
+
     def test_hits_are_in_order(self):
         for name, record in frame_data().items():
             for kind, hits in (record.get("skillHits") or {}).items():

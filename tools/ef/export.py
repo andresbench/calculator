@@ -39,7 +39,7 @@ DEFAULT_OUT = ROOT / "app" / "public" / "data" / "bundle.json"
 
 # The bundle contract version. The app refuses to work with another version
 # instead of silently reading fields wrong.
-SCHEMA = 47
+SCHEMA = 48
 
 WIKI = "https://endfield.wiki.gg"
 LICENSE = "CC BY-SA 4.0"
@@ -665,6 +665,14 @@ def stage_costs(skill: dict, stats: list[dict]) -> None:
         elif number == len(cost["sequences"]) + 1:
             cost["sequences"].append([float(value)] * width)
     back = {number: value for number, _, value in stages if value}
+    # «MOVE 1 - Zone Marking: Costs 100 SP. … Casting this skill returns 50 SP» (Mimino):
+    # the return is a sentence of the move's own paragraph.
+    for paragraph in (skill.get("text") or "").split("\n"):
+        paragraph = re.sub(r"\s+", " ", paragraph)
+        found = re.match(r"\s*MOVE (\d) - ", paragraph)
+        returned = re.search(r"\bCasting this skill returns (\d+) SP\b", paragraph)
+        if found and returned:
+            back.setdefault(int(found[1]), int(returned[1]))
     if back:
         count = max(len(cost["sequences"]), *back)
         stats.append(
@@ -1044,7 +1052,7 @@ def skill_grants(skill: dict) -> list[dict]:
         rows += [{"row": row["label"], "made": row["made"]} for row in made]
         for label in by_label:
             if per := re.fullmatch(rf"(?:{kind}|{term}) Increase per (\w+)", label):
-                cap = next((other for other in by_label if re.fullmatch(rf"MAX {kind} from \w+", other)), None)
+                cap = next((other for other in by_label if re.fullmatch(rf"(?:MAX|Max) {kind} from \w+", other)), None)
                 rows.append({"row": label, "per": GRANT_ATTRIBUTE[per[1]], **({"max": cap} if cap else {})})
             elif bonus := re.fullmatch(rf"Max Bonus {kind} from (\w+)", label):
                 # Arcane's WILL array: the bonus reaches its max at «Will for MAX Bonus Susceptibility».
@@ -1088,6 +1096,71 @@ def skill_grants(skill: dict) -> list[dict]:
             }
         )
     return out
+
+
+def device_rows(record: dict, skills: list[dict], frames: dict | None) -> None:
+    """Rows and grants of a device stuck on the target (`synergy.device`): Mimino's Portable Defender.
+
+    The first press deals nothing: the device's hit and Stagger belong to the
+    second (``sequence`` 2). The `Enhanced <device> …` rows are the explosion
+    the combo sets off — a move of its own (``move``), as Bolt Rush is; the
+    client gives it the plain explosion's Stagger (``poise2`` = ``poise``),
+    which the wiki leaves out of the table.
+
+    Each explosion leaves a zone: «Operators entering a Temp DEF-Zone or
+    Armed DEF-Zone gain Protection and Physical Amp». Amp is counted for the
+    whole squad while the zone stands — the zone is 4.5 m (8 m enhanced)
+    around the enemy the squad is hitting; an operator outside has none.
+    """
+    from tools.ef.synergy import device
+
+    entry = device(record)
+    host = next((skill for skill in skills if entry and skill["name"] == entry["skill"]), None)
+    if not entry or not host:
+        return
+    zones = {
+        None: next((row["label"] for row in host["stats"] if re.fullmatch(r"TEMP [\w-]+ Duration \(s\)", row["label"], re.I)), None),
+        entry["enhanced"]: next((row["label"] for row in host["stats"] if re.fullmatch(r"Armed [\w-]+ Duration \(s\)", row["label"], re.I)), None),
+    }
+    if None in zones.values():
+        print(f"  ! {record.get('name')}: {entry['name']} without its zones' durations")
+        return
+    # «MOVE 1 - Zone Marking: …»: the damage rows are named after the device, not the presses.
+    names = re.findall(r"\bMOVE \d - ([A-Z][\w ]*?):", host.get("text") or "")
+    if len(names) == 2:
+        host["stageNames"] = names
+    extra = []
+    for row in host["stats"]:
+        if row["label"].startswith(f"{entry['enhanced']} "):
+            row["move"] = entry["enhanced"]
+            if row.get("hit"):
+                row["hit"] = {"role": "hit", "sequence": None, "part": None}
+        elif row["label"] == f"{entry['name']} DMG Multiplier":
+            row["hit"]["sequence"] = 2
+            if purge := ((frames or {}).get("battleSkillDevice") or {}).get("purge"):
+                row["hit"]["at"] = [purge["lands"]]
+        elif row["label"] == f"{entry['name']} Stagger":
+            row["stagger"] = {"sequence": 2}
+            extra.append({**row, "label": f"{entry['enhanced']} Stagger", "stagger": {}, "move": entry["enhanced"]})
+    host["stats"].extend(extra)
+    grants = []
+    for grant in host.get("grants") or []:
+        # «Operators entering» reads as one operator on a condition; the squad stands in the zone (above).
+        plain = {key: value for key, value in grant.items() if grant.get("uncounted") != "single" or key != "uncounted"}
+        grants.append({**plain, "duration": zones[None]})
+        if not any(row["label"] == f"{entry['enhanced']} {grant['term']}" for row in host["stats"]):
+            print(f"  ! {record.get('name')}: {entry['enhanced']} has no «{grant['term']}» row")
+            continue
+        grants.append(
+            {
+                **plain,
+                "rows": [{"row": f"{entry['enhanced']} {grant['term']}"}],
+                "duration": zones[entry["enhanced"]],
+                "move": entry["enhanced"],
+            }
+        )
+    if grants:
+        host["grants"] = grants
 
 
 BOOST_STAT = {"Critical Rate": "crit_rate", "Critical DMG Boost": "crit_dmg", "ATK Boost": "atk_pct"}
@@ -1407,6 +1480,8 @@ def export_operators(operators: dict, icons: "IconIndex") -> dict:
             if (verdict := hit_times(skill, frame_data.get(key))) and not verdict["matched"]:
                 unmatched.append(f"{key} {verdict['kind']} {verdict['wiki']}/{verdict['client']}")
 
+        # After the loop: it edits the grants and the Stagger roles set there.
+        device_rows(record, skills, frame_data.get(key))
         out[key] = {
             "key": key,
             "id": record.get("id"),
@@ -1838,6 +1913,7 @@ def export_synergy(operators: dict) -> dict:
         stocks as stock_effects,
         own_stacks as own_stack_effects,
         detonates as detonate_effects,
+        device as device_effect,
         echoes as echo_effects,
         strike_after as strike_after_effect,
         team_position_rules,
@@ -1899,6 +1975,7 @@ def export_synergy(operators: dict) -> dict:
     stocked: dict = {}
     owned: dict = {}
     detonated: dict = {}
+    devices: dict = {}
     echoed: dict = {}
     strikes: dict = {}
     frame_data = read_frame_data()
@@ -1919,6 +1996,16 @@ def export_synergy(operators: dict) -> dict:
                 entries[name] = {**entry, "fuse": fuse}
             if entries:
                 detonated[key] = entries
+        if stuck := device_effect(record):
+            client = (frame_data.get(key) or {}).get("battleSkillDevice")
+            devices[key] = {**stuck, "seconds": None, **(client or {})}
+            # The explosion the combo sets off applies what the second press does.
+            for names in applies.get(key, {}).values():
+                if stuck["skill"] in names:
+                    names.append(stuck["enhanced"])
+            # «… on an enemy with a Portable Defender sticking on them».
+            if key in triggers and stuck["name"] in triggers[key]["text"]:
+                triggers[key]["device"] = stuck["name"]
         if entered := stance_effects(record):
             stances[key] = entered
         if points := charge_effects(record):
@@ -1989,6 +2076,7 @@ def export_synergy(operators: dict) -> dict:
         "stocks": stocked,
         "ownStacks": owned,
         "detonates": detonated,
+        "devices": devices,
         "echoes": echoed,
         "strikeAfter": strikes,
     }

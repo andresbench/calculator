@@ -56,69 +56,6 @@
   "Value": "「衡」特性產物"
  },
  {
-  "_pageName": "\"Eukaryotic Prince\"",
-  "Entity": "\"Eukaryotic Prince\"",
-  "Lang": "cn",
-  "Param": "name",
-  "Value": "“真核之子”"
- },
- {
-  "_pageName": "\"Eukaryotic Prince\"",
-  "Entity": "\"Eukaryotic Prince\"",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Comes with a confounding backstory, yet gazes upon the world with clarity."
- },
- {
-  "_pageName": "\"Eukaryotic Prince\"",
-  "Entity": "\"Eukaryotic Prince\"",
-  "Lang": "en",
-  "Param": "name",
-  "Value": "\"Eukaryotic Prince\""
- },
- {
-  "_pageName": "\"Eukaryotic Prince\"",
-  "Entity": "\"Eukaryotic Prince\"",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List."
- },
- {
-  "_pageName": "\"Eukaryotic Prince\"",
-  "Entity": "\"Eukaryotic Prince\"",
-  "Lang": "jp",
-  "Param": "name",
-  "Value": "「真核の子」"
- },
- {
-  "_pageName": "\"Eukaryotic Prince\"",
-  "Entity": "\"Eukaryotic Prince\"",
-  "Lang": "kr",
-  "Param": "name",
-  "Value": "'진핵의 아이'"
- },
- {
-  "_pageName": "\"Eukaryotic Prince\"",
-  "Entity": "\"Eukaryotic Prince\"",
-  "Lang": "ru",
-  "Param": "name",
-  "Value": "Эукариотический принц"
- },
- {
-  "_pageName": "\"Eukaryotic Prince\"",
-  "Entity": "\"Eukaryotic Prince\"",
-  "Lang": "sp",
-  "Param": "name",
-  "Value": "“Príncipe eucariota”"
- },
- {
-  "_pageName": "\"Eukaryotic Prince\"",
-  "Entity": "\"Eukaryotic Prince\"",
-  "Lang": "tc",
-  "Param": "name",
-  "Value": "「真核之子」"
- },
- {
   "_pageName": "\"Fellow Travelers\" (Portrait)",
   "Entity": "\"Fellow Travelers\" (Portrait)",
   "Lang": "cn",
@@ -243,69 +180,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "「相慶」"
- },
- {
-  "_pageName": "\"Forge of Sweetness\"",
-  "Entity": "\"Forge of Sweetness\"",
-  "Lang": "cn",
-  "Param": "name",
-  "Value": "“甜有蜜炉”"
- },
- {
-  "_pageName": "\"Forge of Sweetness\"",
-  "Entity": "\"Forge of Sweetness\"",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "One small step for Endfield Industries, one solid stride into the culinary sector."
- },
- {
-  "_pageName": "\"Forge of Sweetness\"",
-  "Entity": "\"Forge of Sweetness\"",
-  "Lang": "en",
-  "Param": "name",
-  "Value": "\"Forge of Sweetness\""
- },
- {
-  "_pageName": "\"Forge of Sweetness\"",
-  "Entity": "\"Forge of Sweetness\"",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List."
- },
- {
-  "_pageName": "\"Forge of Sweetness\"",
-  "Entity": "\"Forge of Sweetness\"",
-  "Lang": "jp",
-  "Param": "name",
-  "Value": "「甜有蜜炉」"
- },
- {
-  "_pageName": "\"Forge of Sweetness\"",
-  "Entity": "\"Forge of Sweetness\"",
-  "Lang": "kr",
-  "Param": "name",
-  "Value": "'달콤로'"
- },
- {
-  "_pageName": "\"Forge of Sweetness\"",
-  "Entity": "\"Forge of Sweetness\"",
-  "Lang": "ru",
-  "Param": "name",
-  "Value": "Сладкая кузница"
- },
- {
-  "_pageName": "\"Forge of Sweetness\"",
-  "Entity": "\"Forge of Sweetness\"",
-  "Lang": "sp",
-  "Param": "name",
-  "Value": "“Forja de la dulzura”"
- },
- {
-  "_pageName": "\"Forge of Sweetness\"",
-  "Entity": "\"Forge of Sweetness\"",
-  "Lang": "tc",
-  "Param": "name",
-  "Value": "「甜有蜜爐」"
  },
  {
   "_pageName": "\"Get Lucky Now\" (Portrait)",
@@ -1230,6 +1104,55 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "一大筐湯湯券"
+ },
+ {
+  "_pageName": "A Morning on Simonch",
+  "Entity": "A Morning on Simonch",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "塞梦珂的清晨"
+ },
+ {
+  "_pageName": "A Morning on Simonch",
+  "Entity": "A Morning on Simonch",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "A Morning on Simonch"
+ },
+ {
+  "_pageName": "A Morning on Simonch",
+  "Entity": "A Morning on Simonch",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "シモンクの朝"
+ },
+ {
+  "_pageName": "A Morning on Simonch",
+  "Entity": "A Morning on Simonch",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "사이몬크의 아침"
+ },
+ {
+  "_pageName": "A Morning on Simonch",
+  "Entity": "A Morning on Simonch",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Утро в Симонче"
+ },
+ {
+  "_pageName": "A Morning on Simonch",
+  "Entity": "A Morning on Simonch",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Una mañana en Simonch"
+ },
+ {
+  "_pageName": "A Morning on Simonch",
+  "Entity": "A Morning on Simonch",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "塞夢珂的清晨"
  },
  {
   "_pageName": "A New Zenith",
@@ -2541,20 +2464,6 @@
   "Value": "酸液源石蟲·α"
  },
  {
-  "_pageName": "Acid Resistant Pump Mk II",
-  "Entity": "Acid Resistant Pump Mk II",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Unconfirmed rumors claimed that engineers working on the Acid Resistant Pump Mk II have expressed hushed concerns about their product during meal breaks in the Dijiang canteen. Though Precipitation Acids have been proven to be sufficiently safe, the engineers are worried that the material would reac"
- },
- {
-  "_pageName": "Acid Resistant Pump Mk II",
-  "Entity": "Acid Resistant Pump Mk II",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Requires power. A facility for pumping fluids. It is also capable of pumping corrosive liquids."
- },
- {
   "_pageName": "Acid Resistant Pump Mk II Template",
   "Entity": "Acid Resistant Pump Mk II Template",
   "Lang": "cn",
@@ -2602,20 +2511,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "二型耐酸水泵模板"
- },
- {
-  "_pageName": "Acid Soaker Mk I",
-  "Entity": "Acid Soaker Mk I",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A special upgrade to Marsh Gas Mk I designed to counter units with high defense. The tower fires shells filled with highly corrosive fluids that effectively eat away the enemy's defensive capabilities."
- },
- {
-  "_pageName": "Acid Soaker Mk I",
-  "Entity": "Acid Soaker Mk I",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "<b>ATK</b>: <span style=\"color:\n#33C2FF\">12375</span>\n<b>Attack Interval</b>: <span style=\"color:\n#33C2FF\">5</span>s\n<b>Mode of Attack</b>: Launches special acid grenades that detonate above ground near enemies to deal <span style=\"color:\n#9CD54A\">Nature DMG</span> and apply DEF Reduction to enemies"
  },
  {
   "_pageName": "Acid Soaker Mk I Template",
@@ -7044,13 +6939,6 @@
  {
   "_pageName": "Amberite Fragment",
   "Entity": "Amberite Fragment",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A material sample with many rare properties. This sample resembles an amber-colored rock and was taken from the remains of an Effigy (Aggelos). Subjecting the sample to external impact causes the fragment to temporarily collapse into an amber-colored vortex before reverting to its original form."
- },
- {
-  "_pageName": "Amberite Fragment",
-  "Entity": "Amberite Fragment",
   "Lang": "jp",
   "Param": "name",
   "Value": "琥珀岩の欠片"
@@ -8115,13 +8003,6 @@
  {
   "_pageName": "Amethyst Ore",
   "Entity": "Amethyst Ore",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Amethyst has a wide range of uses in precision manufacturing. The crystal is one of the essential basic materials in the electronic industry of Talos-II."
- },
- {
-  "_pageName": "Amethyst Ore",
-  "Entity": "Amethyst Ore",
   "Lang": "jp",
   "Param": "name",
   "Value": "紫晶鉱物"
@@ -8342,6 +8223,104 @@
   "Lang": "en",
   "Param": "use",
   "Value": "An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List."
+ },
+ {
+  "_pageName": "An Idle Moment Post-Training",
+  "Entity": "An Idle Moment Post-Training",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "训练后的慵懒"
+ },
+ {
+  "_pageName": "An Idle Moment Post-Training",
+  "Entity": "An Idle Moment Post-Training",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "An Idle Moment Post-Training"
+ },
+ {
+  "_pageName": "An Idle Moment Post-Training",
+  "Entity": "An Idle Moment Post-Training",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "訓練後のひと休み"
+ },
+ {
+  "_pageName": "An Idle Moment Post-Training",
+  "Entity": "An Idle Moment Post-Training",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "훈련 후의 여유"
+ },
+ {
+  "_pageName": "An Idle Moment Post-Training",
+  "Entity": "An Idle Moment Post-Training",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Минута отдыха после тренировки"
+ },
+ {
+  "_pageName": "An Idle Moment Post-Training",
+  "Entity": "An Idle Moment Post-Training",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Un momento de descanso tras el entrenamiento"
+ },
+ {
+  "_pageName": "An Idle Moment Post-Training",
+  "Entity": "An Idle Moment Post-Training",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "訓練後的慵懶"
+ },
+ {
+  "_pageName": "An Invite After an Operation",
+  "Entity": "An Invite After an Operation",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "行动后的邀约"
+ },
+ {
+  "_pageName": "An Invite After an Operation",
+  "Entity": "An Invite After an Operation",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "An Invite After an Operation"
+ },
+ {
+  "_pageName": "An Invite After an Operation",
+  "Entity": "An Invite After an Operation",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "任務後の誘い"
+ },
+ {
+  "_pageName": "An Invite After an Operation",
+  "Entity": "An Invite After an Operation",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "작전 후의 약속"
+ },
+ {
+  "_pageName": "An Invite After an Operation",
+  "Entity": "An Invite After an Operation",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Приглашение после операции"
+ },
+ {
+  "_pageName": "An Invite After an Operation",
+  "Entity": "An Invite After an Operation",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Una invitación después de una operación"
+ },
+ {
+  "_pageName": "An Invite After an Operation",
+  "Entity": "An Invite After an Operation",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "行動後的邀約"
  },
  {
   "_pageName": "An Invite to the Melting Fire",
@@ -9594,7 +9573,7 @@
   "Entity": "Li Zhiyan",
   "Lang": "cn",
   "Param": "name",
-  "Value": "诀"
+  "Value": "李织烟"
  },
  {
   "_pageName": "Arcane/Story",
@@ -9606,16 +9585,9 @@
  {
   "_pageName": "Arcane/Story",
   "Entity": "Li Zhiyan",
-  "Lang": "jp",
+  "Lang": "tc",
   "Param": "name",
-  "Value": "オクギ"
- },
- {
-  "_pageName": "Arcane/Story",
-  "Entity": "Li Zhiyan",
-  "Lang": "kr",
-  "Param": "name",
-  "Value": "결"
+  "Value": "李織煙"
  },
  {
   "_pageName": "Arclight",
@@ -13482,6 +13454,27 @@
   "Value": "A weapon equipped by Endfield operators to significantly boost their combat capabilities."
  },
  {
+  "_pageName": "As We Can See (Camera Pose)",
+  "Entity": "As We Can See (Camera Pose)",
+  "Lang": "en",
+  "Param": "description",
+  "Value": "An interpretation of the meaning behind \"As We Can See\". This impression is quite clear, yet esoteric at the same time."
+ },
+ {
+  "_pageName": "As We Can See (Camera Pose)",
+  "Entity": "As We Can See (Camera Pose)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "As We Can See (Camera Pose)"
+ },
+ {
+  "_pageName": "As We Can See (Camera Pose)",
+  "Entity": "As We Can See (Camera Pose)",
+  "Lang": "en",
+  "Param": "use",
+  "Value": "A camera pose that operators can use."
+ },
+ {
   "_pageName": "Aspirant",
   "Entity": "Aspirant",
   "Lang": "en",
@@ -13834,13 +13827,6 @@
  {
   "_pageName": "Auronyx",
   "Entity": "Auronyx",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Humans have yet to figure out how nyxites form. This secret of Talos-II has yet to unveil itself."
- },
- {
-  "_pageName": "Auronyx",
-  "Entity": "Auronyx",
   "Lang": "jp",
   "Param": "name",
   "Value": "中闇石"
@@ -13886,13 +13872,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Auronyx Seed"
- },
- {
-  "_pageName": "Auronyx Seed",
-  "Entity": "Auronyx Seed",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An Auronyx seeding cluster selected for its usefulness in crystal nucleation."
  },
  {
   "_pageName": "Auronyx Seed",
@@ -14079,13 +14058,6 @@
  {
   "_pageName": "Aurylene of Valley IV",
   "Entity": "Aurylene of Valley IV",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An Aurylene that can be found in Valley IV. This tiny fragment used to be part of something greater."
- },
- {
-  "_pageName": "Aurylene of Valley IV",
-  "Entity": "Aurylene of Valley IV",
   "Lang": "jp",
   "Param": "name",
   "Value": "オーリレン・四号谷地"
@@ -14131,13 +14103,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Aurylene of Wuling"
- },
- {
-  "_pageName": "Aurylene of Wuling",
-  "Entity": "Aurylene of Wuling",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An Aurylene that can be found in Wuling. This tiny fragment used to be part of something greater."
  },
  {
   "_pageName": "Aurylene of Wuling",
@@ -15559,20 +15524,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "球豆"
- },
- {
-  "_pageName": "Ballpea Plot",
-  "Entity": "Ballpea Plot",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Ballpeas. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Ballpea Plot",
-  "Entity": "Ballpea Plot",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Ballpeas."
  },
  {
   "_pageName": "Ballpea Pod",
@@ -17584,69 +17535,6 @@
   "Value": "武陵簡易刻寫箱"
  },
  {
-  "_pageName": "Beta_Test:Wuling Multi-Line Engraving Kit",
-  "Entity": "Wuling Multi-Line Engraving Kit",
-  "Lang": "cn",
-  "Param": "name",
-  "Value": "武陵多痕刻写箱"
- },
- {
-  "_pageName": "Beta_Test:Wuling Multi-Line Engraving Kit",
-  "Entity": "Wuling Multi-Line Engraving Kit",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "An engraving kit for customizing essence properties. \nThanks to advancements in Techno-Protocol and its widespread use in precision machineries, multi-line engraving kits are now available."
- },
- {
-  "_pageName": "Beta_Test:Wuling Multi-Line Engraving Kit",
-  "Entity": "Wuling Multi-Line Engraving Kit",
-  "Lang": "en",
-  "Param": "name",
-  "Value": "Wuling Multi-Line Engraving Kit"
- },
- {
-  "_pageName": "Beta_Test:Wuling Multi-Line Engraving Kit",
-  "Entity": "Wuling Multi-Line Engraving Kit",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Open this to get an essence containing 3 customizable stats."
- },
- {
-  "_pageName": "Beta_Test:Wuling Multi-Line Engraving Kit",
-  "Entity": "Wuling Multi-Line Engraving Kit",
-  "Lang": "jp",
-  "Param": "name",
-  "Value": "武陵・多軌道刻印ボックス"
- },
- {
-  "_pageName": "Beta_Test:Wuling Multi-Line Engraving Kit",
-  "Entity": "Wuling Multi-Line Engraving Kit",
-  "Lang": "kr",
-  "Param": "name",
-  "Value": "무릉 다중 흔적 각인 상자"
- },
- {
-  "_pageName": "Beta_Test:Wuling Multi-Line Engraving Kit",
-  "Entity": "Wuling Multi-Line Engraving Kit",
-  "Lang": "ru",
-  "Param": "name",
-  "Value": "Мультилинейный комплект чеканки Улина"
- },
- {
-  "_pageName": "Beta_Test:Wuling Multi-Line Engraving Kit",
-  "Entity": "Wuling Multi-Line Engraving Kit",
-  "Lang": "sp",
-  "Param": "name",
-  "Value": "Kit de grabado multilínea de Wuling"
- },
- {
-  "_pageName": "Beta_Test:Wuling Multi-Line Engraving Kit",
-  "Entity": "Wuling Multi-Line Engraving Kit",
-  "Lang": "tc",
-  "Param": "name",
-  "Value": "武陵多痕刻寫箱"
- },
- {
   "_pageName": "Beta_Test:Wuling Single-Line Engraving Kit Ⅰ",
   "Entity": "Wuling Single-Line Engraving Kit Ⅰ",
   "Lang": "cn",
@@ -17834,20 +17722,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "武陵雙痕刻寫箱"
- },
- {
-  "_pageName": "Bipolar Forge of Luminance",
-  "Entity": "Bipolar Forge of Luminance",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "An upgrade of the original Forge of Luminance that features greatly enhanced performance efficiency."
- },
- {
-  "_pageName": "Bipolar Forge of Luminance",
-  "Entity": "Bipolar Forge of Luminance",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility that can be activated with Xiragen to project 2 specified arrays to its front and side."
  },
  {
   "_pageName": "Bipolar Forge of Luminance Template",
@@ -18580,13 +18454,6 @@
  {
   "_pageName": "Blighted Jadeleaf",
   "Entity": "Blighted Jadeleaf",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Some scientists believe that certain Blight conditions can transform any bush or shrub into the Blighted Jadeleaves."
- },
- {
-  "_pageName": "Blighted Jadeleaf",
-  "Entity": "Blighted Jadeleaf",
   "Lang": "jp",
   "Param": "name",
   "Value": "侵蝕玉化葉"
@@ -18632,13 +18499,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Blighted Jadeleaf Tuber"
- },
- {
-  "_pageName": "Blighted Jadeleaf Tuber",
-  "Entity": "Blighted Jadeleaf Tuber",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Blighted Jadeleaf tuber carefully selected for survivability."
  },
  {
   "_pageName": "Blighted Jadeleaf Tuber",
@@ -18930,13 +18790,6 @@
  {
   "_pageName": "Bloodcap",
   "Entity": "Bloodcap",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Bloodcap is likely to be a variant of a carnivorous fungus mutated by ambient Blight. Nutrients consumed by the fungus would course through its mycelia."
- },
- {
-  "_pageName": "Bloodcap",
-  "Entity": "Bloodcap",
   "Lang": "jp",
   "Param": "name",
   "Value": "血潮茸"
@@ -18982,13 +18835,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Bloodcap Mycelia"
- },
- {
-  "_pageName": "Bloodcap Mycelia",
-  "Entity": "Bloodcap Mycelia",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Bloodcap mycelial mass carefully selected for its activity."
  },
  {
   "_pageName": "Bloodcap Mycelia",
@@ -23457,34 +23303,6 @@
   "Value": "優質青菜"
  },
  {
-  "_pageName": "Cabbage Plot",
-  "Entity": "Cabbage Plot",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Cabbage. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Cabbage Plot",
-  "Entity": "Cabbage Plot",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Cabbage."
- },
- {
-  "_pageName": "Cabbage Plot (A)",
-  "Entity": "Cabbage Plot (A)",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Cabbage [A]. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Cabbage Plot (A)",
-  "Entity": "Cabbage Plot (A)",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Cabbage [A]."
- },
- {
   "_pageName": "Cabbage Seeds",
   "Entity": "Cabbage Seeds",
   "Lang": "cn",
@@ -24743,6 +24561,55 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "卡莉的芳菲集"
+ },
+ {
+  "_pageName": "Carrot Payper",
+  "Entity": "Carrot Payper",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "萝卜大钞"
+ },
+ {
+  "_pageName": "Carrot Payper",
+  "Entity": "Carrot Payper",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Carrot Payper"
+ },
+ {
+  "_pageName": "Carrot Payper",
+  "Entity": "Carrot Payper",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "キャロット幣"
+ },
+ {
+  "_pageName": "Carrot Payper",
+  "Entity": "Carrot Payper",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "당근 돈다발"
+ },
+ {
+  "_pageName": "Carrot Payper",
+  "Entity": "Carrot Payper",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Моркокупюра"
+ },
+ {
+  "_pageName": "Carrot Payper",
+  "Entity": "Carrot Payper",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Billete Zanahoria"
+ },
+ {
+  "_pageName": "Carrot Payper",
+  "Entity": "Carrot Payper",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "蘿蔔大鈔"
  },
  {
   "_pageName": "Cartilage Bit",
@@ -26062,6 +25929,13 @@
  },
  {
   "_pageName": "Character/NPC-Minor",
+  "Entity": "Lady Boss",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Lady Boss"
+ },
+ {
+  "_pageName": "Character/NPC-Minor",
   "Entity": "Liu Han",
   "Lang": "en",
   "Param": "name",
@@ -26910,13 +26784,6 @@
  {
   "_pageName": "Chrysodendra",
   "Entity": "Chrysodendra",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Dendras are plants native to Talos-II. Farming dendras can be quite a challenge."
- },
- {
-  "_pageName": "Chrysodendra",
-  "Entity": "Chrysodendra",
   "Lang": "jp",
   "Param": "name",
   "Value": "純晶鋭葉"
@@ -26962,13 +26829,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Chrysodendra Tuber"
- },
- {
-  "_pageName": "Chrysodendra Tuber",
-  "Entity": "Chrysodendra Tuber",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Chrysodendra tuber carefully selected for survivability."
  },
  {
   "_pageName": "Chrysodendra Tuber",
@@ -29437,13 +29297,6 @@
  {
   "_pageName": "Common Nodule (L)",
   "Entity": "Common Nodule (L)",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A large and dense crystal formation. \"Though they faced the daunting cliffs, humanity succeeded in chiseling out a stony alcove for the nurturing of life.\" It is created by compressive forces generated by the Aberrant of Pressure."
- },
- {
-  "_pageName": "Common Nodule (L)",
-  "Entity": "Common Nodule (L)",
   "Lang": "jp",
   "Param": "name",
   "Value": "普通の大晶核"
@@ -29652,6 +29505,27 @@
   "Value": "同行者的小雕像"
  },
  {
+  "_pageName": "Competitive Measuring (Camera Pose)",
+  "Entity": "Competitive Measuring (Camera Pose)",
+  "Lang": "en",
+  "Param": "description",
+  "Value": "An interpretation of the meaning behind \"Competitive Measuring\". This impression is quite clear, yet esoteric at the same time."
+ },
+ {
+  "_pageName": "Competitive Measuring (Camera Pose)",
+  "Entity": "Competitive Measuring (Camera Pose)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Competitive Measuring (Camera Pose)"
+ },
+ {
+  "_pageName": "Competitive Measuring (Camera Pose)",
+  "Entity": "Competitive Measuring (Camera Pose)",
+  "Lang": "en",
+  "Param": "use",
+  "Value": "A camera pose that operators can use."
+ },
+ {
   "_pageName": "Complete Sync",
   "Entity": "Complete Sync",
   "Lang": "cn",
@@ -29855,34 +29729,6 @@
   "Value": "導能肖像石"
  },
  {
-  "_pageName": "Conduit Inlet",
-  "Entity": "Conduit Inlet",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "The development process of underground pipelines has not been a smooth one. The Tianshi of Wuling once conceptualized Xiranite pipelines. They envisioned Xiranite particles being capable of carrying and encasing fluid molecules to achieve flexible adjustments of flow volume and flow rate. Unfortunat"
- },
- {
-  "_pageName": "Conduit Inlet",
-  "Entity": "Conduit Inlet",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An inlet for an underground pipeline. Connect this to a matching Conduit Outlet to transport fluids through it."
- },
- {
-  "_pageName": "Conduit Inlet Manifold",
-  "Entity": "Conduit Inlet Manifold",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Underground pipelines with a rather convoluted history of development. This upgrade of the Conduit Inlet is furnished with a manifold of connection openings. Plumbers often call these by their nicknames: pan flute inlets."
- },
- {
-  "_pageName": "Conduit Inlet Manifold",
-  "Entity": "Conduit Inlet Manifold",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A large inlet facility for an underground pipeline. Connect this to a matching Conduit Outlet Manifold to transport fluids through it."
- },
- {
   "_pageName": "Conduit Inlet Manifold Template",
   "Entity": "Conduit Inlet Manifold Template",
   "Lang": "cn",
@@ -29993,34 +29839,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "暗管入口模板"
- },
- {
-  "_pageName": "Conduit Outlet",
-  "Entity": "Conduit Outlet",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Conduits are underground pipelines with a rather convoluted history of development. Although the Wuling Tianshi did not successfully realize their \"amorphous pipeline\" design, their partnership with Endfield inspired engineers from the latter. The end product is capable of greatly improving fluid tr"
- },
- {
-  "_pageName": "Conduit Outlet",
-  "Entity": "Conduit Outlet",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An outlet for an underground pipeline. Connect this to a matching Conduit Inlet to transport fluids through it."
- },
- {
-  "_pageName": "Conduit Outlet Manifold",
-  "Entity": "Conduit Outlet Manifold",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Underground pipelines with a rather convoluted history of development. This upgrade of the Conduit Outlet is furnished with a manifold of connection openings to greatly improve fluid transport efficiency."
- },
- {
-  "_pageName": "Conduit Outlet Manifold",
-  "Entity": "Conduit Outlet Manifold",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A large outlet facility for an underground pipeline. Connect this to a matching Conduit Inlet Manifold to transport fluids through it."
  },
  {
   "_pageName": "Conduit Outlet Manifold Template",
@@ -30991,13 +30809,6 @@
  {
   "_pageName": "Cosmagaric",
   "Entity": "Cosmagaric",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A common fungus that proliferated in various regions of Talos-II after the Cosmic Gate broke down. Terran fowlbeasts brought to the new world exhibit a special preference for these surprisingly hard \"local mushrooms\". Cosmagaric also disperse their spores by attaching them to the long feathers of th"
- },
- {
-  "_pageName": "Cosmagaric",
-  "Entity": "Cosmagaric",
   "Lang": "jp",
   "Param": "name",
   "Value": "星門茸"
@@ -31043,13 +30854,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Cosmagaric Mycelia"
- },
- {
-  "_pageName": "Cosmagaric Mycelia",
-  "Entity": "Cosmagaric Mycelia",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Cosmagaric mycelial mass carefully selected for its activity."
  },
  {
   "_pageName": "Cosmagaric Mycelia",
@@ -31615,22 +31419,8 @@
   "_pageName": "Crimson Spearleaf",
   "Entity": "Crimson Spearleaf",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A plant of bright crimson hues that resembles a spear point soaked in blood. Some suspect it to be a subject of an environmental remediation research project lost during the Aggeloi War."
- },
- {
-  "_pageName": "Crimson Spearleaf",
-  "Entity": "Crimson Spearleaf",
-  "Lang": "en",
   "Param": "name",
   "Value": "Crimson Spearleaf"
- },
- {
-  "_pageName": "Crimson Spearleaf",
-  "Entity": "Crimson Spearleaf",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A special plant gathered from the wilderness or cultivated in the Growth Chamber. \nExtracts of this plant can be used in operator skill mastery."
  },
  {
   "_pageName": "Crimson Spearleaf",
@@ -31678,22 +31468,8 @@
   "_pageName": "Crimson Spearleaf Tuber",
   "Entity": "Crimson Spearleaf Tuber",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A Crimson Spearleaf tuber carefully selected for survivability."
- },
- {
-  "_pageName": "Crimson Spearleaf Tuber",
-  "Entity": "Crimson Spearleaf Tuber",
-  "Lang": "en",
   "Param": "name",
   "Value": "Crimson Spearleaf Tuber"
- },
- {
-  "_pageName": "Crimson Spearleaf Tuber",
-  "Entity": "Crimson Spearleaf Tuber",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Crimson Spearleaf tuber that can be cultivated into a new adult plant. \nCrimson Spearleaves can be used for operator skill mastery."
  },
  {
   "_pageName": "Crimson Spearleaf Tuber",
@@ -31925,20 +31701,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "脆蔗種子"
- },
- {
-  "_pageName": "Crunchcane Plot",
-  "Entity": "Crunchcane Plot",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Crunchcanes. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Crunchcane Plot",
-  "Entity": "Crunchcane Plot",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Crunchcanes."
  },
  {
   "_pageName": "Crystal-Embedded Fragment",
@@ -33022,22 +32784,8 @@
   "_pageName": "CuPKG Heavy IC",
   "Entity": "CuPKG Heavy IC",
   "Lang": "en",
-  "Param": "description",
-  "Value": "An important cuprium-packaged (CuPKG) integrated component (IC). Heavy and corrosion resistant, this IC can operate in extreme environments without failing."
- },
- {
-  "_pageName": "CuPKG Heavy IC",
-  "Entity": "CuPKG Heavy IC",
-  "Lang": "en",
   "Param": "name",
   "Value": "CuPKG Heavy IC"
- },
- {
-  "_pageName": "CuPKG Heavy IC",
-  "Entity": "CuPKG Heavy IC",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A component produced by packaging Heavy Xiranite with T-Cuprium Parts. Can be used for North Wuling Exclusion Zone Rebuilding."
  },
  {
   "_pageName": "CuPKG Heavy IC",
@@ -33141,22 +32889,8 @@
   "_pageName": "CuPKG Luminarite Component",
   "Entity": "CuPKG Luminarite Component",
   "Lang": "en",
-  "Param": "description",
-  "Value": "An important cuprium-packaged (CuPKG) component. Lightweight, durable, and capable of functioning in various environments."
- },
- {
-  "_pageName": "CuPKG Luminarite Component",
-  "Entity": "CuPKG Luminarite Component",
-  "Lang": "en",
   "Param": "name",
   "Value": "CuPKG Luminarite Component"
- },
- {
-  "_pageName": "CuPKG Luminarite Component",
-  "Entity": "CuPKG Luminarite Component",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A component produced by packaging Luminarite with L-Cuprium Parts. Can be used for North Wuling Exclusion Zone Rebuilding."
  },
  {
   "_pageName": "CuPKG Luminarite Component",
@@ -34370,6 +34104,69 @@
   "Value": "赤銅耐壓罐"
  },
  {
+  "_pageName": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "赤铜耐压罐"
+ },
+ {
+  "_pageName": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Lang": "en",
+  "Param": "description",
+  "Value": "An intricate metal container once highly sought after by metallurgy hobbyists."
+ },
+ {
+  "_pageName": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Cuprium Canister (Clean Lucidolite Gas)"
+ },
+ {
+  "_pageName": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Lang": "en",
+  "Param": "use",
+  "Value": "A pressurized canister made by moulding Cuprium. Can be used to produce other items. Often used for storing gases."
+ },
+ {
+  "_pageName": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "赤銅圧力タンク"
+ },
+ {
+  "_pageName": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "적동 내압 캔"
+ },
+ {
+  "_pageName": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Куприевый контейнер"
+ },
+ {
+  "_pageName": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Contenedor de Cuprio"
+ },
+ {
+  "_pageName": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Clean Lucidolite Gas)",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "赤銅耐壓罐"
+ },
+ {
   "_pageName": "Cuprium Canister (Cuprium Gas)",
   "Entity": "Cuprium Canister (Cuprium Gas)",
   "Lang": "cn",
@@ -34428,6 +34225,132 @@
  {
   "_pageName": "Cuprium Canister (Cuprium Gas)",
   "Entity": "Cuprium Canister (Cuprium Gas)",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "赤銅耐壓罐"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equiragen)",
+  "Entity": "Cuprium Canister (Equiragen)",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "赤铜耐压罐"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equiragen)",
+  "Entity": "Cuprium Canister (Equiragen)",
+  "Lang": "en",
+  "Param": "description",
+  "Value": "An intricate metal container once highly sought after by metallurgy hobbyists."
+ },
+ {
+  "_pageName": "Cuprium Canister (Equiragen)",
+  "Entity": "Cuprium Canister (Equiragen)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Cuprium Canister (Equiragen)"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equiragen)",
+  "Entity": "Cuprium Canister (Equiragen)",
+  "Lang": "en",
+  "Param": "use",
+  "Value": "A pressurized canister made by moulding Cuprium. Can be used to produce other items. Often used for storing gases."
+ },
+ {
+  "_pageName": "Cuprium Canister (Equiragen)",
+  "Entity": "Cuprium Canister (Equiragen)",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "赤銅圧力タンク"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equiragen)",
+  "Entity": "Cuprium Canister (Equiragen)",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "적동 내압 캔"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equiragen)",
+  "Entity": "Cuprium Canister (Equiragen)",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Куприевый контейнер"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equiragen)",
+  "Entity": "Cuprium Canister (Equiragen)",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Contenedor de Cuprio"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equiragen)",
+  "Entity": "Cuprium Canister (Equiragen)",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "赤銅耐壓罐"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equprium Gas)",
+  "Entity": "Cuprium Canister (Equprium Gas)",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "赤铜耐压罐"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equprium Gas)",
+  "Entity": "Cuprium Canister (Equprium Gas)",
+  "Lang": "en",
+  "Param": "description",
+  "Value": "An intricate metal container once highly sought after by metallurgy hobbyists."
+ },
+ {
+  "_pageName": "Cuprium Canister (Equprium Gas)",
+  "Entity": "Cuprium Canister (Equprium Gas)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Cuprium Canister (Equprium Gas)"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equprium Gas)",
+  "Entity": "Cuprium Canister (Equprium Gas)",
+  "Lang": "en",
+  "Param": "use",
+  "Value": "A pressurized canister made by moulding Cuprium. Can be used to produce other items. Often used for storing gases."
+ },
+ {
+  "_pageName": "Cuprium Canister (Equprium Gas)",
+  "Entity": "Cuprium Canister (Equprium Gas)",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "赤銅圧力タンク"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equprium Gas)",
+  "Entity": "Cuprium Canister (Equprium Gas)",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "적동 내압 캔"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equprium Gas)",
+  "Entity": "Cuprium Canister (Equprium Gas)",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Куприевый контейнер"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equprium Gas)",
+  "Entity": "Cuprium Canister (Equprium Gas)",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Contenedor de Cuprio"
+ },
+ {
+  "_pageName": "Cuprium Canister (Equprium Gas)",
+  "Entity": "Cuprium Canister (Equprium Gas)",
   "Lang": "tc",
   "Param": "name",
   "Value": "赤銅耐壓罐"
@@ -34680,6 +34603,69 @@
  {
   "_pageName": "Cuprium Canister (Pyrrolite Gas)",
   "Entity": "Cuprium Canister (Pyrrolite Gas)",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "赤銅耐壓罐"
+ },
+ {
+  "_pageName": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "赤铜耐压罐"
+ },
+ {
+  "_pageName": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Lang": "en",
+  "Param": "description",
+  "Value": "An intricate metal container once highly sought after by metallurgy hobbyists."
+ },
+ {
+  "_pageName": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Cuprium Canister (Turbid Lucidolite Gas)"
+ },
+ {
+  "_pageName": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Lang": "en",
+  "Param": "use",
+  "Value": "A pressurized canister made by moulding Cuprium. Can be used to produce other items. Often used for storing gases."
+ },
+ {
+  "_pageName": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "赤銅圧力タンク"
+ },
+ {
+  "_pageName": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "적동 내압 캔"
+ },
+ {
+  "_pageName": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Куприевый контейнер"
+ },
+ {
+  "_pageName": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Contenedor de Cuprio"
+ },
+ {
+  "_pageName": "Cuprium Canister (Turbid Lucidolite Gas)",
+  "Entity": "Cuprium Canister (Turbid Lucidolite Gas)",
   "Lang": "tc",
   "Param": "name",
   "Value": "赤銅耐壓罐"
@@ -34940,22 +34926,8 @@
   "_pageName": "Cuprium Ore",
   "Entity": "Cuprium Ore",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A natural mineral complex unique to the Wuling region. Metals acquired by refining this ore form the basis for local industry and production."
- },
- {
-  "_pageName": "Cuprium Ore",
-  "Entity": "Cuprium Ore",
-  "Lang": "en",
   "Param": "name",
   "Value": "Cuprium Ore"
- },
- {
-  "_pageName": "Cuprium Ore",
-  "Entity": "Cuprium Ore",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A reddish metal that can be processed with the AIC Factory."
  },
  {
   "_pageName": "Cuprium Ore",
@@ -35558,13 +35530,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "D96 Steel Sample 4"
- },
- {
-  "_pageName": "D96 Steel Sample 4",
-  "Entity": "D96 Steel Sample 4",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A novel and artificial alloy of D32 steel and D64 steel that cannot exist naturally. D96 steel has inherited the excellent strength and Arts conduction properties of its constituents. It also features better performance in areas with unstable Originium activities. The material is still being experim"
  },
  {
   "_pageName": "D96 Steel Sample 4",
@@ -37928,13 +37893,6 @@
  {
   "_pageName": "Detonation Unit Fragment",
   "Entity": "Detonation Unit Fragment",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A material sample with many rare properties. This is a casing fragment of a lost detonation unit. A gentle tap allows one to feel the explosive energy contained within."
- },
- {
-  "_pageName": "Detonation Unit Fragment",
-  "Entity": "Detonation Unit Fragment",
   "Lang": "jp",
   "Param": "name",
   "Value": "破壊ユニットの欠片"
@@ -39926,20 +39884,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "供電設備零件"
- },
- {
-  "_pageName": "Electrocharger Model A-2",
-  "Entity": "Electrocharger Model A-2",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "An improvement of the original Surge Tower based on an experimental prototype from RAYTHEAN Industries. When the land courses with electricity, nothing will ever block your path."
- },
- {
-  "_pageName": "Electrocharger Model A-2",
-  "Entity": "Electrocharger Model A-2",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "<b>ATK</b>: <span style=\"color:\n#33C2FF\">20625</span>\n<b>Attack Interval</b>: <span style=\"color:\n#33C2FF\">5</span>s\n<b>Mode of Attack</b>: Releases electrical arcs that attack enemies. The arc chains to nearby enemies (up to 2) and deals <span style=\"color:\n#FDC038\">Electric DMG</span>. The arc als"
  },
  {
   "_pageName": "Electrocharger Model A-2 Template",
@@ -44226,20 +44170,6 @@
   "Value": "A weapon equipped by Endfield operators to significantly boost their combat capabilities."
  },
  {
-  "_pageName": "Expanded Crucible",
-  "Entity": "Expanded Crucible",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Higher capacity. Better safety."
- },
- {
-  "_pageName": "Expanded Crucible",
-  "Entity": "Expanded Crucible",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility for running solid or liquid-state chemical reactions. It also comes with additional input and output ports and the ability to run multiple reactions simultaneously."
- },
- {
   "_pageName": "Expanded Crucible Template",
   "Entity": "Expanded Crucible Template",
   "Lang": "cn",
@@ -45012,13 +44942,6 @@
  {
   "_pageName": "False Aggela",
   "Entity": "False Aggela",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An ancient plant that looks and feels like a rock. The False Aggela takes on the appearance of tiny Aggeloi when growing. Life on Talos-II never stopped evolving, even during humanity's silence."
- },
- {
-  "_pageName": "False Aggela",
-  "Entity": "False Aggela",
   "Lang": "jp",
   "Param": "name",
   "Value": "岩アンゲロス葉"
@@ -45064,13 +44987,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "False Aggela Tuber"
- },
- {
-  "_pageName": "False Aggela Tuber",
-  "Entity": "False Aggela Tuber",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A False Aggela tuber carefully selected for survivability."
  },
  {
   "_pageName": "False Aggela Tuber",
@@ -46394,13 +46310,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Ferrium Ore"
- },
- {
-  "_pageName": "Ferrium Ore",
-  "Entity": "Ferrium Ore",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Many theories have been proposed about the origins of '''Ferrium'''. Before the age of industrial metallurgy, '''Ferrium''' was the most common metal that people used."
  },
  {
   "_pageName": "Ferrium Ore",
@@ -50736,20 +50645,6 @@
   "Value": "儲液罐模板"
  },
  {
-  "_pageName": "Fluid-Gas Transmuting Unit",
-  "Entity": "Fluid-Gas Transmuting Unit",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A special facility that can transmute materials into another state. The process may sound simple, but every single component of the facility, down to the most basic thermometer, is the pinnacle of modern Originium Arts and technology."
- },
- {
-  "_pageName": "Fluid-Gas Transmuting Unit",
-  "Entity": "Fluid-Gas Transmuting Unit",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "When activated by a steady input of Liquid Xiranite, this facility can transmute fluid materials into gas, and vice versa."
- },
- {
   "_pageName": "Fluid-Gas Transmuting Unit Template",
   "Entity": "Fluid-Gas Transmuting Unit Template",
   "Lang": "cn",
@@ -51443,20 +51338,6 @@
   "Value": "洪爐擴容V"
  },
  {
-  "_pageName": "Forge of Equilibrium",
-  "Entity": "Forge of Equilibrium",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A facility for the process of harmonization. After a material is sorted into its luminous (L) and turbid (T) forms, they can be recombined to create something novel and open up additional possibilities for material scientists."
- },
- {
-  "_pageName": "Forge of Equilibrium",
-  "Entity": "Forge of Equilibrium",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility that can combine Luminous and Turbid forms of a material to create a novel, equilibrated form."
- },
- {
   "_pageName": "Forge of Equilibrium Template",
   "Entity": "Forge of Equilibrium Template",
   "Lang": "cn",
@@ -51567,20 +51448,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "平衡爐重息壤"
- },
- {
-  "_pageName": "Forge of Luminance",
-  "Entity": "Forge of Luminance",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "This forge precisely sorts Xiranite to change its activity levels. The lighter form is called Luminarite, while the heavier form is called Turbidarite."
- },
- {
-  "_pageName": "Forge of Luminance",
-  "Entity": "Forge of Luminance",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility that can be activated with Xiragen to project 1 specified array in front of it."
  },
  {
   "_pageName": "Forge of Luminance Template",
@@ -51812,20 +51679,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "天有洪爐 - 氣液模式"
- },
- {
-  "_pageName": "Forgeborn Scathe",
-  "Entity": "Forgeborn Scathe",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "One of the razor-edged weaponry forged by Witching Hour. Special smelting processes resulted in a wholly red blade. The Arts Unit is actually a special liquefied Originium that resembles a tear of blood shed from a forge."
- },
- {
-  "_pageName": "Forgeborn Scathe",
-  "Entity": "Forgeborn Scathe",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A weapon equipped by Endfield operators to significantly boost their combat capabilities."
  },
  {
   "_pageName": "Forged and Finalized",
@@ -55135,22 +54988,8 @@
   "_pageName": "Formula: Herbal Tisane",
   "Entity": "Formula: Herbal Tisane",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A crafting formula data page."
- },
- {
-  "_pageName": "Formula: Herbal Tisane",
-  "Entity": "Formula: Herbal Tisane",
-  "Lang": "en",
   "Param": "name",
   "Value": "Formula: Herbal Tisane"
- },
- {
-  "_pageName": "Formula: Herbal Tisane",
-  "Entity": "Formula: Herbal Tisane",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A [[crafting]] formula for Herbal Tisane that provides Ultimate Energy restoration."
  },
  {
   "_pageName": "Formula: Herbal Tisane",
@@ -56290,22 +56129,8 @@
   "_pageName": "Formula: Numbing Crispy Pupae",
   "Entity": "Formula: Numbing Crispy Pupae",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A crafting formula data page."
- },
- {
-  "_pageName": "Formula: Numbing Crispy Pupae",
-  "Entity": "Formula: Numbing Crispy Pupae",
-  "Lang": "en",
   "Param": "name",
   "Value": "Formula: Numbing Crispy Pupae"
- },
- {
-  "_pageName": "Formula: Numbing Crispy Pupae",
-  "Entity": "Formula: Numbing Crispy Pupae",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A [[crafting]] formula for Numbing Crispy Pupae that provides a temporary buff to ATK, Critical Rate, and All DMG Dealt."
  },
  {
   "_pageName": "Formula: Numbing Crispy Pupae",
@@ -61628,20 +61453,6 @@
   "Value": "熗炒時蔬·升級"
  },
  {
-  "_pageName": "Gas Dispersing Unit",
-  "Entity": "Gas Dispersing Unit",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "\"This is not an air humidifier or purifier. STOP pouring perfume into it.\""
- },
- {
-  "_pageName": "Gas Dispersing Unit",
-  "Entity": "Gas Dispersing Unit",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility that can disperse a steady input of gas into the surroundings and change the gaseous environment around itself. It only alters the surroundings while active and doesn't really harm the environment."
- },
- {
   "_pageName": "Gas Dispersing Unit Template",
   "Entity": "Gas Dispersing Unit Template",
   "Lang": "cn",
@@ -61696,20 +61507,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "氣體散布機模板"
- },
- {
-  "_pageName": "Gas Extractor",
-  "Entity": "Gas Extractor",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Those companies would never realize why Endfield Industries bought up all those vacuum cleaner patents."
- },
- {
-  "_pageName": "Gas Extractor",
-  "Entity": "Gas Extractor",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility that can extract Inergen and other gases. It does not require power to work."
  },
  {
   "_pageName": "Gas Extractor Template",
@@ -61768,20 +61565,6 @@
   "Value": "氣體收集泵模板"
  },
  {
-  "_pageName": "Gas Reactor Globe",
-  "Entity": "Gas Reactor Globe",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "\"The facility must be completely hermetic and include thermostats, humidity controllers, and separator modules... You think I'm complaining about design challenges? No. In fact, I'm planning to fit a self-destruct module into this contraption.\""
- },
- {
-  "_pageName": "Gas Reactor Globe",
-  "Entity": "Gas Reactor Globe",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility for performing gas-phase reactions."
- },
- {
   "_pageName": "Gas Reactor Globe Template",
   "Entity": "Gas Reactor Globe Template",
   "Lang": "cn",
@@ -61836,20 +61619,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "氣體反應爐模板"
- },
- {
-  "_pageName": "Gas Tank",
-  "Entity": "Gas Tank",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "When supplies run low, this gas tank can be modified to create improvised ammunition."
- },
- {
-  "_pageName": "Gas Tank",
-  "Entity": "Gas Tank",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility for storing gases."
  },
  {
   "_pageName": "Gas Tank Template",
@@ -64330,20 +64099,6 @@
   "Value": "小麻煩"
  },
  {
-  "_pageName": "Grand Vision",
-  "Entity": "Grand Vision",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A quality weapon manufactured by Endfield Industries. Innovations include using an experimental Originium-based material as the blade body to give it excellent energy conductivity."
- },
- {
-  "_pageName": "Grand Vision",
-  "Entity": "Grand Vision",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A weapon equipped by Endfield operators to significantly boost their combat capabilities."
- },
- {
   "_pageName": "Gray Fringes of the Rules",
   "Entity": "Gray Fringes of the Rules",
   "Lang": "cn",
@@ -66210,7 +65965,7 @@
   "Entity": "HC Wuling Battery",
   "Lang": "en",
   "Param": "use",
-  "Value": "A battery packaged by AIC Factory facilities. It can be used to supply power, charge up facilities, or traded at various outposts."
+  "Value": "A battery packaged by AIC Factory facilities. It can be used to supply power or charge up facilities."
  },
  {
   "_pageName": "HC Wuling Battery",
@@ -67840,22 +67595,8 @@
   "_pageName": "Herbal Tisane",
   "Entity": "Herbal Tisane",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A refreshing drink with a flowery aroma that dispels the heat. Adding a quality glob of fine ink gives the drink fortifying properties that soothe the body and mind."
- },
- {
-  "_pageName": "Herbal Tisane",
-  "Entity": "Herbal Tisane",
-  "Lang": "en",
   "Param": "name",
   "Value": "Herbal Tisane"
- },
- {
-  "_pageName": "Herbal Tisane",
-  "Entity": "Herbal Tisane",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Use this tactical to restore the operator's Ultimate Energy."
  },
  {
   "_pageName": "Herbal Tisane",
@@ -69671,6 +69412,13 @@
   "Value": "Hong Ni"
  },
  {
+  "_pageName": "Hong Qixia",
+  "Entity": "Hong Qixia",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Hong Qixia"
+ },
+ {
   "_pageName": "Hot & Sour Soup",
   "Entity": "Hot & Sour Soup",
   "Lang": "cn",
@@ -70889,20 +70637,6 @@
   "Value": "水驅礦機模板"
  },
  {
-  "_pageName": "Hyper Beam Tower",
-  "Entity": "Hyper Beam Tower",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "An upgraded version of the Beam Tower. Endfield Industries improved the stability of this weapon platform with Protocol Originium. Unfortunately, no effective solutions could be found for the massive energy consumption."
- },
- {
-  "_pageName": "Hyper Beam Tower",
-  "Entity": "Hyper Beam Tower",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "<b>ATK</b>: <span style=\"color:\n#33C2FF\">45375</span>\n<b>Attack Interval</b>: <span style=\"color:\n#33C2FF\">8</span>s\n<b>Mode of Attack</b>: Consumes vast amounts of energy to emit a powerful beam to deal massive <span style=\"color:\n#FDC038\">Electric DMG</span> to enemies. This tower prioritizes its"
- },
- {
   "_pageName": "Hyper Beam Tower Template",
   "Entity": "Hyper Beam Tower Template",
   "Lang": "cn",
@@ -71171,13 +70905,6 @@
  {
   "_pageName": "Igneosite",
   "Entity": "Igneosite",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Scientists postulate that Igneosites are metamorphic forms of nyxite subject to volcanic eruptions followed by Blight exposure."
- },
- {
-  "_pageName": "Igneosite",
-  "Entity": "Igneosite",
   "Lang": "jp",
   "Param": "name",
   "Value": "燎石"
@@ -71223,13 +70950,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Igneosite Seed"
- },
- {
-  "_pageName": "Igneosite Seed",
-  "Entity": "Igneosite Seed",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An Igneosite seeding cluster selected for its usefulness in crystal nucleation."
  },
  {
   "_pageName": "Igneosite Seed",
@@ -71606,22 +71326,8 @@
   "_pageName": "Industrial Explosive",
   "Entity": "Industrial Explosive",
   "Lang": "en",
-  "Param": "description",
-  "Value": "This is a dangerous explosive. Carry and use with care."
- },
- {
-  "_pageName": "Industrial Explosive",
-  "Entity": "Industrial Explosive",
-  "Lang": "en",
   "Param": "name",
   "Value": "Industrial Explosive"
- },
- {
-  "_pageName": "Industrial Explosive",
-  "Entity": "Industrial Explosive",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A packaged explosive.<br>Can be used to directly attack targets. The resulting explosion deals damage to all nearby enemies."
  },
  {
   "_pageName": "Industrial Explosive",
@@ -73628,13 +73334,6 @@
  {
   "_pageName": "Kalkodendra",
   "Entity": "Kalkodendra",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Dendra extracts were once used as emergency medication."
- },
- {
-  "_pageName": "Kalkodendra",
-  "Entity": "Kalkodendra",
   "Lang": "jp",
   "Param": "name",
   "Value": "結晶鋭葉"
@@ -73680,13 +73379,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Kalkodendra Tuber"
- },
- {
-  "_pageName": "Kalkodendra Tuber",
-  "Entity": "Kalkodendra Tuber",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Kalkodendra tuber carefully selected for survivability."
  },
  {
   "_pageName": "Kalkodendra Tuber",
@@ -73740,13 +73432,6 @@
  {
   "_pageName": "Kalkonyx",
   "Entity": "Kalkonyx",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Nyxites are also known as the \"ancient mineral\" and symbolize an age of destruction of such a scale never witnessed by humanity. They come in various hues."
- },
- {
-  "_pageName": "Kalkonyx",
-  "Entity": "Kalkonyx",
   "Lang": "jp",
   "Param": "name",
   "Value": "軽闇石"
@@ -73792,13 +73477,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Kalkonyx Seed"
- },
- {
-  "_pageName": "Kalkonyx Seed",
-  "Entity": "Kalkonyx Seed",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Kalkonyx seeding cluster selected for its usefulness in crystal nucleation."
  },
  {
   "_pageName": "Kalkonyx Seed",
@@ -74100,6 +73778,55 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "小刻的信物"
+ },
+ {
+  "_pageName": "Kay/Story",
+  "Entity": "Cerube",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "小刻"
+ },
+ {
+  "_pageName": "Kay/Story",
+  "Entity": "Cerube",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Cerube"
+ },
+ {
+  "_pageName": "Kay/Story",
+  "Entity": "Cerube",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "ケーちゃん"
+ },
+ {
+  "_pageName": "Kay/Story",
+  "Entity": "Cerube",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "케르"
+ },
+ {
+  "_pageName": "Kay/Story",
+  "Entity": "Cerube",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Кей"
+ },
+ {
+  "_pageName": "Kay/Story",
+  "Entity": "Cerube",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Kay"
+ },
+ {
+  "_pageName": "Kay/Story",
+  "Entity": "Cerube",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "小刻"
  },
  {
   "_pageName": "Keen Foresight (Frame)",
@@ -74898,13 +74625,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "明狀赤銅零件"
- },
- {
-  "_pageName": "Lady Boss",
-  "Entity": "Lady Boss",
-  "Lang": "en",
-  "Param": "name",
-  "Value": "Lady Boss"
  },
  {
   "_pageName": "Laevatain",
@@ -76993,6 +76713,13 @@
   "Value": "Liu"
  },
  {
+  "_pageName": "Liu Qinglan",
+  "Entity": "Liu Qinglan",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Liu Qinglan"
+ },
+ {
   "_pageName": "Liu Xie",
   "Entity": "Liu Xie",
   "Lang": "en",
@@ -77423,22 +77150,8 @@
   "_pageName": "Lucidolite Energy Brick",
   "Entity": "Lucidolite Energy Brick",
   "Lang": "en",
-  "Param": "description",
-  "Value": "An important Lucidolite-sealed energy brick. It must be properly kept as the wrong storage conditions might set off powerful explosions."
- },
- {
-  "_pageName": "Lucidolite Energy Brick",
-  "Entity": "Lucidolite Energy Brick",
-  "Lang": "en",
   "Param": "name",
   "Value": "Lucidolite Energy Brick"
- },
- {
-  "_pageName": "Lucidolite Energy Brick",
-  "Entity": "Lucidolite Energy Brick",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An energy brick produced by packaging Lucidolite Part with Dense Originium Powder. Can be used for North Wuling Exclusion Zone Rebuilding."
  },
  {
   "_pageName": "Lucidolite Energy Brick",
@@ -77686,20 +77399,6 @@
   "Value": "A weapon equipped by Endfield operators to significantly boost their combat capabilities."
  },
  {
-  "_pageName": "Lung by the Lantern",
-  "Entity": "Lung by the Lantern",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Si's masterpiece. This is the boss of the three elegantly outlined \"lungs\". \n\"Dear patron, which of us is better looking? Me or the two by my side?\""
- },
- {
-  "_pageName": "Lung by the Lantern",
-  "Entity": "Lung by the Lantern",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List."
- },
- {
   "_pageName": "Lungclaw Ultra-E",
   "Entity": "Lungclaw Ultra-E",
   "Lang": "cn",
@@ -77777,67 +77476,53 @@
   "Value": "A weapon equipped by Endfield operators to significantly boost their combat capabilities."
  },
  {
-  "_pageName": "Luxurious Mushroom Mascot",
-  "Entity": "Luxurious Mushroom Mascot",
+  "_pageName": "Luxurious Mushroom",
+  "Entity": "Luxurious Mushroom",
   "Lang": "cn",
   "Param": "name",
-  "Value": "华丽蘑菇吉祥物"
+  "Value": "华丽蘑菇"
  },
  {
-  "_pageName": "Luxurious Mushroom Mascot",
-  "Entity": "Luxurious Mushroom Mascot",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A memorial mascot for the Wuling Old Dam Eco-Park. Rumor has it that the inspirations came to the designer in a dream. The mascot is intended to symbolize the friendship of UWST and Hongshan Academy of Sciences."
- },
- {
-  "_pageName": "Luxurious Mushroom Mascot",
-  "Entity": "Luxurious Mushroom Mascot",
+  "_pageName": "Luxurious Mushroom",
+  "Entity": "Luxurious Mushroom",
   "Lang": "en",
   "Param": "name",
-  "Value": "Luxurious Mushroom Mascot"
+  "Value": "Luxurious Mushroom"
  },
  {
-  "_pageName": "Luxurious Mushroom Mascot",
-  "Entity": "Luxurious Mushroom Mascot",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "This can be showcased at the Tower of Trails at the Central Ring of Dijiang."
- },
- {
-  "_pageName": "Luxurious Mushroom Mascot",
-  "Entity": "Luxurious Mushroom Mascot",
+  "_pageName": "Luxurious Mushroom",
+  "Entity": "Luxurious Mushroom",
   "Lang": "jp",
   "Param": "name",
-  "Value": "晴れ姿キノコのマスコット"
+  "Value": "晴れ姿キノコ"
  },
  {
-  "_pageName": "Luxurious Mushroom Mascot",
-  "Entity": "Luxurious Mushroom Mascot",
+  "_pageName": "Luxurious Mushroom",
+  "Entity": "Luxurious Mushroom",
   "Lang": "kr",
   "Param": "name",
-  "Value": "화려한 버섯 마스코트"
+  "Value": "화려한 버섯"
  },
  {
-  "_pageName": "Luxurious Mushroom Mascot",
-  "Entity": "Luxurious Mushroom Mascot",
+  "_pageName": "Luxurious Mushroom",
+  "Entity": "Luxurious Mushroom",
   "Lang": "ru",
   "Param": "name",
-  "Value": "Роскошный грибной талисман"
+  "Value": "Роскошный гриб"
  },
  {
-  "_pageName": "Luxurious Mushroom Mascot",
-  "Entity": "Luxurious Mushroom Mascot",
+  "_pageName": "Luxurious Mushroom",
+  "Entity": "Luxurious Mushroom",
   "Lang": "sp",
   "Param": "name",
-  "Value": "Mascota lujosa de hongo"
+  "Value": "Hongo lujoso"
  },
  {
-  "_pageName": "Luxurious Mushroom Mascot",
-  "Entity": "Luxurious Mushroom Mascot",
+  "_pageName": "Luxurious Mushroom",
+  "Entity": "Luxurious Mushroom",
   "Lang": "tc",
   "Param": "name",
-  "Value": "華麗蘑菇吉祥物"
+  "Value": "華麗蘑菇"
  },
  {
   "_pageName": "Lycia",
@@ -77872,7 +77557,7 @@
   "Entity": "Lycia",
   "Lang": "ru",
   "Param": "name",
-  "Value": "Лисия"
+  "Value": "Лайсия"
  },
  {
   "_pageName": "Lycia",
@@ -78837,22 +78522,8 @@
   "_pageName": "Malformed Nodule (M)",
   "Entity": "Malformed Nodule (M)",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A sizable, dense, and dark colored crystal formation. Such materials usually arise when matter is subject to compressive forces generated by transformations of Protocol Space. It can give birth to exaggerated imaginations never thought of before."
- },
- {
-  "_pageName": "Malformed Nodule (M)",
-  "Entity": "Malformed Nodule (M)",
-  "Lang": "en",
   "Param": "name",
   "Value": "Malformed Nodule [M]"
- },
- {
-  "_pageName": "Malformed Nodule (M)",
-  "Entity": "Malformed Nodule (M)",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Acquired by shattering precipitation crystals and gathering the pieces, or by looting defeated enemies in the Valley's Aberrants. Can be converted into Aurylene Crystals."
  },
  {
   "_pageName": "Malformed Nodule (M)",
@@ -78900,22 +78571,8 @@
   "_pageName": "Malformed Nodule (S)",
   "Entity": "Malformed Nodule (S)",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A small, dense, and dark colored crystal formation. Such materials usually arise when matter is subject to compressive forces generated by transformations of Protocol Space. It can give birth to realistic projections of the past."
- },
- {
-  "_pageName": "Malformed Nodule (S)",
-  "Entity": "Malformed Nodule (S)",
-  "Lang": "en",
   "Param": "name",
   "Value": "Malformed Nodule [S]"
- },
- {
-  "_pageName": "Malformed Nodule (S)",
-  "Entity": "Malformed Nodule (S)",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Acquired by shattering precipitation crystals and gathering the pieces, or by looting defeated enemies in the Valley's Aberrants. Can be converted into Aurylene Crystals."
  },
  {
   "_pageName": "Malformed Nodule (S)",
@@ -79723,20 +79380,6 @@
   "Value": "茄果"
  },
  {
-  "_pageName": "Matoberry Plot",
-  "Entity": "Matoberry Plot",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Matoberries. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Matoberry Plot",
-  "Entity": "Matoberry Plot",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Matoberries."
- },
- {
   "_pageName": "Matoberry Seeds",
   "Entity": "Matoberry Seeds",
   "Lang": "cn",
@@ -80425,9 +80068,100 @@
  {
   "_pageName": "Meeting You in the World o'Shrooms",
   "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "穿越甚大蘑境与你相逢"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "de",
+  "Param": "name",
+  "Value": "Willkommen in der Welt der Pilze"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
   "Lang": "en",
   "Param": "name",
   "Value": "Meeting You in the World o'Shrooms"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "fr",
+  "Param": "name",
+  "Value": "Rendez-vous dans le monde des champis"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "id",
+  "Param": "name",
+  "Value": "Menjumpaimu di Dunia Jamur"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "it",
+  "Param": "name",
+  "Value": "Ci vediamo nel Mondospora"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "キノコ菌グ！？君との大冒険！"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "뜻밖의 만남, 버섯 동산 대모험"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "pt",
+  "Param": "name",
+  "Value": "A Gente se Vê no Mundo dos Cogumelos"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Встретимся в грибном краю"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Conociéndote en el Mundo de los Hongos"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "穿越甚大蘑境與你相逢"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "th",
+  "Param": "name",
+  "Value": "ตะลุยแดนเห็ดพิศวง"
+ },
+ {
+  "_pageName": "Meeting You in the World o'Shrooms",
+  "Entity": "Meeting You in the World o'Shrooms",
+  "Lang": "vi",
+  "Param": "name",
+  "Value": "Chạm Mặt Ở Xứ Nấm"
  },
  {
   "_pageName": "Melon & Meatball Soup",
@@ -80806,13 +80540,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Metadiastima Photoemission Tube"
- },
- {
-  "_pageName": "Metadiastima Photoemission Tube",
-  "Entity": "Metadiastima Photoemission Tube",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A synthetic item for detecting and verifying various field forces and actions at a distance. The tube usually comprises a time crystal sealed in a static vessel, and uses observable regression properties of the photons to achieve its purpose. Though typically stable, users should avoid breaking the"
  },
  {
   "_pageName": "Metadiastima Photoemission Tube",
@@ -82406,9 +82133,198 @@
  {
   "_pageName": "Mimino",
   "Entity": "Mimino",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "米米诺"
+ },
+ {
+  "_pageName": "Mimino",
+  "Entity": "Mimino",
   "Lang": "en",
   "Param": "name",
   "Value": "Mimino"
+ },
+ {
+  "_pageName": "Mimino",
+  "Entity": "Mimino",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "ミミノ"
+ },
+ {
+  "_pageName": "Mimino",
+  "Entity": "Mimino",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "미미노"
+ },
+ {
+  "_pageName": "Mimino",
+  "Entity": "Mimino",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Мимино"
+ },
+ {
+  "_pageName": "Mimino",
+  "Entity": "Mimino",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Mimino"
+ },
+ {
+  "_pageName": "Mimino",
+  "Entity": "Mimino",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "米米諾"
+ },
+ {
+  "_pageName": "Mimino (Employment Contract)",
+  "Entity": "Mimino (Employment Contract)",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "米米诺"
+ },
+ {
+  "_pageName": "Mimino (Employment Contract)",
+  "Entity": "Mimino (Employment Contract)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Mimino (Employment Contract)"
+ },
+ {
+  "_pageName": "Mimino (Employment Contract)",
+  "Entity": "Mimino (Employment Contract)",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "ミミノ"
+ },
+ {
+  "_pageName": "Mimino (Employment Contract)",
+  "Entity": "Mimino (Employment Contract)",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "미미노"
+ },
+ {
+  "_pageName": "Mimino (Employment Contract)",
+  "Entity": "Mimino (Employment Contract)",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Мимино"
+ },
+ {
+  "_pageName": "Mimino (Employment Contract)",
+  "Entity": "Mimino (Employment Contract)",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Mimino"
+ },
+ {
+  "_pageName": "Mimino (Employment Contract)",
+  "Entity": "Mimino (Employment Contract)",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "米米諾"
+ },
+ {
+  "_pageName": "Mimino (Portrait)",
+  "Entity": "Mimino (Portrait)",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "米米诺"
+ },
+ {
+  "_pageName": "Mimino (Portrait)",
+  "Entity": "Mimino (Portrait)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Mimino"
+ },
+ {
+  "_pageName": "Mimino (Portrait)",
+  "Entity": "Mimino (Portrait)",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "ミミノ"
+ },
+ {
+  "_pageName": "Mimino (Portrait)",
+  "Entity": "Mimino (Portrait)",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "미미노"
+ },
+ {
+  "_pageName": "Mimino (Portrait)",
+  "Entity": "Mimino (Portrait)",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Мимино"
+ },
+ {
+  "_pageName": "Mimino (Portrait)",
+  "Entity": "Mimino (Portrait)",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Mimino"
+ },
+ {
+  "_pageName": "Mimino (Portrait)",
+  "Entity": "Mimino (Portrait)",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "米米諾"
+ },
+ {
+  "_pageName": "Mimino's Token",
+  "Entity": "Mimino's Token",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "米米诺的信物"
+ },
+ {
+  "_pageName": "Mimino's Token",
+  "Entity": "Mimino's Token",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Mimino's Token"
+ },
+ {
+  "_pageName": "Mimino's Token",
+  "Entity": "Mimino's Token",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "ミミノの印"
+ },
+ {
+  "_pageName": "Mimino's Token",
+  "Entity": "Mimino's Token",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "미미노의 증표"
+ },
+ {
+  "_pageName": "Mimino's Token",
+  "Entity": "Mimino's Token",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Жетон Мимино"
+ },
+ {
+  "_pageName": "Mimino's Token",
+  "Entity": "Mimino's Token",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Ficha de Mimino"
+ },
+ {
+  "_pageName": "Mimino's Token",
+  "Entity": "Mimino's Token",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "米米諾的信物"
  },
  {
   "_pageName": "Miner Armor",
@@ -87958,22 +87874,8 @@
   "_pageName": "Numbing Crispy Pupae",
   "Entity": "Numbing Crispy Pupae",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A serving of delicious deep-fried pupae. Do not consume too many of them at one go. \"Wait. I can't feel my tongue anymore... Did you season it with nine-tiered peppercorn...? What's this? A static build-up discharger? Why?\""
- },
- {
-  "_pageName": "Numbing Crispy Pupae",
-  "Entity": "Numbing Crispy Pupae",
-  "Lang": "en",
   "Param": "name",
   "Value": "Numbing Crispy Pupae"
- },
- {
-  "_pageName": "Numbing Crispy Pupae",
-  "Entity": "Numbing Crispy Pupae",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Use this consumable to improve the operator's combat performance."
  },
  {
   "_pageName": "Numbing Crispy Pupae",
@@ -88219,20 +88121,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "籽油花"
- },
- {
-  "_pageName": "Oilseed Bloom Plot",
-  "Entity": "Oilseed Bloom Plot",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Oilseed Blooms. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Oilseed Bloom Plot",
-  "Entity": "Oilseed Bloom Plot",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Oilseed Blooms."
  },
  {
   "_pageName": "Oilseeds",
@@ -89050,22 +88938,8 @@
   "_pageName": "Originium Ore",
   "Entity": "Originium Ore",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A basic mineral necessary to support most industrial production."
- },
- {
-  "_pageName": "Originium Ore",
-  "Entity": "Originium Ore",
-  "Lang": "en",
   "Param": "name",
   "Value": "Originium Ore"
- },
- {
-  "_pageName": "Originium Ore",
-  "Entity": "Originium Ore",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A raw formation of [[Originium]] unearthed in its most natural form. This can be processed in the [[AIC]]"
  },
  {
   "_pageName": "Originium Ore",
@@ -89213,6 +89087,55 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "源石樹幼苗貨組"
+ },
+ {
+  "_pageName": "Origo-Artificing Fluid Mk Ⅰ",
+  "Entity": "Origo-Artificing Fluid Mk Ⅰ",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "起源锻造液·Ⅰ型"
+ },
+ {
+  "_pageName": "Origo-Artificing Fluid Mk Ⅰ",
+  "Entity": "Origo-Artificing Fluid Mk Ⅰ",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Origo-Artificing Fluid Mk Ⅰ"
+ },
+ {
+  "_pageName": "Origo-Artificing Fluid Mk Ⅰ",
+  "Entity": "Origo-Artificing Fluid Mk Ⅰ",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "起源加工液Ⅰ"
+ },
+ {
+  "_pageName": "Origo-Artificing Fluid Mk Ⅰ",
+  "Entity": "Origo-Artificing Fluid Mk Ⅰ",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "기원 정밀 단조액 · I형"
+ },
+ {
+  "_pageName": "Origo-Artificing Fluid Mk Ⅰ",
+  "Entity": "Origo-Artificing Fluid Mk Ⅰ",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Жидкость ориджедоработки Mk I"
+ },
+ {
+  "_pageName": "Origo-Artificing Fluid Mk Ⅰ",
+  "Entity": "Origo-Artificing Fluid Mk Ⅰ",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Fluido de Origo-elaboración Mk I"
+ },
+ {
+  "_pageName": "Origo-Artificing Fluid Mk Ⅰ",
+  "Entity": "Origo-Artificing Fluid Mk Ⅰ",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "起源鍛造液·I型"
  },
  {
   "_pageName": "Origocrust",
@@ -91882,20 +91805,6 @@
   "Value": "平薯葉粉末"
  },
  {
-  "_pageName": "Pingtuber Plot",
-  "Entity": "Pingtuber Plot",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Pingtubers. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Pingtuber Plot",
-  "Entity": "Pingtuber Plot",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Pingtubers."
- },
- {
   "_pageName": "Pink Bolete",
   "Entity": "Pink Bolete",
   "Lang": "cn",
@@ -91908,13 +91817,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Pink Bolete"
- },
- {
-  "_pageName": "Pink Bolete",
-  "Entity": "Pink Bolete",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Toxicity of the ruby bolete would already be extremely high when the sporocarp reaches a certain size and starts acquiring a reddish hue. This is the pink stage."
  },
  {
   "_pageName": "Pink Bolete",
@@ -91964,13 +91866,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Pink Bolete Mycelia"
- },
- {
-  "_pageName": "Pink Bolete Mycelia",
-  "Entity": "Pink Bolete Mycelia",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Pink Bolete mycelial mass carefully selected for its activity."
  },
  {
   "_pageName": "Pink Bolete Mycelia",
@@ -92090,20 +91985,6 @@
   "Lang": "en",
   "Param": "use",
   "Value": "A logistics unit that lets 2 pipelines intersect without obstructing each other."
- },
- {
-  "_pageName": "Pipe Control Port",
-  "Entity": "Pipe Control Port",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Control gives efficiency."
- },
- {
-  "_pageName": "Pipe Control Port",
-  "Entity": "Pipe Control Port",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An adjustable pipe logistics unit that controls the type and quantity of fluids passed through the pipe."
  },
  {
   "_pageName": "Pipe Converger",
@@ -94846,22 +94727,8 @@
   "_pageName": "Protocolith",
   "Entity": "Protocolith",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A type of mineral created under the influence of unique spatial phenomena. It seems to be associated with the manifestation of [[Protocol Space]]s. The opalescent surface appears to be results of \"rubbing\" against these dimensional pockets."
- },
- {
-  "_pageName": "Protocolith",
-  "Entity": "Protocolith",
-  "Lang": "en",
   "Param": "name",
   "Value": "Protocolith"
- },
- {
-  "_pageName": "Protocolith",
-  "Entity": "Protocolith",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A special mineral gathered from the wilderness or cultivated in the Growth Chamber. \nTunes Lv.80 weapons."
  },
  {
   "_pageName": "Protocolith",
@@ -94909,22 +94776,8 @@
   "_pageName": "Protocolith Seed",
   "Entity": "Protocolith Seed",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A Protocolith seeding cluster selected for its usefulness in crystal nucleation."
- },
- {
-  "_pageName": "Protocolith Seed",
-  "Entity": "Protocolith Seed",
-  "Lang": "en",
   "Param": "name",
   "Value": "Protocolith Seed"
- },
- {
-  "_pageName": "Protocolith Seed",
-  "Entity": "Protocolith Seed",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A seeding cluster of Protocolith that can be used to grow a new crystal. \nProtocoliths can tune Lv.80 weapons."
  },
  {
   "_pageName": "Protocolith Seed",
@@ -96297,20 +96150,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Punty Pole"
- },
- {
-  "_pageName": "Purification Unit",
-  "Entity": "Purification Unit",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "\"My friend, you understand, right? Our alchemical arts have had a splendorous history. Just look at the starry cosmos outside... This place should not be the end of our conquests and achievements! I need a better place! An optimized, stable, and Originium-rich environment!\" \n\"Is that your excuse for"
- },
- {
-  "_pageName": "Purification Unit",
-  "Entity": "Purification Unit",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility for raising the purity of various solutions."
  },
  {
   "_pageName": "Purification Unit Template",
@@ -98023,13 +97862,6 @@
  {
   "_pageName": "Quadrant Fitting Fluid",
   "Entity": "Quadrant Fitting Fluid",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A hypothetical condensed matter in fluid state. Though it could be synthesized and the optical properties of the resulting materials could be observed, the actual structure and state of the fluid have yet to be successfully measured. The fluid effectively suppresses Originium sublimation in all Dept"
- },
- {
-  "_pageName": "Quadrant Fitting Fluid",
-  "Entity": "Quadrant Fitting Fluid",
   "Lang": "jp",
   "Param": "name",
   "Value": "象限適合液"
@@ -99251,20 +99083,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "奇境冒險家"
- },
- {
-  "_pageName": "Rebuilding Supply Port",
-  "Entity": "Rebuilding Supply Port",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A special supply port for transporting special cuprium-packaged (CuPKG) items. It is safe and easy to use."
- },
- {
-  "_pageName": "Rebuilding Supply Port",
-  "Entity": "Rebuilding Supply Port",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A supply port for the North Wuling Exclusion Zone (NWEZ) Rebuilding project. Input the required rebuilding materials into this port to automatically raise project progression."
  },
  {
   "_pageName": "Rebuilding Supply Port Template",
@@ -102111,13 +101929,6 @@
  {
   "_pageName": "Red Bolete",
   "Entity": "Red Bolete",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Ruby boletes with darker hues provide extracts with greater pharmaceutical values. This is the red stage."
- },
- {
-  "_pageName": "Red Bolete",
-  "Entity": "Red Bolete",
   "Lang": "jp",
   "Param": "name",
   "Value": "紅色茸"
@@ -102163,13 +101974,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Red Bolete Mycelia"
- },
- {
-  "_pageName": "Red Bolete Mycelia",
-  "Entity": "Red Bolete Mycelia",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Red Bolete mycelial mass carefully selected for its activity."
  },
  {
   "_pageName": "Red Bolete Mycelia",
@@ -102870,20 +102674,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "紓難識別證I"
- },
- {
-  "_pageName": "Redistribution Made Manifest",
-  "Entity": "Redistribution Made Manifest",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "\"Lucky Carrot has restocked? Time to dump it all.\""
- },
- {
-  "_pageName": "Redistribution Made Manifest",
-  "Entity": "Redistribution Made Manifest",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An ornamental item. It is stored in the Ornamental panel of the Facility List."
  },
  {
   "_pageName": "Redjade Ginseng",
@@ -103766,20 +103556,6 @@
   "Lang": "en",
   "Param": "use",
   "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Relishrooms."
- },
- {
-  "_pageName": "Relishroom Plot (A)",
-  "Entity": "Relishroom Plot (A)",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Relishrooms [A]. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Relishroom Plot (A)",
-  "Entity": "Relishroom Plot (A)",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Relishrooms [A]."
  },
  {
   "_pageName": "Relishroom Spores",
@@ -106631,20 +106407,6 @@
   "Value": "山犼獸"
  },
  {
-  "_pageName": "Rocking Nuli",
-  "Entity": "Rocking Nuli",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A fun toy that looks like Nuli. Rock on my little galloper... Who's missing their childhood already?"
- },
- {
-  "_pageName": "Rocking Nuli",
-  "Entity": "Rocking Nuli",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List."
- },
- {
   "_pageName": "Rod Casting Day",
   "Entity": "Rod Casting Day",
   "Lang": "cn",
@@ -106699,6 +106461,13 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "揮竿日"
+ },
+ {
+  "_pageName": "Roger",
+  "Entity": "Roger",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Roger"
  },
  {
   "_pageName": "Roll of Fin-Supreme",
@@ -107301,13 +107070,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Rough Nodule [L]"
- },
- {
-  "_pageName": "Rough Nodule (L)",
-  "Entity": "Rough Nodule (L)",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A large and dense crystal formation imbued with depletion, despair, and a touch of death... It is created by compressive forces generated by the Aberrant of Origins."
  },
  {
   "_pageName": "Rough Nodule (L)",
@@ -108187,13 +107949,6 @@
  {
   "_pageName": "Ruby Bolete",
   "Entity": "Ruby Bolete",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Every year, many pioneers suffer multiple organ failure caused by ruby bolete poisoning. This often results from misjudging the edible stage of the fungus. Eating the fungus in ruby stage is extremely dangerous."
- },
- {
-  "_pageName": "Ruby Bolete",
-  "Entity": "Ruby Bolete",
   "Lang": "jp",
   "Param": "name",
   "Value": "深紅茸"
@@ -108239,13 +107994,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Ruby Bolete Mycelia"
- },
- {
-  "_pageName": "Ruby Bolete Mycelia",
-  "Entity": "Ruby Bolete Mycelia",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Ruby Bolete mycelial mass carefully selected for its activity."
  },
  {
   "_pageName": "Ruby Bolete Mycelia",
@@ -108796,6 +108544,13 @@
  {
   "_pageName": "Sanctuary of Ink",
   "Entity": "Sanctuary of Ink",
+  "Lang": "it",
+  "Param": "name",
+  "Value": "Santuario dell'inchiostro"
+ },
+ {
+  "_pageName": "Sanctuary of Ink",
+  "Entity": "Sanctuary of Ink",
   "Lang": "jp",
   "Param": "name",
   "Value": "<ruby style=\"display: inline-flex; flex-direction: column-reverse; align-items: center;\"><rb>丹青渡</rb><rp>(</rp><rt>たんせいわたり</rt><rp>)</rp></ruby>"
@@ -108827,6 +108582,13 @@
   "Lang": "sp",
   "Param": "name",
   "Value": "Santuario de tinta"
+ },
+ {
+  "_pageName": "Sanctuary of Ink",
+  "Entity": "Sanctuary of Ink",
+  "Lang": "th",
+  "Param": "name",
+  "Value": "แดนศักดิ์สิทธิ์แห่งหมึก"
  },
  {
   "_pageName": "Sanctuary of Ink",
@@ -109217,6 +108979,13 @@
   "_pageName": "Sanity Extractor",
   "Entity": "Sanity Extractor",
   "Lang": "en",
+  "Param": "description",
+  "Value": "A special auto-extractor.<br/>\"Your keen senses shall be fused with your desires to explore this world, and create medicinal sanity supplements that you can hold in reserve.\""
+ },
+ {
+  "_pageName": "Sanity Extractor",
+  "Entity": "Sanity Extractor",
+  "Lang": "en",
   "Param": "name",
   "Value": "Sanity Extractor"
  },
@@ -109225,7 +108994,7 @@
   "Entity": "Sanity Extractor",
   "Lang": "en",
   "Param": "use",
-  "Value": "A special auto-extractor.\n\"Your keen senses shall be fused with your desires to explore this world, and create medicinal sanity supplements that you can hold in reserve.\""
+  "Value": "Sanity can be manually infused in this to acquire Sanity Essences. Also, when automatic usage of limited-time Sanity meds exceed the Sanity limit, the exceeding amount will be auto-infused into this to acquire Sanity Essences."
  },
  {
   "_pageName": "Sanity Extractor",
@@ -112665,6 +112434,27 @@
   "Value": "碾菇破城者"
  },
  {
+  "_pageName": "Shush Please (Camera Pose)",
+  "Entity": "Shush Please (Camera Pose)",
+  "Lang": "en",
+  "Param": "description",
+  "Value": "An interpretation of the meaning behind \"Shush Please\". This impression is quite clear, yet esoteric at the same time."
+ },
+ {
+  "_pageName": "Shush Please (Camera Pose)",
+  "Entity": "Shush Please (Camera Pose)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Shush Please (Camera Pose)"
+ },
+ {
+  "_pageName": "Shush Please (Camera Pose)",
+  "Entity": "Shush Please (Camera Pose)",
+  "Lang": "en",
+  "Param": "use",
+  "Value": "A camera pose that operators can use."
+ },
+ {
   "_pageName": "Shy Shy No Touchy",
   "Entity": "Shy Shy No Touchy",
   "Lang": "cn",
@@ -113743,20 +113533,6 @@
   "Value": "天鼓"
  },
  {
-  "_pageName": "Sledgehammer Mortar",
-  "Entity": "Sledgehammer Mortar",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A heavy weapon platform loaded with large Originium shells. This particular mortar offers the most devastating punch possible amongst ordnance of the same class."
- },
- {
-  "_pageName": "Sledgehammer Mortar",
-  "Entity": "Sledgehammer Mortar",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "<b>ATK</b>: <span style=\"color:\n#33C2FF\">33000</span>\n<b>Attack Interval</b>: <span style=\"color:\n#33C2FF\">8</span>s\n<b>Mode of Attack</b>: Consumes vast amounts of energy to fire an extremely powerful shell. The shell deals massive <span style=\"color:\n#DFBB92\">Physical DMG</span> to enemies in the"
- },
- {
   "_pageName": "Sledgehammer Mortar Template",
   "Entity": "Sledgehammer Mortar Template",
   "Lang": "cn",
@@ -114814,20 +114590,6 @@
   "Value": "被打濕的「湯湯券」"
  },
  {
-  "_pageName": "Solid-Gas Transmuting Unit",
-  "Entity": "Solid-Gas Transmuting Unit",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A special facility that can transmute materials into another state. During the design phase, the engineers accessed every entry on Originium Arts and technology in the SOW database. Successful recovery of data lost during the Aggeloi War provided crucial inspiration for the scientists today."
- },
- {
-  "_pageName": "Solid-Gas Transmuting Unit",
-  "Entity": "Solid-Gas Transmuting Unit",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "When activated by a steady input of Xiragen, this facility can transmute solid materials into gas, and vice versa."
- },
- {
   "_pageName": "Solid-Gas Transmuting Unit Template",
   "Entity": "Solid-Gas Transmuting Unit Template",
   "Lang": "cn",
@@ -115043,34 +114805,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "優質青葉莓"
- },
- {
-  "_pageName": "Sourberry Plot",
-  "Entity": "Sourberry Plot",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Sourberries. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Sourberry Plot",
-  "Entity": "Sourberry Plot",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Sourberries."
- },
- {
-  "_pageName": "Sourberry Plot (A)",
-  "Entity": "Sourberry Plot (A)",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Sourberries [A]. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Sourberry Plot (A)",
-  "Entity": "Sourberry Plot (A)",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Sourberries [A]."
  },
  {
   "_pageName": "Sourberry Pudding",
@@ -122507,69 +122241,6 @@
   "Value": "A weapon equipped by Endfield operators to significantly boost their combat capabilities."
  },
  {
-  "_pageName": "Sweet Prayer",
-  "Entity": "Sweet Prayer",
-  "Lang": "cn",
-  "Param": "name",
-  "Value": "甜美祈愿"
- },
- {
-  "_pageName": "Sweet Prayer",
-  "Entity": "Sweet Prayer",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Listen to her prayer for sweetness never-ending."
- },
- {
-  "_pageName": "Sweet Prayer",
-  "Entity": "Sweet Prayer",
-  "Lang": "en",
-  "Param": "name",
-  "Value": "Sweet Prayer"
- },
- {
-  "_pageName": "Sweet Prayer",
-  "Entity": "Sweet Prayer",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An ornamental that can be placed. It is stored in the Ornamental panel of the Facility List."
- },
- {
-  "_pageName": "Sweet Prayer",
-  "Entity": "Sweet Prayer",
-  "Lang": "jp",
-  "Param": "name",
-  "Value": "スウィートな祈り"
- },
- {
-  "_pageName": "Sweet Prayer",
-  "Entity": "Sweet Prayer",
-  "Lang": "kr",
-  "Param": "name",
-  "Value": "달콤한 소원"
- },
- {
-  "_pageName": "Sweet Prayer",
-  "Entity": "Sweet Prayer",
-  "Lang": "ru",
-  "Param": "name",
-  "Value": "Сладкая молитва"
- },
- {
-  "_pageName": "Sweet Prayer",
-  "Entity": "Sweet Prayer",
-  "Lang": "sp",
-  "Param": "name",
-  "Value": "Dulce plegaria"
- },
- {
-  "_pageName": "Sweet Prayer",
-  "Entity": "Sweet Prayer",
-  "Lang": "tc",
-  "Param": "name",
-  "Value": "甜美祈願"
- },
- {
   "_pageName": "Sweetbeans on Snow",
   "Entity": "Sweetbeans on Snow",
   "Lang": "cn",
@@ -123797,13 +123468,6 @@
  {
   "_pageName": "Tachyon Screening Lattice",
   "Entity": "Tachyon Screening Lattice",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An ion trap that might be leveraging its innate Æther properties. The lattice ignores temporal factors and is capable of detecting and screening naturally occurring tachyon beams in realspace. Since the people of Talos-II are still incapable of activating and firing tachyons, the lattice is thus ess"
- },
- {
-  "_pageName": "Tachyon Screening Lattice",
-  "Entity": "Tachyon Screening Lattice",
   "Lang": "jp",
   "Param": "name",
   "Value": "タキオン精選格子"
@@ -124036,22 +123700,8 @@
   "_pageName": "Talos Cap",
   "Entity": "Talos Cap",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A rare fungus found in the wilderness. The Talos Cap is named for its bright colors and patterns that resemble Talos, the ever-present gas giant that dominates the skies."
- },
- {
-  "_pageName": "Talos Cap",
-  "Entity": "Talos Cap",
-  "Lang": "en",
   "Param": "name",
   "Value": "Talos Cap"
- },
- {
-  "_pageName": "Talos Cap",
-  "Entity": "Talos Cap",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A special fungus gathered from the wilderness or cultivated in the Growth Chamber. \nPromotes Lv.80 operators."
  },
  {
   "_pageName": "Talos Cap",
@@ -124099,22 +123749,8 @@
   "_pageName": "Talos Cap Mycelia",
   "Entity": "Talos Cap Mycelia",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A Talos Cap mycelial mass carefully selected for its activity."
- },
- {
-  "_pageName": "Talos Cap Mycelia",
-  "Entity": "Talos Cap Mycelia",
-  "Lang": "en",
   "Param": "name",
   "Value": "Talos Cap Mycelia"
- },
- {
-  "_pageName": "Talos Cap Mycelia",
-  "Entity": "Talos Cap Mycelia",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Talos Cap mycelial mass that can be cultivated into a new adult fungus. \nTalos Caps can promote certain Lv.80 or higher operators."
  },
  {
   "_pageName": "Talos Cap Mycelia",
@@ -125965,6 +125601,27 @@
   "Value": "A weapon equipped by Endfield operators to significantly boost their combat capabilities."
  },
  {
+  "_pageName": "Thinking in Lost (Camera Pose)",
+  "Entity": "Thinking in Lost (Camera Pose)",
+  "Lang": "en",
+  "Param": "description",
+  "Value": "An interpretation of the meaning behind \"Thinking in Lost\". This impression is quite clear, yet esoteric at the same time."
+ },
+ {
+  "_pageName": "Thinking in Lost (Camera Pose)",
+  "Entity": "Thinking in Lost (Camera Pose)",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Thinking in Lost (Camera Pose)"
+ },
+ {
+  "_pageName": "Thinking in Lost (Camera Pose)",
+  "Entity": "Thinking in Lost (Camera Pose)",
+  "Lang": "en",
+  "Param": "use",
+  "Value": "A camera pose that operators can use."
+ },
+ {
   "_pageName": "Thorny Yazhen",
   "Entity": "Thorny Yazhen",
   "Lang": "cn",
@@ -127197,20 +126854,6 @@
   "Value": "殘破的安全警告"
  },
  {
-  "_pageName": "Torrent Gun Tower",
-  "Entity": "Torrent Gun Tower",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A new gun tower that is strongly recommended by arsenal engineers of Endfield Industries. An engineer ran for miles in a torrential hailstorm. It comes as no surprise that she'd design a weapon platform that unleashes fusillades of extreme devastation."
- },
- {
-  "_pageName": "Torrent Gun Tower",
-  "Entity": "Torrent Gun Tower",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "<b>ATK</b>: <span style=\"color:\n#33C2FF\">10310</span>\n<b>Attack Interval</b>: <span style=\"color:\n#33C2FF\">2</span>s\n<b>Mode of Attack</b>: Continuously fires Mk Ⅲ energy bolts and an empowered energy bolt for every 6th attack at enemies within range. The bolts deal <span style=\"color:\n#DFBB92\">Phys"
- },
- {
   "_pageName": "Torrent Gun Tower Template",
   "Entity": "Torrent Gun Tower Template",
   "Lang": "cn",
@@ -127643,13 +127286,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Triphasic Nanoflake"
- },
- {
-  "_pageName": "Triphasic Nanoflake",
-  "Entity": "Triphasic Nanoflake",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A device that is extremely sensitive to ambient Originium. It can boost Originium sensitivity of all weapons and devices within a significantly large area. The Triphasic Nanoflake is a key component for containing and storing the Arts, and offers better performance in non-realspace environments comp"
  },
  {
   "_pageName": "Triphasic Nanoflake",
@@ -129775,13 +129411,6 @@
  {
   "_pageName": "Umbronyx",
   "Entity": "Umbronyx",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "People usually name nyxite crystals based on their color (Kalkonyx, Auronyx, and Umbronyx) but these differences are just caused by the extent of oxidation."
- },
- {
-  "_pageName": "Umbronyx",
-  "Entity": "Umbronyx",
   "Lang": "jp",
   "Param": "name",
   "Value": "重闇石"
@@ -129827,13 +129456,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Umbronyx Seed"
- },
- {
-  "_pageName": "Umbronyx Seed",
-  "Entity": "Umbronyx Seed",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "An Umbronyx seeding cluster selected for its usefulness in crystal nucleation."
  },
  {
   "_pageName": "Umbronyx Seed",
@@ -130315,22 +129937,8 @@
   "_pageName": "Usurper's Waffle",
   "Entity": "Usurper's Waffle",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A food that attempts to mimic the honey waffle. It has a strange taste of artificial sweeteners. The Loquacious Shroom, however, refuses to say anything about the practical effects of this consumable."
- },
- {
-  "_pageName": "Usurper's Waffle",
-  "Entity": "Usurper's Waffle",
-  "Lang": "en",
   "Param": "name",
   "Value": "Usurper's Waffle"
- },
- {
-  "_pageName": "Usurper's Waffle",
-  "Entity": "Usurper's Waffle",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "It shall redefine your eyes, your legs, and the entire world."
  },
  {
   "_pageName": "Usurper's Waffle",
@@ -130679,22 +130287,8 @@
   "_pageName": "Valley Multi-Line Engraving Kit",
   "Entity": "Valley Multi-Line Engraving Kit",
   "Lang": "en",
-  "Param": "description",
-  "Value": "An engraving kit for customizing essence properties. \nThanks to advancements in Techno-Protocol and its widespread use in precision machineries, multi-line engraving kits are now available."
- },
- {
-  "_pageName": "Valley Multi-Line Engraving Kit",
-  "Entity": "Valley Multi-Line Engraving Kit",
-  "Lang": "en",
   "Param": "name",
   "Value": "Valley Multi-Line Engraving Kit"
- },
- {
-  "_pageName": "Valley Multi-Line Engraving Kit",
-  "Entity": "Valley Multi-Line Engraving Kit",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Open this to get an essence containing 3 customizable stats."
  },
  {
   "_pageName": "Valley Multi-Line Engraving Kit",
@@ -131336,13 +130930,6 @@
  {
   "_pageName": "Vitrodendra",
   "Entity": "Vitrodendra",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "Accidental consumption of dendras may lead to high blood pressure, faster heart rates, nauseousness, and vomiting."
- },
- {
-  "_pageName": "Vitrodendra",
-  "Entity": "Vitrodendra",
   "Lang": "jp",
   "Param": "name",
   "Value": "至晶鋭葉"
@@ -131388,13 +130975,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Vitrodendra Tuber"
- },
- {
-  "_pageName": "Vitrodendra Tuber",
-  "Entity": "Vitrodendra Tuber",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Vitrodendra tuber carefully selected for survivability."
  },
  {
   "_pageName": "Vitrodendra Tuber",
@@ -131715,22 +131295,8 @@
   "_pageName": "Warp Plasma-Coated Slide",
   "Entity": "Warp Plasma-Coated Slide",
   "Lang": "en",
-  "Param": "description",
-  "Value": "A plasma distilled and homogenized from a mysterious crystalline material discovered on Talos-II within the recent decade. The material's lattice comprises 5-15% of spacetime bubble analogues and the plasma itself exhibits properties that the academic community has termed existential superposition o"
- },
- {
-  "_pageName": "Warp Plasma-Coated Slide",
-  "Entity": "Warp Plasma-Coated Slide",
-  "Lang": "en",
   "Param": "name",
   "Value": "Warp Plasma-Coated Slide"
- },
- {
-  "_pageName": "Warp Plasma-Coated Slide",
-  "Entity": "Warp Plasma-Coated Slide",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A rare material for operator promotion, weapon tuning, and operator skill mastery."
  },
  {
   "_pageName": "Warp Plasma-Coated Slide",
@@ -131766,20 +131332,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "躍遷漿體塗片"
- },
- {
-  "_pageName": "Water Treatment Unit",
-  "Entity": "Water Treatment Unit",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "Endfield greatly improved the efficiency of its water treatment process by employing Techno-Protocol in the steps of disinfection and remediation."
- },
- {
-  "_pageName": "Water Treatment Unit",
-  "Entity": "Water Treatment Unit",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A facility for processing Sewage. It can also process Xircon Effluent and Inert Xircon Effluent, albeit with limited efficiency."
  },
  {
   "_pageName": "Water Treatment Unit Template",
@@ -132795,20 +132347,6 @@
   "Lang": "tc",
   "Param": "name",
   "Value": "白瓜"
- },
- {
-  "_pageName": "Whitemelon Plot",
-  "Entity": "Whitemelon Plot",
-  "Lang": "en",
-  "Param": "description",
-  "Value": "A cultivation plot with various parameters adjusted for growing Whitemelons. Overall soil quality of the plot is far better than that of the average arable land in Wuling."
- },
- {
-  "_pageName": "Whitemelon Plot",
-  "Entity": "Whitemelon Plot",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "To use this plot, follow the steps of fine cultivation and harvest the ripened crops to get plenty of Whitemelons."
  },
  {
   "_pageName": "Whitemelon Seeds",
@@ -134526,6 +134064,55 @@
   "Value": "武陵凍梨貨組"
  },
  {
+  "_pageName": "Wuling Multi-Line Engraving Kit",
+  "Entity": "Wuling Multi-Line Engraving Kit",
+  "Lang": "cn",
+  "Param": "name",
+  "Value": "武陵多痕刻写箱"
+ },
+ {
+  "_pageName": "Wuling Multi-Line Engraving Kit",
+  "Entity": "Wuling Multi-Line Engraving Kit",
+  "Lang": "en",
+  "Param": "name",
+  "Value": "Wuling Multi-Line Engraving Kit"
+ },
+ {
+  "_pageName": "Wuling Multi-Line Engraving Kit",
+  "Entity": "Wuling Multi-Line Engraving Kit",
+  "Lang": "jp",
+  "Param": "name",
+  "Value": "武陵・多軌道刻印ボックス"
+ },
+ {
+  "_pageName": "Wuling Multi-Line Engraving Kit",
+  "Entity": "Wuling Multi-Line Engraving Kit",
+  "Lang": "kr",
+  "Param": "name",
+  "Value": "무릉 다중 흔적 각인 상자"
+ },
+ {
+  "_pageName": "Wuling Multi-Line Engraving Kit",
+  "Entity": "Wuling Multi-Line Engraving Kit",
+  "Lang": "ru",
+  "Param": "name",
+  "Value": "Мультилинейный комплект чеканки Улина"
+ },
+ {
+  "_pageName": "Wuling Multi-Line Engraving Kit",
+  "Entity": "Wuling Multi-Line Engraving Kit",
+  "Lang": "sp",
+  "Param": "name",
+  "Value": "Kit de grabado multilínea de Wuling"
+ },
+ {
+  "_pageName": "Wuling Multi-Line Engraving Kit",
+  "Entity": "Wuling Multi-Line Engraving Kit",
+  "Lang": "tc",
+  "Param": "name",
+  "Value": "武陵多痕刻寫箱"
+ },
+ {
   "_pageName": "Wuling Regional Development Metric",
   "Entity": "Wuling Regional Development Metric",
   "Lang": "cn",
@@ -134717,13 +134304,6 @@
  {
   "_pageName": "Wulingstone",
   "Entity": "Wulingstone",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A mineral formation created by extremely complex hydrological changes. Wulingstone was first discovered by Hongshan Tianshi conducting hydrological surveys at the Wuling region. Under the influence of Æther, sediments carried by water would settle at certain depths and eventually form Wulingstone. T"
- },
- {
-  "_pageName": "Wulingstone",
-  "Entity": "Wulingstone",
   "Lang": "jp",
   "Param": "name",
   "Value": "武陵石"
@@ -134769,13 +134349,6 @@
   "Lang": "en",
   "Param": "name",
   "Value": "Wulingstone Seed"
- },
- {
-  "_pageName": "Wulingstone Seed",
-  "Entity": "Wulingstone Seed",
-  "Lang": "en",
-  "Param": "use",
-  "Value": "A Wulingstone seeding cluster selected for its usefulness in crystal nucleation."
  },
  {
   "_pageName": "Wulingstone Seed",

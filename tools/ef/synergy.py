@@ -572,6 +572,51 @@ def detonates(operator: dict) -> dict[str, dict]:
     return out
 
 
+DEVICE_RE = re.compile(
+    r"\bMOVE 1 - [\w ]+?: Costs \d+ SP\. [\w ]+? throws an? (?P<name>[A-Z][\w ]*?) that temporarily sticks to the target\."
+    r".*?\btemporarily changes the battle skill to MOVE 2 - [A-Z][\w ]*?\."
+)
+DEVICE_COMBO_RE = (
+    r"\bcasting the combo skill (?P<combo>[A-Z][\w' ]*?) can enhance and set off the {name}\."
+    r" The enhanced {name} then explodes after a (?P<delay>[\d.]+)s delay\b"
+)
+
+
+def device(operator: dict) -> dict | None:
+    """The device a two-press battle skill sticks on the target, and what sets it off.
+
+    Mimino: MOVE 1 «throws a Portable Defender that temporarily sticks to the
+    target» and turns the battle skill into MOVE 2, which «detonates the
+    Portable Defender». Her combo sets it off instead: «can enhance and set
+    off the Portable Defender. The enhanced Portable Defender then explodes
+    after a 1.5s delay». ``enhanced`` names the second explosion as a move of
+    its own: it has its own damage, Amp and zone rows. Either explosion adds
+    ``vulnerable`` stacks directly, without a Physical Status. How long the device
+    holds is not in the text; it comes from the client (`frames.py`,
+    ``battleSkillDevice``).
+    """
+    for skill in operator.get("skills", []):
+        if skill.get("type") != "Battle Skill":
+            continue
+        text = re.sub(r"\s+", " ", skill.get("text", ""))
+        planted = DEVICE_RE.search(text)
+        if not planted:
+            continue
+        combo = re.search(DEVICE_COMBO_RE.format(name=re.escape(planted["name"])), text)
+        stacks = re.search(r"\bapplies (\d+) stacks? of Vulnerability\b", text)
+        if not combo or not stacks:
+            continue
+        return {
+            "skill": skill["name"],
+            "name": planted["name"],
+            "combo": combo["combo"],
+            "enhanced": f"Enhanced {planted['name']}",
+            "delay": float(combo["delay"]),
+            "vulnerable": int(stacks[1]),
+        }
+    return None
+
+
 STRIKE_AFTER_RE = re.compile(
     r"^Battle skill (?P<skill>.+?) improved: After applying (?P<term>[A-Z]\w+), "
     r"the next basic attack (?:performed |directly )?becomes a Final Strike\b"
@@ -825,7 +870,9 @@ def relation(text: str, term: str, pattern: re.Pattern | None = None) -> set[str
         # So is a gerund subject: "Applying Physical Status or Vulnerability
         # to the sealed enemy shatters the crystals" — the clause is about
         # what happens WHEN someone applies it, and the skill applies nothing.
-        gerund = re.match(r"\s*(?:applying|inflicting)\b", before, re.I)
+        # «When applying Lift … on an enemy with a Portable Defender» (Mimino)
+        # is a combo's trigger: somebody else's Lift, not the skill's.
+        gerund = re.match(r"\s*(?:when\s+)?(?:applying|inflicting)\b", before, re.I)
         if CONDITION.search(before.rstrip()) or (gerund and not APPLY.search(before[gerund.end():])):
             found.add("requires")
             continue
@@ -938,7 +985,11 @@ def build_index(operators: dict) -> dict:
         for kind, name, text, terms in iter_texts(operator):
             if not text:
                 continue
+            # «Amp» alone is an alias of Arts Amp in the glossary; «Physical Amp» (Mimino) is not one.
+            arts = re.sub(r"\bPhysical Amp\b", "", text)
             for term in vocabulary:
+                if term == "Arts Amp" and not patterns[term].search(arts):
+                    continue
                 # A term counts if it is either marked up as a glossary link
                 # or named explicitly in the text.
                 if term not in terms and not patterns[term].search(text):

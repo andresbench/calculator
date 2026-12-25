@@ -16,11 +16,19 @@ Conduit Outlet.png:Full
 
 {{Item description|An outlet for an underground pipeline. Connect this to a matching Conduit Inlet to transport fluids through it.|Conduits are underground pipelines with a rather convoluted history of development. Although the Wuling Tianshi did not successfully realize their "amorphous pipeline" design, their partnership with Endfield inspired engineers from the latter. The end product is capable of greatly improving fluid transport efficiency of underground pipeline facilities.}}
 ==Usage==
-An outlet for an underground pipeline. Connect this to a matching Conduit Inlet to transport fluids through it.
+An outlet for an underground pipeline. Connect this to a matching [[Conduit Inlet]] to transport fluids through it.
 
 ==Acquisition==
 Requirement : [[AIC Factory Plan#Wuling AIC Plan|Wuling AIC Plan - Wuling AIC II - Conduits]]
 {{RecipeTable|product=Conduit Outlet}}
+
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** The connection distance for conduits is now calculated based on straight-line distance, with the upper limit increased from 200 meters to 300 meters. If teleportation would break the conduit connection, a confirmation prompt will appear. When saving blueprints that contain conduits, their connection states will now be saved along with the blueprint. When both the connected conduit inlet and outlet are selected and moved, copied, or saved as a blueprint in bulk, the connection state will be preserved.
+*'''[[Old Deep Water Dies, by Rising Tide It is Denied]]'''
+** Conduit Outlet introduced.
+}}
 
 ==Navigation==
 {{Facilities}}

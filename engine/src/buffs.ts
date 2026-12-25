@@ -63,6 +63,8 @@ export interface ActiveBuff {
   scale: number;
   /** World time when the last stack expires; absent — held by target state. */
   until?: number;
+  /** World time a target debuff or a skill's grant was applied; absent — not tracked by time. */
+  since?: number;
 }
 
 export interface BuffTimeline {

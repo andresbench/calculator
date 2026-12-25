@@ -38,6 +38,8 @@ export type Message =
   | { code: 'finisherNoMeter' }
   /** `!` on a press that has no perfect-timing effect: nothing reads it. */
   | { code: 'perfectUnused' }
+  | { code: 'deviceMissing'; name: string }
+  | { code: 'deviceStanding'; name: string }
   | { code: 'finisherNotStaggered'; stagger: number; meter: number }
   // --- an optional step (`~`) the game would not let be pressed: skipped, not a problem ---
   /** The step, and why: an `UNPRESSABLE` problem or one of the three below. */
@@ -78,6 +80,8 @@ export type Message =
   | { code: 'chargesGained'; term: string; points: number; until: number | null }
   | { code: 'transformGained'; move: string; until: number | null }
   | { code: 'detonated'; name: string; step: number }
+  | { code: 'devicePlanted'; name: string; until: number | null }
+  | { code: 'deviceSetOff'; name: string; step: number; seconds: number }
   | { code: 'echoed'; elements: string[]; min: number }
   | { code: 'strikeAfter'; talent: string }
   | { code: 'goneBeforeStrike'; term: string; until: number }
@@ -259,6 +263,8 @@ export const EN_MESSAGES: Catalog = {
     // The combo's own cast brought it (Gilberta's reaction): «used by itself» reads wrong.
     (m.step === m.usedBy ? "came with the combo's own previous cast" : `was used by the combo at step ${m.usedBy}`),
   finisherNoMeter: () => 'a finisher needs a staggered target, and no stagger meter is set — pick an enemy',
+  deviceMissing: (m) => `no ${m.name} on the target: it has to be stuck first, and the status has to land after it`,
+  deviceStanding: (m) => `a ${m.name} is already on the target: this press would set it off, not throw another`,
   perfectUnused: () => '«!» marks a perfectly timed press, and this one has nothing that depends on timing',
   finisherNotStaggered: (m) => `a finisher needs a staggered target: ${m.stagger.toFixed(0)} of ${m.meter}`,
 
@@ -325,6 +331,8 @@ export const EN_MESSAGES: Catalog = {
     m.elements.length > 0
       ? `repeats ${m.elements.map((element) => `${element} Infliction`).join(', ')}: already on the target`
       : `repeats nothing: no ${m.min > 1 ? `${m.min}+ stacks of ` : ''}its elements on the target`,
+  devicePlanted: (m) => `${m.name} stuck to the target${m.until == null ? '' : ` until ${m.until.toFixed(1)} s`}`,
+  deviceSetOff: (m) => `sets off the ${m.name} from step ${m.step}: it explodes in ${m.seconds.toFixed(1)} s`,
   detonated: (m) => `sets off the ${m.name} from step ${m.step}: its explosion lands here, stronger`,
   barrage: (m) => `the whole window: ${m.shots} shots, then the closing strike — ${m.seconds.toFixed(1)} s`,
   chargesGained: (m) => `${m.points} ${m.term}${m.until == null ? '' : ` until ${m.until.toFixed(1)} s`}`,

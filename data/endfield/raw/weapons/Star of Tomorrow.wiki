@@ -1,0 +1,44 @@
+{{Weapon infobox
+|icon = Handcannon
+|name = Star of Tomorrow
+|rarity = 5
+|images = 
+Star_of_Tomorrow icon.png:Icon;
+Star_of_Tomorrow.png:Full;
+Star_of_Tomorrow max model.png:Max
+|filename = wpn_pistol_0013
+|cnname = 明日之星
+|tcname = 明日之星
+|jpname = ライジングスター
+|krname = 떠오르는 별
+|spname = Estrella del mañana
+|runame = Звезда завтрашнего дня
+|type = Handcannon
+|source = [[Workers' Guards: Roll Call]]}}
+'''Star of Tomorrow''' is a 5★ [[Handcannon]] in ''[[Arknights: Endfield]]''.
+
+{{Item description|A weapon equipped by Endfield operators to significantly boost their combat capabilities.|A standard issue weapon developed by Triglava Armoury. It has a simple construction, is easy to manufacture, and features an affordable price tag. The engravings on the weapon prove the wielder's history of meritorious duty with the Workers' Guards.}}
+
+==Stats==
+
+{{Weapon data
+|BATK = 42, 120, 203, 286, 369, 411
+|pot = Skill {{Color|Assault: Total Support|0}} improved.
+|t1 = {{I|Cast Die|5}} {{I|Kalkonyx|3}} {{I|T-Creds|2200}}
+|t2 = {{I|Cast Die|18}} {{I|Auronyx|5}} {{I|T-Creds|8500}}
+|t3 = {{I|Heavy Cast Die|20}} {{I|Umbronyx|5}} {{I|T-Creds|25000}}
+|t4 = {{I|Heavy Cast Die|30}} {{I|Warp Plasma-Coated Slide|16}} {{I|Protocolith|8}} {{I|T-Creds|90000}}
+}}
+
+==Skills==
+{{Weapon skill|Handcannon|Strength [M]|ULT Efficiency [M]|Assault: Total Support}}
+
+==Basic Info==
+{{Quote|Greetings, Valley IV! <br>I'm totally surprised! The Security Bureau and the Workers' Guards just defused three bombs! <br>Thanks to the Landbreakers who willingly sacrificed themselves for my great enterprise, all other bombs remain armed and ready! <br>Since you worked so hard for this, I'm rewarding you with a Q&A event! QUESTION: What is the sun shining above our heads? <br>WAIT! I just realized I couldn't hear any of your answers! I'll give it to you then! The sun — is a massive and constantly exploding ball of fire! <br>TA-DUMP, TA-DUMP?! Wait. Who's there? Who's knocking on the door? <br>HOLD IT! No one's knocking on the door! It's the sound of heartbeats! Not mine, and definitely not yours. It's the beat of the sun! Powerful and filled with energy! <br>But you never heard of it before. <br>Not even you. <br>Wait. You heard it. Oh Mimino, my dear Mimino, you heard it! YOU TOTALLY HEARD IT! <br>Yet you did nothing. <br>You even refused to believe in my words, my old friend... <br>Don't you think the sun is a little too lonely up there? Aren't you aware of the sheer tyranny it represents! <br>It is a tyrant that decides when it is day or night! When the four seasons change! When it is warm and when things get cold. <br>It even dictates the time when we can live in the sun or when we must cower in concrete. <br>You! The lot of you! All of you treat me as a maniac, Rayvan the Mad! <br>But have you even once seriously considered ... if we had two suns? <br>Two suns! Two to purge all shadow from Talos-II! Shadow that allows things to hide in! <br>Without their hiding places, sin will be no more! Conflicts will end! The Aggeloi will cease to exist...! <br>Even my foolish "companions" will be gone! There will be no Landbreakers! <br>ARE YOU LISTENING TO ME? <br>Of course you are! You're always listening, but you're just like them. <br>You hide in that massive nomadic city called Simonch ... you hide behind the laws and provisions of the Band Accord... <br>BUT SO MANY WARS HAVE BEEN FOUGHT! SO MANY HAVE DIED — <br>Yet you! The lot of you! Not a single soul amongst you believes it! Only the sun can bring us light! <br>Light that is warm ... beautiful ... and capable of purging it all! <br>THIS MUST END! THIS WILL DEFINITELY END! <br>This shall be the last dark night before dawn. <br>I shall create a world without darkness! Without shadow! Without blind corners! Without so-called saviors scampering about in the unseen! <br>AHHHH... I see it! I SEE IT NOW! A new sun! Brighter! Warmer! <br>You! All of you! You will thank me! YOU WILL BE GRATEFUL! <br>Say good bye, Civilization Band. Say your farewell, Talos T... <br>— An unfinished speech for broadcasting, submitted to the UWST Security Bureau Archives by Magdaline Kryukova}}
+
+
+==Navigation==
+{{Weapons_nav}}
+
+[[Category:Weapons]]
+[[Category:Handcannons]]

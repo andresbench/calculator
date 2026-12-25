@@ -1,0 +1,20 @@
+[
+ {
+  "_pageName": "Scars of the Forge",
+  "Name": "Scars of the Forge",
+  "Type": "Chartered Headhunting",
+  "Image": "Scars of the Forge banner",
+  "Operators": "Laevatain",
+  "OperatorBondQuota": "Avywenna",
+  "Version": "Zeroth Directive",
+  "Items": "Firewalker's Trail HH Permit,Firewalker's Trail 10×Permit,Chartered HH Permit",
+  "AsiaStartTime": "2026-01-22 11:00:00",
+  "AsiaEndTime": "2026-02-07 11:59:00",
+  "AmeuStartTime": "2026-01-21 22:00:00",
+  "AmeuEndTime": "2026-02-07 11:59:00",
+  "AsiaStartTime__precision": "0",
+  "AsiaEndTime__precision": "0",
+  "AmeuStartTime__precision": "0",
+  "AmeuEndTime__precision": "0"
+ }
+]

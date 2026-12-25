@@ -23,6 +23,11 @@ Torrent_Gun_Tower.png:Full
 Construction: Requires Specified Wuling AIC Plan Tech
 {{RecipeTable|product=Torrent Gun Tower}}
 
+==Changelog==
+{{Changelog|
+*'''[[Homecoming]]'''
+** Torrent Gun Tower introduced.}}
+
 ==Navigation==
 {{Facilities}}
 [[Category:Facilities]]

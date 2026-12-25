@@ -2439,5 +2439,640 @@
     "to_timestamp": "2026-11-14T08:26:09Z"
    }
   }
+ },
+ {
+  "synced_at": "2026-12-17T00:47:08Z",
+  "pages": {
+   "operators:Kay": {
+    "from_revid": 80670,
+    "to_revid": 81000,
+    "from_timestamp": "2026-11-25T02:17:05Z",
+    "to_timestamp": "2026-11-26T03:02:04Z"
+   },
+   "operators:Mimino": {
+    "from_revid": 80129,
+    "to_revid": 83942,
+    "from_timestamp": "2026-11-21T21:01:56Z",
+    "to_timestamp": "2026-12-16T05:40:58Z"
+   },
+   "weapons:Forgeborn Scathe": {
+    "from_revid": 67091,
+    "to_revid": 83907,
+    "from_timestamp": "2026-11-05T05:10:47Z",
+    "to_timestamp": "2026-12-16T05:35:04Z"
+   },
+   "weapons:Grand Vision": {
+    "from_revid": 61894,
+    "to_revid": 83908,
+    "from_timestamp": "2026-09-02T02:12:03Z",
+    "to_timestamp": "2026-12-16T05:35:14Z"
+   },
+   "enemies:Alleikhreos, Chiliarch": {
+    "from_revid": 80569,
+    "to_revid": 84081,
+    "from_timestamp": "2026-11-25T02:00:03Z",
+    "to_timestamp": "2026-12-16T14:10:11Z"
+   },
+   "enemies:Si/Enemy": {
+    "from_revid": 80577,
+    "to_revid": 83905,
+    "from_timestamp": "2026-11-25T02:01:23Z",
+    "to_timestamp": "2026-12-16T05:34:36Z"
+   },
+   "enemies:Æthillu": {
+    "from_revid": 80543,
+    "to_revid": 82210,
+    "from_timestamp": "2026-11-25T01:55:43Z",
+    "to_timestamp": "2026-12-03T13:25:01Z"
+   },
+   "facilities:Acid Resistant Pump Mk II": {
+    "from_revid": 58137,
+    "to_revid": 81908,
+    "from_timestamp": "2026-07-29T09:25:21Z",
+    "to_timestamp": "2026-12-01T03:11:57Z"
+   },
+   "facilities:Acid Soaker Mk I": {
+    "from_revid": 46712,
+    "to_revid": 81934,
+    "from_timestamp": "2026-04-24T22:58:28Z",
+    "to_timestamp": "2026-12-01T04:22:26Z"
+   },
+   "facilities:Ballpea Plot": {
+    "from_revid": 66063,
+    "to_revid": 81968,
+    "from_timestamp": "2026-10-20T04:00:32Z",
+    "to_timestamp": "2026-12-01T09:53:03Z"
+   },
+   "facilities:Bipolar Forge of Luminance": {
+    "from_revid": 80703,
+    "to_revid": 83441,
+    "from_timestamp": "2026-11-25T02:23:28Z",
+    "to_timestamp": "2026-12-12T03:55:25Z"
+   },
+   "facilities:Cabbage Plot": {
+    "from_revid": 66061,
+    "to_revid": 81969,
+    "from_timestamp": "2026-10-20T03:59:54Z",
+    "to_timestamp": "2026-12-01T09:53:31Z"
+   },
+   "facilities:Cabbage Plot (A)": {
+    "from_revid": 65028,
+    "to_revid": 82026,
+    "from_timestamp": "2026-10-15T02:07:11Z",
+    "to_timestamp": "2026-12-01T14:43:03Z"
+   },
+   "facilities:Conduit Inlet": {
+    "from_revid": 53422,
+    "to_revid": 84059,
+    "from_timestamp": "2026-06-22T22:21:49Z",
+    "to_timestamp": "2026-12-16T11:03:06Z"
+   },
+   "facilities:Conduit Inlet Manifold": {
+    "from_revid": 53420,
+    "to_revid": 83637,
+    "from_timestamp": "2026-06-22T22:17:55Z",
+    "to_timestamp": "2026-12-13T05:34:10Z"
+   },
+   "facilities:Conduit Outlet": {
+    "from_revid": 53423,
+    "to_revid": 84060,
+    "from_timestamp": "2026-06-22T22:21:55Z",
+    "to_timestamp": "2026-12-16T11:03:25Z"
+   },
+   "facilities:Conduit Outlet Manifold": {
+    "from_revid": 53421,
+    "to_revid": 83639,
+    "from_timestamp": "2026-06-22T22:18:03Z",
+    "to_timestamp": "2026-12-13T05:36:06Z"
+   },
+   "facilities:Crunchcane Plot": {
+    "from_revid": 66062,
+    "to_revid": 81970,
+    "from_timestamp": "2026-10-20T04:00:10Z",
+    "to_timestamp": "2026-12-01T09:53:55Z"
+   },
+   "facilities:Electrocharger Model A-2": {
+    "from_revid": 58826,
+    "to_revid": 81944,
+    "from_timestamp": "2026-08-01T16:32:02Z",
+    "to_timestamp": "2026-12-01T04:58:43Z"
+   },
+   "facilities:Expanded Crucible": {
+    "from_revid": 53428,
+    "to_revid": 81913,
+    "from_timestamp": "2026-06-22T23:23:08Z",
+    "to_timestamp": "2026-12-01T03:49:10Z"
+   },
+   "facilities:Fluid-Gas Transmuting Unit": {
+    "from_revid": 61025,
+    "to_revid": 81938,
+    "from_timestamp": "2026-08-26T12:45:27Z",
+    "to_timestamp": "2026-12-01T04:47:17Z"
+   },
+   "facilities:Forge of Equilibrium": {
+    "from_revid": 80701,
+    "to_revid": 83443,
+    "from_timestamp": "2026-11-25T02:23:08Z",
+    "to_timestamp": "2026-12-12T03:56:11Z"
+   },
+   "facilities:Forge of Luminance": {
+    "from_revid": 80702,
+    "to_revid": 83438,
+    "from_timestamp": "2026-11-25T02:23:18Z",
+    "to_timestamp": "2026-12-12T03:53:58Z"
+   },
+   "facilities:Gas Dispersing Unit": {
+    "from_revid": 57967,
+    "to_revid": 81939,
+    "from_timestamp": "2026-07-27T22:18:04Z",
+    "to_timestamp": "2026-12-01T04:48:52Z"
+   },
+   "facilities:Gas Extractor": {
+    "from_revid": 64730,
+    "to_revid": 81936,
+    "from_timestamp": "2026-10-12T21:21:51Z",
+    "to_timestamp": "2026-12-01T04:45:24Z"
+   },
+   "facilities:Gas Reactor Globe": {
+    "from_revid": 58824,
+    "to_revid": 81940,
+    "from_timestamp": "2026-08-01T16:31:14Z",
+    "to_timestamp": "2026-12-01T04:50:29Z"
+   },
+   "facilities:Gas Tank": {
+    "from_revid": 62122,
+    "to_revid": 81941,
+    "from_timestamp": "2026-09-02T13:02:47Z",
+    "to_timestamp": "2026-12-01T04:56:58Z"
+   },
+   "facilities:Hyper Beam Tower": {
+    "from_revid": 46714,
+    "to_revid": 81932,
+    "from_timestamp": "2026-04-24T22:58:32Z",
+    "to_timestamp": "2026-12-01T04:19:33Z"
+   },
+   "facilities:Lung by the Lantern": {
+    "from_revid": 66055,
+    "to_revid": 83445,
+    "from_timestamp": "2026-10-20T03:55:26Z",
+    "to_timestamp": "2026-12-12T03:58:56Z"
+   },
+   "facilities:Matoberry Plot": {
+    "from_revid": 66060,
+    "to_revid": 81971,
+    "from_timestamp": "2026-10-20T03:59:26Z",
+    "to_timestamp": "2026-12-01T09:54:25Z"
+   },
+   "facilities:Oilseed Bloom Plot": {
+    "from_revid": 66067,
+    "to_revid": 81972,
+    "from_timestamp": "2026-10-20T04:02:15Z",
+    "to_timestamp": "2026-12-01T09:55:00Z"
+   },
+   "facilities:Pingtuber Plot": {
+    "from_revid": 66059,
+    "to_revid": 81973,
+    "from_timestamp": "2026-10-20T03:58:58Z",
+    "to_timestamp": "2026-12-01T09:55:26Z"
+   },
+   "facilities:Pipe Control Port": {
+    "from_revid": 46603,
+    "to_revid": 83643,
+    "from_timestamp": "2026-04-24T17:05:31Z",
+    "to_timestamp": "2026-12-13T05:44:33Z"
+   },
+   "facilities:Purification Unit": {
+    "from_revid": 56965,
+    "to_revid": 81928,
+    "from_timestamp": "2026-07-21T14:06:52Z",
+    "to_timestamp": "2026-12-01T04:07:40Z"
+   },
+   "facilities:Rebuilding Supply Port": {
+    "from_revid": 80704,
+    "to_revid": 83440,
+    "from_timestamp": "2026-11-25T02:23:38Z",
+    "to_timestamp": "2026-12-12T03:55:00Z"
+   },
+   "facilities:Redistribution Made Manifest": {
+    "from_revid": 66056,
+    "to_revid": 83446,
+    "from_timestamp": "2026-10-20T03:56:44Z",
+    "to_timestamp": "2026-12-12T03:59:16Z"
+   },
+   "facilities:Relishroom Plot (A)": {
+    "from_revid": 65031,
+    "to_revid": 82027,
+    "from_timestamp": "2026-10-15T02:07:41Z",
+    "to_timestamp": "2026-12-01T14:43:30Z"
+   },
+   "facilities:Rocking Nuli": {
+    "from_revid": 67300,
+    "to_revid": 83444,
+    "from_timestamp": "2026-11-06T17:55:29Z",
+    "to_timestamp": "2026-12-12T03:58:25Z"
+   },
+   "facilities:Sledgehammer Mortar": {
+    "from_revid": 46713,
+    "to_revid": 81933,
+    "from_timestamp": "2026-04-24T22:58:30Z",
+    "to_timestamp": "2026-12-01T04:21:03Z"
+   },
+   "facilities:Solid-Gas Transmuting Unit": {
+    "from_revid": 61024,
+    "to_revid": 83436,
+    "from_timestamp": "2026-08-26T12:44:57Z",
+    "to_timestamp": "2026-12-12T03:50:20Z"
+   },
+   "facilities:Sourberry Plot": {
+    "from_revid": 66065,
+    "to_revid": 81974,
+    "from_timestamp": "2026-10-20T04:01:08Z",
+    "to_timestamp": "2026-12-01T09:56:17Z"
+   },
+   "facilities:Sourberry Plot (A)": {
+    "from_revid": 65034,
+    "to_revid": 82028,
+    "from_timestamp": "2026-10-15T02:08:11Z",
+    "to_timestamp": "2026-12-01T14:43:38Z"
+   },
+   "facilities:Thermal Bank": {
+    "from_revid": 46667,
+    "to_revid": 81184,
+    "from_timestamp": "2026-04-24T22:13:40Z",
+    "to_timestamp": "2026-11-27T05:57:37Z"
+   },
+   "facilities:Torrent Gun Tower": {
+    "from_revid": 58825,
+    "to_revid": 81942,
+    "from_timestamp": "2026-08-01T16:31:44Z",
+    "to_timestamp": "2026-12-01T04:58:05Z"
+   },
+   "facilities:Whitemelon Plot": {
+    "from_revid": 66066,
+    "to_revid": 81975,
+    "from_timestamp": "2026-10-20T04:01:39Z",
+    "to_timestamp": "2026-12-01T09:56:46Z"
+   },
+   "modules:Module:Glossary/misc": {
+    "from_revid": 66708,
+    "to_revid": 83972,
+    "from_timestamp": "2026-10-30T09:32:40Z",
+    "to_timestamp": "2026-12-16T06:12:21Z"
+   },
+   "modules:Module:HelperFuncs": {
+    "from_revid": 67247,
+    "to_revid": 82617,
+    "from_timestamp": "2026-11-06T11:24:05Z",
+    "to_timestamp": "2026-12-08T07:25:41Z"
+   },
+   "modules:Module:Item": {
+    "from_revid": 67496,
+    "to_revid": 82401,
+    "from_timestamp": "2026-11-08T15:21:34Z",
+    "to_timestamp": "2026-12-06T06:28:32Z"
+   },
+   "modules:Module:Item/AIC Products": {
+    "from_revid": 66053,
+    "to_revid": 83262,
+    "from_timestamp": "2026-10-20T03:43:33Z",
+    "to_timestamp": "2026-12-11T06:10:36Z"
+   },
+   "modules:Module:Item/Consumables": {
+    "from_revid": 66844,
+    "to_revid": 83248,
+    "from_timestamp": "2026-11-01T15:56:47Z",
+    "to_timestamp": "2026-12-11T05:38:30Z"
+   },
+   "modules:Module:Item/Containers": {
+    "from_revid": 67526,
+    "to_revid": 81799,
+    "from_timestamp": "2026-11-09T16:37:00Z",
+    "to_timestamp": "2026-11-30T12:08:33Z"
+   },
+   "modules:Module:Item/Currency": {
+    "from_revid": 67161,
+    "to_revid": 82234,
+    "from_timestamp": "2026-11-05T13:58:18Z",
+    "to_timestamp": "2026-12-03T15:18:45Z"
+   },
+   "modules:Module:Item/Essences": {
+    "from_revid": 52152,
+    "to_revid": 83390,
+    "from_timestamp": "2026-06-09T12:45:55Z",
+    "to_timestamp": "2026-12-11T14:25:07Z"
+   },
+   "modules:Module:Item/Facilities": {
+    "from_revid": 67245,
+    "to_revid": 83280,
+    "from_timestamp": "2026-11-06T10:21:26Z",
+    "to_timestamp": "2026-12-11T07:02:44Z"
+   },
+   "modules:Module:Item/Formulas": {
+    "from_revid": 66970,
+    "to_revid": 83620,
+    "from_timestamp": "2026-11-02T20:13:46Z",
+    "to_timestamp": "2026-12-13T04:28:37Z"
+   },
+   "modules:Module:Item/Gatherables": {
+    "from_revid": 65756,
+    "to_revid": 82104,
+    "from_timestamp": "2026-10-18T06:28:14Z",
+    "to_timestamp": "2026-12-02T09:57:59Z"
+   },
+   "modules:Module:Item/Gear": {
+    "from_revid": 62466,
+    "to_revid": 81879,
+    "from_timestamp": "2026-09-04T16:54:27Z",
+    "to_timestamp": "2026-11-30T18:24:18Z"
+   },
+   "modules:Module:Item/Gifts": {
+    "from_revid": 65812,
+    "to_revid": 82098,
+    "from_timestamp": "2026-10-18T09:13:01Z",
+    "to_timestamp": "2026-12-02T09:00:22Z"
+   },
+   "modules:Module:Item/Headhunting": {
+    "from_revid": 67627,
+    "to_revid": 81786,
+    "from_timestamp": "2026-11-11T18:55:08Z",
+    "to_timestamp": "2026-11-30T11:14:51Z"
+   },
+   "modules:Module:Item/Miscellaneous": {
+    "from_revid": 65813,
+    "to_revid": 83252,
+    "from_timestamp": "2026-10-18T09:32:08Z",
+    "to_timestamp": "2026-12-11T05:49:39Z"
+   },
+   "modules:Module:Item/Naturals": {
+    "from_revid": 65810,
+    "to_revid": 82103,
+    "from_timestamp": "2026-10-18T08:19:14Z",
+    "to_timestamp": "2026-12-02T09:53:44Z"
+   },
+   "modules:Module:Item/Personal Devices": {
+    "from_revid": 65814,
+    "to_revid": 81783,
+    "from_timestamp": "2026-10-18T10:22:20Z",
+    "to_timestamp": "2026-11-30T11:07:34Z"
+   },
+   "modules:Module:Item/Photo": {
+    "from_revid": 67298,
+    "to_revid": 81788,
+    "from_timestamp": "2026-11-06T17:45:23Z",
+    "to_timestamp": "2026-11-30T11:48:21Z"
+   },
+   "modules:Module:Item/Profile": {
+    "from_revid": 65551,
+    "to_revid": 81800,
+    "from_timestamp": "2026-10-17T13:25:27Z",
+    "to_timestamp": "2026-11-30T12:22:28Z"
+   },
+   "modules:Module:Item/Sanity": {
+    "from_revid": 66762,
+    "to_revid": 81787,
+    "from_timestamp": "2026-11-01T12:39:03Z",
+    "to_timestamp": "2026-11-30T11:22:40Z"
+   },
+   "modules:Module:Item/Vinyls": {
+    "from_revid": 67497,
+    "to_revid": 81784,
+    "from_timestamp": "2026-11-08T15:33:48Z",
+    "to_timestamp": "2026-11-30T11:10:36Z"
+   },
+   "modules:Module:Item/Weapons": {
+    "from_revid": 51674,
+    "to_revid": 82200,
+    "from_timestamp": "2026-06-06T13:20:05Z",
+    "to_timestamp": "2026-12-03T09:01:22Z"
+   },
+   "modules:Module:Recipe": {
+    "from_revid": 62344,
+    "to_revid": 82409,
+    "from_timestamp": "2026-09-03T17:21:27Z",
+    "to_timestamp": "2026-12-06T07:07:56Z"
+   },
+   "modules:Module:Recipe/Construct": {
+    "from_revid": 57003,
+    "to_revid": 80932,
+    "from_timestamp": "2026-07-21T15:53:10Z",
+    "to_timestamp": "2026-11-25T21:45:43Z"
+   },
+   "modules:Module:Recipe/Crafting": {
+    "from_revid": 65428,
+    "to_revid": 80927,
+    "from_timestamp": "2026-10-16T10:13:53Z",
+    "to_timestamp": "2026-11-25T21:29:08Z"
+   },
+   "modules:Module:Recipe/Expanded Crucible": {
+    "from_revid": 65422,
+    "to_revid": 80946,
+    "from_timestamp": "2026-10-16T10:00:44Z",
+    "to_timestamp": "2026-11-25T22:03:30Z"
+   },
+   "modules:Module:Recipe/Filling Unit": {
+    "from_revid": 65420,
+    "to_revid": 80943,
+    "from_timestamp": "2026-10-16T09:58:17Z",
+    "to_timestamp": "2026-11-25T22:00:48Z"
+   },
+   "modules:Module:Recipe/Fitting Unit": {
+    "from_revid": 56950,
+    "to_revid": 80940,
+    "from_timestamp": "2026-07-21T13:42:04Z",
+    "to_timestamp": "2026-11-25T21:57:32Z"
+   },
+   "modules:Module:Recipe/Fluid-Gas Transmuting Unit": {
+    "from_revid": 65426,
+    "to_revid": 80953,
+    "from_timestamp": "2026-10-16T10:03:11Z",
+    "to_timestamp": "2026-11-25T22:15:16Z"
+   },
+   "modules:Module:Recipe/Forge of the Sky": {
+    "from_revid": 65423,
+    "to_revid": 80947,
+    "from_timestamp": "2026-10-16T10:01:22Z",
+    "to_timestamp": "2026-11-25T22:04:07Z"
+   },
+   "modules:Module:Recipe/Gas Reactor Globe": {
+    "from_revid": 56996,
+    "to_revid": 82400,
+    "from_timestamp": "2026-07-21T14:48:20Z",
+    "to_timestamp": "2026-12-06T06:25:55Z"
+   },
+   "modules:Module:Recipe/Gearing Unit": {
+    "from_revid": 65419,
+    "to_revid": 80942,
+    "from_timestamp": "2026-10-16T09:56:59Z",
+    "to_timestamp": "2026-11-25T21:59:45Z"
+   },
+   "modules:Module:Recipe/Packaging Unit": {
+    "from_revid": 56958,
+    "to_revid": 80944,
+    "from_timestamp": "2026-07-21T13:54:21Z",
+    "to_timestamp": "2026-11-25T22:01:19Z"
+   },
+   "modules:Module:Recipe/Planting Unit": {
+    "from_revid": 65395,
+    "to_revid": 80941,
+    "from_timestamp": "2026-10-16T09:49:02Z",
+    "to_timestamp": "2026-11-25T21:58:32Z"
+   },
+   "modules:Module:Recipe/Purification Unit": {
+    "from_revid": 65425,
+    "to_revid": 80952,
+    "from_timestamp": "2026-10-16T10:02:34Z",
+    "to_timestamp": "2026-11-25T22:12:31Z"
+   },
+   "modules:Module:Recipe/Reactor Crucible": {
+    "from_revid": 65421,
+    "to_revid": 80945,
+    "from_timestamp": "2026-10-16T10:00:12Z",
+    "to_timestamp": "2026-11-25T22:02:59Z"
+   },
+   "modules:Module:Recipe/Separating Unit": {
+    "from_revid": 65424,
+    "to_revid": 80948,
+    "from_timestamp": "2026-10-16T10:02:08Z",
+    "to_timestamp": "2026-11-25T22:06:54Z"
+   },
+   "modules:Module:Recipe/Shredding Unit": {
+    "from_revid": 65417,
+    "to_revid": 80939,
+    "from_timestamp": "2026-10-16T09:54:53Z",
+    "to_timestamp": "2026-11-25T21:56:44Z"
+   },
+   "modules:Module:Recipe/Solid-Gas Transmuting Unit": {
+    "from_revid": 65427,
+    "to_revid": 80954,
+    "from_timestamp": "2026-10-16T10:03:36Z",
+    "to_timestamp": "2026-11-25T22:15:41Z"
+   },
+   "modules:Module:Recipe/Thermal Bank": {
+    "from_revid": 33264,
+    "to_revid": 81182,
+    "from_timestamp": "2026-02-01T09:01:42Z",
+    "to_timestamp": "2026-11-27T05:50:23Z"
+   },
+   "modules:Module:Schedule handler": {
+    "from_revid": 59591,
+    "to_revid": 82709,
+    "from_timestamp": "2026-08-07T03:33:19Z",
+    "to_timestamp": "2026-12-09T07:12:35Z"
+   },
+   "modules:Module:Weapon skill/data": {
+    "from_revid": 80628,
+    "to_revid": 83909,
+    "from_timestamp": "2026-11-25T02:10:04Z",
+    "to_timestamp": "2026-12-16T05:35:27Z"
+   },
+   "mechanics:Amp": {
+    "from_revid": 64616,
+    "to_revid": 81083,
+    "from_timestamp": "2026-10-11T03:46:07Z",
+    "to_timestamp": "2026-11-26T13:20:26Z"
+   },
+   "mechanics:Arts Amp": {
+    "from_revid": 64602,
+    "to_revid": 81084,
+    "from_timestamp": "2026-10-11T01:00:21Z",
+    "to_timestamp": "2026-11-26T13:21:02Z"
+   },
+   "mechanics:Arts Infliction": {
+    "from_revid": 54628,
+    "to_revid": 82119,
+    "from_timestamp": "2026-07-02T03:16:48Z",
+    "to_timestamp": "2026-12-02T13:09:24Z"
+   },
+   "mechanics:Cryo Infliction": {
+    "from_revid": 54632,
+    "to_revid": 82122,
+    "from_timestamp": "2026-07-02T03:36:06Z",
+    "to_timestamp": "2026-12-02T13:10:05Z"
+   },
+   "mechanics:Electric Amp": {
+    "from_revid": 64608,
+    "to_revid": 81085,
+    "from_timestamp": "2026-10-11T01:54:40Z",
+    "to_timestamp": "2026-11-26T13:22:35Z"
+   },
+   "mechanics:Electric Infliction": {
+    "from_revid": 54631,
+    "to_revid": 82121,
+    "from_timestamp": "2026-07-02T03:26:33Z",
+    "to_timestamp": "2026-12-02T13:09:55Z"
+   },
+   "mechanics:Heat Infliction": {
+    "from_revid": 55068,
+    "to_revid": 82120,
+    "from_timestamp": "2026-07-09T04:49:44Z",
+    "to_timestamp": "2026-12-02T13:09:43Z"
+   },
+   "mechanics:Lift": {
+    "from_revid": 72597,
+    "to_revid": 81687,
+    "from_timestamp": "2026-11-14T16:54:48Z",
+    "to_timestamp": "2026-11-29T13:44:59Z"
+   },
+   "mechanics:Nature Infliction": {
+    "from_revid": 54633,
+    "to_revid": 82123,
+    "from_timestamp": "2026-07-02T03:40:45Z",
+    "to_timestamp": "2026-12-02T13:10:14Z"
+   },
+   "mechanics:Weapon": {
+    "from_revid": 63234,
+    "to_revid": 84037,
+    "from_timestamp": "2026-09-14T14:04:51Z",
+    "to_timestamp": "2026-12-16T07:47:51Z"
+   },
+   "factory:AIC Factory Plan": {
+    "from_revid": 61106,
+    "to_revid": 84098,
+    "from_timestamp": "2026-08-27T13:01:00Z",
+    "to_timestamp": "2026-12-16T16:09:49Z"
+   },
+   "factory:Environment": {
+    "from_revid": 59956,
+    "to_revid": 83704,
+    "from_timestamp": "2026-08-09T12:58:56Z",
+    "to_timestamp": "2026-12-14T02:42:28Z"
+   },
+   "factory:Facility (Regional Development)": {
+    "from_revid": 63985,
+    "to_revid": 83521,
+    "from_timestamp": "2026-10-04T03:40:06Z",
+    "to_timestamp": "2026-12-12T15:35:00Z"
+   },
+   "factory:Flow Rate": {
+    "from_revid": 60374,
+    "to_revid": 83705,
+    "from_timestamp": "2026-08-15T04:15:30Z",
+    "to_timestamp": "2026-12-14T02:44:02Z"
+   },
+   "factory:Outpost": {
+    "from_revid": 80030,
+    "to_revid": 82391,
+    "from_timestamp": "2026-11-21T03:58:56Z",
+    "to_timestamp": "2026-12-05T16:58:42Z"
+   },
+   "factory:Stock Redistribution": {
+    "from_revid": 65811,
+    "to_revid": 83291,
+    "from_timestamp": "2026-10-18T08:56:42Z",
+    "to_timestamp": "2026-12-11T08:03:07Z"
+   },
+   "factory:Typhoeus's Archery Range": {
+    "from_revid": 63298,
+    "to_revid": 82086,
+    "from_timestamp": "2026-09-17T07:46:23Z",
+    "to_timestamp": "2026-12-02T05:14:34Z"
+   },
+   "factory:Yuanyuan Manor Inn": {
+    "from_revid": 70907,
+    "to_revid": 83265,
+    "from_timestamp": "2026-11-14T08:26:09Z",
+    "to_timestamp": "2026-12-11T06:21:26Z"
+   }
+  }
  }
 ]
